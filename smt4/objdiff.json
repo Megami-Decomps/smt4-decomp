@@ -50588,7 +50588,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/001e/uiSubMenuResetWork.cpp"
+        "source_path": "src/_code/gfx/ModelGroups.cpp"
       },
       "name": "_code/001e/uiSubMenuResetWork",
       "target_path": "orig/target/_code/001e/uiSubMenuResetWork.o"
@@ -57835,7 +57835,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0020/mapObjectVisibilityRestore.cpp"
+        "source_path": "src/_code/gfx/ModelGroups.cpp"
       },
       "name": "_code/0020/mapObjectVisibilityRestore",
       "target_path": "orig/target/_code/0020/mapObjectVisibilityRestore.o"
@@ -62007,7 +62007,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0021/gfxDestroyModelGroups.cpp"
+        "source_path": "src/_code/gfx/ModelGroups.cpp"
       },
       "name": "_code/0021/gfxDestroyModelGroups",
       "target_path": "orig/target/_code/0021/gfxDestroyModelGroups.o"
@@ -122111,7 +122111,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/002c/modelGroupsMarkActiveDestroy.cpp"
+        "source_path": "src/_code/gfx/ModelGroups.cpp"
       },
       "name": "_code/002c/modelGroupsMarkActiveDestroy",
       "target_path": "orig/target/_code/002c/modelGroupsMarkActiveDestroy.o"
@@ -125578,7 +125578,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/002d/FUN_002d3e88.cpp"
+        "source_path": "src/_code/gfx/ModelGroups.cpp"
       },
       "name": "_code/002d/FUN_002d3e88",
       "target_path": "orig/target/_code/002d/FUN_002d3e88.o"
@@ -160855,13 +160855,13 @@
       "target_path": "orig/target/_code/0034/FUN_00344f5c.o"
     },
     {
-      "base_path": "build/obj/_code/0034/FUN_00346af0.o",
+      "base_path": "build/obj/_code/0034/ModelGroupSlot__ModelGroupSlot.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00346af0",
+            "name": "_ZN14ModelGroupSlotC1Ev",
             "size": 4,
             "vram": "0x346af0"
           }
@@ -160869,19 +160869,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0034/FUN_00346af0.cpp"
+        "source_path": "src/_code/0034/ModelGroupSlot__ModelGroupSlot.cpp"
       },
-      "name": "_code/0034/FUN_00346af0",
-      "target_path": "orig/target/_code/0034/FUN_00346af0.o"
+      "name": "_code/0034/ModelGroupSlot__ModelGroupSlot",
+      "target_path": "orig/target/_code/0034/ModelGroupSlot__ModelGroupSlot.o"
     },
     {
-      "base_path": "build/obj/_code/0034/FUN_00346af4.o",
+      "base_path": "build/obj/_code/0034/ModelGroupEntry__ModelGroupEntry.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00346af4",
+            "name": "_ZN15ModelGroupEntryC1Ev",
             "size": 4,
             "vram": "0x346af4"
           }
@@ -160889,10 +160889,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0034/FUN_00346af4.cpp"
+        "source_path": "src/_code/0034/ModelGroupEntry__ModelGroupEntry.cpp"
       },
-      "name": "_code/0034/FUN_00346af4",
-      "target_path": "orig/target/_code/0034/FUN_00346af4.o"
+      "name": "_code/0034/ModelGroupEntry__ModelGroupEntry",
+      "target_path": "orig/target/_code/0034/ModelGroupEntry__ModelGroupEntry.o"
     },
     {
       "base_path": "build/obj/_code/0034/FUN_00346af8.o",
@@ -215587,7 +215587,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003e/FUN_003efadc.cpp"
+        "source_path": "src/_code/gfx/ModelGroups.cpp"
       },
       "name": "_code/003e/FUN_003efadc",
       "target_path": "orig/target/_code/003e/FUN_003efadc.o"

@@ -25440,9 +25440,10 @@
       "module": "_code",
       "object": "build/obj/_code/001e/uiSubMenuResetWork.o",
       "size": 340,
-      "source": "src/_code/001e/uiSubMenuResetWork.cpp",
+      "source": "src/_code/gfx/ModelGroups.cpp",
       "target": "orig/target/_code/001e/uiSubMenuResetWork.o",
-      "thumb": false
+      "thumb": false,
+      "file": "gfx"
     },
     {
       "address": "0x1e33e4",
@@ -29151,9 +29152,10 @@
       "module": "_code",
       "object": "build/obj/_code/0020/mapObjectVisibilityRestore.o",
       "size": 484,
-      "source": "src/_code/0020/mapObjectVisibilityRestore.cpp",
+      "source": "src/_code/gfx/ModelGroups.cpp",
       "target": "orig/target/_code/0020/mapObjectVisibilityRestore.o",
-      "thumb": false
+      "thumb": false,
+      "file": "gfx"
     },
     {
       "address": "0x20db10",
@@ -31307,9 +31309,10 @@
       "module": "_code",
       "object": "build/obj/_code/0021/gfxDestroyModelGroups.o",
       "size": 216,
-      "source": "src/_code/0021/gfxDestroyModelGroups.cpp",
+      "source": "src/_code/gfx/ModelGroups.cpp",
       "target": "orig/target/_code/0021/gfxDestroyModelGroups.o",
-      "thumb": false
+      "thumb": false,
+      "file": "gfx"
     },
     {
       "address": "0x21e150",
@@ -61983,9 +61986,10 @@
       "module": "_code",
       "object": "build/obj/_code/002c/modelGroupsMarkActiveDestroy.o",
       "size": 144,
-      "source": "src/_code/002c/modelGroupsMarkActiveDestroy.cpp",
+      "source": "src/_code/gfx/ModelGroups.cpp",
       "target": "orig/target/_code/002c/modelGroupsMarkActiveDestroy.o",
-      "thumb": false
+      "thumb": false,
+      "file": "gfx"
     },
     {
       "address": "0x2c8b60",
@@ -63730,9 +63734,10 @@
       "module": "_code",
       "object": "build/obj/_code/002d/FUN_002d3e88.o",
       "size": 52,
-      "source": "src/_code/002d/FUN_002d3e88.cpp",
+      "source": "src/_code/gfx/ModelGroups.cpp",
       "target": "orig/target/_code/002d/FUN_002d3e88.o",
-      "thumb": false
+      "thumb": false,
+      "file": "gfx"
     },
     {
       "address": "0x2d3ec0",
@@ -81660,22 +81665,22 @@
     },
     {
       "address": "0x346af0",
-      "function": "FUN_00346af0",
+      "function": "_ZN14ModelGroupSlotC1Ev",
       "module": "_code",
-      "object": "build/obj/_code/0034/FUN_00346af0.o",
+      "object": "build/obj/_code/0034/ModelGroupSlot__ModelGroupSlot.o",
       "size": 4,
-      "source": "src/_code/0034/FUN_00346af0.cpp",
-      "target": "orig/target/_code/0034/FUN_00346af0.o",
+      "source": "src/_code/0034/ModelGroupSlot__ModelGroupSlot.cpp",
+      "target": "orig/target/_code/0034/ModelGroupSlot__ModelGroupSlot.o",
       "thumb": false
     },
     {
       "address": "0x346af4",
-      "function": "FUN_00346af4",
+      "function": "_ZN15ModelGroupEntryC1Ev",
       "module": "_code",
-      "object": "build/obj/_code/0034/FUN_00346af4.o",
+      "object": "build/obj/_code/0034/ModelGroupEntry__ModelGroupEntry.o",
       "size": 4,
-      "source": "src/_code/0034/FUN_00346af4.cpp",
-      "target": "orig/target/_code/0034/FUN_00346af4.o",
+      "source": "src/_code/0034/ModelGroupEntry__ModelGroupEntry.cpp",
+      "target": "orig/target/_code/0034/ModelGroupEntry__ModelGroupEntry.o",
       "thumb": false
     },
     {
@@ -109586,9 +109591,10 @@
       "module": "_code",
       "object": "build/obj/_code/003e/FUN_003efadc.o",
       "size": 100,
-      "source": "src/_code/003e/FUN_003efadc.cpp",
+      "source": "src/_code/gfx/ModelGroups.cpp",
       "target": "orig/target/_code/003e/FUN_003efadc.o",
-      "thumb": false
+      "thumb": false,
+      "file": "gfx"
     },
     {
       "address": "0x3efc88",

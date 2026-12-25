@@ -112,8 +112,9 @@ def data_references(path):
     object besides `.text`, {symbol name: (section, value)} for what its `.text` relocations
     point into them). `kind` is "rodata" for a read-only section, "data" for a writable one
     with bytes, "bss" for a zero-filled one (its payload is that many zero bytes), and None
-    for an executable section or one that carries relocations of its own: such a section
-    cannot be placed by comparing its bytes with the image. The exception is "initializer",
+    for an executable section or one that carries relocations other than plain pointers
+    (R_ARM_ABS32, which `data_pointers` lists): such a section cannot be placed by comparing
+    its bytes with the image. The exception is "initializer",
     the one-word `.init_array` of a static initialiser: a single R_ARM_TARGET1 to the start of
     the object's `.text` (`initializer_slot` finds its place)."""
     data = Path(path).read_bytes()
@@ -128,7 +129,8 @@ def data_references(path):
     sections = {}
     for i in held:
         h = headers[i]
-        own_relocations = any(r[1] == 9 and r[7] == i for r in headers)
+        own_relocations = any(data[at + 4] != R_ARM_ABS32 for r in headers if r[1] == 9 and r[7] == i
+                              for at in range(r[4], r[4] + r[5], 8))
         kind = None
         if section_name(h) == ".init_array" and h[5] == 4 and data[h[4]:h[4] + 4] == bytes(4):
             entries = [(r, at) for r in headers if r[1] == 9 and r[7] == i for at in range(r[4], r[4] + r[5], 8)]
@@ -158,6 +160,31 @@ def data_references(path):
                 references[section_name(headers[section]) if section_symbol else cstr(strtab[4] + name_at)] = (
                     section_name(headers[section]), 0 if section_symbol else value)
     return sections, references
+
+
+def data_pointers(path):
+    """{section: [(offset, symbol name, section or None, value)]} for the R_ARM_ABS32 words in the
+    allocated sections of an ELF32 ARM object besides `.text`: the section is the object's own one
+    that holds the symbol (`value` bytes into it), None for a symbol of another object."""
+    data = Path(path).read_bytes()
+    shoff, = struct.unpack_from("<I", data, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from("<HHH", data, 0x2E)
+    headers = [struct.unpack_from("<IIIIIIIIII", data, shoff + i * shentsize) for i in range(shnum)]
+    cstr = lambda at: data[at:data.index(b"\0", at)].decode()
+    names = [cstr(headers[shstrndx][4] + h[0]) for h in headers]
+    pointers = {}
+    for header in headers:
+        if header[1] != 9 or names[header[7]] == ".text" or not headers[header[7]][2] & 0x2:
+            continue
+        symtab = headers[header[6]]
+        for at in range(header[4], header[4] + header[5], 8):
+            offset, info = struct.unpack_from("<II", data, at)
+            if info & 0xFF != R_ARM_ABS32:
+                continue
+            name_at, value, _size, _info, _other, section = struct.unpack_from("<IIIBBH", data, symtab[4] + (info >> 8) * 16)
+            pointers.setdefault(names[header[7]], []).append(
+                (offset, cstr(headers[symtab[6]][4] + name_at), names[section] if 0 < section < shnum else None, value))
+    return pointers
 
 
 def section_globals(path, sections):
@@ -245,7 +272,8 @@ def place_data(built, retail, resolve, code, base, windows, function):
     has an address for (`DAT_x`, `_ZZ...E8instance`): that fixes the section's address, and the
     section is placed there only when it lies at its alignment in `windows[kind]` (the
     .rodata, .data or .bss range of the image) and, but for zero-filled `.bss`, its bytes
-    equal the image's. A static initialiser's `.init_array` word goes to the only slot of the
+    equal the image's (a pointer among them counts as what it resolves to; one to a section no pool
+    word names fixes that section's address too). A static initialiser's `.init_array` word goes to the only slot of the
     image's table that calls `function`, the unit's address (ld writes the word: --target1-rel).
     Returns ({section: (address, size)}, {symbol name: address}); the symbols resolve the
     object's references to the section for `code_difference`."""
@@ -270,6 +298,16 @@ def place_data(built, retail, resolve, code, base, windows, function):
         begin = (address + word(retail_text) - word(built_text) - value) & 0xFFFFFFFF
         if start.setdefault(section, begin) != begin:
             return None
+    pointers = data_pointers(built)
+    queue = list(start)
+    while queue:
+        section = queue.pop()
+        for offset, _name, held, value in pointers.get(section, ()):
+            at = start[section] + offset - base
+            if held in sections and held not in start and 0 <= at <= len(code) - 4:
+                addend, = struct.unpack_from("<I", sections[section][0], offset)
+                start[held] = (struct.unpack_from("<I", code, at)[0] - addend - value) & 0xFFFFFFFF
+                queue.append(held)
     placed = {}
     initializers = [name for name, (_payload, _alignment, kind) in sections.items() if kind == "initializer"]
     for section in initializers:
@@ -284,6 +322,12 @@ def place_data(built, retail, resolve, code, base, windows, function):
         window = windows[kind]
         if begin % max(alignment, 1) or not window[0] <= begin <= begin + len(payload) <= window[1]:
             return None
+        payload = bytearray(payload)
+        for offset, name, held, value in pointers.get(section, ()):
+            address = start[held] + value if held in start else function + value if held == ".text" else resolve(name)
+            if address is None:
+                return None
+            struct.pack_into("<I", payload, offset, (address + struct.unpack_from("<I", payload, offset)[0]) & 0xFFFFFFFF)
         if kind != "bss" and code[begin - base:begin - base + len(payload)] != payload:
             return None
         placed[section] = (begin, len(payload))

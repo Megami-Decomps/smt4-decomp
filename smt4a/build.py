@@ -555,6 +555,9 @@ def keep_initialiser(obj):
                     data[at + 12:at + 14] = bytes([0x20 | symbol["type"], 0])
                 name = sections[table["link"]]["offset"] + struct.unpack_from("<I", data, at)[0]
                 data[name:name + len(symbol["name"])] = structor(symbol["name"]).encode()
+        elif i and symbol["shndx"] == 0 and symbol["bind"] == 1 and i not in used:  # only the dropped functions used it
+            at = table["offset"] + 16 * i
+            data[at + 12:at + 13] = bytes([0x20 | symbol["type"]])
     headers, = struct.unpack_from("<I", data, 0x20)
     names = headers + 40 * struct.unpack_from("<H", data, 0x32)[0]
     offset, size = struct.unpack_from("<II", data, names + 16)

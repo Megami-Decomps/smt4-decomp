@@ -6686,3 +6686,5 @@
 0014d8c8 asdGxCommandBufferSaveSnapshot
 0014ce2c orientedBoundsUpdateAxes
 00378e28 _ZN9Obj421a58D1Ev
+00346af4 _ZN15ModelGroupEntryC1Ev
+00346af0 _ZN14ModelGroupSlotC1Ev

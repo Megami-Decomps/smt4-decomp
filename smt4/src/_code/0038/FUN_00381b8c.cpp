@@ -36,12 +36,15 @@ struct QuestCenterScreenStateIV {
     u32 second;
 };
 struct QuestCenterDrawDefaultsIV {
-    f32 first[6];
+    struct {
+        f32 unk00, unk04;
+        s32 unk08;
+    } first[2];
     s32 second[42];
 };
 extern "C" {
 const QuestCenterDrawDefaultsIV DAT_004057a8 = {
-    {0.0f, 1.0f, 4.0f, 1.0f, 0.0f, 4.0f},
+    {{0.0f, 1.0f, 4}, {1.0f, 0.0f, 4}},
     {-3, 0, -3, 0, 0, -3, 0, -3, 0, -3, -3, 0, -3, 0,
      -1, 0, -1, -1, 0, -1, 0, -3, 0, -3, 1, 0, -3, 0,
      -3, 0, -3, -3, 0, -3, 0, -1, 0, -1, -1, 0, -1, 0}

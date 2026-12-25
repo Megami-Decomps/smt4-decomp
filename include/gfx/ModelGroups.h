@@ -5,6 +5,8 @@
 #include <stddef.h>
 
 struct ModelGroupEntry {
+    ModelGroupEntry(); /* empty, out of line */
+
     /* 0x00 */ u8 active;
     /* 0x01 */ u8 changed;
     /* 0x02 */ u8 unk02[2];
@@ -27,6 +29,8 @@ struct ModelGroupEntry {
 };
 
 struct ModelGroupSlot {
+    ModelGroupSlot(); /* empty, out of line */
+
     /* 0x00 */ u8 active;
     /* 0x01 */ u8 changed;
     /* 0x02 */ u8 assigned;

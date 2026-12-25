@@ -6601,3 +6601,6 @@
 00464fd8 DAT_00464fd8 inferred renamed: AsdNgc.cpp's work buffer pointer
 00464fe8 DAT_00464fe8 inferred not an object: WAIT_TIME_ZERO of nn/os/WaitTimeSpans.h, the file's copy
 00464fd8 g_asdNgcBuffer inferred size:0x4 the 64 KB work buffer asdNgcInit allocates for nn::ngc
+00346af4 _ZN15ModelGroupEntryC1Ev inferred empty element constructor of ModelGroups' 64 records, passed to __aeabi_vec_ctor by the initialiser FUN_003efadc
+00346af0 _ZN14ModelGroupSlotC1Ev inferred empty element constructor of ModelGroups' model slots, passed to __aeabi_vec_ctor by the initialiser FUN_003efadc
+004b7648 g_modelGroupsStorage inferred size:0x1324 the ModelGroups g_modelGroups points at
