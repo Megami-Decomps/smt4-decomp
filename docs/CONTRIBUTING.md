@@ -180,7 +180,8 @@ review; the [matching guide](matching-guide.md) shows how to work inside them.
   file-scope `static` table the function addresses from a base register, or the global a static
   initialiser constructs. `relink.py` places the object's `.constdata`/`.data`/`.bss` at the address
   retail's pool words name (`.constdata`/`.data` only when the image bytes there equal the
-  object's; `.bss` only inside the image's zero-filled range). `fdiff` cannot prove that address:
+  object's; `.bss` only inside the image's zero-filled range), and an initialiser's `.init_array`
+  word at the one slot of the image's table that calls it. `fdiff` cannot prove that address:
   a pool word into the object's own data against retail's `DAT_x`/`_ZZ…` counts as equal and
   `IDENTICAL` carries `(data relocations by section: relink checks the address)`. Give the
   variables their real names when known. A unit whose own function has to be cut out of a larger
@@ -201,6 +202,11 @@ review; the [matching guide](matching-guide.md) shows how to work inside them.
   objects can belong to different data sections: for example, parameterized module-state/counter
   objects occupy `.data`, while default-constructed camera and critical-section objects occupy
   `.bss`. Preserve the original object order and all pre-existing data bytes.
+  In IV a "module state" of two words, -1 and two cleared "counters" is not an object: it is two
+  file-scope `static` variables followed by the two constants of `nn/os/WaitTimeSpans.h`, all in the
+  file's one `.data`. An initialiser alone in its unit cannot show that (its statics are unused, and
+  armcc drops them): it scores 100% with the invented object, whose zero-filled `.bss` retail keeps in
+  `.data`, so relink refuses it. Such a unit needs its file's functions beside it (a TU).
   When taking an inline destructor's address emits its out-of-line COMDAT copy, its standalone
   unit may use the same real source file as the initializer; the carver selects that native
   destructor. An inline empty destructor can instead make armcc eliminate registration entirely,

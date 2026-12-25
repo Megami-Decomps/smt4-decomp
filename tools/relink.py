@@ -12,7 +12,8 @@ covers (padding, strings between functions, functions the decompiler refused,
 .rodata, .data) is retail bytes, except a matched function's own data (`.constdata`, and the
 `.data`/`.bss` of a function-local static): it sits at the address its retail pool words
 name, once the bytes there equal the object's (`.bss`: once that range is in the image's
-zero-filled range past `.code`). Symbols the objects reference and nothing
+zero-filled range past `.code`), and a static initialiser's `.init_array` word sits at the
+one slot of the image's table that calls the function. Symbols the objects reference and nothing
 defines (`DAT_<addr>`, functions linked as bytes) are defined at their
 addresses. The linked image is compared with the decompressed `.code` of the
 dump (`image.orig` in config/project.json; tools/n3ds.py reads it).
@@ -112,7 +113,9 @@ def data_references(path):
     point into them). `kind` is "rodata" for a read-only section, "data" for a writable one
     with bytes, "bss" for a zero-filled one (its payload is that many zero bytes), and None
     for an executable section or one that carries relocations of its own: such a section
-    cannot be placed by comparing its bytes with the image."""
+    cannot be placed by comparing its bytes with the image. The exception is "initializer",
+    the one-word `.init_array` of a static initialiser: a single R_ARM_TARGET1 to the start of
+    the object's `.text` (`initializer_slot` finds its place)."""
     data = Path(path).read_bytes()
     shoff, = struct.unpack_from("<I", data, 0x20)
     shentsize, shnum, shstrndx = struct.unpack_from("<HHH", data, 0x2E)
@@ -127,6 +130,14 @@ def data_references(path):
         h = headers[i]
         own_relocations = any(r[1] == 9 and r[7] == i for r in headers)
         kind = None
+        if section_name(h) == ".init_array" and h[5] == 4 and data[h[4]:h[4] + 4] == bytes(4):
+            entries = [(r, at) for r in headers if r[1] == 9 and r[7] == i for at in range(r[4], r[4] + r[5], 8)]
+            if len(entries) == 1:
+                offset, info = struct.unpack_from("<II", data, entries[0][1])
+                symbol = headers[entries[0][0][6]][4] + (info >> 8) * 16
+                _name, value, _size, _info, _other, section = struct.unpack_from("<IIIBBH", data, symbol)
+                if (offset, info & 0xFF, section, value) == (0, R_ARM_TARGET1, text_index, 0):
+                    kind = "initializer"
         if not h[2] & 0x4 and not own_relocations:
             if h[1] == 1:  # PROGBITS
                 kind = "data" if h[2] & 0x1 else "rodata"
@@ -168,6 +179,15 @@ def section_globals(path, sections):
 
 
 R_ARM_ABS32 = 2
+R_ARM_TARGET1 = 38
+
+
+def initializer_slot(function, code, base, window):
+    """The address of the one word in `window` (.rodata) that holds `function` relative to itself,
+    as armlink writes an `.init_array` entry, or None when no word or more than one does."""
+    slots = [at for at in range((window[0] + 3) & ~3, window[1] - 3, 4)
+             if (at + struct.unpack_from("<I", code, at - base)[0]) & 0xFFFFFFFF == function]
+    return slots[0] if len(slots) == 1 else None
 
 
 def code_difference(built, retail, resolve, length=None):
@@ -218,14 +238,15 @@ def trailing_literal(built, address, retail_size, size, code, base, next_start):
     return bytes(text[retail_size:size]) == bytes(code[start + retail_size:start + size])
 
 
-def place_data(built, retail, resolve, code, base, windows):
+def place_data(built, retail, resolve, code, base, windows, function):
     """Where the image holds the data the compiled object `built` defines (`.constdata`,
     `.data`, `.bss`), or None when that cannot be shown. Each pool word of `built` that
     relocates to its own section is a word of `retail` that relocates to a symbol the image
     has an address for (`DAT_x`, `_ZZ...E8instance`): that fixes the section's address, and the
     section is placed there only when it lies at its alignment in `windows[kind]` (the
     .rodata, .data or .bss range of the image) and, but for zero-filled `.bss`, its bytes
-    equal the image's.
+    equal the image's. A static initialiser's `.init_array` word goes to the only slot of the
+    image's table that calls `function`, the unit's address (ld writes the word: --target1-rel).
     Returns ({section: (address, size)}, {symbol name: address}); the symbols resolve the
     object's references to the section for `code_difference`."""
     sections, references = data_references(built)
@@ -249,9 +270,15 @@ def place_data(built, retail, resolve, code, base, windows):
         begin = (address + word(retail_text) - word(built_text) - value) & 0xFFFFFFFF
         if start.setdefault(section, begin) != begin:
             return None
+    placed = {}
+    initializers = [name for name, (_payload, _alignment, kind) in sections.items() if kind == "initializer"]
+    for section in initializers:
+        slot = initializer_slot(function, code, base, windows["rodata"])
+        if slot is None:
+            return None
+        placed[section] = (slot, len(sections.pop(section)[0]))
     if set(start) != set(sections):
         return None
-    placed = {}
     for section, (payload, alignment, kind) in sections.items():
         begin = start[section]
         window = windows[kind]
@@ -451,7 +478,7 @@ def main():
             data = [name for name, (length, flags) in built.items() if flags & 0x2 and length and name != ".text"]
             # Its own data (`.constdata`, `.data`, `.bss`) goes where the image holds it, when the retail
             # object's pool words name that address and the bytes there are the object's.
-            own = place_data(ROOT / unit["object"], ROOT / target, resolve, code, base, windows) if data else None
+            own = place_data(ROOT / unit["object"], ROOT / target, resolve, code, base, windows, address) if data else None
             if own and any(a < start + length and start < a + n for start, length in own[0].values() for a, n, _o, _s in data_placed):
                 own = None  # another function's constants already sit there
             here = resolve if own is None else (lambda name, symbols=own[1]: symbols[name] if name in symbols else resolve(name))
@@ -605,8 +632,9 @@ def main():
     elf = OUT / f"{project['name']}.elf"
     # --no-warn-mismatch: retail mixes units built for different CPUs (--cpu=5TE next to MPCore), as
     # armlink allows; their .ARM.attributes describe the objects and never change the bytes.
+    # --target1-rel: `.init_array` words are relative to themselves, as armlink writes them.
     done = subprocess.run([ld, "-T", str(script.relative_to(ROOT).as_posix()), "-o", str(elf), "-Map", str(OUT / "link.map"),
-                           "--use-blx", "--no-warn-rwx-segments", "--no-warn-mismatch", "-nostdlib"],
+                           "--use-blx", "--target1-rel", "--no-warn-rwx-segments", "--no-warn-mismatch", "-nostdlib"],
                           cwd=ROOT, capture_output=True, text=True)
     linked = time.time()
     if done.returncode != 0:
