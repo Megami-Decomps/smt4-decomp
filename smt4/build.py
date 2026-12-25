@@ -473,7 +473,7 @@ def carve(obj, unit):
 def name_static_initialiser(obj, unit):
     """A unit that is a file's static initialiser: its source defines the file's global objects, and
     armcc emits the function constructing them as the local `__sti___<n>_<file>` in `.text`. That
-    symbol takes the unit's name (in place: the generated name, which embeds the file's, is longer).
+    symbol takes the unit's name (in place when it fits).
     Returns whether it did."""
     data = bytearray(Path(obj).read_bytes())
     sections, symbols = read_elf(data)
@@ -482,12 +482,20 @@ def name_static_initialiser(obj, unit):
     initialisers = [s for s in symbols if s["name"].startswith("__sti__") and s["type"] == 2 and s["shndx"]
                     and sections[s["shndx"]]["name"] == ".text"]
     new = unit["function"].encode()
-    if len(initialisers) != 1 or len(new) > len(initialisers[0]["name"]):
+    if len(initialisers) != 1:
         return False
-    strtab = sections[next(s for s in sections if s["type"] == 2)["link"]]
+    table = next(s for s in sections if s["type"] == 2)
+    strtab = sections[table["link"]]
     old = initialisers[0]["name"].encode()
-    at = data.index(old + b"\0", strtab["offset"], strtab["offset"] + strtab["size"])
-    data[at:at + len(old)] = new + b"\0" * (len(old) - len(new))
+    if len(new) <= len(old):
+        at = data.index(old + b"\0", strtab["offset"], strtab["offset"] + strtab["size"])
+        data[at:at + len(old)] = new + b"\0" * (len(old) - len(new))
+    else:  # the string table moves to the end of the object, with the name added
+        import struct
+        header = struct.unpack_from("<I", data, 0x20)[0] + 40 * table["link"]
+        struct.pack_into("<II", data, header + 16, len(data), strtab["size"] + len(new) + 1)
+        struct.pack_into("<I", data, table["offset"] + 16 * symbols.index(initialisers[0]), strtab["size"])
+        data += data[strtab["offset"]:strtab["offset"] + strtab["size"]] + new + b"\0"
     Path(obj).write_bytes(data)
     return True
 

@@ -24515,9 +24515,21 @@
       "module": "_code",
       "object": "build/obj/_code/0013/FUN_0013b7e0.o",
       "size": 268,
-      "source": "src/_code/0013/FUN_0013b7e0.cpp",
+      "source": "src/_code/nn/applet/AppletApi.cpp",
       "target": "orig/target/_code/0013/FUN_0013b7e0.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/applet",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x13b8f8",
@@ -24525,9 +24537,21 @@
       "module": "_code",
       "object": "build/obj/_code/0013/FUN_0013b8f8.o",
       "size": 264,
-      "source": "src/_code/0013/FUN_0013b8f8.cpp",
+      "source": "src/_code/nn/applet/AppletApi.cpp",
       "target": "orig/target/_code/0013/FUN_0013b8f8.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/applet",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x13ba0c",
@@ -26890,9 +26914,21 @@
       "module": "_code",
       "object": "build/obj/_code/0014/FUN_00147314.o",
       "size": 16,
-      "source": "src/_code/0014/FUN_00147314.cpp",
+      "source": "src/_code/nn/applet/AppletApi.cpp",
       "target": "orig/target/_code/0014/FUN_00147314.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/applet",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x147328",
@@ -26900,9 +26936,21 @@
       "module": "_code",
       "object": "build/obj/_code/0014/FUN_00147328.o",
       "size": 16,
-      "source": "src/_code/0014/FUN_00147328.cpp",
+      "source": "src/_code/nn/applet/AppletApi.cpp",
       "target": "orig/target/_code/0014/FUN_00147328.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/applet",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x14733c",
@@ -29583,9 +29631,21 @@
       "module": "_code",
       "object": "build/obj/_code/0015/appletTransitionInitialize.o",
       "size": 140,
-      "source": "src/_code/0015/appletTransitionInitialize.cpp",
+      "source": "src/_code/nn/applet/AppletApi.cpp",
       "target": "orig/target/_code/0015/appletTransitionInitialize.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/applet",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x15a3c0",
@@ -29663,9 +29723,21 @@
       "module": "_code",
       "object": "build/obj/_code/0015/appletSleepHookRemove.o",
       "size": 120,
-      "source": "src/_code/0015/appletSleepHookRemove.cpp",
+      "source": "src/_code/nn/applet/AppletApi.cpp",
       "target": "orig/target/_code/0015/appletSleepHookRemove.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/applet",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x15a4d0",
@@ -34058,9 +34130,21 @@
       "module": "_code",
       "object": "build/obj/_code/0017/sleepAllow.o",
       "size": 28,
-      "source": "src/_code/0017/sleepAllow.cpp",
+      "source": "src/_code/nn/applet/AppletApi.cpp",
       "target": "orig/target/_code/0017/sleepAllow.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/applet",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x1703b0",
@@ -34068,9 +34152,21 @@
       "module": "_code",
       "object": "build/obj/_code/0017/sleepQueryAnswer.o",
       "size": 52,
-      "source": "src/_code/0017/sleepQueryAnswer.cpp",
+      "source": "src/_code/nn/applet/AppletApi.cpp",
       "target": "orig/target/_code/0017/sleepQueryAnswer.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/applet",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x1703e8",
@@ -34098,9 +34194,21 @@
       "module": "_code",
       "object": "build/obj/_code/0017/FUN_00170414.o",
       "size": 60,
-      "source": "src/_code/0017/FUN_00170414.cpp",
+      "source": "src/_code/nn/applet/AppletApi.cpp",
       "target": "orig/target/_code/0017/FUN_00170414.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/applet",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x170454",
@@ -34158,9 +34266,21 @@
       "module": "_code",
       "object": "build/obj/_code/0017/FUN_0017094c.o",
       "size": 204,
-      "source": "src/_code/0017/FUN_0017094c.cpp",
+      "source": "src/_code/nn/applet/AppletApi.cpp",
       "target": "orig/target/_code/0017/FUN_0017094c.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/applet",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x170a20",
@@ -38602,9 +38722,21 @@
       "module": "_code",
       "object": "build/obj/_code/0018/FUN_0018b63c.o",
       "size": 12,
-      "source": "src/_code/0018/FUN_0018b63c.cpp",
+      "source": "src/_code/nn/applet/AppletApi.cpp",
       "target": "orig/target/_code/0018/FUN_0018b63c.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/applet",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x18b64c",
@@ -145201,9 +145333,21 @@
       "module": "_code",
       "object": "build/obj/_code/0043/FUN_0043ca90.o",
       "size": 16,
-      "source": "src/_code/0043/FUN_0043ca90.cpp",
+      "source": "src/_code/nn/applet/AppletApi.cpp",
       "target": "orig/target/_code/0043/FUN_0043ca90.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/applet",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x43caa4",
@@ -175105,9 +175249,21 @@
       "module": "_code",
       "object": "build/obj/_code/0051/appletInitializeDisplayCaptureStatics.o",
       "size": 64,
-      "source": "src/_code/0051/appletInitializeDisplayCaptureStatics.cpp",
+      "source": "src/_code/nn/applet/AppletApi.cpp",
       "target": "orig/target/_code/0051/appletInitializeDisplayCaptureStatics.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/applet",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x5116f4",

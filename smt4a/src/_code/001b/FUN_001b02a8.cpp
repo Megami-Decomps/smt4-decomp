@@ -33,7 +33,7 @@ typedef struct {
 } param_1_stack;
 
 extern unsigned char LAB_001a2a68; /* 0x1a2a68 */
-extern unsigned int DAT_005891bc; /* 0x5891bc */
+extern unsigned int g_appletCloseReason; /* 0x5891bc */
 extern unsigned int DAT_005891c8; /* 0x5891c8 */
 extern unsigned int DAT_005891cc; /* 0x5891cc */
 extern unsigned int g_appletDisplayCaptureRequest; /* 0x61a60c */
@@ -89,7 +89,7 @@ unsigned int FUN_001b02a8(unsigned int param_1)
   temp_v8 = 0;
   temp_v1 = DAT_005891c8;
   uStack_5c = DAT_005891cc;
-  FUN_001a3338(param_1,2,&g_appletDisplayCaptureRequest,0x20,DAT_005891bc);
+  FUN_001a3338(param_1,2,&g_appletDisplayCaptureRequest,0x20,g_appletCloseReason);
   temp_v0 = 0;
   FUN_001a2e74(param_1,&temp_v0);
   FUN_001b6598(&temp_v2,temp_v0,g_appletDisplayCaptureRequest,3);

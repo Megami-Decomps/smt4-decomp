@@ -260,7 +260,7 @@ typedef char romwright_storage_uRam0057fff8_8_8_f8_width_check[(sizeof(((union r
 #endif
 extern union romwright_storage_uRam0057fff8_8_8 uRam0057fff8; /* 0x57fff8 */
 extern unsigned char g_mobiclipProcess; /* 0x588038 */
-extern unsigned int DAT_005891bc; /* 0x5891bc */
+extern unsigned int g_appletCloseReason; /* 0x5891bc */
 extern int g_renderCtx; /* 0x59dbb4 */
 
 #ifndef ROMWRIGHT_ZEXT_4_8_DEFINED
@@ -845,7 +845,7 @@ LAB_00136430:
               if ((int)temp_v20 != 0) {
                 if (g_mobiclipProcess != 0) {
                   titleCloseMoviePlayer(3);
-                  FUN_0015a5c0(0,0,DAT_005891bc);
+                  FUN_0015a5c0(0,0,g_appletCloseReason);
                   temp_v3 = temp_v10;
                 }
                 DAT_0057ffd3 = 1;
@@ -854,7 +854,7 @@ LAB_00136430:
             else {
               if (g_mobiclipProcess != 0) {
                 titleCloseMoviePlayer(3);
-                FUN_0015a5c0(0,0,DAT_005891bc);
+                FUN_0015a5c0(0,0,g_appletCloseReason);
                 temp_v3 = temp_v10;
               }
               DAT_0057ffd3 = 1;
@@ -893,7 +893,7 @@ LAB_00136430:
     if (temp_v2 != 0) {
       if (g_mobiclipProcess != 0) {
         titleCloseMoviePlayer(3);
-        FUN_0015a5c0(0,0,DAT_005891bc);
+        FUN_0015a5c0(0,0,g_appletCloseReason);
       }
       DAT_0057ffd3 = 1;
     }
@@ -901,7 +901,7 @@ LAB_00136430:
   else {
     if (g_mobiclipProcess != 0) {
       titleCloseMoviePlayer(3);
-      FUN_0015a5c0(0,0,DAT_005891bc);
+      FUN_0015a5c0(0,0,g_appletCloseReason);
     }
     DAT_0057ffd3 = 1;
   }

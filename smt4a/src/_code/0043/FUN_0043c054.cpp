@@ -29,7 +29,7 @@ typedef struct {
 } param_3_stack;
 
 extern unsigned char LAB_004c4b40; /* 0x4c4b40 */
-extern float DAT_005891bc; /* 0x5891bc */
+extern float g_appletCloseReason; /* 0x5891bc */
 extern unsigned int DAT_005891c8; /* 0x5891c8 */
 extern unsigned int DAT_005891cc; /* 0x5891cc */
 
@@ -67,7 +67,7 @@ unsigned int FUN_0043c054(unsigned char *param_1,unsigned int param_2,int param_
   unsigned char temp_v13;
   unsigned int temp_v14 [5];
   
-  temp_v2 = DAT_005891bc;
+  temp_v2 = g_appletCloseReason;
   temp_v3 = (unsigned long long)(unsigned int)in_s0 << 0x20;
   temp_v5 = 0;
   temp_v14[0] = 0;

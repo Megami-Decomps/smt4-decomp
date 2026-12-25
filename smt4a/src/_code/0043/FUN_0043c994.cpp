@@ -13,7 +13,7 @@ typedef struct {
     unsigned int sp28; /* 0x28: local_28 */
 } param_4_stack;
 
-extern unsigned int DAT_005891bc; /* 0x5891bc */
+extern unsigned int g_appletCloseReason; /* 0x5891bc */
 extern int DAT_005891c8; /* 0x5891c8 */
 extern unsigned int DAT_005891cc; /* 0x5891cc */
 extern romwright_code *DAT_00589500; /* 0x589500 */
@@ -55,7 +55,7 @@ void FUN_0043c994(int param_1,unsigned int param_2,int param_3,unsigned int para
   *(int *)(param_3 + 0x14c) = temp_v1;
   temp_v3 = DAT_005891c8;
   uStack_24 = DAT_005891cc;
-  nn_applet_CTR_detail_SendMessage(param_2,param_3,param_4,DAT_005891bc);
+  nn_applet_CTR_detail_SendMessage(param_2,param_3,param_4,g_appletCloseReason);
   return;
 }
 

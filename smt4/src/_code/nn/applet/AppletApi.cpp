@@ -2,6 +2,7 @@
  * .data section in retail; FUN_00129de4, FUN_00147fd0, FUN_0014fde4, FUN_002c0d50 and FUN_0011d58c use them too and
  * are not rewritten yet. */
 #include "nn/applet/SleepModule.h"
+#include "nn/applet/AppletRequests.h"
 #include "nn/applet/SleepQuery.h"
 #include "nn/os/CriticalSection.h"
 #include "nn/os/WaitTimeSpans.h"
@@ -11,7 +12,6 @@
 extern "C" {
 void FUN_00129de4(void);
 void FUN_0012a730(u32 first, u32 second);
-void nn_applet_CTR_detail_SleepIfShellClosed(void);
 s32 FUN_0011d2b0(void);
 void FUN_0011d2c0(s32 value);
 s32 FUN_002c12bc(void);
@@ -20,8 +20,6 @@ void FUN_002c1148(s32 first, s32 second);
 void FUN_00110180(u32 first, u32 second, u32 reason);
 void FUN_001104b0(u32 applet, u32 first, u32 second, u32 reason);
 s32 FUN_0011072c(u32 applet);
-s32 nn_applet_CTR_detail_GetAppletManInfo(s32 position, u32 *first, u32 *second, u32 *third, u32 *fourth);
-u32 nn_applet_CTR_detail_PrepareToJumpToHomeMenu(void);
 s32 FUN_002c0d50(u32 first, u32 second, u32 third, u32 fourth, u32 fifth, nn::fnd::TimeSpan timeout);
 u32 FUN_0014ff04(u32 applet, u32 second, u32 third, s8 *fourth, s8 *fifth, u32 sixth);
 void threadSleepDuration(nn::fnd::TimeSpan duration);

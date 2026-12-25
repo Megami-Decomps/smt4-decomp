@@ -1156,6 +1156,10 @@ register tie-breaks. Fix the source; don't change the compiler per unit.
   Applied: softvfp for the ac:u initializer twins smt4 `FUN_00106c28`/smt4a `FUN_0013b5c8` (18 -> 0 lines). IV's data
   layout puts five functions and a static initialiser in one file (`nn/ac/AcModule.cpp`): with the flag the whole file
   stays IDENTICAL and this function becomes so.
+  Applied: softvfp for `nn/applet/AppletApi.cpp` (both games; retail's variables in one .data give the file's extent):
+  every function that matched without it still does, and `appletSleepHookRemove`, whose registers no spelling had
+  reached, is IDENTICAL only with it. The SDK's own files (`nn::ac`, `nn::applet`, the IPC stubs) are the places to
+  try it; as before, a whole file or run has to stay IDENTICAL.
 
 ### `--multifile`
 

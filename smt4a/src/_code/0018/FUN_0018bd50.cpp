@@ -30,7 +30,7 @@ typedef struct {
     unsigned int sp78; /* 0x78: local_78 */
 } param_8_stack;
 
-extern int DAT_005891bc; /* 0x5891bc */
+extern int g_appletCloseReason; /* 0x5891bc */
 extern unsigned int DAT_005891c8; /* 0x5891c8 */
 extern unsigned int DAT_005891cc; /* 0x5891cc */
 extern unsigned int DAT_005891d0; /* 0x5891d0 */
@@ -128,7 +128,7 @@ FUN_0018bd50(unsigned int *param_1,unsigned int *param_2,unsigned char *param_3,
         }
         puVar9 = (unsigned int *)0x0;
         if (param_6 != (int *)0x0) {
-          *param_6 = DAT_005891bc;
+          *param_6 = g_appletCloseReason;
         }
       }
       else {

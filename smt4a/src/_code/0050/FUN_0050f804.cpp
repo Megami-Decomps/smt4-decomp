@@ -4,7 +4,7 @@
 extern "C" {
 
 extern unsigned char DAT_00536c7c; /* 0x536c7c */
-extern unsigned int DAT_005891bc; /* 0x5891bc */
+extern unsigned int g_appletCloseReason; /* 0x5891bc */
 extern unsigned int DAT_005891c8; /* 0x5891c8 */
 extern unsigned int DAT_005891cc; /* 0x5891cc */
 extern unsigned int DAT_005891d0; /* 0x5891d0 */
@@ -18,7 +18,7 @@ void FUN_0050f804(unsigned int *param_1)
   param_1[2] = 0;
   *param_1 = (unsigned int)&DAT_00536c7c;
   param_1[3] = 0;
-  DAT_005891bc = 0;
+  g_appletCloseReason = 0;
   DAT_005891c8 = 0xffffffff;
   DAT_005891cc = 0xffffffff;
   DAT_005891d0 = 0;

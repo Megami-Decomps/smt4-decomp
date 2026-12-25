@@ -33,32 +33,32 @@ typedef struct {
 } void_stack;
 
 extern unsigned int DAT_00569000; /* 0x569000 */
-extern signed char g_appletSleepModuleState; /* 0x5891f4 */
-extern int DAT_005891f8; /* 0x5891f8 */
-extern romwright_code *DAT_00589200; /* 0x589200 */
-extern romwright_code *DAT_00589204; /* 0x589204 */
-extern romwright_code *DAT_00589208; /* 0x589208 */
-extern romwright_code *DAT_0058920c; /* 0x58920c */
-extern romwright_code *DAT_00589210; /* 0x589210 */
-extern romwright_code *DAT_00589214; /* 0x589214 */
-extern romwright_code *DAT_00589218; /* 0x589218 */
-extern romwright_code *DAT_0058921c; /* 0x58921c */
-extern romwright_code *DAT_00589220; /* 0x589220 */
-extern romwright_code *DAT_00589224; /* 0x589224 */
-extern romwright_code *DAT_00589228; /* 0x589228 */
-extern romwright_code *DAT_00589230; /* 0x589230 */
-extern unsigned int DAT_00589240; /* 0x589240 */
-extern unsigned int DAT_00589244; /* 0x589244 */
-extern unsigned int DAT_00589248; /* 0x589248 */
-extern unsigned int DAT_0058924c; /* 0x58924c */
-extern unsigned int DAT_00589250; /* 0x589250 */
-extern unsigned int DAT_00589254; /* 0x589254 */
-extern unsigned int DAT_00589258; /* 0x589258 */
-extern unsigned int DAT_0058925c; /* 0x58925c */
-extern unsigned int DAT_00589260; /* 0x589260 */
-extern unsigned int DAT_00589264; /* 0x589264 */
-extern unsigned int DAT_00589268; /* 0x589268 */
-extern unsigned int DAT_00589270; /* 0x589270 */
+extern signed char g_appletSleepAllowed; /* 0x5891f4 */
+extern int g_appletFirstHook; /* 0x5891f8 */
+extern romwright_code *g_appletHandler0; /* 0x589200 */
+extern romwright_code *g_appletHandler1; /* 0x589204 */
+extern romwright_code *g_appletHandler2; /* 0x589208 */
+extern romwright_code *g_appletHandler3; /* 0x58920c */
+extern romwright_code *g_appletHandler4; /* 0x589210 */
+extern romwright_code *g_appletHandler5; /* 0x589214 */
+extern romwright_code *g_appletHandler6; /* 0x589218 */
+extern romwright_code *g_appletHandler7; /* 0x58921c */
+extern romwright_code *g_appletHandler8; /* 0x589220 */
+extern romwright_code *g_appletHandler9; /* 0x589224 */
+extern romwright_code *g_appletHandler10; /* 0x589228 */
+extern romwright_code *g_appletHandler12; /* 0x589230 */
+extern unsigned int g_appletArgument0; /* 0x589240 */
+extern unsigned int g_appletArgument1; /* 0x589244 */
+extern unsigned int g_appletArgument2; /* 0x589248 */
+extern unsigned int g_appletArgument3; /* 0x58924c */
+extern unsigned int g_appletArgument4; /* 0x589250 */
+extern unsigned int g_appletArgument5; /* 0x589254 */
+extern unsigned int g_appletArgument6; /* 0x589258 */
+extern unsigned int g_appletArgument7; /* 0x58925c */
+extern unsigned int g_appletArgument8; /* 0x589260 */
+extern unsigned int g_appletArgument9; /* 0x589264 */
+extern unsigned int g_appletArgument10; /* 0x589268 */
+extern unsigned int g_appletArgument12; /* 0x589270 */
 extern unsigned int g_appletSleepCallbackCriticalSection; /* 0x61a62c */
 
 /* Unsupported intrinsic, declaration required: software_interrupt (CALLOTHER). */
@@ -105,25 +105,25 @@ unsigned int FUN_00170494(void)
   temp_v0 = FUN_0018b9e0();
   temp_v1 = FUN_0018b6b0();
   if (temp_v1 != 0) {
-    if (DAT_00589224 != (romwright_code *)0x0) {
-      (*DAT_00589224)(DAT_00589264);
+    if (g_appletHandler9 != (romwright_code *)0x0) {
+      (*g_appletHandler9)(g_appletArgument9);
     }
     FUN_0018b6c0();
   }
   temp_v1 = appletIsExitRequested();
   if (temp_v1 != 0) {
-    if (DAT_00589230 == (romwright_code *)0x0) {
+    if (g_appletHandler12 == (romwright_code *)0x0) {
       return 1;
     }
-    (*DAT_00589230)(DAT_00589270);
+    (*g_appletHandler12)(g_appletArgument12);
     return 1;
   }
   if ((temp_v0 == 1) || (temp_v0 == 2)) {
     temp_v0 = FUN_0017169c();
     temp_v2 = FUN_0018b9e0();
     FUN_0018ba00();
-    if (((DAT_00589200 == (romwright_code *)0x0) ||
-        (temp_v1 = (*DAT_00589200)(DAT_00589240,temp_v0,temp_v2), temp_v1 != 0)) &&
+    if (((g_appletHandler0 == (romwright_code *)0x0) ||
+        (temp_v1 = (*g_appletHandler0)(g_appletArgument0,temp_v0,temp_v2), temp_v1 != 0)) &&
        ((temp_v0 != 0 && (temp_v0 = FUN_0015a3c0(), temp_v0 == 0)))) {
       appletSetUnlockFlag(temp_v2);
       temp_v0 = FUN_0015a3c0();
@@ -137,8 +137,8 @@ unsigned int FUN_00170494(void)
   if (temp_v0 == 0) {
     temp_v0 = FUN_0018b6e8();
     if (temp_v0 != 0) {
-      if (DAT_00589228 != (romwright_code *)0x0) {
-        (*DAT_00589228)(DAT_00589268);
+      if (g_appletHandler10 != (romwright_code *)0x0) {
+        (*g_appletHandler10)(g_appletArgument10);
       }
       FUN_0018b6f8();
       return 1;
@@ -156,15 +156,15 @@ unsigned int FUN_00170494(void)
         if (temp_v8[0] != 8) {
           if (temp_v8[0] == 9) {
             FUN_00170e6c(1);
-            if (DAT_00589210 != (romwright_code *)0x0) {
-              (*DAT_00589210)(DAT_00589250);
+            if (g_appletHandler4 != (romwright_code *)0x0) {
+              (*g_appletHandler4)(g_appletArgument4);
             }
             temp_v2 = 0;
           }
         }
         else {
-          if (DAT_0058920c != (romwright_code *)0x0) {
-            (*DAT_0058920c)(DAT_0058924c);
+          if (g_appletHandler3 != (romwright_code *)0x0) {
+            (*g_appletHandler3)(g_appletArgument3);
           }
           FUN_00170e6c(0);
           temp_v2 = 0;
@@ -172,8 +172,8 @@ unsigned int FUN_00170494(void)
       }
       else {
         nn_applet_CTR_detail_CancelParameter(1,temp_v6,0);
-        if (DAT_00589208 != (romwright_code *)0x0) {
-          (*DAT_00589208)(DAT_00589248,temp_v6,&DAT_00569000,temp_v7,temp_v0);
+        if (g_appletHandler2 != (romwright_code *)0x0) {
+          (*g_appletHandler2)(g_appletArgument2,temp_v6,&DAT_00569000,temp_v7,temp_v0);
         }
         temp_v2 = 0;
       }
@@ -184,8 +184,8 @@ unsigned int FUN_00170494(void)
       if (temp_v7 < 0x20) {
         temp_v2 = 0;
       }
-      if (DAT_00589204 != (romwright_code *)0x0) {
-        (*DAT_00589204)(DAT_00589244,temp_v2,&temp_v4);
+      if (g_appletHandler1 != (romwright_code *)0x0) {
+        (*g_appletHandler1)(g_appletArgument1,temp_v2,&temp_v4);
       }
       nn_applet_CTR_detail_CancelParameter(1,temp_v6,0);
       FUN_001a3338(temp_v6,3,0,0,temp_v4);
@@ -201,16 +201,16 @@ unsigned int FUN_00170494(void)
   if (temp_v0 != 1) {
     if (temp_v0 != 2) {
       if (temp_v0 != 3) {
-        if (((temp_v0 == 4) && (DAT_00589218 != (romwright_code *)0x0)) &&
+        if (((temp_v0 == 4) && (g_appletHandler6 != (romwright_code *)0x0)) &&
            ((temp_v0 = appletIsExitRequested(), temp_v0 == 0 && (temp_v0 = FUN_0015a410(), temp_v0 == 0)))) {
-          (*DAT_00589218)(DAT_00589258);
+          (*g_appletHandler6)(g_appletArgument6);
         }
       }
       else {
         FUN_0018991c();
-        if (((DAT_00589220 != (romwright_code *)0x0) && (temp_v0 = appletIsExitRequested(), temp_v0 == 0)) &&
+        if (((g_appletHandler8 != (romwright_code *)0x0) && (temp_v0 = appletIsExitRequested(), temp_v0 == 0)) &&
            (temp_v0 = FUN_0015a410(), temp_v0 == 0)) {
-          (*DAT_00589220)(DAT_00589260);
+          (*g_appletHandler8)(g_appletArgument8);
         }
         temp_v2 = 5;
         appletSetSleepQueryState(temp_v2);
@@ -218,12 +218,12 @@ unsigned int FUN_00170494(void)
     }
     else {
       appletSetSleepQueryState(4);
-      if (((DAT_0058921c != (romwright_code *)0x0) && (temp_v0 = appletIsExitRequested(), temp_v0 == 0)) &&
+      if (((g_appletHandler7 != (romwright_code *)0x0) && (temp_v0 = appletIsExitRequested(), temp_v0 == 0)) &&
          (temp_v0 = FUN_0015a410(), temp_v0 == 0)) {
-        (*DAT_0058921c)(DAT_0058925c);
+        (*g_appletHandler7)(g_appletArgument7);
       }
       nn_os_CriticalSection_Enter((unsigned int)&g_appletSleepCallbackCriticalSection);
-      for (temp_v0 = DAT_005891f8; temp_v0 != 0; temp_v0 = *(int *)(temp_v0 + 4)) {
+      for (temp_v0 = g_appletFirstHook; temp_v0 != 0; temp_v0 = *(int *)(temp_v0 + 4)) {
         if (*(romwright_code **)(temp_v0 + 8) != (romwright_code *)0x0) {
           (**(romwright_code **)(temp_v0 + 8))();
         }
@@ -238,10 +238,10 @@ unsigned int FUN_00170494(void)
     if (temp_v1 == 0) {
       temp_v1 = FUN_0015a410();
       if (temp_v1 == 0) {
-        if (DAT_00589214 != (romwright_code *)0x0) {
-          temp_v0 = (*DAT_00589214)(DAT_00589254);
+        if (g_appletHandler5 != (romwright_code *)0x0) {
+          temp_v0 = (*g_appletHandler5)(g_appletArgument5);
         }
-        if ((g_appletSleepModuleState != '\0') || (temp_v1 = FUN_0017169c(), temp_v1 == 0)) goto LAB_00170620;
+        if ((g_appletSleepAllowed != '\0') || (temp_v1 = FUN_0017169c(), temp_v1 == 0)) goto LAB_00170620;
         temp_v0 = 0;
       }
       temp_v2 = 3;

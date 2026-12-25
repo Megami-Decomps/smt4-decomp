@@ -9,9 +9,9 @@ void FUN_0043c2c4(void)
   char acStack_28 [4];
   char acStack_24 [12];
   
-  cVar1 = g_appletSleepModuleState;
-  if (g_appletSleepModuleState != '\0') {
-    g_appletSleepModuleState = '\0';
+  cVar1 = g_appletSleepAllowed;
+  if (g_appletSleepAllowed != '\0') {
+    g_appletSleepAllowed = '\0';
     appletSetSleepQueryState(3);
     FUN_001713f8(0);
   }
@@ -22,7 +22,7 @@ void FUN_0043c2c4(void)
   if (cVar1 == '\0') {
     return;
   }
-  g_appletSleepModuleState = 1;
+  g_appletSleepAllowed = 1;
   nn_applet_CTR_detail_CallUtility(4,0,0,0);
                     /* WARNING: Treating indirect jump as return * /
   return;

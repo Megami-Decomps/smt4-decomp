@@ -16,7 +16,7 @@ typedef struct {
     unsigned int sp28; /* 0x28: local_28 */
 } param_2_stack;
 
-extern unsigned int DAT_005891bc; /* 0x5891bc */
+extern unsigned int g_appletCloseReason; /* 0x5891bc */
 extern unsigned int DAT_005891c8; /* 0x5891c8 */
 extern unsigned int DAT_005891cc; /* 0x5891cc */
 
@@ -48,7 +48,7 @@ void FUN_0018c7b0(unsigned char *param_1,unsigned int param_2)
   if (temp_v0 < 0 && temp_v0 != temp_v1) {
     sysFatalBreak();
   }
-  FUN_001a2d04(0x406,param_2,0xf80,DAT_005891bc);
+  FUN_001a2d04(0x406,param_2,0xf80,g_appletCloseReason);
   temp_v3 = DAT_005891c8;
   uStack_1c = DAT_005891cc;
   puVar2 = (unsigned int *)&temp_v4;

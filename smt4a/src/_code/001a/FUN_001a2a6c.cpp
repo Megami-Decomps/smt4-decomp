@@ -18,7 +18,7 @@ typedef struct {
     unsigned int sp30; /* 0x30: local_30 */
 } param_1_stack;
 
-extern signed char g_appletSleepModuleState; /* 0x5891f4 */
+extern signed char g_appletSleepAllowed; /* 0x5891f4 */
 
 /* Supplied declaration required: appletSetSleepQueryState. */
 /* Supplied declaration required: FUN_001b03dc. */
@@ -36,9 +36,9 @@ void FUN_001a2a6c(unsigned int param_1)
   char temp_v2 [4];
   char temp_v3 [12];
   
-  temp_v0 = g_appletSleepModuleState;
-  if (g_appletSleepModuleState != '\0') {
-    g_appletSleepModuleState = '\0';
+  temp_v0 = g_appletSleepAllowed;
+  if (g_appletSleepAllowed != '\0') {
+    g_appletSleepAllowed = '\0';
     appletSetSleepQueryState(3);
     nn_applet_CTR_detail_ReplySleepQueryToManager(0);
   }
@@ -49,7 +49,7 @@ void FUN_001a2a6c(unsigned int param_1)
   if (temp_v0 == '\0') {
     return;
   }
-  g_appletSleepModuleState = 1;
+  g_appletSleepAllowed = 1;
   nn_applet_CTR_detail_SleepIfShellClosed();
   return;
 }

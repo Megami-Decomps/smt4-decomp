@@ -9381,3 +9381,40 @@
 001a9f08 asdGxCommandBufferSaveSnapshot inferred twin of smt4 asdGxCommandBufferSaveSnapshot (w97-r1)
 001a6fbc orientedBoundsUpdateAxes inferred twin of smt4 orientedBoundsUpdateAxes (w97-r1)
 005b3fb0 g_asdNgcBuffer inferred size:0x4 the 64 KB work buffer asdNgcInit allocates for nn::ngc
+005891f4 DAT_005891f4 inferred renamed: separate variables of AppletApi.cpp
+005891f4 g_appletSleepAllowed inferred size:0x1 whether nn::applet may let the console sleep (sleepAllow, sleepQueryAnswer)
+005891f8 g_appletFirstHook inferred size:0x4 first sleep hook of the list FUN_0017094c inserts into
+005891fc g_appletLastHook inferred size:0x4 last sleep hook of the list FUN_0017094c inserts into
+00589200 g_appletHandler0 inferred size:0x4 handler 0 of the applet module, cleared by appletTransitionInitialize
+00589204 g_appletHandler1 inferred size:0x4 handler 1 of the applet module, cleared by appletTransitionInitialize
+00589208 g_appletHandler2 inferred size:0x4 handler 2 of the applet module, cleared by appletTransitionInitialize
+0058920c g_appletHandler3 inferred size:0x4 handler 3 of the applet module, cleared by appletTransitionInitialize
+00589210 g_appletHandler4 inferred size:0x4 handler 4 of the applet module, cleared by appletTransitionInitialize
+00589214 g_appletHandler5 inferred size:0x4 handler 5 of the applet module, cleared by appletTransitionInitialize
+00589218 g_appletHandler6 inferred size:0x4 handler 6 of the applet module, cleared by appletTransitionInitialize
+0058921c g_appletHandler7 inferred size:0x4 handler 7 of the applet module, cleared by appletTransitionInitialize
+00589220 g_appletHandler8 inferred size:0x4 handler 8 of the applet module, cleared by appletTransitionInitialize
+00589224 g_appletHandler9 inferred size:0x4 handler 9 of the applet module, cleared by appletTransitionInitialize
+00589228 g_appletHandler10 inferred size:0x4 handler 10 of the applet module, cleared by appletTransitionInitialize
+0058922c g_appletHandler11 inferred size:0x4 handler 11 of the applet module, cleared by appletTransitionInitialize
+00589230 g_appletHandler12 inferred size:0x4 handler 12 of the applet module, cleared by appletTransitionInitialize
+00589234 g_appletHandler13 inferred size:0x4 handler 13 of the applet module, cleared by appletTransitionInitialize
+00589238 g_appletHandler14 inferred size:0x4 handler 14 of the applet module, cleared by appletTransitionInitialize
+0058923c g_appletHandler15 inferred size:0x4 handler 15 of the applet module, cleared by appletTransitionInitialize
+00589240 g_appletArgument0 inferred size:0x4 argument of the applet module's handler 0
+00589244 g_appletArgument1 inferred size:0x4 argument of the applet module's handler 1
+00589248 g_appletArgument2 inferred size:0x4 argument of the applet module's handler 2
+0058924c g_appletArgument3 inferred size:0x4 argument of the applet module's handler 3
+00589250 g_appletArgument4 inferred size:0x4 argument of the applet module's handler 4
+00589254 g_appletArgument5 inferred size:0x4 argument of the applet module's handler 5
+00589258 g_appletArgument6 inferred size:0x4 argument of the applet module's handler 6
+0058925c g_appletArgument7 inferred size:0x4 argument of the applet module's handler 7
+00589260 g_appletArgument8 inferred size:0x4 argument of the applet module's handler 8
+00589264 g_appletArgument9 inferred size:0x4 argument of the applet module's handler 9
+00589268 g_appletArgument10 inferred size:0x4 argument of the applet module's handler 10
+0058926c g_appletArgument11 inferred size:0x4 argument of the applet module's handler 11
+00589270 g_appletArgument12 inferred size:0x4 argument of the applet module's handler 12
+00589274 g_appletArgument13 inferred size:0x4 argument of the applet module's handler 13
+00589278 g_appletArgument14 inferred size:0x4 argument of the applet module's handler 14
+0058927c g_appletArgument15 inferred size:0x4 argument of the applet module's handler 15
+005891bc g_appletCloseReason inferred size:0x4 the word nn::applet passes with every request, as smt4 0x44e368

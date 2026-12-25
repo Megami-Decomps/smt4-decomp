@@ -35,9 +35,9 @@ typedef struct {
     unsigned int sp78; /* 0x78: local_78 */
 } param_8_stack;
 
-extern unsigned int DAT_005891bc; /* 0x5891bc */
-extern romwright_code *DAT_0058923c; /* 0x58923c */
-extern unsigned int DAT_0058927c; /* 0x58927c */
+extern unsigned int g_appletCloseReason; /* 0x5891bc */
+extern romwright_code *g_appletHandler15; /* 0x58923c */
+extern unsigned int g_appletArgument15; /* 0x58927c */
 
 /* Supplied declaration required: FUN_0015a318. */
 /* Supplied declaration required: appletSetUnlockFlag. */
@@ -101,7 +101,7 @@ int FUN_00170f68(unsigned int *param_1,unsigned int param_2,unsigned int param_3
       *param_4 = 0;
     }
     if (param_5 != (unsigned int *)0x0) {
-      *param_5 = DAT_005891bc;
+      *param_5 = g_appletCloseReason;
     }
     return 0;
   }
@@ -124,8 +124,8 @@ int FUN_00170f68(unsigned int *param_1,unsigned int param_2,unsigned int param_3
       temp_v3 = 0xfbc00000;
       if (((unsigned int)puVar3 & 0x3ff) != 0x3ef) {
         temp_v0 = '\x01';
-        if ((-1 < (int)puVar3) && (DAT_0058923c != (romwright_code *)0x0)) {
-          temp_v0 = (*DAT_0058923c)(DAT_0058927c,temp_v11,temp_v12[0],temp_v8,temp_v9,temp_v10,
+        if ((-1 < (int)puVar3) && (g_appletHandler15 != (romwright_code *)0x0)) {
+          temp_v0 = (*g_appletHandler15)(g_appletArgument15,temp_v11,temp_v12[0],temp_v8,temp_v9,temp_v10,
                                   temp_v7);
           temp_v3 = temp_v4;
         }
