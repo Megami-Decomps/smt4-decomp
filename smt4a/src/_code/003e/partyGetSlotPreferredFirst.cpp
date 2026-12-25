@@ -1,21 +1,25 @@
-/* NON_MATCHING: preferred-ID comparison operands and zero initialization lifetime/store scheduling differ. */
 #include "gamedata/GameSaveDataA.h"
 #include "gamedata/SaveSlotTable.h"
 
-
-static inline PartySlotA *partySlotAt(u16 index)
+/* The stock slot at `index`, or NULL past the twelfth (saveSlotFindSelected's getSlot). */
+static __inline PartySlotA *partySlotAt(u16 index)
 {
-    return index < 12 ? &gameGetSlotTable()->slots[index] : NULL;
+    if (index >= 12) {
+        return NULL;
+    }
+    return &gameGetSlotTable()->slots[index];
 }
 
-static inline PartySlotA *findPreferredPartySlot(SaveSlotTableA *party)
+/* saveSlotFindSelected's body, inlined here. */
+static __inline PartySlotA *findPreferredPartySlot(void)
 {
-    if (party->preferredId) {
-        for (s32 i = 0; i < 12; ++i) {
-            PartySlotA *slot = partySlotAt(i);
-            if (slot->id == party->preferredId)
-                return slot;
-        }
+    SaveSlotTableA *party = gameGetSlotTable();
+    if (party->preferredId == 0)
+        return NULL;
+    for (s32 i = 0; i < 12; ++i) {
+        PartySlotA *slot = partySlotAt(i);
+        if (slot->id == party->preferredId)
+            return slot;
     }
     return NULL;
 }
@@ -23,19 +27,22 @@ static inline PartySlotA *findPreferredPartySlot(SaveSlotTableA *party)
 /* Present the preferred party slot first, leaving every other slot in table order. */
 extern "C" PartySlotA *partyGetSlotPreferredFirst(u32 index)
 {
-    SaveSlotTableA *party = gameGetSlotTable();
-    PartySlotA *preferred = findPreferredPartySlot(party);
-    if (index >= 12)
-        return NULL;
-    if (!preferred)
-        return &gameGetSlotTable()->slots[index];
-    PartySlotA *ordered[12] = {NULL};
-    ordered[0] = preferred;
-    s32 count = 1;
-    for (s32 i = 0; i < 12; ++i) {
-        PartySlotA *slot = partySlotAt(i);
-        if (slot != preferred)
-            ordered[count++] = slot;
+    PartySlotA *preferred = findPreferredPartySlot();
+    PartySlotA *result = NULL;
+    if (index < 12) {
+        if (!preferred) {
+            result = &gameGetSlotTable()->slots[index];
+        } else {
+            PartySlotA *ordered[12] = {NULL};
+            ordered[0] = preferred;
+            s32 count = 1;
+            for (s32 i = 0; i < 12; ++i) {
+                PartySlotA *slot = partySlotAt(i);
+                if (slot != preferred)
+                    ordered[count++] = slot;
+            }
+            result = ordered[index];
+        }
     }
-    return ordered[index];
+    return result;
 }

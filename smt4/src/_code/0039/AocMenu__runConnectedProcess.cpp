@@ -10,7 +10,6 @@ int uiSceneApplySpritePreset(...);
 int aocMenuSetButtonHelp(...);
 int jobStopAndClearFlags(...);
 int aocLoadingTaskStart(...);
-int FUN_00233e70(...);
 int asdFsIsSdCardDetected(...);
 int scrScriptProcessStartEntry(...);
 int eventQueueAddUniqueIfValid(...);
@@ -38,7 +37,6 @@ extern int g_aocMain; /* 0x432fc8 */
 /* Supplied declaration required: aocMenuSetButtonHelp. */
 /* Supplied declaration required: jobStopAndClearFlags. */
 /* Supplied declaration required: aocLoadingTaskStart. */
-/* Supplied declaration required: FUN_00233e70. */
 /* Supplied declaration required: windowCreateStatusOperation. */
 extern int buttonHelpHasEnabledEntryForId(unsigned int);
 extern int strIsEmpty(unsigned int *);
@@ -132,16 +130,12 @@ void AocMenu::runConnectedProcess()
               uStack_30 = record.word(2);
               uStack_2c = record.word(3);
               uStack_28 = record.word(4);
-              FUN_00234124(this,(const RequestParameters *)&temp_v5);
+              aocMenuShowRequest(this,(const RequestParameters *)&temp_v5);
               return;
             }
             if ((record.word(0) & 0xff) != 0x67) {
               param_1[2] = 9999;
-              param_1[0x84] = record.word(0);
-              param_1[0x85] = record.word(1);
-              param_1[0x86] = record.word(2);
-              param_1[0x87] = record.word(3);
-              param_1[0x88] = record.word(4);
+              request = record;
               return;
             }
             piVar4 = (int *)param_1[0x82];
@@ -181,7 +175,7 @@ void AocMenu::runConnectedProcess()
     else if (temp_v0 != 4) {
       if (temp_v0 != 5) {
         if (temp_v0 == 9999) {
-          FUN_00233e70(param_1,3);
+          aocMenuFollowResult(this, 3, 3);
         }
       }
       else {

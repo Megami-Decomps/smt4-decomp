@@ -18,15 +18,8 @@ void memClear(void *block, u32 size);
 void asdMemFree(void *block);
 char *libc_strcpy(char *dst, const char *src);
 s32 keyedRecordFindByName(const char *name);
-const u8 *libc_strrchr(const u8 *text, u32 character);
 
 /* Gets the final component of an effect path, which always includes a directory. */
-static const char *fileNameFromPath(const char *path)
-{
-    const u8 *separator = libc_strrchr((const u8 *)path, '/');
-    return (const char *)(separator + 1);
-}
-
 /* Reset the owner's file slot to the formatted path and start loading it unless it is already registered. */
 s32 FUN_003dbb40(BtlEffectWork *owner)
 {

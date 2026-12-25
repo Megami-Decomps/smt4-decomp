@@ -1,4 +1,5 @@
-/* NON_MATCHING: retail copies the home vectors through VFP registers component by component (x apart from y/z); struct assignment here copies them with ldm/stm */
+/* NON_MATCHING: the home vectors now go through VFP locals, target first (as in IV's FUN_002df4f8); remaining: retail
+ * keeps each vector's x apart from y/z (s0/s1, then s2-s5), where armcc pairs x/y and loads z apart. */
 #include "map/LmapViewGlobals.h"
 #include "classes/Obj557af8.h"
 
@@ -11,19 +12,18 @@ void settings5BSetValue(s32 value);
 /* Destroys the view's owned object and resets its eye and target (current and previous) to the home pose. */
 void FUN_00352388(void)
 {
-    LmapViewA *view;
-
     if (g_lmapViewHolder.view->clip != NULL) {
         delete g_lmapViewHolder.view->clip;
         g_lmapViewHolder.view->clip = NULL;
     }
-    view = g_lmapViewHolder.view;
-    view->target = view->homeTarget;
-    view->eye = view->homeEye;
-    view->savedTarget = view->homeTarget;
-    view->savedEye = view->homeEye;
-    view->unk2B8 = 0;
-    view->unk304 = 0;
+    const MapVector target = g_lmapViewHolder.view->homeTarget;
+    g_lmapViewHolder.view->target = target;
+    const MapVector eye = g_lmapViewHolder.view->homeEye;
+    g_lmapViewHolder.view->eye = eye;
+    g_lmapViewHolder.view->savedTarget = target;
+    g_lmapViewHolder.view->savedEye = eye;
+    g_lmapViewHolder.view->unk2B8 = 0;
+    g_lmapViewHolder.view->unk304 = 0;
     lmapCameraUpdate();
     if (mapStateGet()) {
         settings5BSetValue(1);

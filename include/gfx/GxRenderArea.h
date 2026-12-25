@@ -26,7 +26,7 @@ struct ScissorState {
 
 extern "C" {
 u32 *FUN_00501660(const GxViewportState *viewport, u32 *cursor);
-u32 *FUN_005015b0(const ScissorState *scissor, u32 *command);
+u32 *gxEncodeScissorCommands(const ScissorState *scissor, u32 *command);
 }
 
 #endif

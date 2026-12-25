@@ -35,7 +35,7 @@ extern "C" {
 extern NearbyLocationState *g_mapNpcWork;
 const LocationTableEntry *dataTable2aGetEntryWithAoc(s32 index);
 char *libc_strcpy(char *destination, const char *source);
-void FUN_00234044(s32 found, s32 index);
+void mapIfSelectTarget(s32 found, s32 index);
 
 /* Selects the first active map location within 200 units of `point` and publishes its label and
  * interface mode, or clears the selection. */
@@ -50,11 +50,11 @@ void FUN_002b80fc(MapVector point)
             g_mapNpcWork->area = g_mapNpcWork->entries[i].area;
             libc_strcpy(g_mapNpcWork->label, entry->name);
             g_mapNpcWork->value = entry->value;
-            FUN_00234044(1, i);
+            mapIfSelectTarget(1, i);
             return;
         }
     }
-    FUN_00234044(0, 0);
+    mapIfSelectTarget(0, 0);
     g_mapNpcWork->active = 0;
 }
 }

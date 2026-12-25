@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include "AsdSDK/Source/Sys/File/AsdLoadFile.h"
 #include "gamedata/GameDataAccess.h"
+#include "battle/BtlEffectLoad.h"
 
 extern "C" {
 
@@ -30,15 +31,8 @@ extern const EffectStrings DAT_00528400;
 void sysMemClear(void *dest, u32 size);
 void asdMemFree(void *block);
 char *libc_strcpy(char *dest, const char *src);
-char *libc_strrchr(const char *path, s32 character);
 
 /* Reads the last path component, like FUN_004f85c8 and IV's effect-slot loader. */
-static const char *fileNameFromPath(const char *path)
-{
-    const char *separator = libc_strrchr(path, '/');
-    return separator + 1;
-}
-
 /* Resets the owner's effect slot to "ef_d_niyari" and starts loading its file unless a record already provides it. */
 u32 btlLoadDefaultNiyariEffect(EffectOwner *owner)
 {

@@ -1,4 +1,6 @@
-/* NON_MATCHING: g_btlEvent and g_btlAction take each other's registers, the kind-7 call shares the found test instead of keeping its own, and retail hoists the slot loads above the kind-13 test. */
+/* NON_MATCHING: 24 lines. The kind tests, both globals and the found branch's store match retail; retail
+ * hoists the slot-size constant and the slot pointer load above the kind-13 test, armcc loads them in each
+ * branch. */
 #include "battle/btlUnit.h"
 #include "battle/btlEvent.h"
 #include "battle/btlAction.h"
@@ -11,28 +13,24 @@ extern BtlEvent *g_btlEvent;
 bool isEntryUsable(BtlEvent *event);
 void *FUN_004d7a70(BtlEvent *event, s32 kind, s32 selectionIndex, u32 flags);
 
-static __inline void setScriptState(BtlMainStateA **owner, u8 command)
-{
-    BtlActionSlotA &slot = g_btlAction.slots[(*owner)->unitRecord.currentSlot];
-    slot.unit.command = command;
-}
-
+/* Requests the slot's follow-up command: 0x1a when the event still holds a matching entry, else 9 for
+ * action kind 13 and 11 for the others. */
 void FUN_004eb838(BtlMainStateA **owner, BtlUnitA *unit)
 {
     if (!isEntryUsable(g_btlEvent)) {
-        void *target;
+        bool found;
         if (unit->data->actionKind == 11)
-            target = FUN_004d7a70(g_btlEvent, 7, unit->entry->selectionIndex, 0);
+            found = FUN_004d7a70(g_btlEvent, 7, unit->entry->selectionIndex, 0) != NULL;
         else
-            target = FUN_004d7a70(g_btlEvent, 3, unit->entry->selectionIndex, 0);
-        if (target != NULL) {
-            setScriptState(owner, 0x1a);
+            found = FUN_004d7a70(g_btlEvent, 3, unit->entry->selectionIndex, 0) != NULL;
+        if (found) {
+            g_btlAction.slots[(*owner)->unitRecord.currentSlot].setCommand(0x1a);
             return;
         }
     }
-    if (unit->data->actionKind == 13)
-        setScriptState(owner, 9);
+    if (unit->data->actionKind != 13)
+        g_btlAction.slots[(*owner)->unitRecord.currentSlot].setCommand(11);
     else
-        setScriptState(owner, 11);
+        g_btlAction.slots[(*owner)->unitRecord.currentSlot].setCommand(9);
 }
 }

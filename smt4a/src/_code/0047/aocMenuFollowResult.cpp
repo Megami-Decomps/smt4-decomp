@@ -1,6 +1,6 @@
-/* NON_MATCHING: 66 lines (same row count as retail, 87): retail hoists the zero into r7 before the first compare so each
- * step/substep pair is one STM with the window deletion inline, while the build materializes the zero late (separate STRs)
- * and shares the deletion tail. */
+/* NON_MATCHING: 20 lines. Written on AocMenu as an else-if chain of whole step changes (retail's layout, the
+ * request pair passed with one ldm, the AocMenuRequest copied whole); retail materialises the zero in r7 before the
+ * first result test, so g_aocMain's address takes r8 (one more saved register, a 24-byte frame). */
 #include "classes/AocMenu.h"
 #include "shard/W4_Match3_AocMainA.h"
 #include "nn/Result.h"
@@ -22,7 +22,7 @@ s32 queryResultFailureOnly(const u32 *result);
 void FUN_00473d74(AocMain *main, u32 result, u32 detail);
 
 /* Completes a queued add-on operation, routing retriable and permanent errors to the error steps. */
-void FUN_00476e58(AocMenu *menu, u32 unused, u32 nextStep)
+void aocMenuFollowResult(AocMenu *menu, u32 unused, u32 nextStep)
 {
     AocMain *main = g_aocMain;
     nnOsThreadImplDestroy(&main->thread);
@@ -31,20 +31,16 @@ void FUN_00476e58(AocMenu *menu, u32 unused, u32 nextStep)
     FUN_00473d74(g_aocMain, menu->request.result.code, menu->request.result.description);
     if (resourceResultMatchesKnownRanges(&menu->request.result.code)) {
         aocMenuChangeStep(menu, 3);
-        return;
-    }
-    if (resourceResultMatchesRemappedCodes(&menu->request.result.code) ||
-        nnResultIsFailure(queryResultFailureOnly(&main->queryResult))) {
+    } else if (resourceResultMatchesRemappedCodes(&menu->request.result.code) ||
+               nnResultIsFailure(queryResultFailureOnly(&main->queryResult))) {
         aocMenuChangeStep(menu, 3);
-        return;
-    }
-    if (resultLevel(legacyResourceIdRemap(&menu->request.result.code)) == -4 ||
-        resultLevel(legacyResourceIdRemap(&menu->request.result.code)) == -5 ||
-        legacyResourceIdRemap(&menu->request.result.code) == 0xc8813890u) {
+    } else if (resultLevel(legacyResourceIdRemap(&menu->request.result.code)) != -4 &&
+               resultLevel(legacyResourceIdRemap(&menu->request.result.code)) != -5 &&
+               legacyResourceIdRemap(&menu->request.result.code) != 0xc8813890u) {
+        aocMenuChangeStep(menu, nextStep);
+    } else {
         AocMenuRequest parameters = menu->request;
-        FUN_0047bc90(menu, &parameters);
-        return;
+        aocMenuShowRequest(menu, &parameters);
     }
-    aocMenuChangeStep(menu, nextStep);
 }
 }

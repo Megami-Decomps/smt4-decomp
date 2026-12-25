@@ -2,6 +2,7 @@
 #include "common.h"
 #include "runtime/Stdio.h"
 #include <string.h>
+#include "runtime/String.h"
 
 extern "C" {
 
@@ -37,7 +38,6 @@ void memClear(void *block, s32 size);
 s32 keyedRecordFindByName(const char *name);
 void btlEffectNumberedRelease(EffectWork *work);
 u32 filterCreateByKind(u32 index, u32 kind, u32 flag);
-char *libc_strrchr(const char *text, s32 character);
 void asdLoadFileAsyncSimple(const char *path, u32 *file, s32 flag);
 
 /* Prepares the four effect names: names naming a reference model select it, and every other name that is

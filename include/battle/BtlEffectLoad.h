@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include <stddef.h>
+#include "runtime/String.h"
 
 /* The effect names the battle recognises (g_btlEffect). */
 struct BtlEffectNames {
@@ -134,5 +135,13 @@ typedef char BtlEffectWorkLayoutCheck[sizeof(BtlEffectModelSlot) == 0x28 &&
 typedef char BtlEffectWorkALayoutCheck[offsetof(BtlEffectWorkA, request) == 0x1F54 &&
     offsetof(BtlEffectWorkA, slots) == 0x218C && offsetof(BtlEffectWorkA, numberedEffect) == 0x33A8 &&
     offsetof(BtlEffectWorkA, numberedIndex) == 0x33AC ? 1 : -1];
+
+/* The file name in `path` (what follows its last '/'), which the effect loaders name their slots by. Plain
+ * `static`: the sibling loaders are IDENTICAL or closer with it than with `static __inline`. */
+static const char *fileNameFromPath(const char *path)
+{
+    const char *separator = libc_strrchr(path, '/');
+    return separator + 1;
+}
 
 #endif

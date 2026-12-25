@@ -37,7 +37,6 @@ struct AocLicenseMenu {
 
 extern "C" {
 
-void FUN_00233e70(AocLicenseMenu *menu, s32 first, s32 second);
 void aocMenuSetButtonHelp(AocLicenseMenu *menu, s32 selection, s32 mode);
 void jobStopAndClearFlags(AocLicenseMenu *menu);
 void aocLoadingTaskStart(AocLicenseMenu *menu, s32 value);
@@ -78,7 +77,7 @@ void AocMenu::runLicenseFlow()
                     break;
                 case AOC_RESULT_RETRY: {
                     AocMenuRequest copy = result;
-                    FUN_00234124(this, &copy);
+                    aocMenuShowRequest(this, &copy);
                     break;
                 }
                 default:
@@ -126,7 +125,7 @@ void AocMenu::runLicenseFlow()
                     break;
                 case AOC_RESULT_RETRY: {
                     AocMenuRequest copy = result;
-                    FUN_00234124(this, &copy);
+                    aocMenuShowRequest(this, &copy);
                     break;
                 }
                 default:
@@ -162,7 +161,7 @@ void AocMenu::runLicenseFlow()
                 break;
             case AOC_RESULT_RETRY: {
                 AocMenuRequest copy = result;
-                FUN_00234124(this, &copy);
+                aocMenuShowRequest(this, &copy);
                 break;
             }
             default:
@@ -180,7 +179,7 @@ void AocMenu::runLicenseFlow()
         aocMenuSetButtonHelp(menu, 2, 1);
         break;
     case 9999:
-        FUN_00233e70(menu, 14, 6);
+        aocMenuFollowResult(this, 14, 6);
         if (menu->state == 6)
             aocMenuSetButtonHelp(menu, 2, 1);
         break;

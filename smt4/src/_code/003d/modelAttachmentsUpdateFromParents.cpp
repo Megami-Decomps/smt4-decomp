@@ -1,14 +1,14 @@
-/* NON_MATCHING: block layout matches; register allocation differs (retail: state r5, index r6, attachment r7, parent
- * r4) and the first translation add loads its operands in the other order. */
+/* NON_MATCHING: 26 lines: block layout and the translation add (nw::math::VEC3Add) match; only the state pointer's
+ * register differs (retail r5, the parent entry r4; ours r4/r5). */
 #include "common.h"
+#include "nw/math/VEC3.h"
 
 struct AttachedModel {
     u8 unk00[8];
     u32 model; /* 0x08 */
 };
-struct AttachmentOffset {
-    f32 x, y, z;
-};
+/* The attachment's offset and the parent's anchor translation are nw::math vectors (added with VEC3Add). */
+typedef nw::math::VEC3 AttachmentOffset;
 struct ModelAttachment {
     AttachedModel *object; /* 0x00 */
     s32 parentId;         /* 0x04 */
@@ -70,9 +70,7 @@ u32 modelAttachmentsUpdateFromParents(AttachedModelState *state)
                     effectComputeScaledImageBounds(source->transform, &position, attachment->blend);
                     modelSetPosition(attachment->object->model, 0, &position);
                     enemyDrawComputeSpriteAnchorOffset(source->transform, &translation, attachment->blend);
-                    translation.x += attachment->offset.x;
-                    translation.y += attachment->offset.y;
-                    translation.z += attachment->offset.z;
+                    nw::math::VEC3Add(&translation, &translation, &attachment->offset);
                     nodeSetTranslation(attachment->object->model, 0, &translation);
                     FUN_003108b0(&pose, attachment->object);
                     FUN_0032360c(attachment->object, source->transform, &pose);

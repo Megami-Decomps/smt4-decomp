@@ -8,7 +8,7 @@ extern const char DAT_0052a96c[];
 extern const char DAT_0052a978[];
 extern const char DAT_0052a97c[];
 extern const char DAT_0052a980[];
-u32 FUN_001628c0(const char *name, u32 volume, u32 category, u32 options,
+u32 voiceRequestPlayFileByName(const char *name, u32 volume, u32 category, u32 options,
                  f32 leftVolume, f32 rightVolume);
 
 /* Plays a packed numeric voice id with an optional suffix: btlPlayIndexedVoice's body (same parameters) with voice
@@ -27,7 +27,7 @@ static __inline u32 playPackedVoice(u32 packed, f32 fade, f32 leftVolume, f32 ri
                        suffix == 1 ? DAT_0052a978 : DAT_0052a97c);
         }
         u8 opacity = (u8)(u32)(messageVoiceBankGet() * fade);
-        return FUN_001628c0(text, opacity, 2, 0, leftVolume, rightVolume);
+        return voiceRequestPlayFileByName(text, opacity, 2, 0, leftVolume, rightVolume);
     }
     return 0;
 }

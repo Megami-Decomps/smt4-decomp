@@ -12,7 +12,7 @@
 
 extern "C" {
 
-void FUN_00234044(s32 show, s32 target);
+void mapIfSelectTarget(s32 show, s32 target);
 char *libc_strcpy(char *destination, const char *source);
 
 #define MAP_TARGET_NEAR_LIMIT 180.0f
@@ -73,7 +73,7 @@ void mapTargetUpdateNearest(MapVector position, f32 heading)
                 g_gameState.targetIconNear = 0;
             else
                 g_gameState.targetIconNear = 1;
-            FUN_00234044(1, index);
+            mapIfSelectTarget(1, index);
             libc_strcpy(g_mapNpcWork->text, entry->text);
             g_mapNpcWork->icon = entry->icon;
         } else {
@@ -88,7 +88,7 @@ void mapTargetUpdateNearest(MapVector position, f32 heading)
         g_mapNpcWork->lastTarget = -1;
     }
     if (g_mapNpcWork->hasTarget == 0 && g_mapNpcWork->holdFrames <= 0)
-        FUN_00234044(0, 0);
+        mapIfSelectTarget(0, 0);
 }
 
 } /* extern "C" */

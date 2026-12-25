@@ -1,14 +1,13 @@
-/* NON_MATCHING: the replacing record's {state, modifier} pair now lives at [sp] as in retail; the build hoists the
- * 0xFC00 mask into fp and spills the replaced flag where retail keeps the flag in sl and the sources' base in fp. */
 #include "gamedata/InheritedAffinities.h"
 #include "gamedata/EquipmentRecordA.h"
 
 extern "C" {
 s32 affinityShouldReplaceState(u32 current, u32 candidate);
 
-/* Merges the two equipment records' affinity states and their signed modifiers; a positive replaceAffinities on
- * the second record replaces the merged affinity with its own. */
-void FUN_0047ffd4(const AffinitySourcePair *equipment, EquipmentAffinityValueA *output)
+/* Merges the two equipment records' affinity states into `affinities` (state in the top six bits, a signed
+ * ten-bit modifier below), adding the winning record's modifier, as IV's FUN_00394edc does; a positive
+ * replaceAffinities on the second record replaces the merged affinity with its own. */
+void affinitiesMergeEquipment(const AffinitySourcePair *equipment, u16 *affinities)
 {
     const EquipmentRecordA *sources[2] = { NULL, NULL };
     if (equipment->first != 0)
@@ -24,24 +23,23 @@ void FUN_0047ffd4(const AffinitySourcePair *equipment, EquipmentAffinityValueA *
             if (sources[source] == NULL)
                 continue;
             u8 state = (u8)(sources[source]->affinities[affinity].raw >> 10);
-            if (affinityShouldReplaceState(output->fields.state, state)) {
-                output->fields.state = state;
+            if (affinityShouldReplaceState(*affinities >> 10, state)) {
+                *affinities = (*affinities & 0x3FF) | ((state << 10) & 0xFC00);
                 modifier = sources[source]->affinities[affinity].fields.modifier;
             }
             if (source == 1 && sources[1]->replaceAffinities > 0) {
                 replacementState = sources[1]->affinities[affinity].raw >> 10;
                 replacementModifier = sources[1]->affinities[affinity].fields.modifier;
                 replaced = true;
-                break;
             }
         }
         if (replaced) {
-            output->fields.state = replacementState;
-            output->fields.modifier = replacementModifier;
+            *affinities = (*affinities & 0x3FF) | ((replacementState << 10) & 0xFC00);
+            *affinities = (*affinities & 0xFC00) | (replacementModifier & 0x3FF);
         } else {
-            output->raw = (output->raw & 0xFC00) | (((output->raw & 0x3FF) + modifier) & 0x3FF);
+            *affinities = (*affinities & 0xFC00) | (((*affinities & 0x3FF) + modifier) & 0x3FF);
         }
-        ++output;
+        ++affinities;
     }
 }
 }

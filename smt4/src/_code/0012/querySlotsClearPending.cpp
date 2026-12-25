@@ -1,14 +1,12 @@
 /* NON_MATCHING: only the base-pointer and zero registers are swapped (retail base in ip, zero in r3). */
-#include "shard/W6_W6Match2_QuerySlots.h"
+#include "sound/VoiceLoadQueue.h"
 
 extern "C" {
-extern QuerySlot DAT_004c5634[4];
-
-/* Clears the pending flag of an unprotected slot; returns whether it did. */
-static __inline u32 querySlotClearPending(QuerySlot* slot)
+/* Clears the completion mark of a slot that may lose it (flag 4 clear); returns whether it did. */
+static __inline u32 querySlotClearPending(VoiceLoadRequest *slot)
 {
-    if (slot->status.pending != 0 && !(slot->status.flags & 4)) {
-        slot->status.pending = 0;
+    if (slot->completed != 0 && !(slot->flags & 4)) {
+        slot->completed = 0;
         return 1;
     }
     return 0;
@@ -19,7 +17,7 @@ u32 querySlotsClearPending()
 {
     u32 changed = 0;
     for (s32 index = 0; index < 4; ++index) {
-        if (querySlotClearPending(querySlotAt(DAT_004c5634, index))) {
+        if (querySlotClearPending(g_soundObjectTable.at(index))) {
             changed = 1;
         }
     }

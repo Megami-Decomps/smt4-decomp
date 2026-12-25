@@ -49,7 +49,6 @@ extern "C" {
 
 void aocLoadingTaskStart(AocMenuProcess *process, s32 value);
 void aocMenuSetButtonHelp(AocMenuProcess *process, s32 a, s32 b);
-void FUN_00476e58(AocMenuProcess *process, s32 unused, s32 next);
 AocMenuObject *windowCreateStatusOperation(AocMenuObject *object, s32 kind);
 s32 tableGroupFindEntryIndex(void *table, const char *name);
 s32 strIsEmpty(u32 *record);
@@ -134,7 +133,7 @@ void AocMenu::runScriptMenu()
         }
         return;
     case 9999:
-        FUN_00476e58(process, 5, 3);
+        aocMenuFollowResult(this, 5, 3);
         return;
     }
 }

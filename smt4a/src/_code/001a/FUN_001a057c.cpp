@@ -1,17 +1,18 @@
-/* NON_MATCHING: the component-copy loop now matches retail's bottom-tested form; the command-header stores are scheduled differently (retail pairs words 3 and the length header in one stm). */
+/* NON_MATCHING: 33 lines: the header words and the first vector match retail (one stm for its w and the length
+ * header); in the copy loop retail computes the remaining count after the first vector and keeps the w/z/y/x
+ * pointers in r4/r5/r1/r2 (here r1/r4/r5/r2). */
 #include "common.h"
 
 // Append vertex-shader float uniforms in the GPU's reversed component order.
 extern "C" u32 *FUN_001a057c(u32 *commands, u32 firstUniform, const f32 (*vectors)[4], s32 count)
 {
-    const u32 *first = (const u32 *)vectors;
     *commands++ = firstUniform | 0x80000000;
     *commands++ = 0xf02c0;
-    *commands++ = first[3];
+    *commands++ = *(const u32 *)&vectors[0][3];
     *commands++ = (((u32)count * 4 - 1) << 20) | 0xf02c1;
-    *commands++ = first[2];
-    *commands++ = first[1];
-    *commands++ = first[0];
+    *commands++ = *(const u32 *)&vectors[0][2];
+    *commands++ = *(const u32 *)&vectors[0][1];
+    *commands++ = *(const u32 *)&vectors[0][0];
     s32 remaining = count - 1;
     if (remaining > 0) {
         const f32 *w = &vectors[1][3];

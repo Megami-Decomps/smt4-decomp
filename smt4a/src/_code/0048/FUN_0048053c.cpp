@@ -1,4 +1,5 @@
 /* NON_MATCHING: 127 vs 127 rows (78 diff lines): switch(kind) restores r4-r7 and branch structure; retail retains r8=0 (32-byte frame vs 36-byte), compares `999 > used + add` in `cmp r0, r2; bgt`, and adds the stat constant before extras. */
+#include <string.h>
 #include "shard/W5_W5Match7_EntrySort.h"
 #include "gamedata/DataTableAccess_VariantE_EntrySort.h"
 #include "gamedata/EquipmentUpgradeState.h"
@@ -6,7 +7,6 @@
 
 extern "C" {
 s32 equipmentIsFullyUpgraded(void);
-void __ARM_common_memcpy4_5(EquipmentUpgradeModifiers *extras, const EquipmentUpgradeModifiers *source);
 
 /* Fills `limits` with how much more an upgrade of equipment `item` may add to its capped values. */
 void FUN_0048053c(s32 item, UpgradeLimits *limits)
@@ -26,7 +26,7 @@ void FUN_0048053c(s32 item, UpgradeLimits *limits)
     s32 hp = 0;
     if (upgrade != NULL) {
         hp = upgrade->hpBonus;
-        __ARM_common_memcpy4_5(&extras, (const EquipmentUpgradeModifiers *)upgrade->statBonus);
+        memcpy(&extras, upgrade->statBonus, sizeof(upgrade->statBonus));
     }
     switch (kind) {
     case 4: {

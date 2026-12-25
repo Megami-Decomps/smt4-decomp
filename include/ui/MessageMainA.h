@@ -169,7 +169,7 @@ extern "C" {
 
 /* Canonical declaration (matches the definition). */
 void partySlotClearInactiveFlag(u32 id);
-void FUN_0015059c(u8 value);
+void voiceRequestSetDisabled(u8 value);
 /* Allocates a message window with its text box and jobs. */
 MessageWindowA *FUN_00145280(void);
 

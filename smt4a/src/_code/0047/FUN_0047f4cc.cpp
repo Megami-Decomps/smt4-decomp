@@ -4,7 +4,7 @@
 #include "code/Code0014.h"
 
 extern "C" {
-u32 FUN_001628c0(const char* name, u32 volume, s32 category, s32 flags, float gain, float pitch);
+u32 voiceRequestPlayFileByName(const char* name, u32 volume, s32 category, s32 flags, float gain, float pitch);
 extern const char DAT_0052a96c[];
 extern const char DAT_0052a978[];
 extern const char DAT_0052a97c[];
@@ -24,7 +24,7 @@ u32 FUN_0047f4cc(u32 sound, float volume, float gain, float pitch)
                              variant == 1 ? DAT_0052a978 : DAT_0052a97c);
         }
         u32 baseVolume = messageVoiceBankGet();
-        return FUN_001628c0(name, (u32)(baseVolume * volume) & 0xff, 2, 0, gain, pitch);
+        return voiceRequestPlayFileByName(name, (u32)(baseVolume * volume) & 0xff, 2, 0, gain, pitch);
     }
     return 0;
 }

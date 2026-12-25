@@ -11,7 +11,7 @@ void nn_cec_CTR_Message_Message_sub_object(AsdCecMessage *message);
 void nn_cec_CTR_Message_NewMessage(AsdCecMessage *message, u32 id, s32 kind, u32 param0, u32 param1, u32 param2, u32 param3);
 u32 nn_cec_CTR_Message_SetExHeader(AsdCecMessage *message, u32 type, u32 size, const void *data);
 u32 nn_cec_CTR_Message_SetMessageBody(AsdCecMessage *message, const void *body, u32 size);
-s32 FUN_00357a24(AsdCecMessageBox *box, AsdCecMessage *message, s32 mode, void *work);
+s32 cecMessageBoxWriteMessage(AsdCecMessageBox *box, AsdCecMessage *message, s32 mode, void *work);
 s32 wstrlenU16(const u16 *text);
 void FUN_0024ee68(s32 arg);
 
@@ -30,7 +30,7 @@ s32 FUN_0021f57c(const u16 *text, const void *header, u32 headerSize, const void
         nn_cec_CTR_Message_SetExHeader(&message, 2, headerSize, header);
         nn_cec_CTR_Message_SetExHeader(&message, 4, wstrlenU16(text) << 1, text);
         nn_cec_CTR_Message_SetMessageBody(&message, body, bodySize);
-        result = FUN_00357a24(g_asdCec.cec->box, &message, 1, g_asdCec.cec->work);
+        result = cecMessageBoxWriteMessage(g_asdCec.cec->box, &message, 1, g_asdCec.cec->work);
         u32 code = result & 0x80000000;
         if ((s32)code < 0) {
             code = 0xE0A1086C;

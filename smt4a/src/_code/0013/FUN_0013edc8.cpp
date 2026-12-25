@@ -11,7 +11,7 @@ extern "C" {
 extern const EffectNameTable DAT_00530b5c; /* "F003002", ... */
 s32 rt_memcmp(const void *a, const void *b, u32 size);
 void *__aeabi_memcpy4(void *destination, const void *source, u32 size);
-void FUN_001628c0(const char *name, u32 handle, s32 a, s32 b, f32 x, f32 y);
+void voiceRequestPlayFileByName(const char *name, u32 handle, s32 a, s32 b, f32 x, f32 y);
 
 static __inline bool effectNameHasPrefix(s8 kind)
 {
@@ -42,7 +42,7 @@ u32 FUN_0013edc8(const char *name)
             flags |= 4;
         }
     }
-    FUN_001628c0(name, messageVoiceBankGet(), flags, 1, 0.707f, 0.707f);
+    voiceRequestPlayFileByName(name, messageVoiceBankGet(), flags, 1, 0.707f, 0.707f);
     return 1;
 }
 

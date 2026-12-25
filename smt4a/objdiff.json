@@ -48498,13 +48498,13 @@
       "target_path": "orig/target/_code/0013/bgmRequestChannelsUpdate.o"
     },
     {
-      "base_path": "build/obj/_code/0013/FUN_0013ae58.o",
+      "base_path": "build/obj/_code/0013/voiceRequestInitialize.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0013ae58",
+            "name": "voiceRequestInitialize",
             "size": 156,
             "vram": "0x13ae58"
           }
@@ -48512,19 +48512,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0013/FUN_0013ae58.cpp"
+        "source_path": "src/_code/0013/voiceRequestInitialize.cpp"
       },
-      "name": "_code/0013/FUN_0013ae58",
-      "target_path": "orig/target/_code/0013/FUN_0013ae58.o"
+      "name": "_code/0013/voiceRequestInitialize",
+      "target_path": "orig/target/_code/0013/voiceRequestInitialize.o"
     },
     {
-      "base_path": "build/obj/_code/0013/FUN_0013af10.o",
+      "base_path": "build/obj/_code/0013/voiceRequestUpdate.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0013af10",
+            "name": "voiceRequestUpdate",
             "size": 812,
             "vram": "0x13af10"
           }
@@ -48532,10 +48532,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0013/FUN_0013af10.cpp"
+        "source_path": "src/_code/0013/voiceRequestUpdate.cpp"
       },
-      "name": "_code/0013/FUN_0013af10",
-      "target_path": "orig/target/_code/0013/FUN_0013af10.o"
+      "name": "_code/0013/voiceRequestUpdate",
+      "target_path": "orig/target/_code/0013/voiceRequestUpdate.o"
     },
     {
       "base_path": "build/obj/_code/0013/renderCtxSetupScreenCamera.o",
@@ -50065,13 +50065,13 @@
       "target_path": "orig/target/_code/AsdSDK/Source/Sys/Gx/AsdGxCommandList/asdGxCommandListFlip.o"
     },
     {
-      "base_path": "build/obj/_code/0013/FUN_0013f048.o",
+      "base_path": "build/obj/_code/0013/gpuFloat24TablesInitialize.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0013f048",
+            "name": "gpuFloat24TablesInitialize",
             "size": 160,
             "vram": "0x13f048"
           }
@@ -50079,10 +50079,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0013/FUN_0013f048.cpp"
+        "source_path": "src/_code/0013/gpuFloat24TablesInitialize.cpp"
       },
-      "name": "_code/0013/FUN_0013f048",
-      "target_path": "orig/target/_code/0013/FUN_0013f048.o"
+      "name": "_code/0013/gpuFloat24TablesInitialize",
+      "target_path": "orig/target/_code/0013/gpuFloat24TablesInitialize.o"
     },
     {
       "base_path": "build/obj/_code/AsdSDK/Source/Gfx/Font/AsdFont/fontPoolCreate.o",
@@ -54986,13 +54986,13 @@
       "target_path": "orig/target/_code/0014/FUN_0014f3f4.o"
     },
     {
-      "base_path": "build/obj/_code/0015/FUN_0015059c.o",
+      "base_path": "build/obj/_code/0015/voiceRequestSetDisabled.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0015059c",
+            "name": "voiceRequestSetDisabled",
             "size": 12,
             "vram": "0x15059c"
           }
@@ -55000,10 +55000,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0015/FUN_0015059c.cpp"
+        "source_path": "src/_code/0015/voiceRequestSetDisabled.cpp"
       },
-      "name": "_code/0015/FUN_0015059c",
-      "target_path": "orig/target/_code/0015/FUN_0015059c.o"
+      "name": "_code/0015/voiceRequestSetDisabled",
+      "target_path": "orig/target/_code/0015/voiceRequestSetDisabled.o"
     },
     {
       "base_path": "build/obj/_code/0015/paramsInit.o",
@@ -56564,13 +56564,13 @@
       "target_path": "orig/target/_code/0015/FUN_00156478.o"
     },
     {
-      "base_path": "build/obj/_code/0015/FUN_001566a8.o",
+      "base_path": "build/obj/_code/0015/voiceRequestPlayFile.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001566a8",
+            "name": "voiceRequestPlayFile",
             "size": 404,
             "vram": "0x1566a8"
           }
@@ -56578,10 +56578,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0015/FUN_001566a8.cpp"
+        "source_path": "src/_code/0015/voiceRequestPlayFile.cpp"
       },
-      "name": "_code/0015/FUN_001566a8",
-      "target_path": "orig/target/_code/0015/FUN_001566a8.o"
+      "name": "_code/0015/voiceRequestPlayFile",
+      "target_path": "orig/target/_code/0015/voiceRequestPlayFile.o"
     },
     {
       "base_path": "build/obj/_code/0015/questDataGetTitle.o",
@@ -62029,13 +62029,13 @@
       "target_path": "orig/target/_code/0016/signedKeyRecordCompare.o"
     },
     {
-      "base_path": "build/obj/_code/0016/FUN_001628c0.o",
+      "base_path": "build/obj/_code/0016/voiceRequestPlayFileByName.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001628c0",
+            "name": "voiceRequestPlayFileByName",
             "size": 384,
             "vram": "0x1628c0"
           }
@@ -62043,10 +62043,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0016/FUN_001628c0.cpp"
+        "source_path": "src/_code/0016/voiceRequestPlayFileByName.cpp"
       },
-      "name": "_code/0016/FUN_001628c0",
-      "target_path": "orig/target/_code/0016/FUN_001628c0.o"
+      "name": "_code/0016/voiceRequestPlayFileByName",
+      "target_path": "orig/target/_code/0016/voiceRequestPlayFileByName.o"
     },
     {
       "base_path": "build/obj/_code/AsdSDK/Source/Gfx/Model/AsdMdlManager/asdMdlManagerUpdate.o",
@@ -114515,13 +114515,13 @@
       "target_path": "orig/target/_code/0023/mapIfApplyEntryRequest.o"
     },
     {
-      "base_path": "build/obj/_code/0023/FUN_00234044.o",
+      "base_path": "build/obj/_code/0023/mapIfSelectTarget.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00234044",
+            "name": "mapIfSelectTarget",
             "size": 184,
             "vram": "0x234044"
           }
@@ -114529,10 +114529,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0023/FUN_00234044.cpp"
+        "source_path": "src/_code/0023/mapIfSelectTarget.cpp"
       },
-      "name": "_code/0023/FUN_00234044",
-      "target_path": "orig/target/_code/0023/FUN_00234044.o"
+      "name": "_code/0023/mapIfSelectTarget",
+      "target_path": "orig/target/_code/0023/mapIfSelectTarget.o"
     },
     {
       "base_path": "build/obj/_code/map/mapIf/mapFastModelCreate.o",
@@ -217112,13 +217112,13 @@
       "target_path": "orig/target/_code/title/titleConfig/titleConfigCreate.o"
     },
     {
-      "base_path": "build/obj/_code/0037/FUN_0037a5d4.o",
+      "base_path": "build/obj/_code/0037/scrCommVoicePlayPanEntry.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0037a5d4",
+            "name": "scrCommVoicePlayPanEntry",
             "size": 216,
             "vram": "0x37a5d4"
           }
@@ -217126,10 +217126,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0037/FUN_0037a5d4.cpp"
+        "source_path": "src/_code/0037/scrCommVoicePlayPanEntry.cpp"
       },
-      "name": "_code/0037/FUN_0037a5d4",
-      "target_path": "orig/target/_code/0037/FUN_0037a5d4.o"
+      "name": "_code/0037/scrCommVoicePlayPanEntry",
+      "target_path": "orig/target/_code/0037/scrCommVoicePlayPanEntry.o"
     },
     {
       "base_path": "build/obj/_code/0037/gameDataAddMoneySaturating.o",
@@ -237971,13 +237971,13 @@
       "target_path": "orig/target/_code/003b/FUN_003b5a5c.o"
     },
     {
-      "base_path": "build/obj/_code/003b/FUN_003b5c54.o",
+      "base_path": "build/obj/_code/003b/lmapSetModelVisible.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003b5c54",
+            "name": "lmapSetModelVisible",
             "size": 196,
             "vram": "0x3b5c54"
           }
@@ -237985,10 +237985,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003b/FUN_003b5c54.cpp"
+        "source_path": "src/_code/003b/lmapSetModelVisible.cpp"
       },
-      "name": "_code/003b/FUN_003b5c54",
-      "target_path": "orig/target/_code/003b/FUN_003b5c54.o"
+      "name": "_code/003b/lmapSetModelVisible",
+      "target_path": "orig/target/_code/003b/lmapSetModelVisible.o"
     },
     {
       "base_path": "build/obj/_code/003b/FUN_003b5d1c.o",
@@ -252816,13 +252816,13 @@
       "target_path": "orig/target/_code/003e/npcShopExchangeStep.o"
     },
     {
-      "base_path": "build/obj/_code/003e/FUN_003e647c.o",
+      "base_path": "build/obj/_code/003e/npcShopRunItemDescriptionScripts.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003e647c",
+            "name": "npcShopRunItemDescriptionScripts",
             "size": 292,
             "vram": "0x3e647c"
           }
@@ -252830,10 +252830,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003e/FUN_003e647c.cpp"
+        "source_path": "src/_code/003e/npcShopRunItemDescriptionScripts.cpp"
       },
-      "name": "_code/003e/FUN_003e647c",
-      "target_path": "orig/target/_code/003e/FUN_003e647c.o"
+      "name": "_code/003e/npcShopRunItemDescriptionScripts",
+      "target_path": "orig/target/_code/003e/npcShopRunItemDescriptionScripts.o"
     },
     {
       "base_path": "build/obj/_code/003e/npcShopUpdateItemDescription.o",
@@ -253238,13 +253238,13 @@
       "target_path": "orig/target/_code/003e/FUN_003e7cc8.o"
     },
     {
-      "base_path": "build/obj/_code/003e/FUN_003e7ef0.o",
+      "base_path": "build/obj/_code/003e/btlPruneTurnOrderEntries.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003e7ef0",
+            "name": "btlPruneTurnOrderEntries",
             "size": 176,
             "vram": "0x3e7ef0"
           }
@@ -253252,10 +253252,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003e/FUN_003e7ef0.cpp"
+        "source_path": "src/_code/003e/btlPruneTurnOrderEntries.cpp"
       },
-      "name": "_code/003e/FUN_003e7ef0",
-      "target_path": "orig/target/_code/003e/FUN_003e7ef0.o"
+      "name": "_code/003e/btlPruneTurnOrderEntries",
+      "target_path": "orig/target/_code/003e/btlPruneTurnOrderEntries.o"
     },
     {
       "base_path": "build/obj/_code/003e/btlGetCombatantDrawPosition.o",
@@ -303244,13 +303244,13 @@
       "target_path": "orig/target/_code/0047/FUN_00476e0c.o"
     },
     {
-      "base_path": "build/obj/_code/0047/FUN_00476e58.o",
+      "base_path": "build/obj/_code/0047/aocMenuFollowResult.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00476e58",
+            "name": "aocMenuFollowResult",
             "size": 336,
             "vram": "0x476e58"
           }
@@ -303258,10 +303258,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0047/FUN_00476e58.cpp"
+        "source_path": "src/_code/0047/aocMenuFollowResult.cpp"
       },
-      "name": "_code/0047/FUN_00476e58",
-      "target_path": "orig/target/_code/0047/FUN_00476e58.o"
+      "name": "_code/0047/aocMenuFollowResult",
+      "target_path": "orig/target/_code/0047/aocMenuFollowResult.o"
     },
     {
       "base_path": "build/obj/_code/0047/AocMenu__restartPreviousRun.o",
@@ -303904,13 +303904,13 @@
       "target_path": "orig/target/_code/0047/AocMenu__endRequestTransition.o"
     },
     {
-      "base_path": "build/obj/_code/0047/FUN_0047bc90.o",
+      "base_path": "build/obj/_code/0047/aocMenuShowRequest.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0047bc90",
+            "name": "aocMenuShowRequest",
             "size": 76,
             "vram": "0x47bc90"
           }
@@ -303918,10 +303918,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0047/FUN_0047bc90.cpp"
+        "source_path": "src/_code/0047/aocMenuShowRequest.cpp"
       },
-      "name": "_code/0047/FUN_0047bc90",
-      "target_path": "orig/target/_code/0047/FUN_0047bc90.o"
+      "name": "_code/0047/aocMenuShowRequest",
+      "target_path": "orig/target/_code/0047/aocMenuShowRequest.o"
     },
     {
       "base_path": "build/obj/_code/0047/aocLoadingTaskStart.o",
@@ -305507,13 +305507,13 @@
       "target_path": "orig/target/_code/0047/playerEquipItemIfAligned.o"
     },
     {
-      "base_path": "build/obj/_code/0047/FUN_0047ffd4.o",
+      "base_path": "build/obj/_code/0047/affinitiesMergeEquipment.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0047ffd4",
+            "name": "affinitiesMergeEquipment",
             "size": 364,
             "vram": "0x47ffd4"
           }
@@ -305521,10 +305521,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0047/FUN_0047ffd4.cpp"
+        "source_path": "src/_code/0047/affinitiesMergeEquipment.cpp"
       },
-      "name": "_code/0047/FUN_0047ffd4",
-      "target_path": "orig/target/_code/0047/FUN_0047ffd4.o"
+      "name": "_code/0047/affinitiesMergeEquipment",
+      "target_path": "orig/target/_code/0047/affinitiesMergeEquipment.o"
     },
     {
       "base_path": "build/obj/_code/0048/FUN_00480140.o",
@@ -335691,13 +335691,13 @@
       "target_path": "orig/target/_code/0050/enemyGrRendererBuildCommands.o"
     },
     {
-      "base_path": "build/obj/_code/0050/FUN_005015b0.o",
+      "base_path": "build/obj/_code/0050/gxEncodeScissorCommands.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_005015b0",
+            "name": "gxEncodeScissorCommands",
             "size": 172,
             "vram": "0x5015b0"
           }
@@ -335705,10 +335705,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0050/FUN_005015b0.cpp"
+        "source_path": "src/_code/0050/gxEncodeScissorCommands.cpp"
       },
-      "name": "_code/0050/FUN_005015b0",
-      "target_path": "orig/target/_code/0050/FUN_005015b0.o"
+      "name": "_code/0050/gxEncodeScissorCommands",
+      "target_path": "orig/target/_code/0050/gxEncodeScissorCommands.o"
     },
     {
       "base_path": "build/obj/_code/0050/FUN_00501660.o",

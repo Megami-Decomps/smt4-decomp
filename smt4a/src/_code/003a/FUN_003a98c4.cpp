@@ -1,5 +1,5 @@
-/* NON_MATCHING: registers only: retail keeps the masks pointer in r6 and the unit id in sl, and pairs the later masks'
-   loads into ldrd (r8:r9) where armcc uses ldm. */
+/* NON_MATCHING: registers only: retail keeps the unit id in sl, the masks pointer in r6 and the entries in r7
+   (armcc: r5, r7, sl), and loads the active mask's low word first. */
 #include "battle/BtlMainAccess.h"
 #include "shard/W5_W5Match7_BattleMask.h"
 #include "shard/W6_W6Match3_BtlCombatantEntryA.h"
@@ -21,10 +21,9 @@ extern "C" u32 FUN_003a98c4()
     const BattleMaskPresets *masks = &g_battleMaskPresets;
     for (s32 i = 4; i < 54; ++i) {
         BtlCombatantEntryA *entry = &battle->entries[i];
-        u64 flags = entry->flags;
-        if ((flags & masks->eligibility.active) &&
-            !(flags & masks->eligibility.excluded) &&
-            (flags & masks->eligibility.required) && entry->data.id == unitId) {
+        if ((entry->flags & masks->eligibility.active) != 0 &&
+            (entry->flags & masks->eligibility.excluded) == 0 &&
+            (entry->flags & masks->eligibility.required) != 0 && entry->data.id == unitId) {
             ((ScriptCombatantValueView *)entry)->value = value;
             break;
         }

@@ -27,7 +27,6 @@ void aocLoadingTaskStart(u32 *job, s32 mode);
 void aocMenuSetButtonHelp(u32 *job, s32 a, s32 b);
 void releaseEntriesB(u32 *regions);
 void releaseEntriesA(u32 *entries);
-void FUN_00476e58(u32 *job, s32 a, s32 b);
 void listScrollerInitialize(u32 *range, s32 a, s32 entry, s32 b, s32 c, s32 d);
 s32 rangeGetMinimumLimit(u32 *range);
 void messageIdListSetRange(u32 *entries, u32 group, u32 id, s32 value);
@@ -68,7 +67,7 @@ void AocMenu::runWindowOperation()
                     break;
                 case 0x66: {
                     AocMenuRequest copy = event;
-                    FUN_0047bc90(this, &copy);
+                    aocMenuShowRequest(this, &copy);
                     break;
                 }
                 default:
@@ -116,7 +115,7 @@ void AocMenu::runWindowOperation()
         break;
     }
     case 9999:
-        FUN_00476e58(job, 5, 3);
+        aocMenuFollowResult(this, 5, 3);
         break;
     }
 }

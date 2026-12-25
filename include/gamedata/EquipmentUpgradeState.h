@@ -4,11 +4,12 @@
 #include <stddef.h>
 
 struct EquipmentUpgradeEntry {
-    u8 unk00[8];
     u16 power;
     u16 secondary;
+    u8 unk04[8];
 };
 struct EquipmentUpgradeState {
+    u8 unk00[8];
     EquipmentUpgradeEntry categories[3][120];
 };
 struct EquipmentUpgradeModifiers {
@@ -26,6 +27,6 @@ struct UpgradeLimits {
 };
 typedef char EquipmentUpgradeOffsets[
     sizeof(EquipmentUpgradeEntry) == 0xc &&
-    offsetof(EquipmentUpgradeState, categories) == 0 &&
+    offsetof(EquipmentUpgradeState, categories) == 8 &&
     sizeof(EquipmentUpgradeModifiers) == 8 ? 1 : -1];
 #endif

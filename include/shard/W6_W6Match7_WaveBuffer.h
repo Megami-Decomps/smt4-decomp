@@ -5,7 +5,8 @@
 struct WaveArchiveEntry {
     /* 0x00 */ u8 format;
     /* 0x01 */ u8 looping;
-    /* 0x02 */ u8 unk02[6];
+    /* 0x02 */ u8 unk02[2];
+    /* 0x04 */ s32 sampleRate;
     /* 0x08 */ u32 loopStart;
     /* 0x0c */ u32 sampleCount;
 };
@@ -16,13 +17,11 @@ struct WaveBuffer {
     /* 0x08 */ void *adpcmContext;
     /* 0x0c */ u32 unk0c;
     /* 0x10 */ u8 looping;
-    union {
-        /* 0x11 */ u8 unk11[7];
-        struct {
-            /* 0x11 */ u8 status;
-            u8 unk12[6];
-        } playback;
-    };
+    struct {
+        /* 0x11 */ u8 status;
+    } playback;
+    /* 0x12 */ u16 bufferId;    /* given by the voice that queues the buffer; never 0 */
+    /* 0x14 */ WaveBuffer *next;
 };
 
 struct WavePlayer {

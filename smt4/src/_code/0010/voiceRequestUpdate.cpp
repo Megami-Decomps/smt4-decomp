@@ -1,4 +1,4 @@
-/* NON_MATCHING: 159 lines; retail walks the voices with an inlined unsigned bounds-checked accessor (movcs) from the table base (add r9, base, #0), and its first busy search is querySlotHasHandle's body (found-pointer test) and its stop loop workCommandRefreshActiveSlots's; written that way the reserved search unrolls and the block layout moves (243 lines), so the plain loops stay. */
+/* NON_MATCHING: 159 lines; retail walks the voices with an inlined unsigned bounds-checked accessor (movcs) from the table base (add r9, base, #0), and its first busy search is querySlotHasHandle's body (found-pointer test) and its stop loop workCommandRefreshActiveSlots's; written that way the reserved search unrolls and the block layout moves (243 lines), so the plain loops stay. It keeps its own view of the queue: on sound/VoiceLoadQueue.h, whose stop flag is unsigned, it builds 192 lines. */
 #include "common.h"
 #include "AsdSDK/Source/Gfx/Model/AsdModel.h"
 
@@ -37,7 +37,7 @@ struct SoundVoiceTable {
 };
 
 extern "C" {
-extern SoundVoiceTable DAT_004c5634;
+extern SoundVoiceTable g_soundObjectTable;
 
 s32 jyoucyuGetTableEntry(s32 index);
 s32 objectGetFlagBit1(u32 handle);
@@ -54,7 +54,7 @@ void rt_aeabi_memclr(void *block, s32 size);
 /* The voice at an index, or null past the last one. */
 static SoundVoice *voiceAt(s32 index)
 {
-    return index < 4 ? &DAT_004c5634.voices[index] : NULL;
+    return index >= 4 ? NULL : &g_soundObjectTable.voices[index];
 }
 
 /* Frees a voice's data block and clears its slot. */
@@ -87,7 +87,7 @@ static void startVoice(SoundVoice *voice)
 
 /* Steps the four sound voices: starts pending ones (stopping the others when it interrupts),
  * stops or ends playing ones and clears finished voices. */
-void FUN_00106708(void)
+void voiceRequestUpdate(void)
 {
     if (jyoucyuGetTableEntry(1) != 0)
         return;
@@ -129,7 +129,7 @@ void FUN_00106708(void)
             }
             startVoice(voice);
         } else if (voice->flags & VOICE_PLAYING) {
-            if ((DAT_004c5634.stopAll != 0 || eventIsSkipping() != 0) && voice->mode != 4) {
+            if ((g_soundObjectTable.stopAll != 0 || eventIsSkipping() != 0) && voice->mode != 4) {
                 voice->flags |= VOICE_STOP_REQUESTED;
                 voice->fade = 0;
             }
@@ -156,8 +156,8 @@ void FUN_00106708(void)
             voice->state = 0;
         }
     }
-    if (DAT_004c5634.stopAll == 1 && inputQueryButtonState(9, 2) == 0 && slotIsActive(6) == 0)
-        DAT_004c5634.stopAll = 0;
+    if (g_soundObjectTable.stopAll == 1 && inputQueryButtonState(9, 2) == 0 && slotIsActive(6) == 0)
+        g_soundObjectTable.stopAll = 0;
 }
 
 } /* extern "C" */

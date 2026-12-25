@@ -4313,13 +4313,13 @@
       "target_path": "orig/target/_code/0010/FUN_0010633c.o"
     },
     {
-      "base_path": "build/obj/_code/0010/FUN_00106650.o",
+      "base_path": "build/obj/_code/0010/voiceRequestInitialize.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00106650",
+            "name": "voiceRequestInitialize",
             "size": 156,
             "vram": "0x106650"
           }
@@ -4327,19 +4327,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0010/FUN_00106650.cpp"
+        "source_path": "src/_code/0010/voiceRequestInitialize.cpp"
       },
-      "name": "_code/0010/FUN_00106650",
-      "target_path": "orig/target/_code/0010/FUN_00106650.o"
+      "name": "_code/0010/voiceRequestInitialize",
+      "target_path": "orig/target/_code/0010/voiceRequestInitialize.o"
     },
     {
-      "base_path": "build/obj/_code/0010/FUN_00106708.o",
+      "base_path": "build/obj/_code/0010/voiceRequestUpdate.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00106708",
+            "name": "voiceRequestUpdate",
             "size": 780,
             "vram": "0x106708"
           }
@@ -4347,10 +4347,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0010/FUN_00106708.cpp"
+        "source_path": "src/_code/0010/voiceRequestUpdate.cpp"
       },
-      "name": "_code/0010/FUN_00106708",
-      "target_path": "orig/target/_code/0010/FUN_00106708.o"
+      "name": "_code/0010/voiceRequestUpdate",
+      "target_path": "orig/target/_code/0010/voiceRequestUpdate.o"
     },
     {
       "base_path": "build/obj/_code/0010/renderCtxSetupScreenCamera.o",
@@ -5700,13 +5700,13 @@
       "target_path": "orig/target/_code/AsdSDK/Source/Sys/Gx/AsdGxCommandList/asdGxCommandListFlip.o"
     },
     {
-      "base_path": "build/obj/_code/0010/FUN_0010a544.o",
+      "base_path": "build/obj/_code/0010/gpuFloat24TablesInitialize.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0010a544",
+            "name": "gpuFloat24TablesInitialize",
             "size": 160,
             "vram": "0x10a544"
           }
@@ -5714,10 +5714,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0010/FUN_0010a544.cpp"
+        "source_path": "src/_code/0010/gpuFloat24TablesInitialize.cpp"
       },
-      "name": "_code/0010/FUN_0010a544",
-      "target_path": "orig/target/_code/0010/FUN_0010a544.o"
+      "name": "_code/0010/gpuFloat24TablesInitialize",
+      "target_path": "orig/target/_code/0010/gpuFloat24TablesInitialize.o"
     },
     {
       "base_path": "build/obj/_code/AsdSDK/Source/Gfx/Font/AsdFont/asdFontAllocateGlyphSets.o",
@@ -9347,13 +9347,13 @@
       "target_path": "orig/target/_code/0011/messageWindowDraw.o"
     },
     {
-      "base_path": "build/obj/_code/0011/FUN_001175d4.o",
+      "base_path": "build/obj/_code/0011/voiceRequestSetDisabled.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001175d4",
+            "name": "voiceRequestSetDisabled",
             "size": 12,
             "vram": "0x1175d4"
           }
@@ -9361,10 +9361,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0011/FUN_001175d4.cpp"
+        "source_path": "src/_code/0011/voiceRequestSetDisabled.cpp"
       },
-      "name": "_code/0011/FUN_001175d4",
-      "target_path": "orig/target/_code/0011/FUN_001175d4.o"
+      "name": "_code/0011/voiceRequestSetDisabled",
+      "target_path": "orig/target/_code/0011/voiceRequestSetDisabled.o"
     },
     {
       "base_path": "build/obj/_code/0011/asdMdlWorkerFreeWork.o",
@@ -70236,13 +70236,13 @@
       "target_path": "orig/target/_code/0023/aocLoadingTaskStart.o"
     },
     {
-      "base_path": "build/obj/_code/0023/FUN_00233e70.o",
+      "base_path": "build/obj/_code/0023/aocMenuFollowResult.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00233e70",
+            "name": "aocMenuFollowResult",
             "size": 336,
             "vram": "0x233e70"
           }
@@ -70250,10 +70250,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0023/FUN_00233e70.cpp"
+        "source_path": "src/_code/0023/aocMenuFollowResult.cpp"
       },
-      "name": "_code/0023/FUN_00233e70",
-      "target_path": "orig/target/_code/0023/FUN_00233e70.o"
+      "name": "_code/0023/aocMenuFollowResult",
+      "target_path": "orig/target/_code/0023/aocMenuFollowResult.o"
     },
     {
       "base_path": "build/obj/_code/0023/windowCreateStatusOperation.o",
@@ -70296,13 +70296,13 @@
       "target_path": "orig/target/_code/0023/AocMenuRequest__AocMenuRequest.o"
     },
     {
-      "base_path": "build/obj/_code/0023/FUN_00234124.o",
+      "base_path": "build/obj/_code/0023/aocMenuShowRequest.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00234124",
+            "name": "aocMenuShowRequest",
             "size": 76,
             "vram": "0x234124"
           }
@@ -70310,10 +70310,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0023/FUN_00234124.cpp"
+        "source_path": "src/_code/0023/aocMenuShowRequest.cpp"
       },
-      "name": "_code/0023/FUN_00234124",
-      "target_path": "orig/target/_code/0023/FUN_00234124.o"
+      "name": "_code/0023/aocMenuShowRequest",
+      "target_path": "orig/target/_code/0023/aocMenuShowRequest.o"
     },
     {
       "base_path": "build/obj/_code/0023/FUN_00234170.o",
@@ -124559,13 +124559,13 @@
       "target_path": "orig/target/_code/002c/scrCommGetUnitValue.o"
     },
     {
-      "base_path": "build/obj/_code/002c/FUN_002cfdd0.o",
+      "base_path": "build/obj/_code/002c/scrBtlAddStockDemonToPartySlot.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_002cfdd0",
+            "name": "scrBtlAddStockDemonToPartySlot",
             "size": 248,
             "vram": "0x2cfdd0"
           }
@@ -124573,10 +124573,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/002c/FUN_002cfdd0.cpp"
+        "source_path": "src/_code/002c/scrBtlAddStockDemonToPartySlot.cpp"
       },
-      "name": "_code/002c/FUN_002cfdd0",
-      "target_path": "orig/target/_code/002c/FUN_002cfdd0.o"
+      "name": "_code/002c/scrBtlAddStockDemonToPartySlot",
+      "target_path": "orig/target/_code/002c/scrBtlAddStockDemonToPartySlot.o"
     },
     {
       "base_path": "build/obj/_code/002c/FUN_002cfed0.o",
@@ -137146,13 +137146,13 @@
       "target_path": "orig/target/_code/title/titleConfig/titleConfigCreate.o"
     },
     {
-      "base_path": "build/obj/_code/002f/FUN_002f4f24.o",
+      "base_path": "build/obj/_code/002f/scrCommVoicePlayPanEntry.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_002f4f24",
+            "name": "scrCommVoicePlayPanEntry",
             "size": 208,
             "vram": "0x2f4f24"
           }
@@ -137160,10 +137160,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/002f/FUN_002f4f24.cpp"
+        "source_path": "src/_code/002f/scrCommVoicePlayPanEntry.cpp"
       },
-      "name": "_code/002f/FUN_002f4f24",
-      "target_path": "orig/target/_code/002f/FUN_002f4f24.o"
+      "name": "_code/002f/scrCommVoicePlayPanEntry",
+      "target_path": "orig/target/_code/002f/scrCommVoicePlayPanEntry.o"
     },
     {
       "base_path": "build/obj/_code/002f/FUN_002f5004.o",
@@ -168991,13 +168991,13 @@
       "target_path": "orig/target/_code/0035/nn_cec_CTR_MessageBox_ReadMessage_3579D4.o"
     },
     {
-      "base_path": "build/obj/_code/0035/FUN_00357a24.o",
+      "base_path": "build/obj/_code/0035/cecMessageBoxWriteMessage.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00357a24",
+            "name": "cecMessageBoxWriteMessage",
             "size": 20,
             "vram": "0x357a24"
           }
@@ -169005,10 +169005,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0035/FUN_00357a24.cpp"
+        "source_path": "src/_code/0035/cecMessageBoxWriteMessage.cpp"
       },
-      "name": "_code/0035/FUN_00357a24",
-      "target_path": "orig/target/_code/0035/FUN_00357a24.o"
+      "name": "_code/0035/cecMessageBoxWriteMessage",
+      "target_path": "orig/target/_code/0035/cecMessageBoxWriteMessage.o"
     },
     {
       "base_path": "build/obj/_code/0035/FUN_00357a38.o",
@@ -190930,13 +190930,13 @@
       "target_path": "orig/target/_code/0039/FUN_00394e08.o"
     },
     {
-      "base_path": "build/obj/_code/0039/FUN_00394edc.o",
+      "base_path": "build/obj/_code/0039/affinitiesMergeEquipment.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00394edc",
+            "name": "affinitiesMergeEquipment",
             "size": 244,
             "vram": "0x394edc"
           }
@@ -190944,10 +190944,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0039/FUN_00394edc.cpp"
+        "source_path": "src/_code/0039/affinitiesMergeEquipment.cpp"
       },
-      "name": "_code/0039/FUN_00394edc",
-      "target_path": "orig/target/_code/0039/FUN_00394edc.o"
+      "name": "_code/0039/affinitiesMergeEquipment",
+      "target_path": "orig/target/_code/0039/affinitiesMergeEquipment.o"
     },
     {
       "base_path": "build/obj/_code/0039/dataTableValue0f.o",

@@ -27,7 +27,6 @@ void aocMenuSetButtonHelp(u32 *job, s32 a, s32 b);
 s32 buttonHelpStateIsNot3(void);
 void ifTouchRegionClearAll(u32 *regions);
 void releaseEntriesA(u32 *entries); // declcheck: local (the shared declaration in code/Code0023_Smt4.h does not compile here: argument of type "u32 *" is incompatible with parameter of type "Obj *")
-void FUN_00233e70(u32 *job, s32 a, s32 b);
 void listScrollerInitialize(u32 *range, s32 a, s32 entry, s32 b, s32 c, s32 d);
 s32 rangeLimitMin(u32 *range);
 void messageIdListInit(u32 *entries, u32 group, u32 id, s32 value);
@@ -68,7 +67,7 @@ void AocMenu::runWindowOperation()
                     break;
                 case 0x66: {
                     AocMenuRequest copy = event;
-                    FUN_00234124(this, &copy);
+                    aocMenuShowRequest(this, &copy);
                     break;
                 }
                 default:
@@ -116,7 +115,7 @@ void AocMenu::runWindowOperation()
         break;
     }
     case 9999:
-        FUN_00233e70(job, 5, 3);
+        aocMenuFollowResult(this, 5, 3);
         break;
     }
 }

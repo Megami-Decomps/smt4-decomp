@@ -1,51 +1,36 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `FUN_001c7c4c` (_code @ 0x1c7c4c, 0x9c bytes) from smt4a.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
-#include "romwright_types.h"
+/* NON_MATCHING: 14 lines: armcc shares one constant 1 (r7) between the status and the first buffer id, saving two more
+ * registers; retail loads it twice. */
+#include "sound/SoundChannelVoice.h"
+#include "shard/W6_W6Match1_CriticalSection.h"
 
-extern "C" {
+enum { WAVE_BUFFER_QUEUED = 1, WAVE_BUFFER_REJECTED = 3 };
 
-/* stack frame of param_2: 1 slot(s), 4 byte(s) */
-typedef struct {
-    unsigned int sp10; /* 0x10: local_10 */
-} param_2_stack;
-
-extern void nn_os_CriticalSection_Enter(unsigned int);
-extern void nn_os_CriticalSection_Leave(unsigned int);
-
-
-void FUN_001c7c4c(int param_1,int param_2)
-
+/* Appends `buffer` to the voice's queue under its lock and gives it the next id; a buffer without samples is
+ * rejected. */
+extern "C" void FUN_001c7c4c(SoundChannelVoice *voice, WaveBuffer *buffer)
 {
-  int temp_v0;
-  short temp_v1;
-  int temp_v2;
-  
-  if (*(int *)(param_2 + 4) == 0) {
-    *(unsigned char *)(param_2 + 0x11) = 3;
-    return;
-  }
-  *(unsigned int *)(param_2 + 0x14) = 0;
-  *(unsigned char *)(param_2 + 0x11) = 1;
-  nn_os_CriticalSection_Enter(param_1 + 0x70);
-  temp_v2 = *(int *)(param_1 + 0x30);
-  if (temp_v2 == 0) {
-    *(int *)(param_1 + 0x30) = param_2;
-  }
-  else {
-    for (temp_v0 = *(int *)(temp_v2 + 0x14); temp_v0 != 0; temp_v0 = *(int *)(temp_v0 + 0x14)) {
-      temp_v2 = temp_v0;
+    if (buffer->sampleCount == 0) {
+        buffer->playback.status = WAVE_BUFFER_REJECTED;
+        return;
     }
-    *(int *)(temp_v2 + 0x14) = param_2;
-  }
-  temp_v1 = *(short *)(param_1 + 6);
-  if (temp_v1 == 0) {
-    temp_v1 = 1;
-    *(unsigned short *)(param_1 + 6) = 1;
-  }
-  *(short *)(param_2 + 0x12) = temp_v1;
-  *(short *)(param_1 + 6) = *(short *)(param_1 + 6) + 1;
-  nn_os_CriticalSection_Leave(param_1 + 0x70);
-  return;
+    buffer->next = NULL;
+    buffer->playback.status = WAVE_BUFFER_QUEUED;
+    ScopedCriticalLock lock(&voice->lock);
+    WaveBuffer *tail = voice->head;
+    if (tail == NULL) {
+        voice->head = buffer;
+    } else {
+        WaveBuffer *next;
+        while ((next = tail->next) != NULL) {
+            tail = next;
+        }
+        tail->next = buffer;
+    }
+    u16 id = voice->nextBufferId;
+    if (id == 0) {
+        id = 1;
+        voice->nextBufferId = 1;
+    }
+    buffer->bufferId = id;
+    ++voice->nextBufferId;
 }
-
-} /* extern "C" */

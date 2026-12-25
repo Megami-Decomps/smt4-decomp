@@ -1,4 +1,6 @@
-/* NON_MATCHING: virtual-call operands, track accessor setup and blend-store scheduling differ. */
+/* NON_MATCHING: 20 lines: the track lookup now goes through GetMaterialAnimObject (slot 0 set up before the group
+ * test, as retail); retail still swaps r0/r1 in the setMotion and interpolate calls and stores blendChanged after
+ * the previous blend. */
 #include "AsdSDK/Source/Gfx/Model/AsdMdlManager.h"
 #include "AsdSDK/Source/Gfx/Model/AsdMdlMotionInline.h"
 

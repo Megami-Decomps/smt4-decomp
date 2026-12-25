@@ -1,4 +1,6 @@
-/* NON_MATCHING: loop shape, hoisted constants and the curve now match; retail branches to the table lookup placed after the loop (instead of predicating it), which renumbers the saved registers (starting level r7, table fp). */
+/* NON_MATCHING: 45 lines: loop shape, hoisted constants, the curve and the starting level's copy (as in IV's
+ * devilLevelUpsAffordable) match; retail branches to the table lookup placed after the loop (instead of predicating
+ * it), which renumbers the saved registers (table fp), as in levelGetExpRequirement. */
 #include "gamedata/DataTable.h"
 #include "gamedata/GameDataAccess.h"
 #include "shard/W6_W6Match8_DevilRecordA.h"
@@ -31,8 +33,8 @@ static __inline u32 experienceForLevel(s32 level)
 /* Consumes experience with a base-level scaling factor and returns the levels gained. */
 s32 FUN_004cc9dc(u32 id, s32 level, u32 *experience)
 {
-    s32 startingLevel = level;
-    s32 distance = level - nkmBaseGetRecord(id)->level + 1;
+    s32 current = level;
+    s32 distance = current - nkmBaseGetRecord(id)->level + 1;
     u32 percentage;
     if (distance <= 0) {
         percentage = 100;
@@ -44,10 +46,10 @@ s32 FUN_004cc9dc(u32 id, s32 level, u32 *experience)
         percentage = percentages[distance - 1];
     }
     for (;;) {
-        if (level >= gameGetUnlockedCountLimit()) {
+        if (current >= gameGetUnlockedCountLimit()) {
             break;
         }
-        u32 required = experienceForLevel(level) * percentage / 100;
+        u32 required = experienceForLevel(current) * percentage / 100;
         if (required > 999999) {
             required = 999999;
         }
@@ -55,8 +57,8 @@ s32 FUN_004cc9dc(u32 id, s32 level, u32 *experience)
             break;
         }
         *experience -= required;
-        ++level;
+        ++current;
     }
-    return level - startingLevel;
+    return current - level;
 }
 }

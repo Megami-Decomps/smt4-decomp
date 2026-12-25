@@ -1,15 +1,16 @@
-/* NON_MATCHING: GPU initialization global-address grouping and zero-store scheduling differ. */
+/* NON_MATCHING: 49 lines, as its twin smt4a FUN_00170054: retail keeps the module name in r6 across libc_strlen (one
+ * more instruction) and stores the 0 and -1 of words 4 and 8 from r2/r1 (no stm); the build reloads the name and pairs them. */
 #include "ui/UiSpriteApi.h"
 #include "common.h"
 #include "shard/W9_W9Match8_WorkRecords.h"
 #include "code/Code002c_Result.h"
+#include "gfx/NngxCommandDefaults.h"
 
 extern "C" {
 extern NngxInitializationPrefixIV g_nngxState;
 extern u32 g_nngxGpu;
 extern u32 g_nngxCriticalSection;
 extern u32 g_nngxCommandState1;
-extern const u32 g_nngxDefaultCommandState;
 extern NngxCommandPrefixIV DAT_00431c40;
 
 void nn_os_CriticalSection_Enter(u32 *criticalSection);
@@ -36,7 +37,7 @@ void FUN_001299fc(void)
     srvGetServiceHandle(&g_nngxCommandState1, g_nngxState.configuration,
                            libc_strlen(g_nngxState.configuration), 0);
     g_nngxState.acquiredGpu = g_nngxState.configuredGpu;
-    nn_gxlow_CTR_Gpu_AcquireRight(&g_nngxGpu, g_nngxDefaultCommandState,
+    nn_gxlow_CTR_Gpu_AcquireRight(&g_nngxGpu, g_nngxDefaultCommandState.process,
                                  g_nngxState.acquireMode);
 
     DAT_00431c40.word00 = 0;

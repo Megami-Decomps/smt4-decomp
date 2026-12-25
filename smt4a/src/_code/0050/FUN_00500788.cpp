@@ -1,27 +1,28 @@
-/* NON_MATCHING: division now calls ll_sdiv like retail; retail tail-calls the WindowStatusResult constructor (the build calls it and pops) and keeps the status in r1 across the divide. */
+/* NON_MATCHING: 8 lines; twin of smt4 FUN_003df140: the zero high words of the rounding mask and the divisor are in r6,
+ * retail keeps them in ip. */
 #include "classes/WindowStatus.h"
-#include "sys/StorageBlockQuery.h"
-#include "nn/Result.h"
+#include "sys/StorageSizeQuery.h"
+#include "nn/math/MathArithmetic.h"
 #include "shard/W6_W6Match2_LongDivision.h"
 extern "C" {
-u32 FUN_00439be4(s64*, const StorageQueryRequest*, void*, u32);
-__value_in_regs LongDivisionResult ll_sdiv(s64 dividend, s64 divisor);
 
-WindowStatusResult FUN_00500788(const StorageQueryContext* const* context, u32* blocks)
+/* Queries the storage size and reports the number of 128 KiB blocks on success. */
+WindowStatusResult FUN_00500788(const StorageQueryContext *const *context, u32 *blocks)
 {
-    const StorageQueryContext* source = *context;
-    s64 bytes;
-    StorageQueryRequest request;
-    request.unk11 = 1;
-    request.parameters = source->parameters;
-    u32 status = FUN_00439be4(&bytes, &request, source->buffer, source->bufferSize);
-    if (!nnResultIsFailure(status)) {
-        status = 0;
-    }
-    if (!nnResultIsFailure(status)) {
-        s64 rounded = (bytes + 0x1FFFF) & 0xFFFE0000LL;
-        *blocks = (u32)ll_sdiv(rounded, 0x20000).quotient;
+    enum { BLOCK_SIZE = 128 * 1024 };
+    u32 status;
+    /* The query's address-taken size ends before the result is built: retail tail-calls its constructor. */
+    {
+        u64 size;
+        s32 result = queryStorageSize(&size, *context);
+        if (nnResultIsFailure(result)) {
+            status = result;
+        } else {
+            *blocks = (u32)ll_sdiv((s64)nn::math::RoundUp(size, BLOCK_SIZE), BLOCK_SIZE).quotient;
+            status = 0;
+        }
     }
     return WindowStatusResult(status);
 }
-}
+
+} /* extern "C" */

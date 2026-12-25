@@ -10,4 +10,11 @@ struct AffinitySourcePair {
 };
 typedef char AffinitySourcePairOffsetsCheck[offsetof(AffinitySourcePair, first) == 8 &&
     offsetof(AffinitySourcePair, second) == 0xC ? 1 : -1];
+
+extern "C" {
+/* Merge the affinities of the two equipment items named in a demon or player record into `affinities`, one
+ * halfword each with the state in the top six bits (IV: 18 of them; Apocalypse: 21). */
+void affinitiesMergeEquipment(const AffinitySourcePair *record, u16 *affinities);
+void affinitiesMergeEquipment(const AffinitySourcePair *record, u16 *affinities);
+}
 #endif

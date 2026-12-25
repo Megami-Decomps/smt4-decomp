@@ -1,9 +1,12 @@
-/* NON_MATCHING: stack frame is 272 rather than 292 bytes; effect-ID offset and temporary path addresses are folded differently. */
+/* NON_MATCHING: 45 lines. Retail's frame is 292 bytes (276 here): it spills the battle state to sp+256 and puts the
+ * name at sp+264, hoists the preset table offset 124 into fp (`add r1, fp, index, lsl #3`), and keeps the name and
+ * formatted-path addresses in r6/sl. */
 #include "runtime/Stdio.h"
 #include "battle/BtlMainAccess.h"
 #include "battle/BattleMovementEffects.h"
 #include "gfx/RangeAnimationSelection.h"
 #include "gamedata/GameDataAccess.h"
+#include "battle/BtlEffectLoad.h"
 
 namespace {
 struct BattleEffectNameRecord { u32 id; char name[1]; };
@@ -13,10 +16,10 @@ BattleEffectNameRecord *FUN_003f01d0(void *battle, u32 id);
 char *libc_strcpy(char *destination, const char *source);
 void sysMemClear(void *memory, u32 size);
 void asdMemFree(void *memory);
-char *libc_strrchr(char *text, u32 character);
 void asdLoadFileAsyncSimple(const char *path, char **output, u32 flags);
 extern const char DAT_005284c0[];
 
+/* Reads the last path component, like the default effect loader. */
 // Prepare the three movement-effect files, loading only resources absent from the effect cache.
 u32 FUN_004f913c(RangeAnimationOwner *owner)
 {
@@ -50,9 +53,10 @@ u32 FUN_004f913c(RangeAnimationOwner *owner)
         sysMemClear(formatted, sizeof(formatted));
         __2sprintf(formatted, DAT_005284c0, name);
         libc_strcpy(path, formatted);
-        libc_strcpy(resource->key, libc_strrchr(path, '/') + 1);
+        char *fullPath = path;
+        libc_strcpy(resource->key, fileNameFromPath(fullPath));
         if (findRecordByKey(resource->key) == 0xff) {
-            asdLoadFileAsyncSimple(path, &resource->file, 1);
+            asdLoadFileAsyncSimple(fullPath, &resource->file, 1);
             resource->flags |= 1;
         }
     }

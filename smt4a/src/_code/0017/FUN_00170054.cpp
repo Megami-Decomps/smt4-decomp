@@ -1,12 +1,13 @@
-/* NON_MATCHING: register allocation only (retail keeps the state pointer in r4, the constant 1 in r5 and the name in r6; built numbers them differently). */
+/* NON_MATCHING: 49 lines, as its twin smt4 FUN_001299fc: retail keeps the module name in r6 across libc_strlen (one more
+ * instruction) and stores the 0 and -1 of words 4 and 8 from r2/r1 (no stm); the build reloads the name and pairs them. */
 #include "shard/S2NngxState.h"
+#include "gfx/NngxCommandDefaults.h"
 
 extern "C" {
 
 extern u8 g_nngxCriticalSection[0xc];
 extern NngxState g_nngxState;
 extern NngxWork DAT_0056ec40;
-extern u8 g_nngxDefaultCommandState;
 extern u32 g_nngxCommandState1;
 extern u8 g_nngxGpu;
 
@@ -32,12 +33,9 @@ void FUN_00170054(void)
         srvInitialize();
         g_nngxState.nameReady = 1;
     }
-    {
-
-        srvGetServiceHandle(&g_nngxDefaultCommandState, g_nngxState.name, libc_strlen(g_nngxState.name), 0);
-    }
+    srvGetServiceHandle(&g_nngxCommandState1, g_nngxState.name, libc_strlen(g_nngxState.name), 0);
     g_nngxState.unk14 = g_nngxState.unk10;
-    nn_gxlow_CTR_Gpu_AcquireRight(&g_nngxGpu, g_nngxCommandState1, g_nngxState.gpuRightFlag);
+    nn_gxlow_CTR_Gpu_AcquireRight(&g_nngxGpu, g_nngxDefaultCommandState.process, g_nngxState.gpuRightFlag);
 
     DAT_0056ec40.unk00 = 0;
     DAT_0056ec40.unk08 = -1;

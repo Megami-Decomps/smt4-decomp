@@ -14,6 +14,14 @@ __packed struct StatusDownIdWords {
     u32 words[4];
 };
 
+/* The description record of a listed entry, as the status-down screen keeps the selected one. */
+typedef struct StatusDownEntry {
+    /* 0x00 */ u32 unk00;
+    /* 0x04 */ u32 unk04;
+    /* 0x08 */ u32 unk08;
+    /* 0x0C */ u16 unk0C;
+} StatusDownEntry;
+
 /* The status screen's work area (IV), allocated by statusDownCreate and kept by g_statusDown. */
 typedef struct StatusDownState {
     /* 0x0000 */ u32 job;
@@ -58,11 +66,7 @@ typedef struct StatusDownState {
     /* 0x0549 */ u8 unk549[3];
     /* 0x054C */ s32 markedRow;             /* the row lit while `dirty` is set */
     /* 0x0550 */ u8 unk550[4];
-    /* 0x0554 */ u32 entryUnk00;            /* the selected entry's description record */
-    /* 0x0558 */ u32 entryUnk04;
-    /* 0x055C */ u32 entryUnk08;
-    /* 0x0560 */ u16 entryUnk0C;
-    /* 0x0562 */ u8 unk562[2];
+    /* 0x0554 */ StatusDownEntry entry;     /* the selected entry's description record */
     /* 0x0564 */ u8 window[0x64];
     /* 0x05C8 */ StatusDownFlaggedList flagged;
     /* 0x0E30 */ StatusDownInventory inventory;
@@ -118,7 +122,7 @@ typedef char StatusDownStateLayoutCheck[
     offsetof(StatusDownState, touchRegionCount) == 0x480 &&
     offsetof(StatusDownState, list) == 0x4D4 &&
     offsetof(StatusDownState, unk414) == 0x414 && offsetof(StatusDownState, indicatorFirst) == 0x424 &&
-    offsetof(StatusDownState, markedRow) == 0x54C && offsetof(StatusDownState, entryUnk00) == 0x554 &&
+    offsetof(StatusDownState, markedRow) == 0x54C && offsetof(StatusDownState, entry) == 0x554 &&
     offsetof(StatusDownState, window) == 0x564 &&
     offsetof(StatusDownState, flagged) == 0x5C8 &&
     offsetof(StatusDownState, inventory.count) == 0x2230 &&

@@ -15,7 +15,7 @@ void FUN_00143800(void);
 void asdSoundDuckSetup(f32 level, s32 enable, u32 holdFrames,
                        u32 mode, u32 fadeInFrames, u32 fadeOutFrames);
 
-void FUN_0013ae58(void)
+void voiceRequestInitialize(void)
 {
     VoiceLoadQueue *queue = &g_soundObjectTable;
     if (jyoucyuGetTableEntry(1) == 0) {
@@ -33,7 +33,7 @@ void FUN_0013ae58(void)
                           g_voiceDuckSettings.fadeInFrames, g_voiceDuckSettings.fadeOutFrames);
         u32 size = 0;
         if (queue->panTable == NULL) {
-            queue->panTable = asdLoadFileWithSize("snd/voice_pan.tbl", &size, 0);
+            queue->panTable = (VoicePanEntry *)asdLoadFileWithSize("snd/voice_pan.tbl", &size, 0);
         }
     }
 }

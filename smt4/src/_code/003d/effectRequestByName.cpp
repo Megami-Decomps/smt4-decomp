@@ -2,20 +2,21 @@
 #include "runtime/Stdio.h"
 #include "gfx/VersionedTextureRequest.h"
 #include "AsdSDK/Source/Sys/File/AsdLoadFile.h"
+#include "runtime/String.h"
 
 extern "C" {
 char *libc_strcpy(char *, const char *);
 void asdMemFree(const void *);
 void memClear(void *, u32);
 s32 keyedRecordFindByName(const char *);
-const u8 *libc_strrchr(const u8 *, u32);
 extern const char DAT_004008c4[];
 
-/* Twin of fileNameFromPath in smt4 FUN_003dbb40 and smt4a effectRequestByName. */
+/* The loaders' fileNameFromPath (battle/BtlEffectLoad.h), `static __inline` here: the header's plain `static`
+ * form builds this function worse (20 lines against 6). Twin of the copy in smt4a effectRequestByName. */
 static __inline const char *fileNameFromPath(const char *path)
 {
-    const u8 *separator = libc_strrchr((const u8 *)path, '/');
-    return (const char *)(separator + 1);
+    const char *separator = libc_strrchr(path, '/');
+    return separator + 1;
 }
 
 /* Replace the pending effect request, reusing a cached effect when its filename is known. */

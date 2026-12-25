@@ -1,99 +1,54 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `voiceRequestPlayFile` (_code @ 0x2bfc24, 0x178 bytes) from smt4_v1.2.0.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
+/* NON_MATCHING: 4 lines: the inlined free-slot search scales the slot index into r2 where retail uses r0 (the same
+ * search as smt4a FUN_001566a8). */
 #include <stdio.h>
-#include "romwright_types.h"
-#include "shard/W6_W6Match2_EntrySequence.h"
+#include "code/Code002b.h"
+#include "sound/VoiceLoadQueue.h"
 
 extern "C" {
+void rt_aeabi_memclr(void *memory, u32 size);
+s32 jyoucyuGetTableEntry(u32 index);
+s32 eventIsSkipping(void);
+char *libc_strcat(char *destination, const char *source);
+char *libc_strcpy(char *destination, const char *source); // declcheck: local (the shared header keeps the decompiler's word-pointer view)
+u32 FUN_00126468(void);
 
-int FUN_00126468(void);
-int asdLoadFileAsyncDefault(unsigned char [64], int, int, unsigned char *, unsigned char *);
-int libc_strcat(unsigned char [64], unsigned char [72]);
-int rt_aeabi_memclr(...);
-
-/* stack frame of param_4: 1 slot(s), 4 byte(s) */
-typedef struct {
-    unsigned int spF0; /* 0xf0: local_f0 */
-} param_4_stack;
-
-extern unsigned char LAB_00126484; /* 0x126484 */
-extern unsigned char LAB_002bfda0; /* 0x2bfda0 */
-extern unsigned char LAB_002bfdac; /* 0x2bfdac */
-extern unsigned char LAB_002bfdb4; /* 0x2bfdb4 */
-extern unsigned char DAT_004c5634; /* 0x4c5634 */
-extern signed char DAT_004c581a; /* 0x4c581a */
-
-/* Supplied declaration required: FUN_00126468. */
-/* Supplied declaration required: asdLoadFileAsyncDefault. */
-/* Supplied declaration required: libc_strcat. */
-/* Supplied declaration required: libc_strcpy. */
-extern int eventIsSkipping(void);
-/* Supplied declaration required: rt_aeabi_memclr. */
-extern int jyoucyuGetTableEntry(unsigned int);
-
-
-unsigned int voiceRequestPlayFile(unsigned int param_1,unsigned int param_2,int param_3,unsigned char param_4)
-
+/* Reserves a voice request slot and schedules voice `id`'s wave file with its two gains; returns the slot, or -1
+ * when nothing can be requested. */
+s32 voiceRequestPlayFile(u32 group, u32 id, u8 volume, u8 flags, f32 leftGain, f32 rightGain)
 {
-/* irregular: irregular input(s): in_d0; 6 native warning(s); review required */
-  int temp_v0;
-  char *pcVar2;
-  unsigned char *puVar3;
-  unsigned int temp_v1;
-  unsigned long long in_d0;
-  unsigned char temp_v2 [64];
-  unsigned char temp_v3 [64];
-  unsigned char temp_v4 [72];
-  
-  rt_aeabi_memclr(temp_v2,0x40);
-  rt_aeabi_memclr(temp_v3,0x40);
-  rt_aeabi_memclr(temp_v4,0x40);
-  temp_v0 = jyoucyuGetTableEntry(1);
-  if ((((temp_v0 != 0) || (temp_v0 = eventIsSkipping(), temp_v0 != 0)) || (DAT_004c581a != '\0')) ||
-     (param_3 == 0)) {
-    return 0xffffffff;
-  }
-  sprintf((char *)temp_v3,(const char *)&LAB_002bfda0);
-  sprintf((char *)temp_v4,(const char *)&LAB_002bfdac,param_2);
-  libc_strcat(temp_v3,temp_v4);
-  sprintf((char *)temp_v2,(const char *)&LAB_002bfdb4,temp_v3);
-  FUN_00126468();
-  temp_v1 = 0;
-  do {
-    pcVar2 = (char *)(&DAT_004c5634 + temp_v1 * 0x78);
-    while( 1 ) {
-      if (*pcVar2 == '\0') {
-        if (temp_v1 == 0xffffffff) {
-          return 0xffffffff;
-        }
-        if (temp_v1 >= 4) {
-          return 0xffffffff;
-        }
-        temp_v0 = temp_v1 * 0x78;
-        puVar3 = &DAT_004c5634 + temp_v0;
-        if (puVar3 == (unsigned char *)0x0) {
-          return 0xffffffff;
-        }
-        *(unsigned int *)(temp_v0 + 0x4c569c) = 0;
-        *(unsigned char *)(temp_v0 + 0x4c56a8) = param_4;
-        *puVar3 = 1;
-        *(unsigned int *)(temp_v0 + 0x4c5688) = param_2;
-        *(unsigned int *)(temp_v0 + 0x4c5684) = param_1;
-        *(int *)(temp_v0 + 0x4c568c) = (int)in_d0;
-        *(int *)(temp_v0 + 0x4c5690) = (int)((unsigned long long)in_d0 >> 0x20);
-        *(char *)(temp_v0 + 0x4c56a9) = (char)param_3;
-        libc_strcpy(reinterpret_cast<unsigned int *>(temp_v0 + 0x4c5635), reinterpret_cast<unsigned int *>(temp_v2));
-        asdLoadFileAsyncDefault(temp_v2,0,3,&LAB_00126484,puVar3);
-        return temp_v1;
-      }
-      temp_v1 = temp_v1 + 1;
-      if ((int)temp_v1 >= 4) {
-        return 0xffffffff;
-      }
-      if (temp_v1 < 4) break;
-      pcVar2 = (char *)0x0;
-    }
-  } while( 1 );
+    u32 failure = (u32)-1;
+    char path[64], directory[64], number[64];
+    rt_aeabi_memclr(path, sizeof(path));
+    rt_aeabi_memclr(directory, sizeof(directory));
+    rt_aeabi_memclr(number, sizeof(number));
+    if (jyoucyuGetTableEntry(1) != 0)
+        return failure;
+    if (eventIsSkipping() != 0)
+        return failure;
+    if (g_soundObjectTable.disabled != 0 || volume == 0)
+        return failure;
+    sprintf(directory, "snd/voice/");
+    sprintf(number, "%06d", (s32)id);
+    libc_strcat(directory, number);
+    sprintf(path, "%s.bcwav", directory);
+    FUN_00126468();
+    VoiceLoadQueue *queue = &g_soundObjectTable;
+    s32 index = findFreeVoiceLoadRequest(queue);
+    if (index == -1)
+        return failure;
+    VoiceLoadRequest *request = queue->at(index);
+    if (request == NULL)
+        return failure;
+    request->status = 0;
+    request->flags = flags;
+    request->state = 1;
+    request->id = id;
+    request->group = group;
+    request->gains[0] = leftGain;
+    request->gains[1] = rightGain;
+    request->volume = volume;
+    libc_strcpy(request->path, path);
+    asdLoadFileAsyncDefault((u32)path, 0, 3, (u32)workCommandArm, (u32)request);
+    return index;
 }
-
-} /* extern "C" */
+}

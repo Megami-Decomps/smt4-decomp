@@ -1975,22 +1975,22 @@
     },
     {
       "address": "0x106650",
-      "function": "FUN_00106650",
+      "function": "voiceRequestInitialize",
       "module": "_code",
-      "object": "build/obj/_code/0010/FUN_00106650.o",
+      "object": "build/obj/_code/0010/voiceRequestInitialize.o",
       "size": 156,
-      "source": "src/_code/0010/FUN_00106650.cpp",
-      "target": "orig/target/_code/0010/FUN_00106650.o",
+      "source": "src/_code/0010/voiceRequestInitialize.cpp",
+      "target": "orig/target/_code/0010/voiceRequestInitialize.o",
       "thumb": false
     },
     {
       "address": "0x106708",
-      "function": "FUN_00106708",
+      "function": "voiceRequestUpdate",
       "module": "_code",
-      "object": "build/obj/_code/0010/FUN_00106708.o",
+      "object": "build/obj/_code/0010/voiceRequestUpdate.o",
       "size": 780,
-      "source": "src/_code/0010/FUN_00106708.cpp",
-      "target": "orig/target/_code/0010/FUN_00106708.o",
+      "source": "src/_code/0010/voiceRequestUpdate.cpp",
+      "target": "orig/target/_code/0010/voiceRequestUpdate.o",
       "thumb": false
     },
     {
@@ -2692,12 +2692,12 @@
     },
     {
       "address": "0x10a544",
-      "function": "FUN_0010a544",
+      "function": "gpuFloat24TablesInitialize",
       "module": "_code",
-      "object": "build/obj/_code/0010/FUN_0010a544.o",
+      "object": "build/obj/_code/0010/gpuFloat24TablesInitialize.o",
       "size": 160,
-      "source": "src/_code/0010/FUN_0010a544.cpp",
-      "target": "orig/target/_code/0010/FUN_0010a544.o",
+      "source": "src/_code/0010/gpuFloat24TablesInitialize.cpp",
+      "target": "orig/target/_code/0010/gpuFloat24TablesInitialize.o",
       "thumb": false
     },
     {
@@ -4539,12 +4539,12 @@
     },
     {
       "address": "0x1175d4",
-      "function": "FUN_001175d4",
+      "function": "voiceRequestSetDisabled",
       "module": "_code",
-      "object": "build/obj/_code/0011/FUN_001175d4.o",
+      "object": "build/obj/_code/0011/voiceRequestSetDisabled.o",
       "size": 12,
-      "source": "src/_code/0011/FUN_001175d4.cpp",
-      "target": "orig/target/_code/0011/FUN_001175d4.o",
+      "source": "src/_code/0011/voiceRequestSetDisabled.cpp",
+      "target": "orig/target/_code/0011/voiceRequestSetDisabled.o",
       "thumb": false
     },
     {
@@ -35493,12 +35493,12 @@
     },
     {
       "address": "0x233e70",
-      "function": "FUN_00233e70",
+      "function": "aocMenuFollowResult",
       "module": "_code",
-      "object": "build/obj/_code/0023/FUN_00233e70.o",
+      "object": "build/obj/_code/0023/aocMenuFollowResult.o",
       "size": 336,
-      "source": "src/_code/0023/FUN_00233e70.cpp",
-      "target": "orig/target/_code/0023/FUN_00233e70.o",
+      "source": "src/_code/0023/aocMenuFollowResult.cpp",
+      "target": "orig/target/_code/0023/aocMenuFollowResult.o",
       "thumb": false
     },
     {
@@ -35523,12 +35523,12 @@
     },
     {
       "address": "0x234124",
-      "function": "FUN_00234124",
+      "function": "aocMenuShowRequest",
       "module": "_code",
-      "object": "build/obj/_code/0023/FUN_00234124.o",
+      "object": "build/obj/_code/0023/aocMenuShowRequest.o",
       "size": 76,
-      "source": "src/_code/0023/FUN_00234124.cpp",
-      "target": "orig/target/_code/0023/FUN_00234124.o",
+      "source": "src/_code/0023/aocMenuShowRequest.cpp",
+      "target": "orig/target/_code/0023/aocMenuShowRequest.o",
       "thumb": false
     },
     {
@@ -63200,12 +63200,12 @@
     },
     {
       "address": "0x2cfdd0",
-      "function": "FUN_002cfdd0",
+      "function": "scrBtlAddStockDemonToPartySlot",
       "module": "_code",
-      "object": "build/obj/_code/002c/FUN_002cfdd0.o",
+      "object": "build/obj/_code/002c/scrBtlAddStockDemonToPartySlot.o",
       "size": 248,
-      "source": "src/_code/002c/FUN_002cfdd0.cpp",
-      "target": "orig/target/_code/002c/FUN_002cfdd0.o",
+      "source": "src/_code/002c/scrBtlAddStockDemonToPartySlot.cpp",
+      "target": "orig/target/_code/002c/scrBtlAddStockDemonToPartySlot.o",
       "thumb": false
     },
     {
@@ -69597,12 +69597,12 @@
     },
     {
       "address": "0x2f4f24",
-      "function": "FUN_002f4f24",
+      "function": "scrCommVoicePlayPanEntry",
       "module": "_code",
-      "object": "build/obj/_code/002f/FUN_002f4f24.o",
+      "object": "build/obj/_code/002f/scrCommVoicePlayPanEntry.o",
       "size": 208,
-      "source": "src/_code/002f/FUN_002f4f24.cpp",
-      "target": "orig/target/_code/002f/FUN_002f4f24.o",
+      "source": "src/_code/002f/scrCommVoicePlayPanEntry.cpp",
+      "target": "orig/target/_code/002f/scrCommVoicePlayPanEntry.o",
       "thumb": false
     },
     {
@@ -79467,7 +79467,10 @@
       "size": 140,
       "source": "src/_code/0033/FUN_00336e44.cpp",
       "target": "orig/target/_code/0033/FUN_00336e44.o",
-      "thumb": false
+      "thumb": false,
+      "multifile": [
+        "btlFindEntryBlockByMemberId"
+      ]
     },
     {
       "address": "0x336ed0",
@@ -85896,12 +85899,12 @@
     },
     {
       "address": "0x357a24",
-      "function": "FUN_00357a24",
+      "function": "cecMessageBoxWriteMessage",
       "module": "_code",
-      "object": "build/obj/_code/0035/FUN_00357a24.o",
+      "object": "build/obj/_code/0035/cecMessageBoxWriteMessage.o",
       "size": 20,
-      "source": "src/_code/0035/FUN_00357a24.cpp",
-      "target": "orig/target/_code/0035/FUN_00357a24.o",
+      "source": "src/_code/0035/cecMessageBoxWriteMessage.cpp",
+      "target": "orig/target/_code/0035/cecMessageBoxWriteMessage.o",
       "thumb": false
     },
     {
@@ -96926,12 +96929,12 @@
     },
     {
       "address": "0x394edc",
-      "function": "FUN_00394edc",
+      "function": "affinitiesMergeEquipment",
       "module": "_code",
-      "object": "build/obj/_code/0039/FUN_00394edc.o",
+      "object": "build/obj/_code/0039/affinitiesMergeEquipment.o",
       "size": 244,
-      "source": "src/_code/0039/FUN_00394edc.cpp",
-      "target": "orig/target/_code/0039/FUN_00394edc.o",
+      "source": "src/_code/0039/affinitiesMergeEquipment.cpp",
+      "target": "orig/target/_code/0039/affinitiesMergeEquipment.o",
       "thumb": false
     },
     {

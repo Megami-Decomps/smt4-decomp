@@ -4,6 +4,7 @@
 #include "common.h"
 #include "runtime/Stdio.h"
 #include <string.h>
+#include "runtime/String.h"
 
 /* Names the battle effect loader recognises (g_btlEffect). */
 struct BtlEffectNames {
@@ -46,7 +47,6 @@ char *libc_strcpy(char *dest, const char *src);
 void memClear(void *buffer, s32 size);
 void btlEffectNumberedRelease(BtlEffectWork *work);
 u32 filterCreateByKind(u32 index, u32 a, u32 b);
-char *libc_strrchr(const char *text, s32 character);
 s32 keyedRecordFindByName(const char *name);
 void asdLoadFileAsyncSimple(const char *path, void **file, s32 flags);
 }

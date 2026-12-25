@@ -1,6 +1,7 @@
 /* NON_MATCHING: retail initialises the 21 slots in a one-per-iteration loop that reloads each halfword before storing 100; armcc unrolls the bitfield stores by two. */
 #include "common.h"
 #include "gamedata/SkillDataRecord.h"
+#include "gamedata/InheritedAffinities.h"
 
 namespace {
 /* A demon's elemental response: the resistance id and its affinity state. */
@@ -13,7 +14,6 @@ struct AffinitySlot {
 
 extern "C" {
 u32 affinityShouldReplaceState(s32 current, s32 incoming);
-void FUN_0047ffd4(u32 devilId, AffinitySlot *slots);
 
 struct PassiveSkillSet {
     u16 ids[8];
@@ -87,14 +87,14 @@ static __inline u32 resolvePassiveAffinity(const u16 *skills, u8 kind)
     return best;
 }
 
-/* Builds the 21 affinity slots of a demon from its base record and the player's passive skills. */
-void demonBuildAffinitySlots(AffinitySlot *slots, u32 devilId)
+/* Builds the 21 affinity slots of a demon from its record's equipment and the player's passive skills. */
+void demonBuildAffinitySlots(AffinitySlot *slots, const AffinitySourcePair *record)
 {
     for (s32 i = 0; i < 21; i++) {
         slots[i].id = 100;
         slots[i].state = 0;
     }
-    FUN_0047ffd4(devilId, slots);
+    affinitiesMergeEquipment(record, (u16 *)slots);
     if (slots[6].state != 2 && slots[6].state != 3) {
         slots[6].state = 1;
     }

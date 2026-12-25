@@ -208,7 +208,7 @@ typedef struct MapIfStateA {
     /* 0x000C */ u8 unk0C[8];
     /* 0x0014 */ u8 unk14;
     /* 0x0015 */ u8 mode;
-    /* 0x0016 */ u8 unk16;
+    /* 0x0016 */ s8 unk16;
     /* 0x0017 */ u8 unk17;
     /* 0x0018 */ u32 unk18;
     /* 0x001C */ s8 unk1C;

@@ -1,4 +1,5 @@
-/* NON_MATCHING: ready-flag lifetime, pending-state copy signedness and saved-register allocation differ. */
+/* NON_MATCHING: 34 lines: the entry schedule (owner->current loaded after the channel pointer, the jobs offset 12
+ * materialised early) and the flags word living in r1 rather than r0 differ. */
 #include "battle/btlAction.h"
 #include "battle/ActionStateChannels.h"
 #include "shard/JobWork.h"
@@ -11,20 +12,27 @@ s32 FUN_003d28d0(ActionStateChannels *channels, s32 state);
 /* Commit a pending action state or start its transition, respecting the previous channel. */
 u32 FUN_001e48d0(u32 job)
 {
-    s32 index = ((ActionStateChannelOwner *)jobGetWork(job))->current;
-    ActionStateChannels *channels = reinterpret_cast<ActionStateChannels *>(g_btlAction.slots);
-    ActionStateTransition *channel = reinterpret_cast<ActionStateTransition *>(&channels->entries[index].flags);
-    s32 previous = channels->entries[0].owner->current - 1;
+    s32 index;
+    ActionStateChannels *channels;
+    ActionStateTransition *channel;
+    s32 previous;
+    s32 otherState;
+    u32 flags;
+    s32 state;
+    bool ready = true;
+
+    index = ((ActionStateChannelOwner *)jobGetWork(job))->current;
+    channels = reinterpret_cast<ActionStateChannels *>(g_btlAction.slots);
+    channel = reinterpret_cast<ActionStateTransition *>(&channels->entries[index].flags);
+    previous = channels->entries[0].owner->current - 1;
     if (previous < 0)
         previous = 3;
-    s32 otherState;
     if (!jobIsValid(channels->entries[0].owner->jobs[previous]))
         otherState = -1;
     else
         otherState = channels->entries[channels->entries[0].owner->current].state;
-    u32 flags = channel->flags;
-    s32 state = (flags & 2) ? channel->pending : channel->state;
-    bool ready = true;
+    flags = channel->flags;
+    state = (flags & 2) ? channel->pending : channel->state;
     if (state == 11 && static_cast<u32>(otherState) <= 27)
         ready = false;
     if (!(flags & 0x40) && ready) {

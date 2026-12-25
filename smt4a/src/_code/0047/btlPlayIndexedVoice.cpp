@@ -3,7 +3,7 @@
 #include "code/Code0014.h"
 
 extern "C" {
-u32 FUN_001628c0(const char *name, u32 volume, u32 category, u32 options, f32 leftVolume, f32 rightVolume);
+u32 voiceRequestPlayFileByName(const char *name, u32 volume, u32 category, u32 options, f32 leftVolume, f32 rightVolume);
 
 /* Play the indexed voice clip encoded by a packed resource id, including its optional variant suffix. */
 u32 btlPlayIndexedVoice(u32 resourceId, f32 volumeScale, f32 leftVolume, f32 rightVolume)
@@ -16,7 +16,7 @@ u32 btlPlayIndexedVoice(u32 resourceId, f32 volumeScale, f32 leftVolume, f32 rig
         sprintf(name, "I%03u%03u", index, group);
         if (variant)
             sprintf(name, "%s%s", name, variant == 1 ? "a" : "b");
-        return FUN_001628c0(name, (u8)((f32)messageVoiceBankGet() * volumeScale), 0, 0, leftVolume, rightVolume);
+        return voiceRequestPlayFileByName(name, (u8)((f32)messageVoiceBankGet() * volumeScale), 0, 0, leftVolume, rightVolume);
     }
     return 0;
 }

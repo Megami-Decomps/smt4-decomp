@@ -1,4 +1,5 @@
-/* NON_MATCHING: component stores, packed-color register allocation and the final branch form differ. */
+/* NON_MATCHING: registers and store pairing (as smt4a FUN_0035c708): retail stores the channel words as three stm
+ * pairs, where armcc stores two of them singly and pairs two packed colors with strd. */
 #include "code/Code0024.h"
 #include "shard/FrameColorState.h"
 
@@ -14,11 +15,11 @@ void FUN_002e23c0(FrameColorState *state, u32 first, u32 second, u32 third)
     state->lowByte = first & 0xff;
     state->secondLowByte = second & 0xff;
     state->thirdLowByte = third & 0xff;
-    state->thirdColor = state->thirdLowByte | (state->highByte << 24) |
-                        (state->upperMiddleByte << 16) | (state->lowerMiddleByte << 8);
-    state->secondColor = state->secondLowByte | (second & ~0xffu);
-    state->firstColor = state->lowByte | (state->highByte << 24) |
-                        (state->upperMiddleByte << 16) | (state->lowerMiddleByte << 8);
+    state->thirdColor = (state->highByte << 24) | (state->upperMiddleByte << 16) |
+                        (state->lowerMiddleByte << 8) | state->thirdLowByte;
+    state->secondColor = (second & 0xffffff00) | state->secondLowByte;
+    state->firstColor = (state->highByte << 24) | (state->upperMiddleByte << 16) |
+                        (state->lowerMiddleByte << 8) | state->lowByte;
     frameTexSetHdrEnabled(1);
     frameTexStartTransition(state->firstColor, state->secondColor, state->thirdColor);
 }

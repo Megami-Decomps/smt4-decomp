@@ -31,7 +31,6 @@ struct AocPollMenu {
 
 extern "C" {
 
-void FUN_00476e58(AocPollMenu *menu, s32 first, s32 second);
 AocPollHandler *windowCreateStatusOperation(u8 *storage, s32 kind);
 WindowStatusResult resourceLoadDisplayMetadata(AocMain *main);
 s32 strIsEmpty(const RequestParameters *result);
@@ -62,7 +61,7 @@ void AocMenu::pollContentStatus()
                 break;
             case 0x66: {
                 AocMenuRequest copy = result;
-                FUN_0047bc90(this, &copy);
+                aocMenuShowRequest(this, &copy);
                 break;
             }
             default:
@@ -94,7 +93,7 @@ void AocMenu::pollContentStatus()
                 break;
             case 0x66: {
                 AocMenuRequest copy = result;
-                FUN_0047bc90(this, &copy);
+                aocMenuShowRequest(this, &copy);
                 break;
             }
             default:
@@ -123,7 +122,7 @@ void AocMenu::pollContentStatus()
         aocMenuChangeStep(this, 6);
         break;
     case 9999:
-        FUN_00476e58(menu, 12, 3);
+        aocMenuFollowResult(this, 12, 3);
         break;
     }
 }

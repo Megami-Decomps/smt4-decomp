@@ -151,7 +151,7 @@ void moriModelShadowMapBuild(MoriModelShadowMap *shadowMap, Obj557b68Layer *laye
     draw.fields.range.mode = 1.0f / shadowMap->tuning.farClip;
 
     u32 *cursor = FUN_00501660(&area.viewport, commands);
-    cursor = FUN_005015b0(&area.scissor, cursor);
+    cursor = gxEncodeScissorCommands(&area.scissor, cursor);
     cursor = FUN_00500994((const GxMeshBinding *)shadowMap->target, cursor, 1, 1);
     cursor = FUN_0042cbd8(cursor, 1);
     cursor = asdGxAppendStateReset(cursor, 1);

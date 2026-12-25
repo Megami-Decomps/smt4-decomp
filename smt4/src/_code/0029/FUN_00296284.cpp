@@ -1,4 +1,6 @@
-/* NON_MATCHING: this build lays the frame-0 position block out of line (retail keeps it inline and retests the frame) and stores the negated x/y singly (retail ldm/stm), the per-axis arrival tests are laid out differently, and `finished` is returned through r4 before the `updated` store (retail: through a copy in r0, after it). */
+/* NON_MATCHING: 40 lines (shape 18): the speed re-reads positionFrame as uiSlidingSpriteAdvance does, which keeps the
+ * frame-0 block inline as in retail; retail still schedules the frame-0 stores differently, predicates the arrival
+ * stores of the reverse test, and returns `finished` through a copy in r0 after the `updated` store. */
 #include "ui/UiSpriteApi.h"
 
 extern "C" {
@@ -19,20 +21,18 @@ s32 FUN_00296284(UiSpriteState *sprite, s32 reverse, s32 vertical)
             sprite->y = -sprite->y;
         }
     }
-    s32 speed;
-    if (frame > 0) {
-        speed = 75 - frame * 5;
+    s32 speed = 75;
+    if ((s16)sprite->positionFrame > 0) {
+        speed = 75 - (s16)sprite->positionFrame * 5;
         if (speed < 0)
             speed = 0;
-    } else {
-        speed = 75;
     }
     if (reverse)
         speed = -speed;
     if (vertical) {
         sprite->y -= speed << 12;
         s32 position = sprite->y >> 12;
-        if (reverse ? position >= 0 : position <= 0) {
+        if ((reverse != 0 && position >= 0) || (reverse == 0 && position <= 0)) {
             sprite->y = 0;
             sprite->positionDone = 1;
         } else {
@@ -41,7 +41,7 @@ s32 FUN_00296284(UiSpriteState *sprite, s32 reverse, s32 vertical)
     } else {
         sprite->x -= speed << 12;
         s32 position = sprite->x >> 12;
-        if (reverse ? position >= 0 : position <= 0) {
+        if ((reverse != 0 && position >= 0) || (reverse == 0 && position <= 0)) {
             sprite->x = 0;
             sprite->positionDone = 1;
         } else {

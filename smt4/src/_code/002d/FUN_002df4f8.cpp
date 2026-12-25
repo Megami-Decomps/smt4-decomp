@@ -1,4 +1,3 @@
-/* NON_MATCHING: vector assignments use core-register block copies instead of retail's component-wise VFP stores. */
 #include "common.h"
 
 struct CameraRestoreVector {
@@ -31,15 +30,19 @@ void modelRemoveFromSlotList(void *object, u32 value);
 void gfxObjectDestroy(void *object);
 void FUN_00276a3c();
 
+/* Restores the map camera from its clip's exported parameters, then removes and destroys the clip object. */
 void FUN_002df4f8()
 {
     CameraRestoreSnapshot snapshot;
     cameraExportParameters(&snapshot, g_lmapViewHolder.state->object);
     CameraRestoreState *state = g_lmapViewHolder.state;
-    state->currentVectors[0] = snapshot.vectors[0];
-    state->currentVectors[1] = snapshot.vectors[1];
-    state->savedVectors[0] = snapshot.vectors[0];
-    state->savedVectors[1] = snapshot.vectors[1];
+    /* The exported eye ([0]) and target ([1]) become both the current and the applied look-at, target first. */
+    const CameraRestoreVector target = snapshot.vectors[1];
+    state->currentVectors[1] = target;
+    const CameraRestoreVector eye = snapshot.vectors[0];
+    state->currentVectors[0] = eye;
+    state->savedVectors[1] = target;
+    state->savedVectors[0] = eye;
     modelRemoveFromSlotList(state->object, 0);
     gfxObjectDestroy(g_lmapViewHolder.state->object);
     state = g_lmapViewHolder.state;

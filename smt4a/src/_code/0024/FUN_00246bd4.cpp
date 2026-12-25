@@ -57,7 +57,7 @@ int flagValueSub(...);
 int FUN_0049fe58(...);
 int VectorUnsignedToFloat(...);
 
-int FUN_001628c0(...);
+int voiceRequestPlayFileByName(...);
 int slotSetRequest(...);
 int mapIfShowActionMarker(...);
 int popupStateClose(...);
@@ -297,7 +297,7 @@ static float romwright_fabs_4(float value)
 /* Supplied declaration required: messageVoiceBankGet. */
 extern unsigned int messageVoiceFlagsGet(void);
 /* Supplied declaration required: dataFindKindRecordWithAocOverrides. */
-/* Supplied declaration required: FUN_001628c0. */
+/* Supplied declaration required: voiceRequestPlayFileByName. */
 /* Supplied declaration required: gameFlagsGetBlock. */
 /* Supplied declaration required: asdMemoryAllocTracked. */
 extern int padButtonRepeat(unsigned int);
@@ -4561,7 +4561,7 @@ joined_r0x00248750:
           libm_cosf();
           temp_v17 = messageVoiceFlagsGet();
           temp_v3 = messageVoiceBankGet();
-          FUN_001628c0(&LAB_002d9eec,temp_v3,temp_v17,1);
+          voiceRequestPlayFileByName(&LAB_002d9eec,temp_v3,temp_v17,1);
           piVar18 = g_lmapScene;
           g_lmapScene[1] = g_lmapScene[1] + 1;
           piVar18[2] = 0;
@@ -4828,7 +4828,7 @@ LAB_002da3cc:
             piVar18[0x16] = 0x40400000;
             temp_v17 = messageVoiceFlagsGet();
             temp_v3 = messageVoiceBankGet();
-            FUN_001628c0(&LAB_002da77c,temp_v3,temp_v17,1);
+            voiceRequestPlayFileByName(&LAB_002da77c,temp_v3,temp_v17,1);
           }
           if (g_lmapScene[2] >= 6) {
             mapTrapGetUnk3C();
@@ -4988,7 +4988,7 @@ LAB_002dad8c:
             sysPlayVoice(0x10000c5);
             temp_v17 = messageVoiceFlagsGet();
             temp_v3 = messageVoiceBankGet();
-            FUN_001628c0(&LAB_002dae38,temp_v3,temp_v17,1);
+            voiceRequestPlayFileByName(&LAB_002dae38,temp_v3,temp_v17,1);
           }
           if (g_lmapScene[2] == 7) {
             lmapRequestTimedEffect(4,0x32,0);
@@ -5444,7 +5444,7 @@ code_r0x00313648:
             libm_cosf();
             temp_v17 = messageVoiceFlagsGet();
             temp_v3 = messageVoiceBankGet();
-            FUN_001628c0(0x2483f0,temp_v3,temp_v17,1);
+            voiceRequestPlayFileByName(0x2483f0,temp_v3,temp_v17,1);
           }
           piVar18 = g_lmapScene;
           g_lmapScene[7] =
@@ -5875,7 +5875,7 @@ code_r0x00313648:
         if (g_lmapScene[2] == 2) {
           temp_v17 = messageVoiceFlagsGet();
           temp_v3 = messageVoiceBankGet();
-          FUN_001628c0(&LAB_002d94f8,temp_v3,temp_v17,1);
+          voiceRequestPlayFileByName(&LAB_002d94f8,temp_v3,temp_v17,1);
           lmapCameraSetMode(0x12);
         }
         if (g_lmapScene[2] >= 2) {

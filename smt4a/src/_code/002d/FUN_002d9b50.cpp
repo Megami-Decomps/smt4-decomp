@@ -39,7 +39,7 @@ int VectorUnsignedToFloat(...);
 
 int soundVolumeSettingSet(...);
 int messageVoiceBankGet(...);
-int FUN_001628c0(...);
+int voiceRequestPlayFileByName(...);
 int sysPlaySe(...);
 int libm_cosf(...); // declcheck: local (romwright prototype; the shared declaration in util/TrigF32.h does not compile here: too few arguments in function call)
 int libm_sinf(...); // declcheck: local (decompiler placeholder; its calls do not fit the real libm_sinf(f32))
@@ -86,7 +86,7 @@ extern unsigned int soundVolumeSettingGet(void);
 /* Supplied declaration required: messageVoiceBankGet. */
 extern unsigned int messageVoiceFlagsGet(void);
 /* Supplied declaration required: dataFindKindRecordWithAocOverrides. */
-/* Supplied declaration required: FUN_001628c0. */
+/* Supplied declaration required: voiceRequestPlayFileByName. */
 /* Supplied declaration required: FUN_001681c4. */
 /* Supplied declaration required: sysPlaySe. */
 extern int randBetween(unsigned int, unsigned int);
@@ -187,7 +187,7 @@ void FUN_002d9b50(void)
         libm_cosf();
         temp_v11 = messageVoiceFlagsGet();
         temp_v1 = messageVoiceBankGet();
-        FUN_001628c0("I001019",temp_v1,temp_v11,1);
+        voiceRequestPlayFileByName("I001019",temp_v1,temp_v11,1);
         temp_v6 = g_lmapScene;
         *(int *)(g_lmapScene + 4) = *(int *)(g_lmapScene + 4) + 1;
         *(unsigned int *)(temp_v6 + 8) = 0;
@@ -460,7 +460,7 @@ LAB_002da3cc:
           *(unsigned int *)(temp_v6 + 0x58) = 0x40400000;
           temp_v11 = messageVoiceFlagsGet();
           temp_v1 = messageVoiceBankGet();
-          FUN_001628c0("I001022",temp_v1,temp_v11,1);
+          voiceRequestPlayFileByName("I001022",temp_v1,temp_v11,1);
         }
         if (*(int *)(g_lmapScene + 8) >= 6) {
           mapTrapGetUnk3C();
@@ -613,7 +613,7 @@ LAB_002dad8c:
           sysPlayVoice(0x10000c5);
           temp_v11 = messageVoiceFlagsGet();
           temp_v1 = messageVoiceBankGet();
-          FUN_001628c0("I001023",temp_v1,temp_v11,1);
+          voiceRequestPlayFileByName("I001023",temp_v1,temp_v11,1);
         }
         if (*(int *)(g_lmapScene + 8) == 7) {
           lmapRequestTimedEffect(4,0x32,0);

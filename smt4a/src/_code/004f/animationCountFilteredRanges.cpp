@@ -1,4 +1,5 @@
-/* NON_MATCHING: retail keeps the category tests inside the scan and indexes entries[index] on each pass (signed index <= last); armcc here strength-reduces the scan into a pointer walk with a count-down. */
+/* NON_MATCHING: 24 lines: the prologue and scan match retail; retail tests the weight against 1.0 first and branches
+ * out of line to the category-4 test (cmp ip, #1.0; bne; b), where the if/else-if chain here tests category 6 inline. */
 #include "shard/W5_W5Match2_AnimationFilter.h"
 extern "C" {
 /* Count selected range entries according to the requested weight category. */
@@ -22,7 +23,9 @@ s32 animationCountFilteredRanges(const AnimationFilterTable *table, u32 range, s
     s32 count = 0;
     for (s32 index = first; index <= last; ++index) {
         const AnimationFilterEntry *entry = &table->entries[index];
-        if ((entry->weight != 1.0f && category == 6) || (entry->weight >= 1.0f && category == 4))
+        if (entry->weight != 1.0f && category == 6)
+            ++count;
+        else if (entry->weight >= 1.0f && category == 4)
             ++count;
     }
     return count;

@@ -1,15 +1,14 @@
-#include "shard/W6_W6Match2_QuerySlots.h"
+#include "sound/VoiceLoadQueue.h"
 
 extern "C" {
-extern QuerySlot g_soundObjectTable[4];
 s32 objectGetFlagBit1(u32 handle);
 
 // Report whether any of the four registered slots satisfies its handle query.
 u32 querySlotHasHandle()
 {
-    QuerySlot* found = NULL;
+    VoiceLoadRequest *found = NULL;
     for (s32 index = 0; index < 4; ++index) {
-        QuerySlot* slot = querySlotAt(g_soundObjectTable, index);
+        VoiceLoadRequest *slot = g_soundObjectTable.at(index);
         if (objectGetFlagBit1(slot->handle) != 0) {
             found = slot;
             break;

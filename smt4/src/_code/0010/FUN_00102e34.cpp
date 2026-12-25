@@ -34,7 +34,7 @@ void FUN_00102e34(void)
         g_asdMemState.mapProcess = NULL;
         return;
     }
-    g_asdMemState.usage->limit = 0x08800000;
+    g_asdMemState.usage->limit = ASD_MEM_MAP_LIMIT_DEFAULT;
     g_asdMemState.usage->debugFlags |= 1;
     DAT_0046515c = 0;
     g_asdMemState.mapProcess = memoryDebugStartProcess(DAT_00409c58, 0x15e, NULL, memoryDebugRefresh,

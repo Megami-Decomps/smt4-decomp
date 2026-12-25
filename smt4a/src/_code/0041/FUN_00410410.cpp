@@ -47,7 +47,7 @@ typedef char BtlStatusMasksOffsetCheck[
 extern "C" {
 extern BtlStatusMasks g_btlActionReflect;
 void FUN_003ebc08(BtlMainStateA *state, s32 mode);
-void FUN_003e7ef0(BtlMainStateA *state);
+void btlPruneTurnOrderEntries(BtlMainStateA *state);
 
 /* Applies a capacity-change action to the battle state and, once the effect's counter runs out, marks the state flags. */
 void FUN_00410410(BattleActionContext *context, const CapacityAction *action)
@@ -95,6 +95,6 @@ void FUN_00410410(BattleActionContext *context, const CapacityAction *action)
         context->state->effectCounter = 0;
     }
     context->state->battle.entries[54].flags |= g_btlActionReflect.entryMask;
-    FUN_003e7ef0(&context->state->battle);
+    btlPruneTurnOrderEntries(&context->state->battle);
 }
 }

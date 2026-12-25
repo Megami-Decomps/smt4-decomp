@@ -734,6 +734,11 @@ asks for.
   A third spelling of the same pop, `renderStackPopCounted(renderCtxStackAt(ctx, RENDER_STACK_A))` through a stack
   accessor, makes those three and smt4a `FUN_0046a868` IDENTICAL, but written as `renderCtxPopCounted`'s body it
   loses `guestWinDraw` (both games) and `runWinDraw`: rejected as a spelling chosen per unit (wave 91).
+- Not evidence (wave 95 review): two limits held in single-use locals at the top of a function (smt4a
+  `btlViewUpdateNavigationPoint`, as its sibling `mapTargetUpdateNearest`, which changes them, has them): IDENTICAL with
+  them, 34 lines with `btlIsBelow`. A one-site lookup `soundCueAt` made smt4 `scrCommVoicePlayPanEntry` IDENTICAL; on the
+  shared queue type (`sound/VoiceLoadQueue.h`, the same object in both games) it is 10 lines and stays `NON_MATCHING`.
+  `--fpu=softvfp` for smt4a `FUN_00161a14`/smt4 `FUN_00123938` (registers only, no neighbour with the flag).
 - Not evidence (wave 91 review): a plain `static` helper whose only support is that it beats `static __inline` and
   in-place code, without an out-of-line function with its body in retail. Apocalypse's `topicCreateProcess(name)`
   (`asdProcessCreateSimple(name, 4, 0, 0, FUN_0035d080, NULL, 0)`) gives `partnerTopicCreate` IDENTICAL and
@@ -1156,6 +1161,9 @@ A callee that uses only VFP registers is the clearest case: retail's smt4a `FUN_
 read `r2`/`r3` right after `bl uiClampScrollOffset` (`vmov s1, r2`), and the IDENTICAL `uiClampScrollOffset` writes
 no core register; as its `multifile` partner they went from 163 to 137 and 132 to 110 lines (wave 76). IV's
 `contentMenuRebuildGroup` got worse with the same partner (118 to 135) and has no entry.
+An odd number of pushed registers before a call is the same evidence: a unit compiled alone pads the frame to 8 bytes
+for a callee it cannot see. smt4 `FUN_00336e44` pushes `{r4-r7, lr}` where the build adds `r8`; with
+`btlFindEntryBlockByMemberId` (proven) as its partner the unchanged source is IDENTICAL (wave 95).
 Both `recordPrepareLinkedOwner`s keep `r2`/`r3` across `bl packageKindToRecordKind`, the partner their proven sibling
 `packageFileDisableByKindName` already has: with it they went from 14 to 2 lines (wave 87).
 smt4a `FUN_004e6880` keeps its random index in `r3` across `bl btlUnitGet`, the partner its neighbour

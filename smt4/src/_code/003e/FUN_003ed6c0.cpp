@@ -1,4 +1,3 @@
-/* NON_MATCHING: retail initialises the three camera vectors through a walking pointer (offset vstr x3, then up as vstmia {0,1}+vstr with 1.0 reloaded into s1); the build keeps fixed offsets and loads 1.0 into s3 up front. */
 #include "classes/SceneCameraElement.h"
 
 /* The camera module's state word pair and the flag/counter words that follow it. */
@@ -16,27 +15,20 @@ struct AsdCameraModuleCounters {
 typedef char AsdCameraModuleStateSizeCheck[sizeof(AsdCameraModuleState) == 0x10 ? 1 : -1];
 typedef char AsdCameraModuleCountersSizeCheck[sizeof(AsdCameraModuleCounters) == 8 ? 1 : -1];
 
-/* The default scene camera: position, look-at offset and up vector. */
-struct SceneCameraDefaults {
-    SceneCameraDefaults()
-    {
-        position[0] = 0.0f;
-        position[1] = 100.0f;
-        position[2] = 1280.0f;
-        offset[0] = 0.0f;
-        offset[1] = 0.0f;
-        offset[2] = 0.0f;
-        up[0] = 0.0f;
-        up[1] = 1.0f;
-        up[2] = 0.0f;
-    }
-    f32 position[3];
-    f32 offset[3];
-    f32 up[3];
+/* A three-component scene camera vector (Apocalypse's FUN_0050f4c0 defines the same three). */
+struct CameraVec3 {
+    f32 x;
+    f32 y;
+    f32 z;
+    CameraVec3(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
 };
-typedef char SceneCameraDefaultsSizeCheck[sizeof(SceneCameraDefaults) == 0x24 ? 1 : -1];
+typedef char CameraVec3SizeCheck[sizeof(CameraVec3) == 0xc ? 1 : -1];
 
 AsdCameraModuleState g_asdCamera(-1);
 AsdCameraModuleCounters g_asdCameraModuleCounters(0, 0);
-SceneCameraDefaults g_sceneCameraDefaults;
+/* The default scene camera's position, target and up vector: three objects of this file (retail forms each one's
+ * address from the one before). */
+CameraVec3 g_camPos(0.0f, 100.0f, 1280.0f);
+CameraVec3 g_camTarget(0.0f, 0.0f, 0.0f);
+CameraVec3 g_camUp(0.0f, 1.0f, 0.0f);
 SceneCameraElementPair g_sceneCameraElements;

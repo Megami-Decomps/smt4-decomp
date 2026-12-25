@@ -1,5 +1,7 @@
 /* NON_MATCHING: retail loads 90.0f and 80.0f into s17/s16 at entry and compares with vcmpe; the literal compares
- * build as integer compares of the bit patterns (fpmode fast), and the saved VFP registers shift by one pair. */
+ * build as integer compares of the bit patterns (fpmode fast), and the saved VFP registers shift by one pair.
+ * The limits held in two locals at the top (as in mapTargetUpdateNearest) give IDENTICAL, but each is used once,
+ * so that form is not kept. */
 #include "battle/btlView.h"
 #include "game/GameStateA.h"
 #include "map/mapDepart.h"

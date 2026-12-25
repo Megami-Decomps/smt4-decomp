@@ -1,10 +1,10 @@
 /* NON_MATCHING: the slot-default loop stays rolled where retail unrolls it into 48 descending byte stores; the global-address loads are scheduled around the argument copy differently. */
 #include <stdio.h>
 #include "shard/W6_W6Match7_KeyedRecordStorage.h"
+#include "runtime/String.h"
 
 extern "C" {
 void sysMemClear(void*, u32);
-const u8* libc_strrchr(const u8*, u32);
 extern u32 g_keyedRecordCount;
 extern KeyedRecordStorage g_keyedRecords[];
 
@@ -13,7 +13,7 @@ u8 keyedRecordRegisterName(const char* name)
     sysMemClear(&g_keyedRecords[g_keyedRecordCount], sizeof(KeyedRecordStorage));
     u8* storedName = g_keyedRecords[g_keyedRecordCount].name;
     snprintf((char *)storedName, sizeof(g_keyedRecords[0].name), "%s", name);
-    const u8* extension = libc_strrchr(storedName, '.');
+    const u8* extension = (const u8 *)libc_strrchr((const char *)storedName, '.');
     if (extension != NULL) {
         *const_cast<u8*>(extension) = 0;
     }

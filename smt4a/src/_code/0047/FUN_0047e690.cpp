@@ -8,7 +8,7 @@
 extern "C" {
 
 int qsort(int, int, int, unsigned char *);
-int FUN_001628c0(unsigned char *, unsigned int, int, int);
+int voiceRequestPlayFileByName(unsigned char *, unsigned int, int, int);
 int gameFlagIsSet(...);
 int skillDataFindById(void);
 int asdOperatorNewD(void);
@@ -35,7 +35,7 @@ extern unsigned int DAT_00573cd4; /* 0x573cd4 */
 /* Unsupported intrinsic, declaration required: VectorUnsignedToFloat (CALLOTHER). */
 /* Unsupported intrinsic, declaration required: VectorFloatToUnsigned (CALLOTHER). */
 /* Supplied declaration required: qsort. */
-/* Supplied declaration required: FUN_001628c0. */
+/* Supplied declaration required: voiceRequestPlayFileByName. */
 extern int lcgRandomRange(unsigned int);
 extern unsigned int dataTableGet(unsigned int, unsigned int);
 /* Supplied declaration required: gameFlagIsSet. */
@@ -296,7 +296,7 @@ unsigned char * FUN_0047e690(unsigned int param_1,unsigned int param_2,unsigned 
             temp_v17 = (float)VectorUnsignedToFloat(temp_v0,(unsigned char)(in_fpscr >> 0x16) & 3);
             temp_v2 = VectorFloatToUnsigned(temp_v17 * temp_v18,3);
             puVar10 = temp_v22;
-            FUN_001628c0(puVar10,temp_v2 & 0xff,2,0);
+            voiceRequestPlayFileByName(puVar10,temp_v2 & 0xff,2,0);
           }
           asdOperatorDeleteC(temp_v13);
           asdOperatorDeleteC(temp_v12);

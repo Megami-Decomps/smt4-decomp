@@ -42,7 +42,7 @@ extern unsigned int DAT_0064bfa8; /* 0x64bfa8 */
 extern unsigned int DAT_0064bfac; /* 0x64bfac */
 extern unsigned char DAT_0064bfb0; /* 0x64bfb0 */
 
-extern unsigned char *libc_strrchr(char *, unsigned int);
+extern unsigned char *libc_strrchr(char *, unsigned int); // declcheck: local (the raw decompile passes and keeps untyped words)
 /* Supplied declaration required: FUN_00100d88. */
 extern unsigned int FUN_00100dc8(int *);
 /* Supplied declaration required: asdOperatorDelete. */

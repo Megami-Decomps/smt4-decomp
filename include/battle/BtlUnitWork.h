@@ -133,6 +133,10 @@ typedef struct BtlUnitA {
 typedef struct BtlActionSlotA {
     /* 0x000 */ void *owner;
     /* 0x004 */ BtlUnitA unit;
+#ifdef __cplusplus
+    /* Requests the unit's next action command. */
+    void setCommand(u8 command) { unit.command = command; }
+#endif
 } BtlActionSlotA;
 
 typedef char BtlUnitALayoutCheck[

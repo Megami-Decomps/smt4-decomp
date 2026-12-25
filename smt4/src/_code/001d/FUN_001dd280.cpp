@@ -211,7 +211,7 @@ code_r0x001dd71c:
     func_0x00106080();
     func_0x00105ef8();
     soundEffectInitializeDelay();
-    FUN_00106650();
+    voiceRequestInitialize();
     titleConfigApplyAudio();
     func_0x003336c8();
     iVar6 = 0;

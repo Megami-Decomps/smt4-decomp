@@ -4,6 +4,7 @@
 #include "common.h"
 #include "shard/PassiveSkill.h"
 #include "shard/W5_W5Match7_ScriptUnit.h"
+#include "gamedata/InheritedAffinities.h"
 
 namespace {
 /* A demon's elemental response: the resistance id and its affinity state. */
@@ -14,7 +15,6 @@ struct AffinitySlot {
 }
 
 extern "C" {
-void FUN_00394edc(u32 devilId, AffinitySlot *slots);
 
 struct PassiveSkillSet {
     u16 ids[8];
@@ -88,15 +88,15 @@ static __inline u32 resolvePassiveAffinity(const u16 *skills, u8 kind)
     return best;
 }
 
-/* Builds the 18 affinity slots of a demon from its base record and the player's passive skills. */
-void devilBuildAffinitySlots(AffinitySlot *slots, u32 devilId)
+/* Builds the 18 affinity slots of a demon from its record's equipment and the player's passive skills. */
+void devilBuildAffinitySlots(AffinitySlot *slots, const AffinitySourcePair *record)
 {
     for (s32 i = 0; i < 18; i++) {
         AffinitySlot *slot = &slots[i];
         slot->id = 100;
         slot->state = 0;
     }
-    FUN_00394edc(devilId, slots);
+    affinitiesMergeEquipment(record, (u16 *)slots);
     if (slots[6].state != 2 && slots[6].state != 3) {
         slots[6].state = 1;
     }

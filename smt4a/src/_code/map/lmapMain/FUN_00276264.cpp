@@ -91,7 +91,7 @@ int naviMainEnterState4IfActive(void);
 int helpResourcesRelease(...);
 int lmapApplyMapAndArea(void);
 int uiPlayGatedActionFeedback(void);
-int FUN_003b5c54(...);
+int lmapSetModelVisible(...);
 int gameDataSaveSetValues(...);
 int gameSaveBlockRebuild27E98(void);
 int mapRestoreSavedDestination(...);
@@ -556,7 +556,7 @@ extern int msSearchFindIndexById(unsigned int);
 /* Supplied declaration required: sysClearCachedFlag. */
 /* Supplied declaration required: mapRestoreSavedSelection. */
 /* Supplied declaration required: table23FindRecordByKey. */
-/* Supplied declaration required: FUN_003b5c54. */
+/* Supplied declaration required: lmapSetModelVisible. */
 /* Supplied declaration required: FUN_003c91e8. */
 /* Supplied declaration required: messageStartIntroAnimation. */
 extern int dataTable23FindAvailableRule(unsigned int);
@@ -2229,7 +2229,7 @@ LAB_00278774:
       if (puVar19[0x13be] != 0) {
         for (temp_v10 = 0; temp_v10 < *(unsigned int *)(*(int *)(puVar19[0x13be] + 8) + 0x10);
             temp_v10 = temp_v10 + 1) {
-          FUN_003b5c54(temp_v10,0);
+          lmapSetModelVisible(temp_v10,0);
         }
       }
       temp_v8 = 0;
@@ -3656,7 +3656,7 @@ LAB_0027a030:
     piVar12 = (int *)(puVar2 + 0x13be);
     if (*piVar12 != 0) {
       for (temp_v10 = 0; temp_v10 < *(unsigned int *)(*(int *)(*piVar12 + 8) + 0x10); temp_v10 = temp_v10 + 1) {
-        FUN_003b5c54(temp_v10,0);
+        lmapSetModelVisible(temp_v10,0);
         temp_v8 = temp_v15;
         if (*(char *)(puVar2 + temp_v10 * 0x22 + 0x13e1) != '\0') {
           temp_v22 = *(unsigned int *)(*piVar12 + 8);
@@ -3854,7 +3854,7 @@ LAB_0027a030:
     if (puVar2[0x13be] != 0) {
       for (temp_v10 = 0; temp_v10 < *(unsigned int *)(*(int *)(puVar2[0x13be] + 8) + 0x10); temp_v10 = temp_v10 + 1)
       {
-        FUN_003b5c54(temp_v10,0);
+        lmapSetModelVisible(temp_v10,0);
       }
     }
     *(unsigned char *)((int)puVar2 + 0xb) = 1;
@@ -3996,7 +3996,7 @@ LAB_0027a030:
     piVar12 = (int *)(puVar2 + 0x13be);
     if (*piVar12 != 0) {
       for (temp_v10 = 0; temp_v10 < *(unsigned int *)(*(int *)(*piVar12 + 8) + 0x10); temp_v10 = temp_v10 + 1) {
-        FUN_003b5c54(temp_v10,0);
+        lmapSetModelVisible(temp_v10,0);
         if (*(char *)(puVar2 + temp_v10 * 0x22 + 0x13e1) != '\0') {
           temp_v22 = *(unsigned int *)(*piVar12 + 8);
           ptrVectorAt(temp_v22,temp_v10);
@@ -4168,7 +4168,7 @@ LAB_0027a030:
     if (puVar2[0x13be] != 0) {
       for (temp_v10 = 0; temp_v10 < *(unsigned int *)(*(int *)(puVar2[0x13be] + 8) + 0x10); temp_v10 = temp_v10 + 1)
       {
-        FUN_003b5c54(temp_v10,0);
+        lmapSetModelVisible(temp_v10,0);
       }
     }
     puVar2[0x37] = 0x3f800000;
@@ -4416,7 +4416,7 @@ joined_r0x0027ce58:
     piVar12 = (int *)(puVar2 + 0x13be);
     if (*piVar12 != 0) {
       for (temp_v10 = 0; temp_v10 < *(unsigned int *)(*(int *)(*piVar12 + 8) + 0x10); temp_v10 = temp_v10 + 1) {
-        FUN_003b5c54(temp_v10,0);
+        lmapSetModelVisible(temp_v10,0);
         if (*(char *)(puVar2 + temp_v10 * 0x22 + 0x13e1) != '\0') {
           temp_v22 = *(unsigned int *)(*piVar12 + 8);
           ptrVectorAt(temp_v22,temp_v10);

@@ -1,4 +1,6 @@
-/* NON_MATCHING: zero lifetime/save set, upgrade-bank address splitting and first clamp scratch registers differ. */
+/* NON_MATCHING: 85 lines: the bank addressing now matches (entry pointers into the 8-byte-offset bank); retail
+ * keeps one zero in r7 for the kind default and the value clears (saving r7/r8), so the storage pointer stays in r0
+ * and every case's scratch registers differ, and the first clamp swaps r2/r3. */
 #include "shard/W5_W5Match7_EntrySort.h"
 #include "gamedata/DataTableAccess_VariantE_EntrySort.h"
 #include "gamedata/EquipmentUpgradeState.h"
@@ -25,6 +27,7 @@ void equipmentGetCappedUpgradeBonuses(u32 id, s16 *values)
     values[5] = 0;
     values[6] = 0;
     u32 index;
+    const EquipmentUpgradeEntry *entry;
     switch (kind) {
     case 4:
         index = id - 0x12d;
@@ -34,9 +37,10 @@ void equipmentGetCappedUpgradeBonuses(u32 id, s16 *values)
         if (index > 119) {
             return;
         }
-        values[0] = storage->categories[0][index].power;
-        values[4] = storage->categories[0][index].secondary;
-        values[6] = storage->categories[0][index].secondary;
+        entry = &storage->categories[0][index];
+        values[0] = entry->power;
+        values[4] = entry->secondary;
+        values[6] = entry->secondary;
         break;
     case 5:
         index = id - 0x1a5;
@@ -46,7 +50,8 @@ void equipmentGetCappedUpgradeBonuses(u32 id, s16 *values)
         if (index > 119) {
             return;
         }
-        values[0] = storage->categories[1][index].power;
+        entry = &storage->categories[1][index];
+        values[0] = entry->power;
         break;
     case 6:
         index = id - 0x21d;
@@ -56,8 +61,9 @@ void equipmentGetCappedUpgradeBonuses(u32 id, s16 *values)
         if (index > 119) {
             return;
         }
-        values[0] = storage->categories[2][index].power;
-        values[5] = storage->categories[2][index].secondary;
+        entry = &storage->categories[2][index];
+        values[0] = entry->power;
+        values[5] = entry->secondary;
         break;
     }
     const EquipmentRecordA *base = itemTableGetEquipmentRecord(id);

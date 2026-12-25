@@ -5,6 +5,7 @@
 #include "AsdSDK/Source/Sys/File/AsdLoadFile.h"
 #include "gamedata/GameDataAccess.h"
 #include <string.h>
+#include "runtime/String.h"
 
 extern "C" {
 
@@ -14,7 +15,6 @@ extern const char DAT_005284c0[];
 
 char *libc_strcpy(char *destination, const char *source);
 void sysMemClear(void *buffer, s32 size);
-char *libc_strrchr(char *text, s32 character);
 void btlCameraFinishTransition(BtlEffectWorkA *work);
 u32 filterCreateByKind(u32 first, u32 second, u32 third);
 

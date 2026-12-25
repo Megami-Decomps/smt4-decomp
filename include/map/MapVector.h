@@ -35,4 +35,13 @@ static __inline MapVector *mapVectorScale(MapVector *out, const MapVector *v, f3
     return out;
 }
 
+/* mapVectorScale returning the scaled copy. It is the body of Apocalypse's mapVectorScaled, which the map interface
+   inlines for NPC target audio; mapVectorScaled itself keeps the body written out (calling this changes its loads). */
+static __inline MapVector mapVectorScaledInline(const MapVector *vector, f32 scale)
+{
+    MapVector scaled;
+    mapVectorScale(&scaled, vector, scale);
+    return scaled;
+}
+
 #endif

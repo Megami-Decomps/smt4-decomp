@@ -64,7 +64,7 @@ int FUN_00105cac(...);
 int asdGxSetFrameInterval(...);
 int soundInitializePersistentSlots(...);
 int soundSetupArchiveAndSlots(...);
-int FUN_00106650(...);
+int voiceRequestInitialize(...);
 int renderCtxSetupScreenCamera(...);
 int asdGxLoadMaterialShader(...);
 int FUN_0010707c(...);
@@ -347,8 +347,8 @@ extern unsigned int asdModelGetStatic54(void);
 /* Supplied declaration required: soundFlushEventQueue. */
 /* Supplied declaration required: soundSetupArchiveAndSlots. */
 /* Supplied declaration required: FUN_0010633c. */
-/* Supplied declaration required: FUN_00106650. */
-extern unsigned int FUN_00106708(void);
+/* Supplied declaration required: voiceRequestInitialize. */
+extern unsigned int voiceRequestUpdate(void);
 /* Supplied declaration required: renderCtxSetupScreenCamera. */
 /* Supplied declaration required: asdGxLoadMaterialShader. */
 /* Supplied declaration required: FUN_00106c28. */
@@ -592,7 +592,7 @@ void FUN_00101308(void)
   asdGxSetFrameInterval(1);
   soundSetupArchiveAndSlots();
   soundInitializePersistentSlots();
-  FUN_00106650();
+  voiceRequestInitialize();
   soundEffectInitializeDelay();
   titleConfigResetDefaults();
   titleConfigApplyAudio();
@@ -762,7 +762,7 @@ LAB_00101b80:
           if (temp_v4 == 0) {
             FUN_0010633c();
             soundFlushEventQueue();
-            temp_v4 = FUN_00106708();
+            temp_v4 = voiceRequestUpdate();
           }
           asdPrimSwapBuffers(temp_v4);
           asdGxSubmitFrame(iRam00446dcc >= 2);

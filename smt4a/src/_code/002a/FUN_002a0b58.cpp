@@ -196,7 +196,7 @@ code_r0x002a0ee4:
         if (uVar9 == 2) {
           FUN_00164288();
           uVar8 = messageVoiceBankGet();
-          FUN_001628c0(0x2a1318,uVar8,2,1);
+          voiceRequestPlayFileByName(0x2a1318,uVar8,2,1);
         }
       }
       else {

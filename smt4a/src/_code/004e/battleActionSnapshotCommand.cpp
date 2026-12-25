@@ -38,11 +38,11 @@ static inline UnitCommandState *unitCommandState(BtlUnitA *source)
 }
 
 extern "C" {
-void FUN_003e7ef0(BattleCommandState *battle);
+void btlPruneTurnOrderEntries(BattleCommandState *battle);
 
 u32 battleActionSnapshotCommand(BattleCommandOwner *owner, BtlUnitA *source)
 {
-    FUN_003e7ef0(owner->battle);
+    btlPruneTurnOrderEntries(owner->battle);
     enum { BTL_COMMAND_SNAPSHOT = 0x1F };
     btlActionGetSlot(owner->battle->actionIndex)->unit.command = BTL_COMMAND_SNAPSHOT;
     if (source->data == NULL) {

@@ -31,7 +31,7 @@ int btlReflectCreateKind19(...);
 int sysPlaySe(...);
 int scrScriptProcessStartEntry(...);
 int buttonHelpGetValue(...);
-int FUN_003e7ef0(...);
+int btlPruneTurnOrderEntries(...);
 int btlGetCombatantDrawPosition(...);
 int FUN_0040c64c(...);
 int FUN_00410410(...);
@@ -194,7 +194,7 @@ extern unsigned int FUN_003e53ec(void);
 void btlAppendPendingCommand(BtlMainStateA *state, u32 kind, s32 unitIndex, s32 first, BattleCommandValue second); // declcheck: local (romwright draft: passes the BtlPendingCommand words separately)
 /* Supplied declaration required: FUN_003e7840. */
 extern int btlIsExtendedState(unsigned int, unsigned int);
-/* Supplied declaration required: FUN_003e7ef0. */
+/* Supplied declaration required: btlPruneTurnOrderEntries. */
 /* Supplied declaration required: btlGetCombatantDrawPosition. */
 extern unsigned int btlGetTurnEntryAfterPicker(int);
 /* Supplied declaration required: btlScriptUnitHasFlags. */
@@ -1119,7 +1119,7 @@ LAB_0040f258:
   case '.':
     btlEntryRemove((int)*(short *)(*(int *)(psVar2 + 0xc) + 0x6e),0);
     reinterpret_cast<int>(btlGetMainState());
-    FUN_003e7ef0();
+    btlPruneTurnOrderEntries();
     break;
   case '/':
     temp_v3 = *(int *)(psVar2 + 0x26);

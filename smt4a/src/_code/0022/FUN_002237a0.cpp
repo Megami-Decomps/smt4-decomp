@@ -10,7 +10,7 @@
 extern "C" {
 
 
-int FUN_001628c0(...);
+int voiceRequestPlayFileByName(...);
 int eventQueueAddUnique(...);
 int FUN_00234880(void);
 int popupTryStartStory(void);
@@ -29,7 +29,7 @@ typedef struct {
 
 
 extern int saveSlotFindSelected(void);
-/* Supplied declaration required: FUN_001628c0. */
+/* Supplied declaration required: voiceRequestPlayFileByName. */
 /* Supplied declaration required: eventQueueAddUnique. */
 /* Supplied declaration required: FUN_00234880. */
 /* Supplied declaration required: popupTryStartStory. */
@@ -76,7 +76,7 @@ void FUN_002237a0(void)
         }
         mapIfStartNavigation(popup->speakerId,*message,1,0,0);
         temp_v1 = messageVoiceBankGet();
-        FUN_001628c0(g_popupState->messageData,temp_v1,temp_v0,1);
+        voiceRequestPlayFileByName(g_popupState->messageData,temp_v1,temp_v0,1);
         g_gameState.unk3F2 = 1;
         goto LAB_002238e8;
       }
@@ -106,7 +106,7 @@ LAB_002238e8:
         }
         mapIfStartNavigation(popup->speakerId,popup->message,1,0,0);
         temp_v1 = messageVoiceBankGet();
-        FUN_001628c0(g_popupState->messageData,temp_v1,temp_v0,1);
+        voiceRequestPlayFileByName(g_popupState->messageData,temp_v1,temp_v0,1);
         g_gameState.unk3F2 = 1;
         goto LAB_002239b8;
       }
@@ -136,7 +136,7 @@ LAB_002239b8:
         }
         mapIfStartNavigation(popup->speakerId,popup->message,1,0,0);
         temp_v1 = messageVoiceBankGet();
-        FUN_001628c0(g_popupState->messageData,temp_v1,temp_v0,1);
+        voiceRequestPlayFileByName(g_popupState->messageData,temp_v1,temp_v0,1);
         g_gameState.unk3F2 = 1;
         goto LAB_00223a7c;
       }
@@ -174,7 +174,7 @@ LAB_00223a7c:
         }
         mapIfStartNavigation(popup->speakerId,popup->message,1,0,0);
         temp_v1 = messageVoiceBankGet();
-        FUN_001628c0(g_popupState->messageData,temp_v1,temp_v0,1);
+        voiceRequestPlayFileByName(g_popupState->messageData,temp_v1,temp_v0,1);
         g_gameState.unk3F2 = 1;
         goto LAB_00223b4c;
       }
@@ -204,7 +204,7 @@ LAB_00223b4c:
         }
         mapIfStartNavigation(popup->speakerId,popup->message,0,0,1);
         temp_v1 = messageVoiceBankGet();
-        FUN_001628c0(g_popupState->messageData,temp_v1,temp_v0,1);
+        voiceRequestPlayFileByName(g_popupState->messageData,temp_v1,temp_v0,1);
         g_gameState.unk3F2 = 1;
         goto LAB_00223cf4;
       }
@@ -276,7 +276,7 @@ LAB_00223df0:
         }
         mapIfStartNavigation(popup->speakerId,popup->message,1,1,0);
         temp_v1 = messageVoiceBankGet();
-        FUN_001628c0(g_popupState->messageData,temp_v1,temp_v0,1);
+        voiceRequestPlayFileByName(g_popupState->messageData,temp_v1,temp_v0,1);
         g_gameState.unk3F2 = 1;
         goto LAB_00223c28;
       }
@@ -307,7 +307,7 @@ LAB_00223c28:
       }
       mapIfStartNavigation(popup->speakerId,popup->message,1,0,0);
       temp_v1 = messageVoiceBankGet();
-      FUN_001628c0(g_popupState->messageData,temp_v1,temp_v0,1);
+      voiceRequestPlayFileByName(g_popupState->messageData,temp_v1,temp_v0,1);
     }
     if (g_popupState->timer < 0x5b) break;
     popup = g_popupState;
@@ -320,7 +320,7 @@ LAB_00223c28:
     if ((temp_v3 + 1 == 2) && (popup->message != 0)) {
       mapIfStartNavigation(popup->speakerId,popup->message,0,0,0);
       temp_v1 = messageVoiceBankGet();
-      FUN_001628c0(g_popupState->messageData,temp_v1,temp_v0,1);
+      voiceRequestPlayFileByName(g_popupState->messageData,temp_v1,temp_v0,1);
     }
     break;
   }

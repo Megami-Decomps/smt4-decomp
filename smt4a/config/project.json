@@ -24379,22 +24379,22 @@
     },
     {
       "address": "0x13ae58",
-      "function": "FUN_0013ae58",
+      "function": "voiceRequestInitialize",
       "module": "_code",
-      "object": "build/obj/_code/0013/FUN_0013ae58.o",
+      "object": "build/obj/_code/0013/voiceRequestInitialize.o",
       "size": 156,
-      "source": "src/_code/0013/FUN_0013ae58.cpp",
-      "target": "orig/target/_code/0013/FUN_0013ae58.o",
+      "source": "src/_code/0013/voiceRequestInitialize.cpp",
+      "target": "orig/target/_code/0013/voiceRequestInitialize.o",
       "thumb": false
     },
     {
       "address": "0x13af10",
-      "function": "FUN_0013af10",
+      "function": "voiceRequestUpdate",
       "module": "_code",
-      "object": "build/obj/_code/0013/FUN_0013af10.o",
+      "object": "build/obj/_code/0013/voiceRequestUpdate.o",
       "size": 812,
-      "source": "src/_code/0013/FUN_0013af10.cpp",
-      "target": "orig/target/_code/0013/FUN_0013af10.o",
+      "source": "src/_code/0013/voiceRequestUpdate.cpp",
+      "target": "orig/target/_code/0013/voiceRequestUpdate.o",
       "thumb": false
     },
     {
@@ -25166,12 +25166,12 @@
     },
     {
       "address": "0x13f048",
-      "function": "FUN_0013f048",
+      "function": "gpuFloat24TablesInitialize",
       "module": "_code",
-      "object": "build/obj/_code/0013/FUN_0013f048.o",
+      "object": "build/obj/_code/0013/gpuFloat24TablesInitialize.o",
       "size": 160,
-      "source": "src/_code/0013/FUN_0013f048.cpp",
-      "target": "orig/target/_code/0013/FUN_0013f048.o",
+      "source": "src/_code/0013/gpuFloat24TablesInitialize.cpp",
+      "target": "orig/target/_code/0013/gpuFloat24TablesInitialize.o",
       "thumb": false
     },
     {
@@ -27647,12 +27647,12 @@
     },
     {
       "address": "0x15059c",
-      "function": "FUN_0015059c",
+      "function": "voiceRequestSetDisabled",
       "module": "_code",
-      "object": "build/obj/_code/0015/FUN_0015059c.o",
+      "object": "build/obj/_code/0015/voiceRequestSetDisabled.o",
       "size": 12,
-      "source": "src/_code/0015/FUN_0015059c.cpp",
-      "target": "orig/target/_code/0015/FUN_0015059c.o",
+      "source": "src/_code/0015/voiceRequestSetDisabled.cpp",
+      "target": "orig/target/_code/0015/voiceRequestSetDisabled.o",
       "thumb": false
     },
     {
@@ -28475,12 +28475,12 @@
     },
     {
       "address": "0x1566a8",
-      "function": "FUN_001566a8",
+      "function": "voiceRequestPlayFile",
       "module": "_code",
-      "object": "build/obj/_code/0015/FUN_001566a8.o",
+      "object": "build/obj/_code/0015/voiceRequestPlayFile.o",
       "size": 404,
-      "source": "src/_code/0015/FUN_001566a8.cpp",
-      "target": "orig/target/_code/0015/FUN_001566a8.o",
+      "source": "src/_code/0015/voiceRequestPlayFile.cpp",
+      "target": "orig/target/_code/0015/voiceRequestPlayFile.o",
       "thumb": false
     },
     {
@@ -31251,12 +31251,12 @@
     },
     {
       "address": "0x1628c0",
-      "function": "FUN_001628c0",
+      "function": "voiceRequestPlayFileByName",
       "module": "_code",
-      "object": "build/obj/_code/0016/FUN_001628c0.o",
+      "object": "build/obj/_code/0016/voiceRequestPlayFileByName.o",
       "size": 384,
-      "source": "src/_code/0016/FUN_001628c0.cpp",
-      "target": "orig/target/_code/0016/FUN_001628c0.o",
+      "source": "src/_code/0016/voiceRequestPlayFileByName.cpp",
+      "target": "orig/target/_code/0016/voiceRequestPlayFileByName.o",
       "thumb": false
     },
     {
@@ -57807,12 +57807,12 @@
     },
     {
       "address": "0x234044",
-      "function": "FUN_00234044",
+      "function": "mapIfSelectTarget",
       "module": "_code",
-      "object": "build/obj/_code/0023/FUN_00234044.o",
+      "object": "build/obj/_code/0023/mapIfSelectTarget.o",
       "size": 184,
-      "source": "src/_code/0023/FUN_00234044.cpp",
-      "target": "orig/target/_code/0023/FUN_00234044.o",
+      "source": "src/_code/0023/mapIfSelectTarget.cpp",
+      "target": "orig/target/_code/0023/mapIfSelectTarget.o",
       "thumb": false
     },
     {
@@ -111010,12 +111010,12 @@
     },
     {
       "address": "0x37a5d4",
-      "function": "FUN_0037a5d4",
+      "function": "scrCommVoicePlayPanEntry",
       "module": "_code",
-      "object": "build/obj/_code/0037/FUN_0037a5d4.o",
+      "object": "build/obj/_code/0037/scrCommVoicePlayPanEntry.o",
       "size": 216,
-      "source": "src/_code/0037/FUN_0037a5d4.cpp",
-      "target": "orig/target/_code/0037/FUN_0037a5d4.o",
+      "source": "src/_code/0037/scrCommVoicePlayPanEntry.cpp",
+      "target": "orig/target/_code/0037/scrCommVoicePlayPanEntry.o",
       "thumb": false
     },
     {
@@ -121602,12 +121602,12 @@
     },
     {
       "address": "0x3b5c54",
-      "function": "FUN_003b5c54",
+      "function": "lmapSetModelVisible",
       "module": "_code",
-      "object": "build/obj/_code/003b/FUN_003b5c54.o",
+      "object": "build/obj/_code/003b/lmapSetModelVisible.o",
       "size": 196,
-      "source": "src/_code/003b/FUN_003b5c54.cpp",
-      "target": "orig/target/_code/003b/FUN_003b5c54.o",
+      "source": "src/_code/003b/lmapSetModelVisible.cpp",
+      "target": "orig/target/_code/003b/lmapSetModelVisible.o",
       "thumb": false
     },
     {
@@ -129077,12 +129077,12 @@
     },
     {
       "address": "0x3e647c",
-      "function": "FUN_003e647c",
+      "function": "npcShopRunItemDescriptionScripts",
       "module": "_code",
-      "object": "build/obj/_code/003e/FUN_003e647c.o",
+      "object": "build/obj/_code/003e/npcShopRunItemDescriptionScripts.o",
       "size": 292,
-      "source": "src/_code/003e/FUN_003e647c.cpp",
-      "target": "orig/target/_code/003e/FUN_003e647c.o",
+      "source": "src/_code/003e/npcShopRunItemDescriptionScripts.cpp",
+      "target": "orig/target/_code/003e/npcShopRunItemDescriptionScripts.o",
       "thumb": false
     },
     {
@@ -129289,12 +129289,12 @@
     },
     {
       "address": "0x3e7ef0",
-      "function": "FUN_003e7ef0",
+      "function": "btlPruneTurnOrderEntries",
       "module": "_code",
-      "object": "build/obj/_code/003e/FUN_003e7ef0.o",
+      "object": "build/obj/_code/003e/btlPruneTurnOrderEntries.o",
       "size": 176,
-      "source": "src/_code/003e/FUN_003e7ef0.cpp",
-      "target": "orig/target/_code/003e/FUN_003e7ef0.o",
+      "source": "src/_code/003e/btlPruneTurnOrderEntries.cpp",
+      "target": "orig/target/_code/003e/btlPruneTurnOrderEntries.o",
       "thumb": false
     },
     {
@@ -154781,12 +154781,12 @@
     },
     {
       "address": "0x476e58",
-      "function": "FUN_00476e58",
+      "function": "aocMenuFollowResult",
       "module": "_code",
-      "object": "build/obj/_code/0047/FUN_00476e58.o",
+      "object": "build/obj/_code/0047/aocMenuFollowResult.o",
       "size": 336,
-      "source": "src/_code/0047/FUN_00476e58.cpp",
-      "target": "orig/target/_code/0047/FUN_00476e58.o",
+      "source": "src/_code/0047/aocMenuFollowResult.cpp",
+      "target": "orig/target/_code/0047/aocMenuFollowResult.o",
       "thumb": false
     },
     {
@@ -155111,12 +155111,12 @@
     },
     {
       "address": "0x47bc90",
-      "function": "FUN_0047bc90",
+      "function": "aocMenuShowRequest",
       "module": "_code",
-      "object": "build/obj/_code/0047/FUN_0047bc90.o",
+      "object": "build/obj/_code/0047/aocMenuShowRequest.o",
       "size": 76,
-      "source": "src/_code/0047/FUN_0047bc90.cpp",
-      "target": "orig/target/_code/0047/FUN_0047bc90.o",
+      "source": "src/_code/0047/aocMenuShowRequest.cpp",
+      "target": "orig/target/_code/0047/aocMenuShowRequest.o",
       "thumb": false
     },
     {
@@ -155914,12 +155914,12 @@
     },
     {
       "address": "0x47ffd4",
-      "function": "FUN_0047ffd4",
+      "function": "affinitiesMergeEquipment",
       "module": "_code",
-      "object": "build/obj/_code/0047/FUN_0047ffd4.o",
+      "object": "build/obj/_code/0047/affinitiesMergeEquipment.o",
       "size": 364,
-      "source": "src/_code/0047/FUN_0047ffd4.cpp",
-      "target": "orig/target/_code/0047/FUN_0047ffd4.o",
+      "source": "src/_code/0047/affinitiesMergeEquipment.cpp",
+      "target": "orig/target/_code/0047/affinitiesMergeEquipment.o",
       "thumb": false
     },
     {
@@ -171354,12 +171354,12 @@
     },
     {
       "address": "0x5015b0",
-      "function": "FUN_005015b0",
+      "function": "gxEncodeScissorCommands",
       "module": "_code",
-      "object": "build/obj/_code/0050/FUN_005015b0.o",
+      "object": "build/obj/_code/0050/gxEncodeScissorCommands.o",
       "size": 172,
-      "source": "src/_code/0050/FUN_005015b0.cpp",
-      "target": "orig/target/_code/0050/FUN_005015b0.o",
+      "source": "src/_code/0050/gxEncodeScissorCommands.cpp",
+      "target": "orig/target/_code/0050/gxEncodeScissorCommands.o",
       "thumb": false
     },
     {

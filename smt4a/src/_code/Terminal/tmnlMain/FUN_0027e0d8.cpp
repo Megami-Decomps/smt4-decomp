@@ -39,7 +39,7 @@ int linkHolderClearFlag(...);
 int resourceOwnerReleaseAll(void);
 int gameCounterAddSaturating(...);
 
-int FUN_001628c0(...);
+int voiceRequestPlayFileByName(...);
 int buttonHelpTransitionPresetFlags(...);
 int resOwnerRunNodeHandlers(...);
 int ptrListRemoveClearOwner(...);
@@ -169,7 +169,7 @@ extern unsigned int messageVoiceBankGet(void);
 /* Supplied declaration required: stereoCameraSetPerspective. */
 extern unsigned int messageVoiceFlagsGet(void);
 /* Supplied declaration required: asdOperatorNew. */
-/* Supplied declaration required: FUN_001628c0. */
+/* Supplied declaration required: voiceRequestPlayFileByName. */
 /* Supplied declaration required: jobStop. */
 extern int jobIsValid(unsigned int);
 /* Supplied declaration required: asdLoadFileSyncNoContext. */
@@ -636,7 +636,7 @@ joined_r0x0027edb8:
           temp_v4 = messageVoiceFlagsGet();
           temp_v5 = messageVoiceBankGet();
           in_s0 = 0x3f34fdf4;
-          FUN_001628c0(&LAB_0027f148,temp_v5,temp_v4,1);
+          voiceRequestPlayFileByName(&LAB_0027f148,temp_v5,temp_v4,1);
           *(unsigned char *)((int)puVar3 + 0x571) = 1;
           puVar3[4] = 0xe;
           puVar3[5] = 0;
@@ -1056,7 +1056,7 @@ LAB_0027edcc:
       if (*(char *)((int)puVar3 + 0x571) != '\0') {
         temp_v4 = messageVoiceFlagsGet();
         temp_v5 = messageVoiceBankGet();
-        FUN_001628c0(&LAB_0027fb98,temp_v5,temp_v4,1);
+        voiceRequestPlayFileByName(&LAB_0027fb98,temp_v5,temp_v4,1);
       }
       messageSetMode(1);
       if (*(char *)((int)puVar3 + 5) != '\0') {

@@ -1,11 +1,12 @@
-/* NON_MATCHING: modifier zero-initialization, upgrade bank addressing and return-block placement differ. */
+/* NON_MATCHING: 46 lines: retail materialises one zero in r4 before the category test (shared by the category
+ * default and the modifier clear) and places the `return 0` block after `return 1`; the bank addressing matches. */
+#include <string.h>
 #include "gamedata/EquipmentUpgradeState.h"
 #include "shard/ItemStackLimit.h"
 #include "gamedata/EquipmentRecordA.h"
 
 extern "C" {
 EquipmentUpgradeState *FUN_00239200(void);
-void __ARM_common_memcpy4_5(EquipmentUpgradeModifiers *, const EquipmentUpgradeModifiers *);
 
 // True when this equipment item cannot accept any further upgrade bonus.
 u32 equipmentIsFullyUpgraded(u32 itemId)
@@ -18,8 +19,7 @@ u32 equipmentIsFullyUpgraded(u32 itemId)
     s32 power = 0;
     if (bonus) {
         power = bonus->hpBonus;
-        __ARM_common_memcpy4_5(&modifiers,
-            reinterpret_cast<const EquipmentUpgradeModifiers *>(bonus->statBonus));
+        memcpy(&modifiers, bonus->statBonus, sizeof(bonus->statBonus));
     }
     switch (category) {
     case 4: {
@@ -36,13 +36,15 @@ u32 equipmentIsFullyUpgraded(u32 itemId)
     }
     case 5: {
         s32 index = itemId - 421;
-        if (index >= 0 && static_cast<u32>(index) <= 119 &&
-            upgrades->categories[1][index].power + power < 999)
-            return 0;
+        if (index >= 0 && static_cast<u32>(index) <= 119) {
+            const EquipmentUpgradeEntry *entry = &upgrades->categories[1][index];
+            if (entry->power + power < 999)
+                return 0;
+        }
         break;
     }
     case 6: {
-        u32 index = itemId - 541;
+        s32 index = itemId - 541;
         if (index >= 0 && static_cast<u32>(index) <= 119) {
             const EquipmentUpgradeEntry *entry = &upgrades->categories[2][index];
             if (entry->power + power < 999 || entry->secondary + modifiers.values[3] < 99)

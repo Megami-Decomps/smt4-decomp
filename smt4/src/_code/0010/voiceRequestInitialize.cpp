@@ -6,7 +6,7 @@
 /* The voice file's data: the load queue and, right after it, the ducking parameters (the twin of Apocalypse's
  * FUN_0013ae58). The file defines both, so armcc reaches the settings from the queue's pool word (queue + 0x1E8)
  * and stores them as one block, as retail does. */
-VoiceLoadQueue DAT_004c5634;
+VoiceLoadQueue g_soundObjectTable;
 VoiceDuckSettings g_voiceDuckSettings;
 
 extern "C" {
@@ -16,9 +16,9 @@ void FUN_0010dd80(void);
 void asdSoundDuckSetup(f32 level, s32 enable, u32 holdFrames, u32 mode, u32 fadeInFrames, u32 fadeOutFrames);
 
 // Initialize sound defaults and load the voice-pan table if entry 1 is absent.
-void FUN_00106650(void)
+void voiceRequestInitialize(void)
 {
-    VoiceLoadQueue *queue = &DAT_004c5634;
+    VoiceLoadQueue *queue = &g_soundObjectTable;
     if (jyoucyuGetTableEntry(1) != 0) {
         return;
     }
@@ -39,7 +39,7 @@ void FUN_00106650(void)
 
     u32 size = 0;
     if (queue->panTable == NULL) {
-        queue->panTable = fileLoadSync("snd/voice_pan.tbl", &size, 0);
+        queue->panTable = (VoicePanEntry *)fileLoadSync("snd/voice_pan.tbl", &size, 0);
     }
 }
 }

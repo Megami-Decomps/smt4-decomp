@@ -32,7 +32,7 @@ VisibilityEntry *dataTable2DGetEntry(s32 index);
 s32 gameFlagIsSet(s32 flag);
 void __aeabi_memcpy(void *destination, const void *source, u32 bytes);
 void __aeabi_memcpy4(void *destination, const void *source, u32 bytes);
-void FUN_003b5c54(u32 index, s32 visible);
+void lmapSetModelVisible(u32 index, s32 visible);
 
 // Recomputes which map slots are visible from the data table and the game flags, and registers or removes the slots
 // whose visibility changed.
@@ -73,7 +73,7 @@ void FUN_003ca5a4(void)
                     g_lmapMainState->modelSlots[i].registered = 0;
                 }
             }
-            FUN_003b5c54(i, 0);
+            lmapSetModelVisible(i, 0);
         } else {
             if (g_lmapMainState == NULL || g_lmapMainState->modelSlots[i].registered == 0) {
                 handleRegistryRegisterObject(g_handleRegistry, ptrVectorAt(source, i));
@@ -81,7 +81,7 @@ void FUN_003ca5a4(void)
                     g_lmapMainState->modelSlots[i].registered = 1;
                 }
             }
-            FUN_003b5c54(i, 1);
+            lmapSetModelVisible(i, 1);
         }
     }
 }

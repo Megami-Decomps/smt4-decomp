@@ -10,16 +10,15 @@ WindowStatusResult FUN_003df4dc(const u64 *handle, void *buffer, u32 size)
     if (*handle == 0)
         return WindowStatusResult(0xe0a13882);
     nn::Result result = FUN_00352f50(*handle);
-    if (!nnResultIsFailure(result)) {
-        result = ipcRequest04Forward(1, *handle, buffer, size);
-        if (result == 0xd880803b)
-            return WindowStatusResult(0xd8813889);
-        if (result == 0xd900803e)
-            return WindowStatusResult(0xd8e1389b);
-        if (nnResultIsFailure(result))
-            return WindowStatusResult(result);
-        return WindowStatusResult(0);
-    }
-    return WindowStatusResult(result);
+    if (nnResultIsFailure(result))
+        return WindowStatusResult(result);
+    result = ipcRequest04Forward(1, *handle, buffer, size);
+    if (result == 0xd880803b)
+        return WindowStatusResult(0xd8813889);
+    if (result == 0xd900803e)
+        return WindowStatusResult(0xd8e1389b);
+    if (nnResultIsFailure(result))
+        return WindowStatusResult(result);
+    return WindowStatusResult(0);
 }
 } /* extern "C" */

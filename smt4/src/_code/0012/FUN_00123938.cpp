@@ -1,64 +1,37 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `FUN_00123938` (_code @ 0x123938, 0x98 bytes) from smt4_v1.2.0.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
-#include "romwright_types.h"
+/* NON_MATCHING: registers only (as smt4a FUN_00161a14): retail keeps the context base in r4 and the start tick in
+ * r5:r6 (armcc: r6, r4:r5). The same source is identical under -O3 -Otime --fpu=softvfp, which the unit's config does
+ * not set. */
+#include "common.h"
+#include "AsdSDK/Source/Gfx/AsdGfxContext.h"
 
 extern "C" {
 
-int FUN_00129b00(void);
-int SBORROW4(...);
+s64 FUN_0012419c(void);
+void FUN_00129b00(void);
 
-typedef int romwright_code(...);
-/* stack frame of void: 1 slot(s), 4 byte(s) */
-typedef struct {
-    unsigned int sp10; /* 0x10: local_10 */
-} void_stack;
-
-extern signed char DAT_004c62a1; /* 0x4c62a1 */
-extern romwright_code *DAT_004c6400; /* 0x4c6400 */
-extern unsigned int DAT_004c6408; /* 0x4c6408 */
-extern int DAT_004c640c; /* 0x4c640c */
-
-/* Unsupported intrinsic, declaration required: SBORROW4 (INT_SBORROW). */
-extern unsigned long long FUN_0012419c(void);
-/* Supplied declaration required: FUN_00129b00. */
-
-
+/* Waits (yielding) while the context's waiting flag is set; when a timeout is set and runs out,
+ * runs the timeout callback and returns. */
 void FUN_00123938(void)
-
 {
-/* irregular: 4 native warning(s); review required */
-  int temp_v0;
-  unsigned int temp_v1;
-  unsigned long long temp_v2;
-  unsigned long long temp_v3;
-  
-  temp_v2 = 0;
-  if (DAT_004c640c != 0 || DAT_004c6408 != 0) {
-    temp_v2 = FUN_0012419c();
-  }
-  do {
-    if (DAT_004c62a1 == '\0') {
-      return;
+    s64 start = 0;
+
+    if (g_asdGfxContext.timeout != 0) {
+        start = FUN_0012419c();
     }
-    if (DAT_004c6408 != 0 || DAT_004c640c != 0) {
-      temp_v3 = FUN_0012419c();
-      temp_v1 = (unsigned int)temp_v3 - (unsigned int)temp_v2;
-      temp_v0 = (int)((unsigned long long)temp_v3 >> 0x20) -
-              ((int)((unsigned long long)temp_v2 >> 0x20) + (unsigned int)((unsigned int)temp_v3 < (unsigned int)temp_v2));
-      if ((int)(DAT_004c640c - (temp_v0 + (unsigned int)(DAT_004c6408 < temp_v1))) < 0 !=
-          (SBORROW4(DAT_004c640c,temp_v0) !=
-          SBORROW4(DAT_004c640c - temp_v0,(unsigned int)(DAT_004c6408 < temp_v1)))) {
-        if (DAT_004c6400 == (romwright_code *)0x0) {
-          return;
+    for (;;) {
+        if (g_asdGfxContext.submitPending == 0) {
+            return;
         }
-                    /* WARNING: Could not recover jumptable at 0x001239b4. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-        (*DAT_004c6400)(DAT_004c6400,temp_v0,DAT_004c6408 - temp_v1);
-        return;
-      }
+        if (g_asdGfxContext.timeout != 0) {
+            if (g_asdGfxContext.timeout < FUN_0012419c() - start) {
+                if (g_asdGfxContext.onTimeout != NULL) {
+                    g_asdGfxContext.onTimeout();
+                }
+                return;
+            }
+        }
+        FUN_00129b00();
     }
-    FUN_00129b00();
-  } while( 1 );
 }
 
 } /* extern "C" */

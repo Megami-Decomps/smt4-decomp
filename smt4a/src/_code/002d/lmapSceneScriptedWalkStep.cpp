@@ -22,7 +22,7 @@ void FUN_002e364c(MapVector *position);
 u32 mapResolveCollisionSphere(f32 *position, f32 *previous, s32 shortReach);
 void naviMainSetFlagsAndActivate(s32 firstGroup, s32 firstBit, s32 secondGroup, s32 secondBit, s32 thirdGroup,
                                  s32 thirdBit);
-u32 FUN_001628c0(const char *name, s32 kind, u8 flags, u8 priority, f32 leftGain, f32 rightGain);
+u32 voiceRequestPlayFileByName(const char *name, s32 kind, u8 flags, u8 priority, f32 leftGain, f32 rightGain);
 void linkHolderClearFlag(LinkHolder *holder);
 
 /* Runs one frame of a scripted field-map scene: the player walks toward a point with voice line I001025, is cut
@@ -69,7 +69,7 @@ void lmapSceneScriptedWalkStep(void)
             scene->pose.targetPosition.y += 5.0f;
         } else {
             if (scene->stateTime == 2) {
-                FUN_001628c0("I001025", messageVoiceBankGet(), messageVoiceFlagsGet(), 1, 0.707f, 0.707f);
+                voiceRequestPlayFileByName("I001025", messageVoiceBankGet(), messageVoiceFlagsGet(), 1, 0.707f, 0.707f);
                 lmapCameraSetMode(18);
             }
             scene = g_lmapScene;

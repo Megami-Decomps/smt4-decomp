@@ -1,4 +1,6 @@
-/* NON_MATCHING: compiler recognizes REV instead of retail's expanded byte swap and shares dirty-flag stores differently. */
+/* NON_MATCHING: 49 lines: armcc recognizes the byte swap as REV where retail expands it (lsl/lsr per byte; extracting
+ * the bytes into u8 locals gives retail's expansion but reschedules the switch, 65 lines), and retail stores each colour
+ * before reading the flags (str; ldrh; orr; strh) where the build loads the flags first. */
 #include "shard/Shard0036.h"
 
 struct ShaderColorState {
@@ -26,8 +28,8 @@ extern "C" void FUN_003fe298(ShaderColorState *state, u32 index, u32 colorWord)
     color.word = colorWord;
     u32 value = (color.c.r << 24) | (color.c.g << 16) | (color.c.b << 8) | color.c.a;
     switch (index) {
-    case 0: state->material[0] = value; state->flags |= 0x400; return;
-    case 1: state->material[1] = value; state->flags |= 0x400; return;
+    case 0: state->material[0] = value; state->flags |= 0x400; break;
+    case 1: state->material[1] = value; state->flags |= 0x400; break;
     case 2: state->material[2] = value; state->flags |= 0x400; break;
     case 3: state->material[3] = value; state->flags |= 0x400; break;
     case 4: state->material[4] = value; state->flags |= 0x400; break;

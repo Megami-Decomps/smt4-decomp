@@ -6666,3 +6666,13 @@
 003c8058 btlStageStartWorkerIfIdle
 002faf88 mapRequestDestinationSequence
 00298848 skillCanUseInField
+001175d4 voiceRequestSetDisabled
+00106650 voiceRequestInitialize
+00106708 voiceRequestUpdate
+002f4f24 scrCommVoicePlayPanEntry
+00233e70 aocMenuFollowResult
+00234124 aocMenuShowRequest
+00394edc affinitiesMergeEquipment
+00357a24 cecMessageBoxWriteMessage
+002cfdd0 scrBtlAddStockDemonToPartySlot
+0010a544 gpuFloat24TablesInitialize

@@ -1,14 +1,14 @@
 /* NON_MATCHING: the stages and their inlined passes are retail's; what differs:
  * - the reference-effect requests: retail keeps the name table in sl and a pointer to the formatted path in r9, both
  *   set before the loop (the build reloads `sp + 128` and uses r9 for the table), so retail saves one register more
- *   (r4-sl) and its frame is 256 bytes for the build's 260; the `'/'` argument of the strrchr is set a row later;
+ *   (r4-sl) and its frame is 256 bytes for the build's 260;
  * - the finish pass: retail still loads the effect kind (into r7) for the compiled-out body and enters the loop
  *   unconditionally;
  * - the camera flag: retail keeps g_btlMain in r0 and ORs through `[r0, #1588]`, the build forms the address apart;
  * - the two stage changes of the wait stage each store the flags in retail; the build shares one store;
  * - the prologue (retail: push, add, vpush, the two parameter moves around `sub sp`) and the three zero arguments
  *   of modelPartSetRotationDegrees (retail: s2, s1, s0 each from s16) are those of a <stdio.h> sprintf with the
- *   format as a literal: both come out as retail's once the unit owns "battle/effect/%s.eft" (119 raw, 55 shape).
+ *   format as a literal: both come out as retail's once the unit owns "battle/effect/%s.eft" (115 raw, 65 shape).
  *   The literal (DAT_004008c4) is shared with the file's other effect loaders, so it is passed to __2sprintf here. */
 #include "common.h"
 #include "runtime/Stdio.h"
@@ -45,7 +45,6 @@ void animPlayerSetLoopPolicy(AsdMdlNode *node, s32 loop);
 void FUN_003dc924(BtlEffectWork *work, s32 effectKind, s32 allActors);
 void FUN_003da0ec(BtlEffectWork *work);
 char *libc_strcpy(char *destination, const char *source); // declcheck: local (the shared one takes unsigned int pointers)
-const u8 *libc_strrchr(const u8 *text, u32 character);
 u32 keyedRecordFindByName(const char *name);
 
 } /* extern "C" */
@@ -132,12 +131,6 @@ static __inline void modelSlotsResetPlayers(BtlEffectWork *work)
 }
 
 /* The file name part of a path (the helper FUN_003dbb40 and effectRequestByName use). */
-static __inline const char *fileNameFromPath(const char *path)
-{
-    const u8 *separator = libc_strrchr((const u8 *)path, '/');
-    return (const char *)(separator + 1);
-}
-
 /* Names an effect file slot after `path` and requests the file unless a record already provides it: the tail
  * btlEffectLoadTransitionFiles, btlEffectLoadFlashFiles, FUN_003dbb40 and effectRequestByName end with (retail copies `path` into r8). */
 static __inline void effectFileSlotRequest(BtlEffectFileSlot *slot, const char *path)

@@ -29,7 +29,7 @@ u32 FUN_00145534(u32 messageId)
             padQueryLogicalKey(1, 1) != 0)) {
         u8 queueSound = 1;
         if (padQueryLogicalKey(9, 2) != 0 || slotIsActive(6) != 0)
-            FUN_0015059c(1);
+            voiceRequestSetDisabled(1);
         if (querySlotHasHandle() != 0 && (messageVoiceFlagsGet() & 1) != 0) {
             workCommandRefreshActiveSlots();
             queueSound = 0;
@@ -39,7 +39,7 @@ u32 FUN_00145534(u32 messageId)
         return 1;
     }
     if (padQueryLogicalKey(9, 2) == 0 && slotIsActive(6) == 0)
-        FUN_0015059c(0);
+        voiceRequestSetDisabled(0);
     if (padQueryLogicalKey(8, 1) != 0) {
         u8 mode = messages->window->mode;
         if (mode == 7 || mode == 8 || mode == 9)

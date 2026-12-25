@@ -15,7 +15,7 @@ int mapPlaceSet(...);
 int panelSetTarget(...);
 int partyAddMoneyClamped(...);
 
-int FUN_001628c0(...);
+int voiceRequestPlayFileByName(...);
 int uiSpriteAdvanceAnimation(...);
 int uiSpriteSetKeyframe(...);
 int popupTryStartActionLabelPrompt(...);
@@ -115,7 +115,7 @@ extern unsigned int messageVoiceBankGet(void);
 /* Supplied declaration required: asdTMTexTablePrepareNodeImage. */
 extern unsigned int messageVoiceFlagsGet(void);
 extern int asdTMTexTableGetHeaderValue(unsigned int);
-/* Supplied declaration required: FUN_001628c0. */
+/* Supplied declaration required: voiceRequestPlayFileByName. */
 extern int infoWinHasValue(void);
 /* Supplied declaration required: uiSpriteAdvanceAnimation. */
 /* Supplied declaration required: FUN_001681c4. */
@@ -570,7 +570,7 @@ LAB_00299e1c:
                     temp_v9 = messageVoiceBankGet();
                     temp_v10 = 0x29a278;
                   }
-                  FUN_001628c0(temp_v10,temp_v9,temp_v12,1);
+                  voiceRequestPlayFileByName(temp_v10,temp_v9,temp_v12,1);
                 }
               }
               else {
@@ -591,7 +591,7 @@ LAB_00299e1c:
                   temp_v9 = messageVoiceBankGet();
                   temp_v10 = 0x29a278;
                 }
-                FUN_001628c0(temp_v10,temp_v9,temp_v12,1);
+                voiceRequestPlayFileByName(temp_v10,temp_v9,temp_v12,1);
               }
             }
             if (*(int *)(temp_v4 + 0x58) >= 9) {

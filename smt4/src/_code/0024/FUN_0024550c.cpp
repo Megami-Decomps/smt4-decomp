@@ -4,6 +4,7 @@
 #include "AsdSDK/Source/Sys/File/AsdLoadFile.h"
 #include <string.h>
 #include "shard/W6_W6Match7_KeyedRecordStorage.h"
+#include "runtime/String.h"
 
 extern "C" {
 
@@ -12,7 +13,6 @@ extern const char DAT_004008c4[];
 
 char *libc_strcpy(char *destination, const char *source);
 void memClear(void *buffer, s32 size);
-char *libc_strrchr(char *text, s32 character);
 s32 keyedRecordFindByName(const char *key);
 u32 FUN_00249e54(u32 handle, const char *file);
 void asdMemFree(void);

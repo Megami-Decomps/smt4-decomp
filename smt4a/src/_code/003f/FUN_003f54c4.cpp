@@ -1,4 +1,6 @@
-/* NON_MATCHING: retail also hoists the 0xc9 argument into fp for the loop (one more saved register, 12-byte frame); otherwise the same. */
+/* NON_MATCHING: 35 lines: retail keeps the 0xc9 fade argument in fp across the loop (one more saved register,
+ * 12-byte frame) and stores the stack arguments after computing the coordinates. A local `fade` plus drawX/drawY
+ * coordinate locals give IDENTICAL, but each is single-use, so that form is steering and not kept. */
 #include "camp/RenderCtx.h"
 #include "camp/RenderCtxA.h"
 #include "AsdSDK/Source/Gfx/AsdTexManager/AsdTMTexTable.h"

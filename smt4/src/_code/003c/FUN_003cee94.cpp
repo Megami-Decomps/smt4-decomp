@@ -1,4 +1,6 @@
-/* NON_MATCHING: one shared enabled/normal pair now matches retail; retail also keeps the zero fourth argument in r9 for all three calls, reserves 4 more stack bytes and places the item-resource block differently. */
+/* NON_MATCHING: 28 lines. With the callees' shared swap argument held in one local (retail keeps the zero in r9 for
+ * all three calls), retail sets that zero before loading the command's kind and skill, and places the 0x2A/0x10 result
+ * tail before the item path's FUN_003daf3c tail. */
 #include "battle/ActionKindSelection.h"
 #include "shard/W4_W4Match2_BtlUnits.h"
 #include "gamedata/SkillDataLookup.h"
@@ -26,12 +28,14 @@ void FUN_003cee94(BtlMainState **battle, ActionKindSelection *selection)
     s32 resourceId = selection->command->skill;
     u32 enabled = 1;
     bool normal = true;
+    /* the callees' invert/swap argument: never swaps the variant here */
+    s32 swapVariants = 0;
     if (kind == 1) {
         if (reinterpret_cast<BtlEntry *>(selection->entry)->flags & 0x2A)
             enabled = 0;
         u16 id = btlEntryBuildSummary(*battle, reinterpret_cast<BtlEntry *>(selection->entry)).id;
         u8 category = btlEntryBuildSummary(*battle, reinterpret_cast<BtlEntry *>(selection->entry)).category;
-        aocEntryBlockStore(g_btlAux, category, enabled, 0, id);
+        aocEntryBlockStore(g_btlAux, category, enabled, swapVariants, id);
         return;
     }
     if (kind != 2 && kind != 3) {
@@ -41,7 +45,7 @@ void FUN_003cee94(BtlMainState **battle, ActionKindSelection *selection)
         if (!itemResource) {
             if (reinterpret_cast<BtlEntry *>(selection->entry)->flags & 0x10)
                 enabled = 0;
-            FUN_003daf3c(g_btlAux, resourceId, enabled, 0);
+            FUN_003daf3c(g_btlAux, resourceId, enabled, swapVariants);
             return;
         }
         resourceId = itemResource;
@@ -53,6 +57,6 @@ void FUN_003cee94(BtlMainState **battle, ActionKindSelection *selection)
         enabled = !normal;
     else if (reinterpret_cast<BtlEntry *>(selection->entry)->flags & 0x10)
         enabled = normal;
-    objectSetResultFromLookup(g_btlAux, resourceId, enabled, 0);
+    objectSetResultFromLookup(g_btlAux, resourceId, enabled, swapVariants);
 }
 }

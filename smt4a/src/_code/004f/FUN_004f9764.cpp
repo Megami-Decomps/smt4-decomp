@@ -6,6 +6,7 @@
 #include "gamedata/GameDataAccess.h"
 #include "shard/W6_W6Match3_RotationY.h"
 #include <string.h>
+#include "runtime/String.h"
 
 /* One effect load slot (0x8C bytes). */
 struct EffectSlot {
@@ -36,7 +37,6 @@ u32 libc_strlen(const char *text);
 s32 libc_strncmp(const char *a, const char *b, u32 count);
 char *libc_strcpy(char *dest, const char *src);
 void btlCameraFinishTransition(BtlEffectWork *work);
-char *libc_strrchr(const char *text, s32 character);
 } /* extern "C" */
 
 static __inline bool nameEquals(const char *name, const char *const &other)

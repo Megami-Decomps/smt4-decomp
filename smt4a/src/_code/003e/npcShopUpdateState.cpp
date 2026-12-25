@@ -20,7 +20,7 @@ extern "C" {
 void npcShopStartExchange(NpcShopUpdateState *shop);
 void npcShopUpdateSelectionScript(NpcShopUpdateState *shop);
 void npcShopExchangeStep(NpcShopUpdateState *shop);
-void FUN_003e647c(NpcShopUpdateState *shop);
+void npcShopRunItemDescriptionScripts(NpcShopUpdateState *shop);
 void npcShopUpdateItemDescription(NpcShopUpdateState *shop);
 s32 tableGroupFindEntryIndex(void *table, const char *name);
 void scrScriptProcessStartEntry(void *process, s32 index);
@@ -64,7 +64,7 @@ extern "C" s32 npcShopUpdateState(NpcShopUpdateState *shop)
         npcShopExchangeStep(shop);
         break;
     case 5:
-        FUN_003e647c(shop);
+        npcShopRunItemDescriptionScripts(shop);
         break;
     case 6:
         npcShopUpdateItemDescription(shop);

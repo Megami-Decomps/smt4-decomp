@@ -1,56 +1,32 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `FUN_00373e30` (_code @ 0x373e30, 0xac bytes) from smt4_v1.2.0.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
-#include "romwright_types.h"
+/* NON_MATCHING: the material loop, the array reset and the allocator release match; as in the twin
+ * (smt4a Obj55bc7c's destructor) retail guards the emptied element-destroy loop with an unsigned pointer
+ * compare and counts it from 1, armcc counts from 0 against the signed size. */
+#include "classes/Obj55bc7c.h"
 
 extern "C" {
 
-int nw_gfx_Material_DestroyResMaterial(unsigned int, unsigned int);
+void nw_gfx_Material_DestroyResMaterial(u32 owner, u32 material);
+extern u32 _ZTV9Obj421860[];
 
-typedef int romwright_code(...);
-extern unsigned char DAT_00421868; /* 0x421868 */
+/* The smt4 twin of smt4a's Obj55bc7c (classes/Obj55bc7c.h). */
+struct Obj421860 {
+    /* 0x00 */ const void *vtable;
+    /* 0x04 */ u32 owner;
+    /* 0x08 */ u8 unk08[4];
+    /* 0x0C */ MaterialArray<MaterialHandle> materials;
+};
 
-/* Supplied declaration required: nw_gfx_Material_DestroyResMaterial. */
-
-
-unsigned int * FUN_00373e30(unsigned int *param_1)
-
+/* The destructor: destroys every material resource of the array, then releases the array. */
+Obj421860 *FUN_00373e30(Obj421860 *self)
 {
-/* irregular: 1 native warning(s); review required */
-  int temp_v0;
-  unsigned int temp_v1;
-  int temp_v2;
-  unsigned int temp_v3;
-  unsigned int temp_v4;
-  unsigned int *puVar6;
-  unsigned int *puVar7;
-  unsigned int temp_v5;
-  
-  *param_1 = (unsigned int)&DAT_00421868;
-  temp_v5 = param_1[1];
-  puVar7 = (unsigned int *)param_1[5];
-  for (puVar6 = (unsigned int *)param_1[4]; puVar6 != puVar7; puVar6 = puVar6 + 1) {
-    nw_gfx_Material_DestroyResMaterial(temp_v5,*puVar6);
-  }
-  temp_v3 = param_1[4];
-  temp_v1 = param_1[5];
-  if (temp_v3 >= temp_v1) {
-    temp_v4 = 0;
-  }
-  else {
-    temp_v4 = ((temp_v1 - temp_v3) & 7) >> 2;
-  }
-  temp_v2 = temp_v4 + 1;
-  temp_v0 = (int)(temp_v1 - temp_v3) >> 2;
-  if (temp_v2 < temp_v0 + 1) {
-    do {
-      temp_v2 = temp_v2 + 2;
-    } while (temp_v2 < temp_v0 + 1);
-  }
-  param_1[5] = temp_v3;
-  if ((int *)param_1[3] != (int *)0x0 && temp_v3 != 0) {
-    (**(romwright_code **)(*(int *)param_1[3] + 0xc))();
-  }
-  return param_1;
+    self->vtable = &_ZTV9Obj421860[2];
+    u32 owner = self->owner;
+    MaterialHandle *end = self->materials.end;
+    for (MaterialHandle *material = self->materials.begin; material != end; ++material) {
+        nw_gfx_Material_DestroyResMaterial(owner, material->value);
+    }
+    self->materials.~MaterialArray();
+    return self;
 }
 
 } /* extern "C" */

@@ -40,7 +40,6 @@ struct AocQueryMenu {
 
 extern "C" {
 
-void FUN_00233e70(AocQueryMenu *menu, s32 first, s32 second);
 WindowStatusResult resourceLoadDisplayMetadata(AocMain *main);
 s32 strIsEmpty(const RequestParameters *result);
 u32 flaggedValueHolderGetTotal(void *holder);
@@ -79,7 +78,7 @@ void AocMenu::runResultProcess()
                 break;
             case AOC_RESULT_RETRY: {
                 AocMenuRequest copy = result;
-                FUN_00234124(this, &copy);
+                aocMenuShowRequest(this, &copy);
                 break;
             }
             default:
@@ -111,7 +110,7 @@ void AocMenu::runResultProcess()
                 break;
             case AOC_RESULT_RETRY: {
                 AocMenuRequest copy = result;
-                FUN_00234124(this, &copy);
+                aocMenuShowRequest(this, &copy);
                 break;
             }
             default:
@@ -140,7 +139,7 @@ void AocMenu::runResultProcess()
         aocMenuChangeStep(this, 6);
         break;
     case 9999:
-        FUN_00233e70(menu, 5, 3);
+        aocMenuFollowResult(this, 5, 3);
         break;
     }
 }

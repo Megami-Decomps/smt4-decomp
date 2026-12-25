@@ -1,4 +1,5 @@
-/* NON_MATCHING: null-result lifetime, mask-query operands and bind/create argument registers differ. */
+/* NON_MATCHING: 49 lines, as its twin smt4a FUN_001ad8c4: retail keeps the null result in r8 (a zero shared with the
+ * empty path), loads the mask constant 2 before the skeleton flags and numbers the owner/target/options r5/r4/r7. */
 #include "gfx/ModelBoneAnimation.h"
 #include "AsdSDK/asdMemoryGetDefaultAllocator.h"
 extern "C" {

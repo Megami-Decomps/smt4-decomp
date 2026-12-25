@@ -1,4 +1,6 @@
-/* NON_MATCHING: bitmap loads/stores use different address bases; unlock-flag if-chain now preserves retail test order. */
+/* NON_MATCHING: 43 lines: the bought-app test is gameDataFlagTestBit's inline body (appUnlockBitIsSet); retail still forms
+ * the byte addresses with a separate add (`add r1, r0, r4, lsr #3; ldrb r1, [r1]`, and one base for both bitmap
+ * stores) where the build folds them into register-offset loads, which shifts every branch below. */
 #include "gamedata/AppUnlockState.h"
 #include "gamedata/AppUnlockBits.h"
 #include "gamedata/GameFlags.h"
@@ -15,8 +17,7 @@ s32 shopGetEntryAvailability(u32 id);
 u32 appTryPurchase(u32 id, s32 ignoreRequirements, s32 preview)
 {
     AppUnlockState *state = (AppUnlockState *)gameDataBlockGetArea2D68();
-    const AppUnlockState *current = (const AppUnlockState *)gameDataBlockGetArea2D68();
-    if ((current->unlocked[id >> 3] & (1 << (id & 7))) != 0 ||
+    if (appUnlockBitIsSet(id) ||
         (ignoreRequirements == 0 && shopGetEntryAvailability(id) != 0)) {
         return 0;
     }

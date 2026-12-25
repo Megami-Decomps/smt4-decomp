@@ -1,4 +1,3 @@
-/* NON_MATCHING: Retail push {r4, r5, r6, r7, lr} differs from recovered push {r4, r5, r6, r7, r8, lr}. */
 #include "common.h"
 #include "battle/BtlEntry.h"
 #include "battle/btlMain.h"

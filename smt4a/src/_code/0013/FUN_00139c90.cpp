@@ -54,7 +54,7 @@ void FUN_00144c9c(u32 a, u32 b, u32 c);
 void asdGxCommandListSetLists(void *lists);
 void asdGxCommandListSetNewListId(u32 id);
 void asdGxBindCmdlistAt(void *list, u32 arg);
-void FUN_0013f048(void);
+void gpuFloat24TablesInitialize(void);
 
 /* Creates the display buffers of one screen ring and records their addresses. */
 static __inline void gxTargetBlockInit(AsdGxDisplayBuffers *block, u32 mode, u32 count, u32 height, u32 format)
@@ -121,7 +121,7 @@ void FUN_00139c90(GxConfig *config)
     DAT_0063ff48 = 0;
     asdGfxSetTargetParameter(GX_MODE_TOP, NULL);
     FUN_0014a82c(0x4FE74FAF, NULL);
-    FUN_0013f048();
+    gpuFloat24TablesInitialize();
     DAT_0063ff88 = DAT_0063fe48 != GX_DEFAULT_DISPLAY_B;
     DAT_0063ff89 = DAT_0063fec0 != GX_DEFAULT_DISPLAY_B;
 }

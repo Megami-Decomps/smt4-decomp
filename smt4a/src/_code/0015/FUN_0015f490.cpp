@@ -39,7 +39,7 @@ struct LineOverride {
 extern "C" {
 void __aeabi_memcpy(void *destination, const void *source, s32 size);
 void rt_aeabi_memclr(void *block, s32 size);
-void FUN_001628c0(const char *name, u32 value, s32 mode, u32 argument);
+void voiceRequestPlayFileByName(const char *name, u32 value, s32 mode, u32 argument);
 
 /* Chooses the record slot for a line kind (randomised for several kinds). */
 static __inline s32 lineSlot(s32 kind)
@@ -153,7 +153,7 @@ void FUN_0015f490(u32 id, s32 kind, f32 scale, u32 argument, u32 variant)
         }
     }
 
-    FUN_001628c0(name, (u32)((f32)messageVoiceBankGet() * scale) & 0xFF, LINE_START_ARG, argument);
+    voiceRequestPlayFileByName(name, (u32)((f32)messageVoiceBankGet() * scale) & 0xFF, LINE_START_ARG, argument);
 }
 
 } /* extern "C" */

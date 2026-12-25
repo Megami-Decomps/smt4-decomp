@@ -4,6 +4,7 @@
 #include "AsdSDK/Source/Sys/File/AsdLoadFile.h"
 #include "gamedata/GameDataAccess.h"
 #include <string.h>
+#include "runtime/String.h"
 
 extern "C" {
 
@@ -36,7 +37,6 @@ char *libc_strcpy(char *destination, const char *source);
 void sysMemClear(void *block, s32 size);
 void btlCameraFinishTransition(EffectWork *work);
 u32 filterCreateByKind(u32 index, u32 kind, u32 flag);
-char *libc_strrchr(const char *text, s32 character);
 
 /* Prepares the four effect names: names naming a reference model select it, and every other name that is
  * not special starts loading its battle/effect file unless the record already exists. Returns 1 when the table exists. */

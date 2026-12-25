@@ -2,6 +2,7 @@
 #include "runtime/Stdio.h"
 #include "battle/BtlEffectLoad.h"
 #include <string.h>
+#include "runtime/String.h"
 
 extern "C" {
 
@@ -14,7 +15,6 @@ u32 libc_strlen(const char *text);
 s32 libc_strncmp(const char *a, const char *b, u32 count);
 char *libc_strcpy(char *destination, const char *source);
 void memClear(void *buffer, s32 size);
-char *libc_strrchr(char *text, s32 character);
 s32 keyedRecordFindByName(const char *key);
 void btlEffectNumberedRelease(BtlEffectWork *work);
 u32 filterCreateByKind(u32 first, u32 second, u32 third);

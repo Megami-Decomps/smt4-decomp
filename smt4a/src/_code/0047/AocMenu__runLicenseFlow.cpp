@@ -38,7 +38,6 @@ extern "C" {
 
 void sysMemClear(void *destination, u32 size);
 AocLicenseHandler *windowCreateStatusOperation(u8 *storage, s32 kind);
-void FUN_00476e58(AocLicenseMenu *menu, s32 first, s32 second);
 void aocMenuSetButtonHelp(AocLicenseMenu *menu, s32 selection, s32 mode);
 void jobFlagsWorkStop(AocLicenseMenu *menu);
 void aocLoadingTaskStart(AocLicenseMenu *menu, s32 value);
@@ -79,7 +78,7 @@ void AocMenu::runLicenseFlow()
                     break;
                 case AOC_RESULT_RETRY: {
                     AocMenuRequest copy = result;
-                    FUN_0047bc90(this, &copy);
+                    aocMenuShowRequest(this, &copy);
                     break;
                 }
                 default:
@@ -127,7 +126,7 @@ void AocMenu::runLicenseFlow()
                     break;
                 case AOC_RESULT_RETRY: {
                     AocMenuRequest copy = result;
-                    FUN_0047bc90(this, &copy);
+                    aocMenuShowRequest(this, &copy);
                     break;
                 }
                 default:
@@ -163,7 +162,7 @@ void AocMenu::runLicenseFlow()
                 break;
             case AOC_RESULT_RETRY: {
                 AocMenuRequest copy = result;
-                FUN_0047bc90(this, &copy);
+                aocMenuShowRequest(this, &copy);
                 break;
             }
             default:
@@ -181,7 +180,7 @@ void AocMenu::runLicenseFlow()
         aocMenuSetButtonHelp(menu, 2, 1);
         break;
     case 9999:
-        FUN_00476e58(menu, 14, 6);
+        aocMenuFollowResult(this, 14, 6);
         if (menu->state == 6)
             aocMenuSetButtonHelp(menu, 2, 1);
         break;

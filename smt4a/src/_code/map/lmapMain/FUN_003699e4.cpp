@@ -10,7 +10,7 @@ int CONCAT44(...);
 int nn_math_ARMv6_MTX44MultAsm(float *, int, int);
 int FUN_001a6fbc(float *);
 int lmapSetMarkerVisible(unsigned int, int);
-int FUN_003b5c54(unsigned int, int);
+int lmapSetModelVisible(unsigned int, int);
 int nn_math_ARMv6_MTX33CopyAsm(int *, float *);
 
 /* stack frame of param_1: 68 slot(s), 272 byte(s) */
@@ -109,7 +109,7 @@ static float romwright_sqrt_4(float value)
 /* Supplied declaration required: FUN_001a6fbc. */
 extern int __cxa_guard_acquire(unsigned int *);
 /* Supplied declaration required: lmapSetMarkerVisible. */
-/* Supplied declaration required: FUN_003b5c54. */
+/* Supplied declaration required: lmapSetModelVisible. */
 /* Supplied declaration required: nn_math_ARMv6_MTX33CopyAsm. */
 
 
@@ -452,7 +452,7 @@ void FUN_003699e4(int param_1)
       for (temp_v3 = 0; temp_v3 < *(unsigned int *)(*(int *)(*(int *)(temp_v0 + 0x4ef8) + 8) + 0x10);
           temp_v3 = temp_v3 + 1) {
         if (*(char *)(temp_v0 + temp_v3 * 0x88 + 0x4f84) != '\0') {
-          FUN_003b5c54(temp_v3,1);
+          lmapSetModelVisible(temp_v3,1);
         }
       }
     }

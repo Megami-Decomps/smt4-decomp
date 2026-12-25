@@ -75,7 +75,7 @@ void mobiclipShutdown();
 void soundSetupArchiveAndSlots();
 void soundInitializePersistentSlots();
 void soundEffectInitializeDelay();
-void FUN_0013ae58();
+void voiceRequestInitialize();
 void titleConfigApply();
 void engineClearStateFlag1();
 void FUN_0025c864();
@@ -113,7 +113,7 @@ static inline void resetMoviePlayback()
     soundSetupArchiveAndSlots();
     soundInitializePersistentSlots();
     soundEffectInitializeDelay();
-    FUN_0013ae58();
+    voiceRequestInitialize();
     titleConfigApply();
     engineClearStateFlag1();
     g_mobiclipProcess.unk00 = 0;

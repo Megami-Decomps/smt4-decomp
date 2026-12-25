@@ -11,7 +11,6 @@ char *libc_strcat(char *destination, const char *source);
 char *libc_strcpy(char *destination, const char *source);
 u32 asdSoundGetObjectCount(void);
 u32 asdLoadFileExists(const char *path);
-void workCommandArm(void *file, VoiceLoadRequest *request);
 } /* extern "C" */
 
 static const char s_voiceDirectory[] = "snd/voice/";
@@ -20,7 +19,7 @@ static const char s_voiceFileFormat[] = "%s.bcwav";
 
 
 /* Reserve a voice-load slot and schedule a wave file with per-channel stereo gains. */
-extern "C" u32 FUN_001566a8(u32 group, u32 id, s32 kind, u8 flags, u8 priority,
+extern "C" u32 voiceRequestPlayFile(u32 group, u32 id, s32 volume, u8 flags, u8 priority,
                              f32 leftGain, f32 rightGain)
 {
     u32 failure = (u32)-1;
@@ -32,7 +31,7 @@ extern "C" u32 FUN_001566a8(u32 group, u32 id, s32 kind, u8 flags, u8 priority,
         return failure;
     if (eventIsSkipping() != 0)
         return failure;
-    if (g_soundObjectTable.disabled != 0 || kind == 0)
+    if (g_soundObjectTable.disabled != 0 || volume == 0)
         return failure;
     sprintf(directory, s_voiceDirectory);
     sprintf(number, s_voiceIdFormat, (s32)id);
@@ -43,17 +42,17 @@ extern "C" u32 FUN_001566a8(u32 group, u32 id, s32 kind, u8 flags, u8 priority,
     s32 index = findFreeVoiceLoadRequest(queue);
     if (index == -1)
         return failure;
-    VoiceLoadRequest *request = voiceLoadRequestAt(queue, index);
+    VoiceLoadRequest *request = queue->at(index);
     if (request == NULL || !asdLoadFileExists(path))
         return failure;
-    request->counter = 0;
+    request->status = 0;
     request->flags = flags;
-    request->active = 1;
+    request->state = 1;
     request->id = id;
     request->group = group;
     request->gains[0] = leftGain;
     request->gains[1] = rightGain;
-    request->kind = kind;
+    request->volume = volume;
     request->priority = priority;
     libc_strcpy(request->path, path);
     asdLoadFileAsyncDefault((u32)path, 0, 3, (u32)workCommandArm, (u32)request);

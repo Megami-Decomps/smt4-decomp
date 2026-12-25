@@ -1,4 +1,7 @@
-/* NON_MATCHING: written as uiSpriteSlideFromSide; this build lays the frame-0 position block out of line and jumps past the frame test (retail keeps it inline and retests the frame), negates the step before adding it (retail subtracts), and tail-calls uiSpriteGetCompletionState where retail calls it (linker-inlined ldrsb) and returns. */
+/* NON_MATCHING: 47 lines (shape 21): the frame-0 block, the speed (re-reading positionFrame as uiSpriteSlideFromSide
+ * does) and the steps now follow retail; retail still schedules the frame-0 stores differently, predicates the
+ * arrival stores of the reverse test, and calls uiSpriteGetCompletionState (linker-inlined ldrsb) and returns where
+ * this build tail-calls it. */
 #include "ui/UiSpriteApi.h"
 
 extern "C" {
@@ -20,18 +23,16 @@ s32 FUN_00340a94(UiSpriteState *sprite, s32 reverse, s32 vertical)
             sprite->y = -sprite->y;
         }
     }
-    s32 speed;
-    if (frame > 0) {
-        speed = 75 - frame * 5;
+    s32 speed = 75;
+    if ((s16)sprite->positionFrame > 0) {
+        speed = 75 - (s16)sprite->positionFrame * 5;
         if (speed < 0) speed = 0;
-    } else {
-        speed = 75;
     }
     if (reverse != 0) {
         speed = -speed;
     }
     if (vertical != 0) {
-        sprite->y -= speed * 4096;
+        sprite->y -= speed << 12;
         s32 position = sprite->y >> 12;
         if ((reverse != 0 && position >= 0) || (reverse == 0 && position <= 0)) {
             sprite->y = 0;
@@ -40,7 +41,7 @@ s32 FUN_00340a94(UiSpriteState *sprite, s32 reverse, s32 vertical)
             sprite->finished = 0;
         }
     } else {
-        sprite->x -= speed * 4096;
+        sprite->x -= speed << 12;
         s32 position = sprite->x >> 12;
         if ((reverse != 0 && position >= 0) || (reverse == 0 && position <= 0)) {
             sprite->x = 0;

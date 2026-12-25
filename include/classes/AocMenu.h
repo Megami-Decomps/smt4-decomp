@@ -172,10 +172,14 @@ static __inline void aocMenuChangeStep(AocMenu *menu, u32 step)
 }
 
 extern "C" {
-/* Copies the new request, moves the menu to step 19 and drops the old window (IV FUN_00234124, Apocalypse
- * FUN_0047bc90). */
-void FUN_00234124(AocMenu *menu, const RequestParameters *request);
-void FUN_0047bc90(AocMenu *menu, const RequestParameters *request);
+/* Copies the new request, moves the menu to step 19 and drops the old window (IV aocMenuShowRequest, Apocalypse
+ * aocMenuShowRequest). */
+void aocMenuShowRequest(AocMenu *menu, const RequestParameters *request);
+void aocMenuShowRequest(AocMenu *menu, const RequestParameters *request);
+/* After a step's result: moves the menu to `nextStep`, to the error steps, or through aocMenuShowRequest /
+ * aocMenuShowRequest, as the request's result says (IV aocMenuFollowResult, Apocalypse aocMenuFollowResult). */
+void aocMenuFollowResult(AocMenu *menu, u32 unused, u32 nextStep);
+void aocMenuFollowResult(AocMenu *menu, u32 unused, u32 nextStep);
 /* Resets a newly constructed menu: step 0 without a window, the flags cleared (IV aocMenuReset, Apocalypse
  * aocMenuReset). */
 void aocMenuReset(AocMenu *menu);

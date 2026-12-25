@@ -1,4 +1,5 @@
-/* NON_MATCHING: Quad bounds and clamp constants use different VFP scheduling. */
+/* NON_MATCHING: the work pointer is read first (retail pools g_frameTex ahead of the float constants); remaining:
+ * retail pools 400.0 and 240.0 ahead of the clamp's 1.0, so the clamps and sums take other VFP registers. */
 #include "ui/UiSpriteApi.h"
 #include "frame_tex/FrameTex.h"
 
@@ -15,9 +16,9 @@ extern "C" {
 // Builds the padded 400-by-240 frame quad and publishes its rendering parameters.
 void FUN_001dd140(u32 first, u32 second, u8 option, u32 resource, f32 horizontalPadding, f32 verticalPadding)
 {
+    FrameTexWork* work = g_frameTex;
     horizontalPadding = frameQuadClampPadding(horizontalPadding);
     verticalPadding = frameQuadClampPadding(verticalPadding);
-    FrameTexWork* work = g_frameTex;
     work->hdr.x[0] = -horizontalPadding;
     work->hdr.x[1] = horizontalPadding + 400.0f;
     work->hdr.x[2] = -horizontalPadding;

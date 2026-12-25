@@ -1,18 +1,9 @@
-/* NON_MATCHING: register allocation: retail keeps entry in r6 and reuses the status+0x400 base register for the constant 1, so it saves one register fewer (8-byte frame vs our 12). */
+/* NON_MATCHING: 28 lines: retail keeps the entry in r6 and the status+0x400 base in r5 (swapped here), which it reuses
+ * for the constant 1, and addresses the record's halfword from status+0x500 instead of a register offset. */
 #include "status/StatusDown.h"
 #include "camp/Unite/UniteWork.h"
 
 extern "C" {
-
-/* The entry the status-down screen was opened on. */
-typedef struct StatusDownEntry {
-    /* 0x00 */ u32 unk00;
-    /* 0x04 */ u32 unk04;
-    /* 0x08 */ u32 unk08;
-    /* 0x0C */ u16 unk0C;
-} StatusDownEntry;
-
-
 
 void buttonHelpSetPreset(u32 preset);
 void gridNavigationConfigure(void *window, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
@@ -32,10 +23,11 @@ void FUN_00215a8c(const StatusDownEntry *entry)
         }
     }
     status->selectedEntry = -1;
-    status->entryUnk00 = entry->unk00;
-    status->entryUnk04 = entry->unk04;
-    status->entryUnk08 = entry->unk08;
-    status->entryUnk0C = entry->unk0C;
+    StatusDownEntry *selected = &status->entry;
+    selected->unk00 = entry->unk00;
+    selected->unk04 = entry->unk04;
+    selected->unk08 = entry->unk08;
+    selected->unk0C = entry->unk0C;
     gridNavigationConfigure(status->window, 7, 7, 1, 0, 1);
     status->listActive = 1;
 }

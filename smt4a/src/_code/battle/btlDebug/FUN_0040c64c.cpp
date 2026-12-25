@@ -71,7 +71,7 @@ extern BlockedStateMasks g_btlActionReflect;
 extern BattleAuxView *g_btlAux;
 extern UiMarkerLayout g_btlMarkerTimings;
 
-void FUN_003e7ef0(BattleStateView *state);
+void btlPruneTurnOrderEntries(BattleStateView *state);
 void FUN_003ed238(BattleStateView *state, u32 flags);
 s32 FUN_003f1534(BattleStateView *state, UnitRecordView *unit, u32 first, u32 second);
 void FUN_003f24e0(BattleStateView *state, s32 unit);
@@ -88,7 +88,7 @@ void FUN_0040c64c(u32 unused, UnitSelectStep *step)
 {
     BattleStateView *state = reinterpret_cast<BattleStateView *>(btlGetMainState());
     if (step->phase == 0) {
-        FUN_003e7ef0(state);
+        btlPruneTurnOrderEntries(state);
         btlPopulateSelectedSlot(step->mode, step->slot, step->unit, step->secondUnit);
         if (step->mode != 0) {
             if (step->mode == 1) {

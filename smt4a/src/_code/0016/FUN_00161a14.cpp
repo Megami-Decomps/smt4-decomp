@@ -1,4 +1,5 @@
-/* NON_MATCHING: register allocation and how the 64-bit timeout is loaded (retail reads its halves with separate ldr, build with ldm). */
+/* NON_MATCHING: registers only: retail keeps the context base in r4 and the start tick in r5:r6 (armcc: r6, r4:r5).
+ * The same source is identical under -O3 -Otime --fpu=softvfp, which the unit's config does not set. */
 #include "common.h"
 #include "AsdSDK/Source/Gfx/AsdGfxContext.h"
 
@@ -21,9 +22,7 @@ void FUN_00161a14(void)
             return;
         }
         if (g_asdGfxContext.timeout != 0) {
-            s64 elapsed = FUN_001623d0() - start;
-
-            if (g_asdGfxContext.timeout < elapsed) {
+            if (g_asdGfxContext.timeout < FUN_001623d0() - start) {
                 if (g_asdGfxContext.onTimeout != NULL) {
                     g_asdGfxContext.onTimeout();
                 }

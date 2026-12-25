@@ -32,12 +32,20 @@ static __inline void asdMdlSceneNodeSetVisibilityAnimObject(AsdMdlSceneNode *sce
     }
 }
 
+/* nw::gfx::Model::GetMaterialAnimObject: the object playing the material (secondary) animation group, or NULL. */
+static __inline AsdTrackNode *asdMdlSceneNodeGetMaterialAnimObject(AsdMdlSceneNode *sceneNode, s32 slot = 0)
+{
+    if (sceneNode->secondaryActive == 0) {
+        return NULL;
+    }
+    return sceneNode->trackList->getItem(sceneNode->secondaryIndex, slot);
+}
+
 /* How far the model's secondary track lets a blend run (0 without a track). */
 static __inline f32 asdMdlSecondaryMotionBlendLimit(const AsdMdlNode *model)
 {
-    if (model->secondaryMotionCount > 0 && model->sceneNode->secondaryActive != 0) {
-        AsdMdlSceneNode *sceneNode = model->sceneNode;
-        AsdTrackNode *node = sceneNode->trackList->getItem(sceneNode->secondaryIndex, 0);
+    if (model->secondaryMotionCount > 0) {
+        AsdTrackNode *node = asdMdlSceneNodeGetMaterialAnimObject(model->sceneNode);
         if (node != NULL)
             return static_cast<AsdTrackBlendNode *>(node)->blendLimit;
     }

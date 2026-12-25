@@ -19,7 +19,7 @@ u32 messageAdvanceInputForBox(u32 box)
     if (inputQueryButtonState(0, 1) || inputQueryButtonState(9, 2) || slotIsActive(6) || g_messageControl.suppressed ||
         (g_messageMain.window->box == box && g_messageMain.window->unkA34 == 1 && inputQueryButtonState(1, 1))) {
         if (inputQueryButtonState(9, 2) || slotIsActive(6))
-            FUN_001175d4(1);
+            voiceRequestSetDisabled(1);
         if (querySlotHasHandle() && (messageVoiceFlagsGet() & 1))
             workCommandRefreshActiveSlots();
         if (!g_messageControl.suppressed)
@@ -27,7 +27,7 @@ u32 messageAdvanceInputForBox(u32 box)
         return 1;
     }
     if (!inputQueryButtonState(9, 2) && !slotIsActive(6))
-        FUN_001175d4(0);
+        voiceRequestSetDisabled(0);
     if (inputQueryButtonState(8, 1)) {
         u8 mode = g_messageMain.window->mode;
         if (mode != 7 && mode != 8 && mode != 9) {

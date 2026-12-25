@@ -8,14 +8,14 @@ extern u32 DAT_004e35a0[256];
 void gpuSubmitVectorCommand(const u32 *position, const u32 *color, const u32 *coordinates);
 }
 
+/* gpuEncodeFloat24 (shard/W6_W6Match8_GpuDepth.h) over IV's exponent table, which is still unnamed here. */
 static __forceinline u32 encodeGpuFloat24(f32 value)
 {
-    GpuFloatEncoding encoding;
-    encoding.value = value;
-    if ((encoding.bits & 0x7FFFFFFF) == 0)
-        return encoding.ieee.sign << 23;
-    return DAT_004e31a0[encoding.ieee.exponent] | (encoding.ieee.fraction >> 7) |
-           (encoding.ieee.sign << 23);
+    u32 bits = *(u32 *)&value;
+    if ((bits & 0x7FFFFFFF) == 0) {
+        return (bits >> 31) << 23;
+    }
+    return DAT_004e31a0[(bits >> 23) & 0xFF] | ((bits & 0x7FFFFF) >> 7) | ((bits >> 31) << 23);
 }
 
 // Submit position, normalized packed-color bytes and texture coordinates as GPU float24 words.

@@ -35,7 +35,7 @@ typedef struct {
 extern unsigned int g_handleRegistry; /* 0x56fcc0 */
 extern unsigned int g_btlAux; /* 0x573808 */
 
-extern int libc_strrchr(unsigned char *, unsigned int);
+extern int libc_strrchr(unsigned char *, unsigned int); // declcheck: local (the raw decompile passes and keeps untyped words)
 /* Supplied declaration required: btlGetMainState. */
 /* Supplied declaration required: asdLoadFileAsyncSimple. */
 /* Supplied declaration required: effectColorInitDefault. */

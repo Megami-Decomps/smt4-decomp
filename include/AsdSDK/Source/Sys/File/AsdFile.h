@@ -82,7 +82,7 @@ s32 resourceCallDefaultOptions(u32 first, u32 second, u32 third);
 #endif
 
 extern "C" {
-void FUN_001175d4(u8 value);
+void voiceRequestSetDisabled(u8 value);
 }
 
 #endif

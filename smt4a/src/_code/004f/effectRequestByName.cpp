@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "AsdSDK/Source/Sys/File/AsdLoadFile.h"
 #include "gamedata/GameDataAccess.h"
+#include "runtime/String.h"
 
 struct EffectFileState {
     u8 cacheIndex;
@@ -27,14 +28,14 @@ extern "C" {
 void asdMemFree(void *);
 char *libc_strcpy(char *output, const char *input);
 void sysMemClear(void *memory, u32 size);
-const u8 *libc_strrchr(const u8 *text, u32 character);
 extern const char DAT_005284c0[];
 
-/* Twin of fileNameFromPath in smt4 FUN_003dbb40 and smt4 effectRequestByName. */
+/* The loaders' fileNameFromPath (battle/BtlEffectLoad.h), `static __inline` here: the header's plain `static`
+ * form builds this function worse (20 lines against 6). Twin of the copy in smt4 effectRequestByName. */
 static __inline const char *fileNameFromPath(const char *path)
 {
-    const u8 *separator = libc_strrchr((const u8 *)path, '/');
-    return (const char *)(separator + 1);
+    const char *separator = libc_strrchr(path, '/');
+    return separator + 1;
 }
 
 /* Reset the effect file state and load a named effect unless it is already cached. */

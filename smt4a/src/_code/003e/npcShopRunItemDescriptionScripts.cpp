@@ -1,5 +1,7 @@
-/* NON_MATCHING: state-transition stores and conditional script-start branch layout differ (64 lines; the mode
- * switch goes through npcShopChangeDescriptionMode as in npcShopUpdateItemDescription, 54 lines open-coded). */
+/* NON_MATCHING: 62 lines: the switch and the shared `state = 99` tail now follow retail; retail keeps the zero in r0 and
+ * the state in r1 (the build swaps them), so the mode-99 reset stores mode alone and then stm {state, previousMode},
+ * and it schedules the found entry's state store (with writeback) after reloading nextEntry. The mode switch goes
+ * through npcShopChangeDescriptionMode as in npcShopUpdateItemDescription (fewer lines open-coded). */
 #include "shop/ShopItemDescription.h"
 
 extern "C" {
@@ -9,7 +11,7 @@ u32 scrRunOpcodesStub(u32);
 extern const char DAT_005332dc[];
 
 // Run the shop description preamble followed by up to three item-specific scripts.
-void FUN_003e647c(ShopItemDescription *description)
+void npcShopRunItemDescriptionScripts(ShopItemDescription *description)
 {
     switch (description->selectionState.state) {
     case 0:
@@ -35,12 +37,13 @@ void FUN_003e647c(ShopItemDescription *description)
         description->selectionState.state = 99;
         break;
     case 3:
-        if (scrRunOpcodesStub(description->script) == 2) {
-            if (description->progress.nextEntry >= 3)
-                description->selectionState.state = 99;
-            else
-                description->selectionState.state = 2;
+        if (scrRunOpcodesStub(description->script) != 2)
+            break;
+        if (description->progress.nextEntry < 3) {
+            description->selectionState.state = 2;
+            break;
         }
+        description->selectionState.state = 99;
         break;
     case 99:
         npcShopChangeDescriptionMode(description, 3);

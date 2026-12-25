@@ -1,4 +1,6 @@
-/* NON_MATCHING: retail initialises the object through a writeback store (`str r2,[r0,#48]!`) and stores the create result without a copy (`str r0,[r4,#60]`); the trace line (3409) and everything else match. */
+/* NON_MATCHING: 32 lines: the object set-up now matches retail (writeback store included); retail copies the
+ * default color with one vstmia s0-s3 where the build splits w into a vstr, keeps the create argument in fp and
+ * the kind table in sl (the build swaps them) and stores the create result without a copy (`str r0,[r4,#60]`). */
 #include "AsdSDK/Source/Gfx/Effect/effPolygonFlash.h"
 #include "AsdSDK/AsdDebug.h"
 #include <string.h>
@@ -8,12 +10,6 @@ static __inline void quaternionSetIdentity(PolyVec4 *quaternion)
     PolyVec4 zero = {0, 0, 0, 0};
     *quaternion = zero;
     quaternion->w = 1.0f;
-}
-
-// Copies through pointers so armcc moves the 16 bytes with VFP vldmia/vstmia.
-static __inline void polyVec4Copy(const PolyVec4 *source, PolyVec4 *destination)
-{
-    *destination = *source;
 }
 
 extern "C" {
@@ -37,7 +33,7 @@ PolyObject *effPolyFlashCreate(u32 kind, void *params, s32 arg)
     obj->work = obj->workData;
     obj->frame = 0;
     obj->kind = kind;
-    polyVec4Copy(&g_polyDefaultColor, &obj->color);
+    obj->color = g_polyDefaultColor;
     quaternionSetIdentity(&obj->rotation0);
     quaternionSetIdentity(&obj->rotation1);
     __aeabi_memcpy(obj->work, params, workSize);

@@ -4,23 +4,17 @@
 #include "AsdSDK/Source/Sys/File/AsdLoadFile.h"
 #include "gamedata/GameDataAccess.h"
 #include "AsdSDK/AsdMemAlloc.h"
+#include "battle/BtlEffectLoad.h"
 
 extern "C" {
 extern const char DAT_00528420[3][0x20];
 extern const char DAT_005284c0[];
 void sysMemClear(void *memory, u32 size);
 char *libc_strcpy(char *destination, const char *source);
-char *libc_strrchr(const char *path, s32 character);
 }
 
 namespace {
 /* Reads the last path component, like the default effect loader. */
-static const char *fileNameFromPath(const char *path)
-{
-    const char *separator = libc_strrchr(path, '/');
-    return separator + 1;
-}
-
 inline void requestAssistEffect(PendingResourceRecord *record, const char *stem,
     char (&formatted)[0x80], char (&path)[0x80])
 {
