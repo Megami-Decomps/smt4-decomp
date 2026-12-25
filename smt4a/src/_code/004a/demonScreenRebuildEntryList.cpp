@@ -1,4 +1,6 @@
-/* NON_MATCHING: 75 lines; fixed releaseEntriesA/slotPoolResetTrackedState pointers and 32-byte CampUnitComparison frame, remaining: showUnowned LICM spill, mode==1 r7/r8 swap, and panel->flags pre-indexed ldrh. */
+/* NON_MATCHING: 24 lines. The party loop keeps the count's address and the unit record in swapped registers
+ * (retail r8 and r7), the panel's flag halfword is written back through a pre-indexed address (`ldrh r1,
+ * [r0, #4]!`), and two address adds at entry are in the other order. */
 #include "common.h"
 #include "gamedata/NkmBaseRecordA.h"
 #include "AsdSDK/AsdDebugHooks.h"
@@ -6,6 +8,7 @@
 #include "camp/UnitComparison.h"
 #include "camp/CampStateQueries_UnitComparison.h"
 #include "code/Code004d_Smt4a.h"
+#include "gamedata/SaveSlotTable.h"
 
 extern "C" {
 
@@ -16,24 +19,6 @@ public:
     virtual void rebuild(void *layout);
     /* 0x04 */ u16 flags;
 };
-
-typedef struct DemonSlotData {
-    /* 0x00 */ u8 unk00[0x62];
-    /* 0x62 */ u16 entryId;
-} DemonSlotData;
-
-typedef struct PartySlot {
-    /* 0x00 */ u8 unk00[0x68];
-    /* 0x68 */ DemonSlotData demon;
-    /* 0xCC */ u8 unkCC[0x60];
-} PartySlot;
-
-typedef struct SlotTable {
-    /* 0x0000 */ u8 unk0000[0x1C88];
-    /* 0x1C88 */ s8 party[0x1B];
-    /* 0x1CA3 */ u8 partyCount;
-    /* 0x1CA4 */ u8 unk1CA4[0x24];
-} SlotTable;
 
 typedef struct EntryList {
     /* 0x00 */ s16 count;
@@ -61,14 +46,13 @@ typedef struct EntryScreen {
     /* 0x08C8 */ u8 unk08C8[0x9FA2];
     /* 0xA86A */ s16 listedCount;
     /* 0xA86C */ u8 unkA86C[0xA];
-    /* 0xA876 */ u8 showUnowned;
+    /* 0xA876 */ s8 showUnowned;
 } EntryScreen;
 
 void releaseEntriesB(void *panel);
 void slotPoolResetTrackedState(EntryList *list);
-SlotTable *gameGetSlotTable(void);
 NkmBaseRecordA *dataTable0ProbeEntryById(u16 index);
-s32 compendiumRecordMatchesSaved(DemonSlotData *slot);
+s32 compendiumRecordMatchesSaved(const SlotRecordA *slot);
 s32 compendiumEntryIsRegistered(u16 id);
 u32 compendiumComputeSummonCost(u16 id, u8 category, s32 flag, s32 full, s32 extra);
 void inventoryListAppend(EntryList *list, const CampUnitComparison *entry);
@@ -85,18 +69,18 @@ void demonScreenRebuildEntryList(EntryScreen *screen)
 {
     releaseEntriesB(screen->panel);
     releaseEntriesA((CountAt30 *)screen->header);
-    slotPoolResetTrackedState(&screen->list);
     if (screen->mode == 1) {
-        SlotTable *table = gameGetSlotTable();
+        slotPoolResetTrackedState(&screen->list);
+        SaveSlotTableA *table = gameGetSlotTable();
 
-        for (u16 i = 0; i < table->partyCount; i++) {
+        for (u16 i = 0; i < table->count; i++) {
             s32 member = table->party[i];
 
             if (member >= 0) {
-                DemonSlotData *slot = &((PartySlot *)((u8 *)table + member * 300))->demon;
+                SlotRecordA *slot = &table->entries[member];
 
                 if (compendiumRecordMatchesSaved(slot) == 0) {
-                    NkmBaseRecordA *record = nkmBaseGetRecord(slot->entryId);
+                    NkmBaseRecordA *record = nkmBaseGetRecord(slot->id);
                     CampUnitComparison entry;
 
                     campFillUnitComparison(&entry, record->id, 1);
@@ -125,6 +109,7 @@ void demonScreenRebuildEntryList(EntryScreen *screen)
         screen->percent = calcPercentClamped(owned, total);
         jyoucyuGetTableEntry(0);
     } else {
+        slotPoolResetTrackedState(&screen->list);
         s32 listed = 0;
 
         for (s32 index = 0; index < 0x4FF; index++) {

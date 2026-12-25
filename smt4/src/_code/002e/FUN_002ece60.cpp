@@ -13,7 +13,7 @@ void FUN_0025461c(void);
 void cecProcessDestroy(void);
 s32 flagWordTestBit(const void *record, u32 flag);
 void objectFlagsClear(void *record, u32 flag);
-void FUN_0026b9bc(void);
+void partyPanelRefreshSlotGrids(void);
 
 /* Runs the communication operation, clears the affected stock flags, then runs its closing script. */
 u32 FUN_002ece60(CampCecMenu *work)
@@ -45,7 +45,7 @@ u32 FUN_002ece60(CampCecMenu *work)
                 }
             }
             savedRecordSetDemonId(0);
-            FUN_0026b9bc();
+            partyPanelRefreshSlotGrids();
             scrScriptProcessStartEntry(work->script.process, 0x1E);
             ++work->scriptFlow.phase;
         }

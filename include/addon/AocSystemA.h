@@ -94,4 +94,15 @@ u32 aocReadyAndAccepts(AocSystemA *system, u32 id);
 void aocReleaseObjectBufferAndFlag(void *object);
 }
 
+/* Looks up the runtime resource associated with a package entry rather than its file tables. */
+static __inline void *aocFindLinkedResource(AocSystemA *system, s32 kind, u32 key)
+{
+    AocPackageFile *entry = packageFindFileRefByName(system, kind, key);
+    void *resource = NULL;
+    if (entry != NULL) {
+        resource = entry->linkedResource;
+    }
+    return resource;
+}
+
 #endif

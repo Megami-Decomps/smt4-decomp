@@ -1,4 +1,5 @@
-/* NON_MATCHING: both popup paths store the speaker through r2 after preparing the kind argument; retail stores through r0 first. */
+/* NON_MATCHING: 4 lines: the immediate path loads the popup state into r2 before the speaker id and stores the speaker after
+ * preparing the kind argument; retail stores through r0 first. */
 #include "gamedata/PartnerInfoTable.h"
 #include "code/Code0015.h"
 #include "gamedata/SaveSlotTable.h"
@@ -11,7 +12,7 @@ const char *popupSelectWeightedMessage(u32 kind, u16 id);
 }
 
 /* Shows popup message `kind` for `speakerId` (popup state 4). */
-static __inline void popupShowSpeaker(u32 kind, u16 speakerId)
+static __inline void popupShowSpeaker(s32 kind, u16 speakerId)
 {
     g_popupState->speakerId = speakerId;
     g_popupState->message = popupSelectWeightedMessage(kind, speakerId);

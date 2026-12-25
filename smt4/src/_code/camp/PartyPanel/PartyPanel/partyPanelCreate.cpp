@@ -66,7 +66,7 @@ void campMenuSessionReset(void);
 UniteCtrl *uniteCtrlBuildRaceLists(UniteCtrl *unite);
 void slotPlacementSetSlot(SlotPlacement *placement, s32 slot);
 void partyPanelSortEntries(void);
-void FUN_0026b9bc(void);
+void partyPanelRefreshSlotGrids(void);
 void gridNavigationConfigure(GridNavigation *grid, s32 count, s32 visibleRows, s32 columns, s32 wrap, s32 alternateKeys);
 /* One-instruction setters armlink inlined at every call (no copy is left in the image). */
 void uniteCtrlSetIncludeSameRace(UniteCtrl *unite, u8 include);
@@ -184,7 +184,7 @@ void partyPanelCreate(s32 showIcons)
     gridNavigationConfigure(&panel->columnGrid, 6, 6, 1, 1, 1);
     panel->partySlot = -1;
     panel->listSelection = -1;
-    FUN_0026b9bc();
+    partyPanelRefreshSlotGrids();
     panel->selectedCount = 0;
     panel->helpMode = 0;
 }

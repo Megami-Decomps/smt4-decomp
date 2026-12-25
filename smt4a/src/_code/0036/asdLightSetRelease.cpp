@@ -1,4 +1,6 @@
-/* NON_MATCHING: nine lines. The search and compaction match; the build predicates the owner clear directly instead of materializing and retesting the removal result. */
+/* NON_MATCHING: nine lines. The search and compaction match; the build predicates the owner clear directly instead of materializing and retesting the removal result.
+ * IDENTICAL only with the removal spelled `oldEnd != newEnd ? true : false`, another form than asdModelSlotErase's if/else for the
+ * same operation: not kept. */
 #include "gfx/AsdLightSet.h"
 #include <algorithm>
 #include "AsdSDK/asdLightSelectActive.h"

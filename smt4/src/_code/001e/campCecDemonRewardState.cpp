@@ -46,7 +46,7 @@ s32 randBetween(s32 minimum, s32 maximum);
 void saveMarkIdListSeen(StatBlock *unit);
 u8 gameDataBlocksGetFlagByteA(void);
 void saveSelectReserveUnit(const CecProcessSlot *card);
-void FUN_0026b9bc(void);
+void partyPanelRefreshSlotGrids(void);
 void titleSetSlotValueState2(u32 index, u32 value);
 void __aeabi_memset4(void *destination, u32 size, s32 value); // declcheck: local (the AEABI word fill has no shared declaration yet)
 
@@ -243,7 +243,7 @@ s32 campCecDemonRewardState(CampCecMenu *menu)
                     reinterpret_cast<u32 *>(dataTable01FindByIdWithAoc((u16)FUN_00262f78())->data));
         textEncodeFontSlot(1, name);
         scrScriptProcessStartEntry(menu->talk.process, 0x1a);
-        FUN_0026b9bc();
+        partyPanelRefreshSlotGrids();
         soundPlaySeUnpanned(0x1000115);
         ++menu->scriptFlow.phase;
         break;

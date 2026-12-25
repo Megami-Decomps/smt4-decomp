@@ -1,9 +1,8 @@
-/* NON_MATCHING: 50 lines, allocation and literal placement: the prologue's argument moves are scheduled
- * differently, retail's two spill slots (the name entry, the armour's MP) are swapped, it keeps the digit
- * count 5 in sl (strd) where this build uses r9 (stm), and it loads the armour block's "%d" from a pool word
- * pointing at the function's first "%d" where this build emits a second copy. */
+/* NON_MATCHING: 42 lines: retail's two spill slots (the name entry, the armour's MP) are swapped, it keeps the
+ * digit count 5 in sl (strd) where this build uses r9 (stm), and it loads the armour block's "%d" from a pool
+ * word pointing at an earlier "%d" where this build emits another copy. */
 #include "common.h"
-#include "runtime/Stdio.h"
+#include <stdio.h>
 #include "camp/CampStateA.h"
 #include "gamedata/EquipmentRecordA.h"
 #include "gamedata/GamePlayerData.h"
@@ -73,7 +72,7 @@ void campEquipListDrawRow(s32 kind, s32 row, u32 itemId, s32 x, s32 y)
     }
 
     entry = asdTMTexTableEntryAt(0x14, 0x52F);
-    __2sprintf(text, "%d", flagValueRead(itemId));
+    sprintf(text, "%d", flagValueRead(itemId));
     drawSetColorFromRGBA8(0xFFFFFFFF);
     numberFontDrawFormatted(0, panel->x + entry->x + x, panel->y + entry->y + y, 1, 2, 0x83, text);
     gxResetColorQuadToWhite();
@@ -101,35 +100,35 @@ void campEquipListDrawRow(s32 kind, s32 row, u32 itemId, s32 x, s32 y)
             drawSetColorFromRGBA8(0xFF2529FF);
         }
         entry = asdTMTexTableEntryAt(0x14, 0x527);
-        __2sprintf(text, "%d", record->traitBits.group);
+        sprintf(text, "%d", record->traitBits.group);
         numberFontDrawFormatted(0, panel->x + entry->x + x, panel->y + entry->y + y, 1, 4, 0x83, text);
         gxResetColorQuadToWhite();
         if (record->traits >> 20 == 0) {
-            __2sprintf(text, "\x82\x72\x82\x8c\x82\x81\x82\x93\x82\x88"); /* Slash */
+            sprintf(text, "\x82\x72\x82\x8c\x82\x81\x82\x93\x82\x88"); /* Slash */
         }
         if (record->traits >> 20 == 1) {
-            __2sprintf(text, "\x82\x66\x82\x95\x82\x8e"); /* Gun */
+            sprintf(text, "\x82\x66\x82\x95\x82\x8e"); /* Gun */
         }
         if (record->traits >> 20 == 2) {
-            __2sprintf(text, "\x82\x65\x82\x89\x82\x92\x82\x85"); /* Fire */
+            sprintf(text, "\x82\x65\x82\x89\x82\x92\x82\x85"); /* Fire */
         }
         if (record->traits >> 20 == 3) {
-            __2sprintf(text, "\x82\x68\x82\x83\x82\x85"); /* Ice */
+            sprintf(text, "\x82\x68\x82\x83\x82\x85"); /* Ice */
         }
         if (record->traits >> 20 == 4) {
-            __2sprintf(text, "\x82\x64\x82\x8c\x82\x85\x82\x83"); /* Elec */
+            sprintf(text, "\x82\x64\x82\x8c\x82\x85\x82\x83"); /* Elec */
         }
         if (record->traits >> 20 == 5) {
-            __2sprintf(text, "\x82\x65\x82\x8f\x82\x92\x82\x83\x82\x85"); /* Force */
+            sprintf(text, "\x82\x65\x82\x8f\x82\x92\x82\x83\x82\x85"); /* Force */
         }
         if (record->traits >> 20 == 6) {
-            __2sprintf(text, "\x82\x6b\x82\x89\x82\x87\x82\x88\x82\x94"); /* Light */
+            sprintf(text, "\x82\x6b\x82\x89\x82\x87\x82\x88\x82\x94"); /* Light */
         }
         if (record->traits >> 20 == 7) {
-            __2sprintf(text, "\x82\x63\x82\x81\x82\x92\x82\x8b"); /* Dark */
+            sprintf(text, "\x82\x63\x82\x81\x82\x92\x82\x8b"); /* Dark */
         }
         if (record->traits >> 20 == 20) {
-            __2sprintf(text, "\x82\x60\x82\x8c\x82\x8d\x82\x89\x82\x87\x82\x88\x82\x94\x82\x99"); /* Almighty */
+            sprintf(text, "\x82\x60\x82\x8c\x82\x8d\x82\x89\x82\x87\x82\x88\x82\x94\x82\x99"); /* Almighty */
         }
         entry = asdTMTexTableEntryAt(0x14, 0x528);
         textDrawString((f32)(panel->x + entry->x + x), (f32)(panel->y + entry->y + y), 0.5f, 3, 0.0f, 0xFFFFFFFF, 1.0f,
@@ -155,25 +154,25 @@ void campEquipListDrawRow(s32 kind, s32 row, u32 itemId, s32 x, s32 y)
             drawSetColorFromRGBA8(0xFF2529FF);
         }
         entry = asdTMTexTableEntryAt(0x14, 0x542);
-        __2sprintf(text, "%d", record->traitBits.group);
+        sprintf(text, "%d", record->traitBits.group);
         numberFontDrawFormatted(0, panel->x + entry->x + x, panel->y + entry->y + y, 1, 4, 0x83, text);
         gxResetColorQuadToWhite();
         if (record->target == 0) {
-            __2sprintf(text, "\x82\x72\x82\x89\x82\x8e\x82\x87\x82\x8c\x82\x85"); /* Single */
+            sprintf(text, "\x82\x72\x82\x89\x82\x8e\x82\x87\x82\x8c\x82\x85"); /* Single */
         }
         if (record->target == 1) {
-            __2sprintf(text, "\x82\x60\x82\x8c\x82\x8c"); /* All */
+            sprintf(text, "\x82\x60\x82\x8c\x82\x8c"); /* All */
         }
         if (record->target == 6) {
-            __2sprintf(text, "\x82\x6c\x82\x95\x82\x8c\x82\x94\x82\x89"); /* Multi */
+            sprintf(text, "\x82\x6c\x82\x95\x82\x8c\x82\x94\x82\x89"); /* Multi */
         }
         entry = asdTMTexTableEntryAt(0x14, 0x543);
         textDrawString((f32)(panel->x + entry->x + x), (f32)(panel->y + entry->y + y), 0.5f, 3, 0.0f, 0xFFFFFFFF, 1.0f,
                        text);
         if (record->hits.minimum == record->hits.maximum) {
-            __2sprintf(text, "%d", record->hits.minimum);
+            sprintf(text, "%d", record->hits.minimum);
         } else {
-            __2sprintf(text, "%d-%d", record->hits.minimum, record->hits.maximum);
+            sprintf(text, "%d-%d", record->hits.minimum, record->hits.maximum);
         }
         drawSetColorFromRGBA8(0xFFFFFFFF);
         entry = asdTMTexTableEntryAt(0x14, 0x546);
@@ -218,7 +217,7 @@ void campEquipListDrawRow(s32 kind, s32 row, u32 itemId, s32 x, s32 y)
             drawSetColorFromRGBA8(0xFF2529FF);
         }
         entry = asdTMTexTableEntryAt(0x14, 0x55E);
-        __2sprintf(text, "%d", hp);
+        sprintf(text, "%d", hp);
         numberFontDrawFormatted(0, panel->x + entry->x + x, panel->y + entry->y + y, 1, 5, 0x83, text);
         gxResetColorQuadToWhite();
         drawSetColorFromRGBA8(0xFFFFFFFF);
@@ -228,7 +227,7 @@ void campEquipListDrawRow(s32 kind, s32 row, u32 itemId, s32 x, s32 y)
             drawSetColorFromRGBA8(0xFF2529FF);
         }
         entry = asdTMTexTableEntryAt(0x14, 0x563);
-        __2sprintf(text, "%d", mp);
+        sprintf(text, "%d", mp);
         numberFontDrawFormatted(0, panel->x + entry->x + x, panel->y + entry->y + y, 1, 5, 0x83, text);
         gxResetColorQuadToWhite();
         break;

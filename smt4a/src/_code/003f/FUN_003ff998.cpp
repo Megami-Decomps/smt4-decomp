@@ -1,4 +1,9 @@
-/* NON_MATCHING: 98 lines (28 by shape), same size and frame. What differs: retail materialises `skill->unk86 == 6` as a 0/1 value before testing it and predicates the acting unit's two NULL tests (ldrne/cmpne), which shifts the next 60 rows by one; the single-action mask test loads the state flags with ldm and the mask's words separately; the target-capacity maximum compares counts[1] with counts[0] (cmp r1, r0; movgt) where the build compares them the other way round. */
+/* NON_MATCHING: 98 lines (28 by shape), same size and frame. What differs: retail materialises `skill->unk86 == 6`
+ * as a 0/1 value before testing it and predicates the acting unit's two NULL tests (ldrne/cmpne), which shifts the
+ * next 60 rows by one; the single-action mask test loads the state flags with ldm and the mask's words separately;
+ * the target-capacity maximum compares counts[1] with counts[0] (cmp r1, r0; movgt) where the build compares them
+ * the other way round. A plain `static bool cureApplies(bool untargeted, s16 id)` holding the acting unit's test,
+ * with battleMaskIntersects for the state mask, takes it to 16 lines; not written, the helper has one call. */
 #include "battle/BtlMainAccess.h"
 #include "battle/BtlGlobals.h"
 #include "battle/btlScript.h"

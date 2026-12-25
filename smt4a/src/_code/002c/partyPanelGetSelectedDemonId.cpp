@@ -1,10 +1,10 @@
-/* NON_MATCHING: the stock-grid selection (mode 6) is predicated where retail threads it into the helper's alternate test, the row-offset subtraction folds into the load, and result tails reorder; -O2 candidate. */
+/* NON_MATCHING: 57 lines (written as the IDENTICAL IV twin): in the full list's first row retail keeps the cursor position
+ * in r5 across the panel-state test (the build in r0), and the stock grid's pointer and page offset trade r5/r6. */
 #include "ui/PartyPanelStateA.h"
+#include "ui/PartyGridIndex.h"
 #include "code/Code002a.h"
 #include "code/Code002a_VariantA.h"
 
-/* A panel widget as this function sees it (the widget is its own object). */
-struct PartySelectionObject { u8 unk00[0x34]; s32 slot; };
 struct PartySelectionSlotTable { u8 unk0000[0x1c9f]; s8 indices[1]; };
 struct PartySelectionDemon { u8 unk00[0x62]; s16 id; };
 extern "C" {
@@ -13,55 +13,68 @@ const PartySelectionDemon *gameGetSlotRecord(s32);
 const PartySelectionDemon *btlMainGetUnk14();
 }
 
-static inline s32 selectionGridIndex(PartyPanelStateA *panel, GridNavigation *grid)
+static __inline s32 selectedPartyPositionToSlot(s32 position)
 {
-    if (panel->alternate) {
-        s32 column = listCursorGetRowOfChildIfUnblocked(grid);
-        return column + listCursorGetRowIfUnblocked(grid) * 4;
+    if (position == 0) {
+        return -1;
     }
-    s32 rowBase = listCursorGetRowIfUnblocked(grid) * 4 + panel->page * 12;
-    return listCursorGetRowOfChildIfUnblocked(grid) + rowBase;
+    return gameGetSlotTable()->indices[position];
 }
 
+/* Resolves the active party-panel selection to the persistent unit's id, or -1 when no unit is selected. */
 extern "C" s32 partyPanelGetSelectedDemonId()
 {
     PartyPanelStateA *panel = g_partyPanel;
-    s32 mode = panel->pendingState;
     s32 slot = 0;
-    if (mode == 6 || panel->sceneState == 6) {
-        s32 index;
-        if (panel->alternate)
-            index = selectionGridIndex(panel, &panel->stockGridAlternate);
-        else
-            index = selectionGridIndex(panel, &panel->stockGrid);
-        slot = static_cast<s32>(panel->entries[index].packedIndex);
-    } else if (mode == 4 || panel->sceneState == 4) {
-        s32 column = listCursorGetRowOfChildIfUnblocked(&panel->partyGrid);
-        if (!column)
-            return -1;
-        slot = gameGetSlotTable()->indices[column];
-    } else if (mode == 8 || panel->sceneState == 8) {
-        GridNavigation *grid = panel->alternate ? &panel->fullGridAlternate : &panel->fullGrid;
-        if (listCursorGetRowIfUnblocked(grid) < 1) {
-            s32 column = listCursorGetRowOfChildIfUnblocked(grid);
-            if (g_partyPanel && g_partyPanel->panelState == 20) {
-                slot = reinterpret_cast<PartySelectionObject *>(panel->characters[column])->slot;
+    bool stockSelected = false;
+    s32 stockIndex = 0;
+    if (panel->pendingState == 6 || panel->sceneState == 6) {
+        if (panel->alternate != 0) {
+            stockIndex = partyGridGetCursorIndex(&panel->stockGridAlternate);
+        } else {
+            stockIndex = listCursorGetRowIfUnblocked(&panel->stockGrid) * 4 + panel->page * 12;
+            stockIndex += listCursorGetRowOfChildIfUnblocked(&panel->stockGrid);
+        }
+        stockSelected = true;
+    } else if (panel->pendingState == 4 || panel->sceneState == 4) {
+        slot = selectedPartyPositionToSlot(listCursorGetRowOfChildIfUnblocked(&panel->partyGrid));
+    } else if (panel->pendingState == 8 || panel->sceneState == 8) {
+        GridNavigation *part = &panel->fullGrid;
+        if (panel->alternate != 0) {
+            part = &panel->fullGridAlternate;
+        }
+        if (listCursorGetRowIfUnblocked(part) < 1) {
+            s32 position = listCursorGetRowOfChildIfUnblocked(part);
+            if (g_partyPanel != NULL && g_partyPanel->panelState == 20) {
+                slot = partyWidgetGetUnitId(panel->characters[position]);
             } else {
-                if (!column)
-                    return -1;
-                slot = gameGetSlotTable()->indices[column];
+                slot = selectedPartyPositionToSlot(position);
             }
         } else {
-            slot = static_cast<s32>(panel->entries[selectionGridIndex(panel, grid) - 4].packedIndex);
+            if (panel->alternate != 0) {
+                stockIndex = partyGridGetCursorIndex(part);
+            } else {
+                stockIndex = listCursorGetRowIfUnblocked(part) * 4 + panel->page * 12;
+                stockIndex += listCursorGetRowOfChildIfUnblocked(part);
+            }
+            stockIndex -= 4;
+            stockSelected = true;
         }
-    } else if (mode == 10 || panel->sceneState == 10) {
+    } else if (panel->pendingState == 10 || panel->sceneState == 10) {
         slot = panel->selection;
     }
-    if (slot == -2) {
-        const PartySelectionDemon *unit = btlMainGetUnk14();
-        return unit ? unit->id : -1;
+    if (stockSelected) {
+        slot = (s32)panel->entries[stockIndex].packedIndex;
     }
-    if (slot < 0)
-        return -1;
-    return gameGetSlotRecord(slot)->id;
+    if (slot != -2) {
+        if (slot >= 0) {
+            return gameGetSlotRecord(slot)->id;
+        }
+    } else {
+        const PartySelectionDemon *unit = btlMainGetUnk14();
+        if (unit != NULL) {
+            return unit->id;
+        }
+    }
+    return -1;
 }

@@ -14,7 +14,7 @@ int FUN_00486444(void);
 int FUN_00487470(...);
 int uiDrawAnimatedMessage(...);
 int FUN_0048b260(...);
-int FUN_0048b514(...);
+int loadingRingDraw(...);
 int naviMainGetRequestedMap(int);
 int FUN_00492c84(...);
 int words2Copy(...);
@@ -59,7 +59,7 @@ extern unsigned int gameFlagsGetWord1590Ptr(unsigned int);
 /* Supplied declaration required: FUN_00487470. */
 /* Supplied declaration required: uiDrawAnimatedMessage. */
 /* Supplied declaration required: FUN_0048b260. */
-/* Supplied declaration required: FUN_0048b514. */
+/* Supplied declaration required: loadingRingDraw. */
 extern int naviMainConditionsHold(int);
 extern unsigned int lmapSceneGetObj(void);
 extern int naviMainSelectPair(int);
@@ -318,7 +318,7 @@ LAB_004925c8:
     skinObjectUpdateMatrices(g_renderCtx);
     renderCtxResetColorScale(g_renderCtx);
     if ((*(char *)(temp_v33 + 0x12d0) != '\0') && (*(char *)(temp_v33 + 0x12d2) == '\0')) {
-      FUN_0048b514(temp_v33);
+      loadingRingDraw(temp_v33);
     }
     if (((*(char *)(temp_v33 + 0x1369) != '\0') && (*(char *)(temp_v33 + 0x1368) == '\0')) ||
        (temp_v3 = gameFlagsClassify(g_gameState.mapId), temp_v3 == 3)) {

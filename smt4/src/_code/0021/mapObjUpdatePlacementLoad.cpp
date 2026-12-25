@@ -1,4 +1,3 @@
-/* NON_MATCHING: the compiler unrolls the free-slot scan and compares the placement loop bound with the operands swapped. */
 #include "map/mapObj.h"
 #include "map/MapObjectRecords.h"
 #include "shard/W6_W6Match2_EntrySequence.h"
@@ -11,39 +10,40 @@ u32 asdMdlManagerCreateSecondList(const char *path, u32 flags);
 s32 modelHasLoadedAttachment(u32 model);
 void lightOwnerRegister(u32 model, s32 flag);
 
+/* The first inactive object slot, or -1 when all are in use. Retail shows it inlined here: the search
+ * leaves the loop with the index or falls through to -1, then narrows either. */
+static __inline s32 mapObjFindFreeSlot(void)
+{
+    for (s32 index = 0; index < 24; ++index) {
+        if (!g_mapObj->slots[index].active) {
+            return index;
+        }
+    }
+    return -1;
+}
+
 /* Scans the placement table, loads each model and adds the finished objects to the map. */
 u32 mapObjUpdatePlacementLoad(void)
 {
     enum { SCAN_PLACEMENTS = 10, START_MODEL_LOAD = 11, WAIT_FOR_MODEL = 12, SCAN_COMPLETE = 99 };
     switch (g_mapObj->request.step) {
     case SCAN_PLACEMENTS: {
-        s32 index = g_mapObj->request.entryIndex;
-        if (index < dataTableGetRecordFortyFive()) {
-            do {
-                const MapObjRecord *entry = mapObjGetCombinedEntry(index);
-                if (entry->map >= 0) {
-                    MapObjectState *work = g_mapObj;
-                    if (entry->map == work->request.mapId && entry->object == work->request.areaId && entry->kind < 100) {
-                        work->request.entryIndex = index;
-                        s32 freeSlot = 0;
-                        for (; freeSlot < 24; ++freeSlot) {
-                            if (work->slots[freeSlot].active == 0) {
-                                break;
-                            }
-                        }
-                        freeSlot = freeSlot < 24 ? freeSlot : -1;
-                        s16 slot = (s16)freeSlot;
-                        work->request.loading.slot = slot;
-                        if (slot == -1) {
-                            work->request.step = SCAN_COMPLETE;
-                            return 1;
-                        }
-                        work->request.step = START_MODEL_LOAD;
-                        return 0;
-                    }
+        for (s32 index = g_mapObj->request.entryIndex; index < dataTableGetRecordFortyFive(); ++index) {
+            const MapObjRecord *entry = mapObjGetCombinedEntry(index);
+            if (entry->map < 0) {
+                continue;
+            }
+            if (entry->map == g_mapObj->request.mapId && entry->object == g_mapObj->request.areaId && entry->kind < 100) {
+                g_mapObj->request.entryIndex = index;
+                s16 slot = mapObjFindFreeSlot();
+                g_mapObj->request.loading.slot = slot;
+                if (slot == -1) {
+                    g_mapObj->request.step = SCAN_COMPLETE;
+                    return 1;
                 }
-                ++index;
-            } while (index < dataTableGetRecordFortyFive());
+                g_mapObj->request.step = START_MODEL_LOAD;
+                return 0;
+            }
         }
         g_mapObj->request.step = SCAN_COMPLETE;
         return 1;
@@ -69,7 +69,11 @@ u32 mapObjUpdatePlacementLoad(void)
             slot->z = entry->z;
             slot->placement = entry->placement;
             slot->originX = entry->x;
-            slot->height = slot->kind == 6 ? entry->height : entry->y;
+            if (slot->kind == 6) {
+                slot->height = entry->height;
+            } else {
+                slot->height = entry->y;
+            }
             slot->depth = entry->z;
             g_mapObj->request.loadedCount++;
             slot->active = 1;

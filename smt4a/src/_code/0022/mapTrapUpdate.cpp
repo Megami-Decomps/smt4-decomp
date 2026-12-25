@@ -1,4 +1,3 @@
-/* NON_MATCHING: the frame increments copy through a scratch register and schedule the sprite address and comparison differently. */
 #include "map/mapTrap.h"
 #include "map/LmapGlobals.h"
 
@@ -28,6 +27,12 @@ struct TrapUpdateView {
     s32 effectFrame;
     u8 alternate;
 };
+/* Counts one more frame of the trap's current state and returns the new count. */
+static __inline s32 mapTrapAdvanceFrame(TrapUpdateView *trap)
+{
+    return ++trap->frame;
+}
+
 extern "C" {
 extern MapTrapA *g_mapTrap;
 void linkHolderSetFlag(void *script);
@@ -44,7 +49,7 @@ u32 mapTrapUpdate(void)
         break;
     case 2: {
         TrapSpriteView *sprite = &trap->sprite;
-        if (++trap->frame == 40) {
+        if (mapTrapAdvanceFrame(trap) == 40) {
             sprite->animation = 1;
             sprite->animationPending = 1;
         }
@@ -61,7 +66,7 @@ u32 mapTrapUpdate(void)
     }
     case 3: {
         TrapSpriteView *sprite = &trap->sprite;
-        if (++trap->frame > 30) {
+        if (mapTrapAdvanceFrame(trap) > 30) {
             sprite->active = 0;
             ((TrapUpdateView *)g_mapTrap)->state = 1;
             trap->frame = 0;

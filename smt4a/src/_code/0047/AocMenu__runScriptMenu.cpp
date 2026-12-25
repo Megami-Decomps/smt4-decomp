@@ -1,58 +1,33 @@
-/* NON_MATCHING: retail returns directly from every state (no shared epilogue), keeps the process in r4 with g_aocMain in r6 and copies the result through two stack records with ldm/stm; this build merges exits and reuses fewer registers. */
+/* NON_MATCHING: 6 lines, all in state 0: retail loads the loading mode (3) before it sets the flag bit and
+ * moves `this` into r0 after; built sets the bit first. */
 #include "classes/AocMenu.h"
 #include "addon/aocMain.h"
 #include "classes/Obj422214Owner.h"
-#include "common.h"
 #include "test/BustupViewer.h"
+#include "common.h"
 #include "util/BitsAndBytes.h"
 #include "script/ScriptEntry.h"
 
-struct AocMenuObject;
+/* A window operation object: slot 1 releases it, slot 3 hands out its pending event. */
+class WindowOperation {
+public:
+    virtual void slot0();
+    virtual void release();
+    virtual void slot2();
+    virtual RequestParameters getEvent();
 
-/* A five-word result record: the first byte is its kind (0 = none, >= 100 = a command). */
-struct AocResult {
-    /* 0x00 */ u32 words[5];
-};
-
-/* The object a menu owns for its current screen: slot 1 destroys it, slot 3 reads its pending result. */
-struct AocMenuObjectVtable {
-    /* 0x00 */ void *unk00;
-    /* 0x04 */ void (*destroy)(AocMenuObject *object);
-    /* 0x08 */ void *unk08;
-    /* 0x0C */ AocResult (*readResult)(AocMenuObject *object);
-};
-
-/* The screen object is embedded in the process; once the screen ends its place holds the result record. */
-struct AocMenuObject {
-    /* 0x00 */ AocMenuObjectVtable *vtable;
-    /* 0x04 */ u32 result[5];
-};
-
-
-/* A script-driven menu process of the AOC part. */
-struct AocMenuProcess {
-    /* 0x000 */ u32 flags;
-    /* 0x004 */ u32 mode;
-    /* 0x008 */ s32 phase;
-    /* 0x00C */ u8 unk00C[0x1FC];
-    /* 0x208 */ AocMenuObject *active;
-    /* 0x20C */ u32 unk20C;
-    /* 0x210 */ RequestParameters result;
-    /* 0x224 */ u8 unk224[0x1C];
-    /* 0x240 */ u8 holder[0x110];
-    /* 0x350 */ void *table;
-    /* 0x354 */ u8 unk354[4];
-    /* 0x358 */ ScriptProcess *script;
+    /* 0x04 */ u32 unk04[4];
+    /* 0x14 */ u32 contentId;
 };
 
 extern "C" {
 
-void aocLoadingTaskStart(AocMenuProcess *process, s32 value);
-void aocMenuSetButtonHelp(AocMenuProcess *process, s32 a, s32 b);
-AocMenuObject *windowCreateStatusOperation(AocMenuObject *object, s32 kind);
+void aocLoadingTaskStart(u32 *job, s32 mode);
+void aocMenuSetButtonHelp(AocMenu *menu, u32 selection, s32 mode);
+void *windowCreateStatusOperation(void *unused, s32 kind);
 s32 tableGroupFindEntryIndex(void *table, const char *name);
-s32 strIsEmpty(u32 *record);
-void jobFlagsWorkStop(AocMenuProcess *process);
+s32 strIsEmpty(RequestParameters *event);
+void jobFlagsWorkStop(u32 *job);
 void obj04Finish(void);
 u32 flaggedValueHolderGetTotal(void *holder);
 u8 messageMainIsIdle(void);
@@ -61,75 +36,64 @@ u32 buttonHelpIsActionActive(u32 id);
 void eventQueueAddUniqueIfValid(s32 event);
 void buttonHelpSetEnabled(u32 mode);
 
-/* Runs one step of the menu process: 0 starts the script, 1 waits for input, 2 follows the screen's result, 3-5 chain the follow-up screens. */
+/* Runs one step of the menu: 0 starts the script, 1 waits for input, 2 follows the screen's result, 3-5 chain the follow-up screens. */
 void AocMenu::runScriptMenu()
 {
-    AocMenuProcess * process = reinterpret_cast<AocMenuProcess *>(this);
-    AocMenuRequest record;
+    u32 *job = reinterpret_cast<u32 *>(this);
+    AocMenuRequest event;
     AocMain *aoc = g_aocMain;
-    switch (process->phase) {
+    switch (substep) {
     case 0:
-        process->flags |= 0x10000;
-        aocLoadingTaskStart(process, 3);
-        scrScriptProcessStartEntry(process->script, tableGroupFindEntryIndex(process->table, "aoc_ExeDelete"));
-        process->phase = 1;
-        aocMenuSetButtonHelp(process, -1, 0);
+        flags |= 0x10000;
+        aocLoadingTaskStart(job, 3);
+        scrScriptProcessStartEntry(script, tableGroupFindEntryIndex(tableFile, "aoc_ExeDelete"));
+        substep = 1;
+        aocMenuSetButtonHelp(this, -1, 0);
         return;
     case 1:
-        if (buttonHelpStateIsNot3() != 0 && (process->flags & 0x200) != 0) {
-            scrRunOpcodesStub(process->script);
-            AocMenuObject *object = windowCreateStatusOperation((AocMenuObject *)&process->unk20C, 3);
-            process->active = object;
-            object->result[4] = aoc->records[flaggedValueHolderGetTotal(process->holder)].contentId;
-            process->phase = 2;
-            return;
+        if (buttonHelpStateIsNot3() != 0 && (flags & 0x200) != 0) {
+            scrRunOpcodesStub(script);
+            WindowOperation *operation = (WindowOperation *)windowCreateStatusOperation(unk020C, 3);
+            window = (AocMenuWindow *)operation;
+            operation->contentId = aoc->records[flaggedValueHolderGetTotal(&selection)].contentId;
+            substep = 2;
         }
         return;
     case 2: {
-        scrRunOpcodesStub(process->script);
-        AocResult raw = process->active->vtable->readResult(process->active);
-        record = reinterpret_cast<const RequestParameters &>(raw);
-        if (strIsEmpty(&record.word(0)) != 0) {
-            jobFlagsWorkStop(process);
+        scrRunOpcodesStub(script);
+        RequestParameters polled = ((WindowOperation *)window)->getEvent();
+        event = polled;
+        if (strIsEmpty(&event) != 0) {
+            jobFlagsWorkStop(job);
             obj04Finish();
-            process->phase = 3;
-            return;
-        } else if (byteIsAtLeast100(reinterpret_cast<const u8 *>(&record.word(0))) != 0) {
-            jobFlagsWorkStop(process);
+            substep = 3;
+        } else if (byteIsAtLeast100(&event.kind) != 0) {
+            jobFlagsWorkStop(job);
             obj04Finish();
-            process->phase = 9999;
-            process->result = record;
-            return;
+            request = event;
+            substep = 9999;
         }
         return;
     }
     case 3:
         if (messageMainIsIdle() != 0) {
-            scrScriptProcessStartEntry(process->script, tableGroupFindEntryIndex(process->table, "aoc_Deleted"));
+            scrScriptProcessStartEntry(script, tableGroupFindEntryIndex(tableFile, "aoc_Deleted"));
             buttonHelpSetEnabled(0);
-            aocMenuSetButtonHelp(process, 3, 1);
-            process->phase = 4;
-            return;
+            aocMenuSetButtonHelp(this, 3, 1);
+            substep = 4;
         }
         return;
     case 4:
-        scrRunOpcodesStub(process->script);
+        scrRunOpcodesStub(script);
         if (buttonHelpIsActionActive(0x10) != 0) {
             eventQueueAddUniqueIfValid(0x100020e);
             obj04Finish();
-            process->phase = 5;
-            return;
+            substep = 5;
         }
         return;
     case 5:
         if (messageMainIsIdle() != 0 && panelIsMissingOrFlagClear() != 0) {
-            process->mode = 10;
-            process->phase = 0;
-            if (process->active != 0) {
-                process->active->vtable->destroy(process->active);
-                process->active = 0;
-                return;
-            }
+            aocMenuChangeStep(this, 10);
         }
         return;
     case 9999:

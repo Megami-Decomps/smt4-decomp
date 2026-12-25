@@ -104,8 +104,8 @@ s32 dataTable22GetCount(void);
 
 void FUN_003c3360(DebugMenu *menu, DebugBattle *battle);
 void btlDebugStatusFlagEditorApply(DebugMenu *menu, DebugBattle *battle);
-void FUN_003c39fc(DebugMenu *menu, DebugBattle *battle);
-void FUN_003c40ac(DebugMenu *menu, DebugBattle *battle);
+void btlDebugFillFlagMenu(DebugMenu *menu, DebugBattle *battle);
+void btlDebugApplyFlagMenuItem(DebugMenu *menu, DebugBattle *battle);
 void FUN_003c4524(DebugMenu *menu, DebugBattle *battle);
 void FUN_003c49bc(DebugMenu *menu);
 void FUN_003c4ac4(DebugMenu *menu, DebugBattle *battle);
@@ -498,11 +498,11 @@ u32 btlDebugMenuUpdate(DebugMenu *menu, DebugBattle *battle)
         break;
     }
     case 9:
-        FUN_003c39fc(menu, battle);
+        btlDebugFillFlagMenu(menu, battle);
         next = 10;
         break;
     case 10:
-        FUN_003c40ac(menu, battle);
+        btlDebugApplyFlagMenuItem(menu, battle);
         if (padIsButtonPressed(0) == 0)
             return 0;
         next = DEBUG_STATE_DONE;

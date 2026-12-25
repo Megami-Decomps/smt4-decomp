@@ -1,4 +1,6 @@
-/* NON_MATCHING: the retained format pointer and the va_list pointer swap saved registers (r4/r5) and the format load is scheduled after the pool load. */
+/* NON_MATCHING: the retained format and va_list pointers swap r4/r5, and the format load precedes the buffer
+ * address load. A static __inline that clears the buffer and formats into it gives retail's code in both games, but
+ * it has one call site and no out-of-line body, so it is not used. */
 #include "font/FormattedText.h"
 #include <stdarg.h>
 #include "runtime/String.h"

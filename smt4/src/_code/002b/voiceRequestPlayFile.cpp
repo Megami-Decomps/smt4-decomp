@@ -1,5 +1,5 @@
 /* NON_MATCHING: 4 lines: the inlined free-slot search scales the slot index into r2 where retail uses r0 (the same
- * search as smt4a FUN_001566a8). */
+ * search as in the Apocalypse twin). */
 #include <stdio.h>
 #include "code/Code002b.h"
 #include "sound/VoiceLoadQueue.h"

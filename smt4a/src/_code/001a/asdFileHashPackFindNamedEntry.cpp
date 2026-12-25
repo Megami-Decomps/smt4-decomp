@@ -1,5 +1,5 @@
-/* NON_MATCHING: the hash loop uses different scratch registers and schedules the next-byte check differently;
- * the entry and name-table loads also use different scratch registers. */
+/* NON_MATCHING: 30 lines, registers and order only. The hash loop uses other scratch registers and reads the next
+ * character earlier, and the entry and name-table pointers load with two `ldr` where retail has one `ldm`. */
 #include "AsdSDK/Source/Sys/File/AsdFileHashPack.h"
 #include "AsdSDK/AsdMemCopy.h"
 #include "shard/W8X15_PackageList.h"
@@ -42,15 +42,15 @@ extern "C" AsdHashPackEntry *asdFileHashPackFindNamedEntry(AsdFileHashPack *inde
         normalized[position] = libc_toupper((s8)normalized[position]);
         normalized[position + 1] = libc_toupper((s8)normalized[position + 1]);
     }
-    u32 bucket = 0;
-    u32 bucketCount = index->data->hashCount;
-    if (bucketCount != 0) {
-        const char *name = normalized;
-        u32 hash = (s8)*name++;
-        while (*name != '\0') {
-            hash = hash * 37 + (s8)*name++;
+    const char *cursor = normalized;
+    /* The bucket count, then the name's bucket. */
+    u32 bucket = index->data->hashCount;
+    if (bucket != 0) {
+        u32 hash = (s8)*cursor++;
+        while (*cursor != '\0') {
+            hash = hash * 37 + (s8)*cursor++;
         }
-        bucket = hash % bucketCount;
+        bucket = hash % bucket;
     }
     const AsdHashPackBucket *range = &index->buckets[bucket];
     s32 count = range->count;

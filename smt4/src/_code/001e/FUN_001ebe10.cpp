@@ -17,7 +17,7 @@ typedef struct ScriptStepper {
 
 void scrScriptProcessStartEntry(u32 script, s32 entry);
 s32 scrRunOpcodesStub(u32 script);
-void FUN_0026b9bc(void);
+void partyPanelRefreshSlotGrids(void);
 void FUN_0028a924(s32 a0, s32 a1, s32 a2);
 void FUN_0028a368(s32 a0);
 
@@ -42,7 +42,7 @@ s32 FUN_001ebe10(ScriptStepper *stepper)
             stepper->unkD34 = 0;
             stepper->nextState = 6;
             stepper->step = 0;
-            FUN_0026b9bc();
+            partyPanelRefreshSlotGrids();
             FUN_0028a924(1, 0, -1);
             FUN_0028a368(1);
             result = 2;

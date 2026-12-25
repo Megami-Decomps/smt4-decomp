@@ -32,7 +32,7 @@ extern const u32 DAT_00402854[10]; /* the reward item kind of each tally, modulo
 s32 gameDataBlockTestFlag(u32 mask);
 void FUN_002e1b20(void);
 void objectFlagsClear(StatBlock *unit, u16 mask);
-void FUN_0026b9bc(void);
+void partyPanelRefreshSlotGrids(void);
 void runWinClose(void);
 u8 FUN_001db56c(void);
 void cecProcessStopWorker(void);
@@ -103,7 +103,7 @@ s32 campCecInboxState(CampCecMenu *work)
                 work->state = 6;
             } else {
                 savedRecordSetDemonId(0);
-                FUN_0026b9bc();
+                partyPanelRefreshSlotGrids();
                 work->state = 12;
             }
             runWinClose();

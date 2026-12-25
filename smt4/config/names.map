@@ -6676,3 +6676,7 @@
 00357a24 cecMessageBoxWriteMessage
 002cfdd0 scrBtlAddStockDemonToPartySlot
 0010a544 gpuFloat24TablesInitialize
+003c39fc btlDebugFillFlagMenu
+003c40ac btlDebugApplyFlagMenuItem
+0026b9bc partyPanelRefreshSlotGrids
+0039bd04 loadingRingDraw

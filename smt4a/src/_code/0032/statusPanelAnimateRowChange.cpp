@@ -1,4 +1,3 @@
-/* NON_MATCHING: the deferred preset path shares the image call rather than outline it, and the closing loop initializes its index unconditionally. */
 #include "battle/BtlStatusPanelA.h"
 #include "battle/BattleContextCommandsA.h"
 
@@ -17,14 +16,23 @@ extern "C" void statusPanelAnimateRowChange(StatusPanel *panel, s8 addedRows, s8
         uiSpriteSelectAnim(&panel->sprites[STATUS_PANEL_BACK + index], 0);
         uiSpriteSelectAnim(&panel->sprites[STATUS_PANEL_FACE + index], 2);
         statusPanelSelectTabAnims(panel, index, MARKER_ANIMATION);
-        s32 preset = panel->variant ? IMMEDIATE_FACE : (btlIsDefeatSuppressed() ? DEFEAT_FACE : 0);
-        pairSetFirstResetSecond(&panel->sprites[STATUS_PANEL_FACE + index], preset);
+        if (!panel->variant) {
+            if (btlIsDefeatSuppressed()) {
+                pairSetFirstResetSecond(&panel->sprites[STATUS_PANEL_FACE + index], DEFEAT_FACE);
+            } else {
+                pairSetFirstResetSecond(&panel->sprites[STATUS_PANEL_FACE + index], 0);
+            }
+        } else {
+            pairSetFirstResetSecond(&panel->sprites[STATUS_PANEL_FACE + index], IMMEDIATE_FACE);
+        }
     }
-    for (s32 index = 0; index < panel->selected; ++index) {
-        s32 row = panel->rowCount - index - 1;
-        pairSetFirstResetSecond(&panel->sprites[STATUS_PANEL_BACK + row], 6);
-        uiSpriteSelectAnim(&panel->sprites[STATUS_PANEL_BACK + row], 1);
-        uiSpriteSelectAnim(&panel->sprites[STATUS_PANEL_GAUGE + row], 6);
-        uiSpriteSelectAnim(&panel->sprites[STATUS_PANEL_NAME + row], 4);
+    if (panel->selected > 0) {
+        for (s32 index = 0; index < panel->selected; ++index) {
+            s32 row = panel->rowCount - index - 1;
+            pairSetFirstResetSecond(&panel->sprites[STATUS_PANEL_BACK + row], 6);
+            uiSpriteSelectAnim(&panel->sprites[STATUS_PANEL_BACK + row], 1);
+            uiSpriteSelectAnim(&panel->sprites[STATUS_PANEL_GAUGE + row], 6);
+            uiSpriteSelectAnim(&panel->sprites[STATUS_PANEL_NAME + row], 4);
+        }
     }
 }

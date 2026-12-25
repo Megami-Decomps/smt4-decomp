@@ -1,4 +1,5 @@
-/* NON_MATCHING: the render-state push (the pop agrees through renderCtxPopCounted), the text buffer frame and the float constant registers differ from retail (233 vs 235 rows); the quest screen drawing is the same. */
+/* NON_MATCHING: retail loads 1.0 (for the final efctSetSpeed) into s17 before reading the panel's opacity, and reads
+ * the icon's and the label's x before their y; the quest screen drawing is the same. */
 #include "common.h"
 #include <stdio.h>
 #include "shard/TextureDrawCall.h"

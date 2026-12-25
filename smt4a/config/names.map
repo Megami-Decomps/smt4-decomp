@@ -8574,3 +8574,4 @@
 003b5c54 lmapSetModelVisible
 0013f048 gpuFloat24TablesInitialize
 00234044 mapIfSelectTarget
+0048b514 loadingRingDraw

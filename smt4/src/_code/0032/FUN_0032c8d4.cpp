@@ -1007,7 +1007,7 @@ code_r0x0032d518:
         }
         FUN_002bc01c(uVar18);
       }
-      FUN_0026b9bc();
+      partyPanelRefreshSlotGrids();
       if (puVar17[6] == 0x18) {
         FUN_0028a924(4,0,0xffffffff);
         FUN_0028a368(0);
@@ -1094,7 +1094,7 @@ code_r0x0032d518:
     } while (iVar7 < 8);
     uiSpriteAdvanceAnimation(puVar2 + 0x21e);
     if ((*(char *)((int)puVar2 + 0x6d2) != '\0') && (iVar7 = FUN_0028f670(), iVar7 != 0)) {
-      FUN_0026b9bc();
+      partyPanelRefreshSlotGrids();
       FUN_00269da0(2);
       FUN_00262d40();
       puVar17 = DAT_0043da90;
@@ -1233,7 +1233,7 @@ code_r0x0032d518:
         uniteRequestScriptEntry(0);
       }
       func_0x00241b40();
-      FUN_0026b9bc();
+      partyPanelRefreshSlotGrids();
       FUN_00262d40();
       FUN_002bd8e8(puVar2 + 0x21e,1,0);
       FUN_002bd8e8(puVar2 + 0x192,1,0);
@@ -1289,7 +1289,7 @@ code_r0x0032d518:
       uStack_654 = 1;
       gridNavigationConfigure(puVar17 + 0x90,uVar18,0xb,1);
       campRebuildCategoryList(10);
-      FUN_0026b9bc();
+      partyPanelRefreshSlotGrids();
       iVar7 = dataTable15GetUnlockedEntryId((int)*(char *)(puVar2 + 0x26),
                            (int)*(char *)((int)puVar2 + *(char *)(puVar2 + 0x26) + 0x9b));
       if (iVar7 == 0x19) {
@@ -1316,7 +1316,7 @@ code_r0x0032d518:
         FUN_002bd8e8(puVar2 + iVar7 * 0x23 + 0x241,1,0);
         iVar7 = iVar7 + 1;
       } while (iVar7 < 8);
-      FUN_0026b9bc();
+      partyPanelRefreshSlotGrids();
       puVar2[8] = 6;
       puVar17 = DAT_0043da90;
       puVar9 = DAT_0043da90 + 6;

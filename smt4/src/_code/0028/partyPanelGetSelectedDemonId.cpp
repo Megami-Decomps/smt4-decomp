@@ -1,6 +1,5 @@
-/* NON_MATCHING: retail computes the alternate stock-grid address in the argument register
- * before saving it; the build computes it in the saved register. */
 #include "ui/PartyPanelState.h"
+#include "ui/PartyGridIndex.h"
 #include "gamedata/UnitStats.h"
 #include "gamedata/UnitRecordAccess.h"
 #include "gamedata/SaveSlotTableIV.h"
@@ -24,9 +23,7 @@ extern "C" s32 partyPanelGetSelectedDemonId(void)
     s32 stockIndex = 0;
     if (panel->pendingState == 6 || panel->sceneState == 6) {
         if (panel->alternate != 0) {
-            GridNavigation *part = &panel->stockGridAlternate;
-            s32 cursor = objectPartRunUnlessLocked(part);
-            stockIndex = cursor + listCursorGetRowIfUnblocked(part) * 4;
+            stockIndex = partyGridGetCursorIndex(&panel->stockGridAlternate);
         } else {
             stockIndex = listCursorGetRowIfUnblocked(&panel->stockGrid) * 4 + panel->page * 12;
             stockIndex += objectPartRunUnlessLocked(&panel->stockGrid);
@@ -43,8 +40,7 @@ extern "C" s32 partyPanelGetSelectedDemonId(void)
             slot = selectedPartyPositionToSlot(objectPartRunUnlessLocked(part));
         } else {
             if (panel->alternate != 0) {
-                s32 cursor = objectPartRunUnlessLocked(part);
-                stockIndex = cursor + listCursorGetRowIfUnblocked(part) * 4;
+                stockIndex = partyGridGetCursorIndex(part);
             } else {
                 stockIndex = listCursorGetRowIfUnblocked(part) * 4 + panel->page * 12;
                 stockIndex += objectPartRunUnlessLocked(part);

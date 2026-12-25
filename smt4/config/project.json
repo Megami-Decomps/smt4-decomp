@@ -44363,12 +44363,12 @@
     },
     {
       "address": "0x26b9bc",
-      "function": "FUN_0026b9bc",
+      "function": "partyPanelRefreshSlotGrids",
       "module": "_code",
-      "object": "build/obj/_code/0026/FUN_0026b9bc.o",
+      "object": "build/obj/_code/0026/partyPanelRefreshSlotGrids.o",
       "size": 684,
-      "source": "src/_code/0026/FUN_0026b9bc.cpp",
-      "target": "orig/target/_code/0026/FUN_0026b9bc.o",
+      "source": "src/_code/0026/partyPanelRefreshSlotGrids.cpp",
+      "target": "orig/target/_code/0026/partyPanelRefreshSlotGrids.o",
       "thumb": false
     },
     {
@@ -97929,12 +97929,12 @@
     },
     {
       "address": "0x39bd04",
-      "function": "FUN_0039bd04",
+      "function": "loadingRingDraw",
       "module": "_code",
-      "object": "build/obj/_code/0039/FUN_0039bd04.o",
+      "object": "build/obj/_code/0039/loadingRingDraw.o",
       "size": 788,
-      "source": "src/_code/0039/FUN_0039bd04.cpp",
-      "target": "orig/target/_code/0039/FUN_0039bd04.o",
+      "source": "src/_code/0039/loadingRingDraw.cpp",
+      "target": "orig/target/_code/0039/loadingRingDraw.o",
       "thumb": false
     },
     {
@@ -103312,12 +103312,12 @@
     },
     {
       "address": "0x3c39fc",
-      "function": "FUN_003c39fc",
+      "function": "btlDebugFillFlagMenu",
       "module": "_code",
-      "object": "build/obj/_code/003c/FUN_003c39fc.o",
+      "object": "build/obj/_code/003c/btlDebugFillFlagMenu.o",
       "size": 888,
-      "source": "src/_code/003c/FUN_003c39fc.cpp",
-      "target": "orig/target/_code/003c/FUN_003c39fc.o",
+      "source": "src/_code/003c/btlDebugFillFlagMenu.cpp",
+      "target": "orig/target/_code/003c/btlDebugFillFlagMenu.o",
       "thumb": false
     },
     {
@@ -103333,12 +103333,12 @@
     },
     {
       "address": "0x3c40ac",
-      "function": "FUN_003c40ac",
+      "function": "btlDebugApplyFlagMenuItem",
       "module": "_code",
-      "object": "build/obj/_code/003c/FUN_003c40ac.o",
+      "object": "build/obj/_code/003c/btlDebugApplyFlagMenuItem.o",
       "size": 1140,
-      "source": "src/_code/003c/FUN_003c40ac.cpp",
-      "target": "orig/target/_code/003c/FUN_003c40ac.o",
+      "source": "src/_code/003c/btlDebugApplyFlagMenuItem.cpp",
+      "target": "orig/target/_code/003c/btlDebugApplyFlagMenuItem.o",
       "thumb": false
     },
     {

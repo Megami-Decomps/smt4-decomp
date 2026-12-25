@@ -157373,12 +157373,12 @@
     },
     {
       "address": "0x48b514",
-      "function": "FUN_0048b514",
+      "function": "loadingRingDraw",
       "module": "_code",
-      "object": "build/obj/_code/0048/FUN_0048b514.o",
+      "object": "build/obj/_code/0048/loadingRingDraw.o",
       "size": 776,
-      "source": "src/_code/0048/FUN_0048b514.cpp",
-      "target": "orig/target/_code/0048/FUN_0048b514.o",
+      "source": "src/_code/0048/loadingRingDraw.cpp",
+      "target": "orig/target/_code/0048/loadingRingDraw.o",
       "thumb": false
     },
     {

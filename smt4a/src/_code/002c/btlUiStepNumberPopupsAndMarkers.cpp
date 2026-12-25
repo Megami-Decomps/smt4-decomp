@@ -1,7 +1,8 @@
 /* NON_MATCHING: 81 lines (366 vs 365 rows), complete. What differs: the number popup's `anchored` argument (retail
- * loads it signed; btlUiStartNumberPopup is IDENTICAL with the `u8` parameter declared before the coordinates and
- * 54 lines off with a 32-bit one, so its prototype stays), the order of the marker request's loads, r0/r1 in the
- * marker's `timer = 0; active = 0;`, and which arm keeps the loop's last cross-jumped store. */
+ * loads it signed; an `s8` parameter with an `s8` BtlUiNumberSlot::anchored keeps btlUiStartNumberPopup IDENTICAL and
+ * gives that load, but the call's stack stores still come before the number's load, so the score stays), the order of
+ * the marker request's loads, r0/r1 in the marker's `timer = 0; active = 0;`, and which arm keeps the loop's last
+ * cross-jumped store. */
 #include "common.h"
 #include "battle/BtlUiGlobal.h"
 #include "battle/BtlMainAccess.h"

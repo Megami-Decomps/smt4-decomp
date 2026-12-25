@@ -16,9 +16,8 @@ u32 asdListBoxGetSelectedItemId(u32 job);
 s32 *gameGetSlotTable(void);
 
 /* Applies the selected list item of the battle flag menu: toggles of the battle flag bits and counters. */
-void FUN_003c40ac(BattleFlagMenu *menu, BtlMainState *battle)
+void btlDebugApplyFlagMenuItem(BattleFlagMenu *menu, BtlMainState *battle)
 {
-    u8 *state = reinterpret_cast<u8 *>(battle);
     u32 item = asdListBoxGetSelectedItemId(menu->listBox);
     switch (item) {
     case 0:
@@ -46,7 +45,7 @@ void FUN_003c40ac(BattleFlagMenu *menu, BtlMainState *battle)
             battle->editorControl.flags &= ~0x20u;
         break;
     case 4:
-        *reinterpret_cast<u32 *>(state + 0x4A50) = *asdListBoxGetItemValuePtr(reinterpret_cast<void *>(menu->listBox), item);
+        battle->debugControl.damageControl = *asdListBoxGetItemValuePtr(reinterpret_cast<void *>(menu->listBox), item);
         break;
     case 5:
         if (listBoxItemHasOwner(menu->listBox, item) != 0)
@@ -85,7 +84,7 @@ void FUN_003c40ac(BattleFlagMenu *menu, BtlMainState *battle)
             battle->editorControl.flags &= ~0x800u;
         break;
     case 11:
-        *reinterpret_cast<u32 *>(state + 0x49C8) = *asdListBoxGetItemValuePtr(reinterpret_cast<void *>(menu->listBox), item);
+        battle->debugEnemySkill = *asdListBoxGetItemValuePtr(reinterpret_cast<void *>(menu->listBox), item);
         break;
     case 12:
         *gameGetSlotTable() = *asdListBoxGetItemValuePtr(reinterpret_cast<void *>(menu->listBox), item);
@@ -157,7 +156,7 @@ void FUN_003c40ac(BattleFlagMenu *menu, BtlMainState *battle)
             battle->editorControl.flags44AC &= ~0x2u;
         break;
     case 24:
-        *reinterpret_cast<u32 *>(state + 0x2F2C) = *asdListBoxGetItemValuePtr(reinterpret_cast<void *>(menu->listBox), item);
+        battle->debugValues.lastSaveTime = *asdListBoxGetItemValuePtr(reinterpret_cast<void *>(menu->listBox), item);
         break;
     case 25:
         if (listBoxItemHasOwner(menu->listBox, item) != 0)
@@ -166,7 +165,7 @@ void FUN_003c40ac(BattleFlagMenu *menu, BtlMainState *battle)
             battle->editorControl.flags44AC &= ~0x4u;
         break;
     case 26:
-        *reinterpret_cast<u32 *>(state + 0x2F34) = *asdListBoxGetItemValuePtr(reinterpret_cast<void *>(menu->listBox), item);
+        battle->debugValues.ddmDevilCount = *asdListBoxGetItemValuePtr(reinterpret_cast<void *>(menu->listBox), item);
         break;
     case 27:
         DAT_00439ad4 = *asdListBoxGetItemValuePtr(reinterpret_cast<void *>(menu->listBox), item);

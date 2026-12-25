@@ -1,4 +1,6 @@
-/* NON_MATCHING: camera-parameter aggregate register loads, allocation scratch and stripped-call NOPs differ. */
+/* NON_MATCHING: 65 lines. Retail forms the source path at each allocation (`add r1, pc`; built keeps it in a
+ * register), holds the 5.0 stereo depth in s16 across the pose export and keeps `&work->camera` in r4, with the pose
+ * at sp+0. The path literal at each call gives retail's loads (26 lines by shape, 70 raw). */
 #include <stdio.h>
 #include "Model/MoriModelContent.h"
 #include "gfx/CameraMatrixCache.h"

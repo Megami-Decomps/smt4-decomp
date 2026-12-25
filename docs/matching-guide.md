@@ -734,6 +734,11 @@ asks for.
   A third spelling of the same pop, `renderStackPopCounted(renderCtxStackAt(ctx, RENDER_STACK_A))` through a stack
   accessor, makes those three and smt4a `FUN_0046a868` IDENTICAL, but written as `renderCtxPopCounted`'s body it
   loses `guestWinDraw` (both games) and `runWinDraw`: rejected as a spelling chosen per unit (wave 91).
+- Evidence (wave 96): a slot search that leaves its loop with the index or falls through to `mvn r0, #0`, both paths meeting
+  at one narrowing (`sxth r0, r0; cmn r0, #1`), is an inlined search function with two returns: `mapObjFindFreeSlot` made both
+  games' `mapObjUpdatePlacementLoad` IDENTICAL (48 lines; more than 20 open-coded loops stay at 33 or more).
+- Not evidence (wave 96 review): the vector erase of `asdModelSlotErase` spelled with a ternary for the light sets only (both
+  `asdLightSetRelease`s are IDENTICAL with it): one operation keeps one spelling.
 - Not evidence (wave 95 review): two limits held in single-use locals at the top of a function (smt4a
   `btlViewUpdateNavigationPoint`, as its sibling `mapTargetUpdateNearest`, which changes them, has them): IDENTICAL with
   them, 34 lines with `btlIsBelow`. A one-site lookup `soundCueAt` made smt4 `scrCommVoicePlayPanEntry` IDENTICAL; on the

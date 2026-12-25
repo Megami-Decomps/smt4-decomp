@@ -6,7 +6,7 @@ extern "C" {
 void campCecSettingOpen(void);
 void campCecSettingDestroy(void);
 void buttonHelpSetPreset(s32 preset);
-void FUN_0026b9bc(void);
+void partyPanelRefreshSlotGrids(void);
 void FUN_0028a924(s32 enabled, s32 mode, u32 mask);
 void FUN_0028a368(s32 enabled);
 
@@ -21,7 +21,7 @@ u32 FUN_002114fc(CampCecMenu *menu)
         buttonHelpSetPreset(3);
         menu->state = 6;
         menu->substate = 0;
-        FUN_0026b9bc();
+        partyPanelRefreshSlotGrids();
         FUN_0028a924(1, 0, ~0u);
         FUN_0028a368(1);
         menu->optionalProcessAvailable = cecQueryOptionalProcess();

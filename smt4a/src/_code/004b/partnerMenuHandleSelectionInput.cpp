@@ -1,4 +1,5 @@
-/* NON_MATCHING: 64 lines: uses PartnerSelectMenu and 4-arg partnerMenuStartPanelSlide; retail keeps the party-slot loop fallthrough in r4 via fp and outlines the 0x118 sound tail after pop. */
+/* NON_MATCHING: 43 lines, mostly branch targets one row off: retail places one copy of the 0x118 sound call
+ * after the epilogue (both empty-list branches jump there) and takes the lookup's 0 from a saved register. */
 #include "ui/PartnerSelectMenu.h"
 #include "ui/ButtonHelp.h"
 #include "ui/UiSpriteApi.h"
@@ -65,16 +66,7 @@ void partnerMenuHandleSelectionInput(PartnerSelectMenu *menu, u32 mode)
         if (unit->id == selectedId && selectedId != 0) {
             menu->current = count;
         }
-        s32 j;
-        for (j = 0; j < PARTNER_MENU_SLOTS; j++) {
-            if (partyGetSlot((u16)j)->id == unit->id) {
-                break;
-            }
-        }
-        if (j == PARTNER_MENU_SLOTS) {
-            j = 0;
-        }
-        menu->slots[count++] = j;
+        menu->slots[count++] = partyFindStockIndex(unit);
     }
     menu->count = count;
     asdLoadFileAsyncSimple(DAT_0052d820, (u32 *)&menu->helpFile, 0);

@@ -1,4 +1,3 @@
-/* NON_MATCHING: 197 vs 197 rows (64 diff lines); all instructions, offsets and pool words match retail except r4/r5 are swapped (retail: entries/loop/color in r4, menu in r5). */
 #include "common.h"
 #include "shard/W6_W6Match4_RelativeDirectory.h"
 #include <stddef.h>
@@ -79,14 +78,20 @@ void FUN_00212724(void);
 
 #define QUEST_COLOR_FADE 0xF4F4F4FF
 
+/* The quest under the list cursor (the lookup of compendiumSelectedId, status/CompendiumBrowse.h). */
+static __inline u16 questMenuSelectedQuest(QuestMenu *menu)
+{
+    QuestListEntry *entries = menu->entries;
+    return entries[flaggedValueHolderGetTotal(menu->list)].getId();
+}
+
 /* One selection-menu input step: updates highlighted-item help and touch categories,
  * then opens a detail view, closes, or leaves the menu unchanged. */
 void questMenuUpdate(QuestMenu *menu)
 {
-    QuestListEntry *entries = menu->entries;
-    s16 previousQuest = entries[flaggedValueHolderGetTotal(menu->list)].getId();
+    s16 previousQuest = questMenuSelectedQuest(menu);
     uiOpenStartAnimations(menu);
-    s16 quest = entries[flaggedValueHolderGetTotal(menu->list)].getId();
+    s16 quest = questMenuSelectedQuest(menu);
     if (quest != previousQuest)
         FUN_0032d0c8(NULL, 1, (u16)quest, 0);
 

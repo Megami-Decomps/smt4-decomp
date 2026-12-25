@@ -1,4 +1,5 @@
-/* NON_MATCHING: render-stack scheduling, text-draw arguments and the final plain-text branch placement differ. */
+/* NON_MATCHING: 48 lines: the render-stack push and pop schedule and number their registers differently, retail
+ * forms the text block's address (+0x500) earlier, and one text draw converts x and y in other VFP registers. */
 #include "ui/UiSpriteApi.h"
 #include "common.h"
 #include "camp/RenderCtx.h"
@@ -55,10 +56,10 @@ s32 FUN_002e169c(u32 job)
                 rect = asdTMTexTableEntryAt(10, 30);
                 if (help->text.useDirectoryText != 0) {
                     textDrawRangeFaded(help->text.directoryText, rect->x, rect->y, 21, 1.0f, 6, 1);
-                } else if (help->text.highlightLine != 1) {
-                    textDrawString((f32)rect->x, (f32)rect->y, 0.93f, 2, 0.0f, help->text.style, 1.0f, help->text.lines[1].text);
-                } else {
+                } else if (help->text.highlightLine == 1) {
                     buttonHelpDrawHighlightedLine(help->text.lines[1].text, rect->x, rect->y);
+                } else {
+                    textDrawString((f32)rect->x, (f32)rect->y, 0.93f, 2, 0.0f, help->text.style, 1.0f, help->text.lines[1].text);
                 }
             }
         }

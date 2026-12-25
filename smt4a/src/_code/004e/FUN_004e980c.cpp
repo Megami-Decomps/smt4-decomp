@@ -1,4 +1,6 @@
-/* NON_MATCHING: 67 lines. Retail compares the unit-flag loop index signed (blt) yet keeps the loop rolled (a u32 index here; s32 unrolls it), clears the candidate slot with mvn #0, sets the found count before the clearing loop, and builds the 64-bit chosen-mask OR in the other operand order with one strd. */
+/* NON_MATCHING: 28 lines. Retail tests the unit-flag loop's index signed (`blt`) yet keeps the loop rolled (a u32
+ * index here; s32 unrolls it), forms the candidates' third cursor from the first field, and schedules the second
+ * chosen-mask update differently. */
 #include "common.h"
 #include "gamedata/NkmBaseRecordA.h"
 #include "battle/btlAction.h"
@@ -42,7 +44,7 @@ typedef struct PickSlots {
 
 /* One candidate (6 bytes): the slot, its key and a rank byte. */
 typedef struct PickCandidate {
-    u8 slot;
+    s8 slot;
     u8 unk01;
     u16 key;
     u8 rank;
@@ -77,12 +79,13 @@ void FUN_004e980c(PickOwner *owner, BtlUnitA *unit)
     s32 stockCount = gameGetSlotTable()->count;
     PickCandidate *candidates = (PickCandidate *)asdOperatorNewD(stockCount * sizeof(PickCandidate));
 
+    s32 found = 0;
+
     for (s32 i = 0; i < stockCount; i++) {
         candidates[i].slot = -1;
         candidates[i].key = 0;
         candidates[i].rank = 0;
     }
-    s32 found = 0;
 
     for (s32 i = 0; i < stockCount; i++) {
         if (gameGetSlotTable()->stock[i] < 0) {

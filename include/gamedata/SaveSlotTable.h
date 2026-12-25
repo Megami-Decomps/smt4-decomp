@@ -44,4 +44,16 @@ static __inline SlotRecordA *saveSlotTableFindPartyUnit(u32 id)
     return NULL;
 }
 
+/* The stock position (0-11) of the slot whose id is `unit`'s, 0 when no stock slot has it: the lookup the
+ * partner menu (partnerMenuHandleSelectionInput) and FUN_002e76c0 inline. */
+static __inline s32 partyFindStockIndex(const PartySlotA *unit)
+{
+    for (s32 i = 0; i < 12; i++) {
+        if (partyGetSlot((u16)i)->id == unit->id) {
+            return i;
+        }
+    }
+    return 0;
+}
+
 #endif

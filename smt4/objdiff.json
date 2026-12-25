@@ -87541,13 +87541,13 @@
       "target_path": "orig/target/_code/0026/FUN_0026b7c0.o"
     },
     {
-      "base_path": "build/obj/_code/0026/FUN_0026b9bc.o",
+      "base_path": "build/obj/_code/0026/partyPanelRefreshSlotGrids.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0026b9bc",
+            "name": "partyPanelRefreshSlotGrids",
             "size": 684,
             "vram": "0x26b9bc"
           }
@@ -87555,10 +87555,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0026/FUN_0026b9bc.cpp"
+        "source_path": "src/_code/0026/partyPanelRefreshSlotGrids.cpp"
       },
-      "name": "_code/0026/FUN_0026b9bc",
-      "target_path": "orig/target/_code/0026/FUN_0026b9bc.o"
+      "name": "_code/0026/partyPanelRefreshSlotGrids",
+      "target_path": "orig/target/_code/0026/partyPanelRefreshSlotGrids.o"
     },
     {
       "base_path": "build/obj/_code/0026/partyPanelSortEntries.o",
@@ -192870,13 +192870,13 @@
       "target_path": "orig/target/_code/0039/objectBlockClear.o"
     },
     {
-      "base_path": "build/obj/_code/0039/FUN_0039bd04.o",
+      "base_path": "build/obj/_code/0039/loadingRingDraw.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0039bd04",
+            "name": "loadingRingDraw",
             "size": 788,
             "vram": "0x39bd04"
           }
@@ -192884,10 +192884,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0039/FUN_0039bd04.cpp"
+        "source_path": "src/_code/0039/loadingRingDraw.cpp"
       },
-      "name": "_code/0039/FUN_0039bd04",
-      "target_path": "orig/target/_code/0039/FUN_0039bd04.o"
+      "name": "_code/0039/loadingRingDraw",
+      "target_path": "orig/target/_code/0039/loadingRingDraw.o"
     },
     {
       "base_path": "build/obj/_code/0039/NaviMain_EnterState5.o",
@@ -203472,13 +203472,13 @@
       "target_path": "orig/target/_code/003c/btlDebugStatusFlagEditorApply.o"
     },
     {
-      "base_path": "build/obj/_code/003c/FUN_003c39fc.o",
+      "base_path": "build/obj/_code/003c/btlDebugFillFlagMenu.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003c39fc",
+            "name": "btlDebugFillFlagMenu",
             "size": 888,
             "vram": "0x3c39fc"
           }
@@ -203486,10 +203486,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003c/FUN_003c39fc.cpp"
+        "source_path": "src/_code/003c/btlDebugFillFlagMenu.cpp"
       },
-      "name": "_code/003c/FUN_003c39fc",
-      "target_path": "orig/target/_code/003c/FUN_003c39fc.o"
+      "name": "_code/003c/btlDebugFillFlagMenu",
+      "target_path": "orig/target/_code/003c/btlDebugFillFlagMenu.o"
     },
     {
       "base_path": "build/obj/_code/battle/btlUnit/btlDebugCreateUnitMenu.o",
@@ -203513,13 +203513,13 @@
       "target_path": "orig/target/_code/battle/btlUnit/btlDebugCreateUnitMenu.o"
     },
     {
-      "base_path": "build/obj/_code/003c/FUN_003c40ac.o",
+      "base_path": "build/obj/_code/003c/btlDebugApplyFlagMenuItem.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003c40ac",
+            "name": "btlDebugApplyFlagMenuItem",
             "size": 1140,
             "vram": "0x3c40ac"
           }
@@ -203527,10 +203527,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003c/FUN_003c40ac.cpp"
+        "source_path": "src/_code/003c/btlDebugApplyFlagMenuItem.cpp"
       },
-      "name": "_code/003c/FUN_003c40ac",
-      "target_path": "orig/target/_code/003c/FUN_003c40ac.o"
+      "name": "_code/003c/btlDebugApplyFlagMenuItem",
+      "target_path": "orig/target/_code/003c/btlDebugApplyFlagMenuItem.o"
     },
     {
       "base_path": "build/obj/_code/003c/FUN_003c4524.o",

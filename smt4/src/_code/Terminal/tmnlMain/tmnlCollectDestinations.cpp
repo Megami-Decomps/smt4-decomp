@@ -1,5 +1,7 @@
 /* NON_MATCHING: retail moves the index into the outgoing argument register and tests it in one
- * instruction; the build tests the index and copies it only when calling the unlock check. */
+ * instruction; the build tests the index and copies it only when calling the unlock check. A plain `static`
+ * unlock helper (index 0 is unlocked, else questTestPackedFlag) matches, but it would have one call site and no
+ * function in the image has its body, so nothing but the diff supports it. */
 #include "Terminal/tmnlMain.h"
 
 extern "C" s32 questTestPackedFlag(u32 flag);

@@ -1,4 +1,5 @@
-/* NON_MATCHING: the first maximum-score scan exchanges the maximum and candidate-score registers. */
+/* NON_MATCHING: the first maximum-score scan exchanges the maximum and candidate-score registers. Declaring
+ * `selected` before `highest` matches; not used, a declaration order chosen by its score. */
 #include "gamedata/RankedSelection.h"
 #include "util/Random.h"
 

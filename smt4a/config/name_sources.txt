@@ -9363,3 +9363,4 @@
 003b5c54 lmapSetModelVisible inferred shows or hides map model index, the model counterpart of lmapSetMarkerVisible (w95-s9)
 0013f048 gpuFloat24TablesInitialize inferred twin of smt4 gpuFloat24TablesInitialize (w95-s6)
 00234044 mapIfSelectTarget inferred selects the map interface's interaction target, plays its sound and resets the marker motion (w95-s7)
+0048b514 loadingRingDraw inferred draws the eight-dot ring and the "Activating..." label (w96-s3)

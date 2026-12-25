@@ -16,7 +16,7 @@ extern "C" {
 int partyPanelResetCursor(void);
 int partyPanelRefreshItemPreview(void);
 int FUN_0026b7c0(void);
-int FUN_0026b9bc(void);
+int partyPanelRefreshSlotGrids(void);
 int partyPanelSortEntries(void);
 int FUN_0029bbc8(void);
 int partyFindActiveSlotById(...);
@@ -125,7 +125,7 @@ extern int FUN_002015a4(void);
 /* Supplied declaration required: partyPanelResetCursor. */
 /* Supplied declaration required: partyPanelRefreshItemPreview. */
 /* Supplied declaration required: FUN_0026b7c0. */
-/* Supplied declaration required: FUN_0026b9bc. */
+/* Supplied declaration required: partyPanelRefreshSlotGrids. */
 /* Supplied declaration required: partyPanelSortEntries. */
 /* Supplied declaration required: btlMenuCursorStepReflectAction. */
 /* Supplied declaration required: FUN_0026c214. */
@@ -2390,7 +2390,7 @@ LAB_001c7c50:
         if (temp_v6 != 0) {
           partyFindActiveSlotById(*(unsigned short *)(temp_v6 + 0x46));
           FUN_0029bbc8();
-          FUN_0026b9bc();
+          partyPanelRefreshSlotGrids();
           FUN_0029dfc0(0);
           temp_v7 = objectPartRunUnlessLocked();
           temp_v6 = objectPartRunUnlessLocked(temp_v1 + 0x940);

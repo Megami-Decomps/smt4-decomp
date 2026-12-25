@@ -1,4 +1,5 @@
-/* NON_MATCHING: the two 64-bit mask tests and the second mask update have different paired loads and scratch registers; retail also schedules the auxiliary flag-address load after the attempt count store. */
+/* NON_MATCHING: 49 lines. Retail loads the first mask test's four words one by one (built: two `ldm`), takes the
+ * aux block's pointer address after the attempt count is stored, and orders one `and`'s operands the other way. */
 #include "common.h"
 
 namespace {
@@ -130,10 +131,8 @@ void FUN_004dce1c(BtlUnitHandle *handle, BtlAiAction *action)
     } else {
         gameCounterAddSaturating(5, 1);
         handle->data->uiState = 0;
-        flagsData = (BtlFlagsData *)handle->data;
-        flagsData->flags |= g_btlAction.mask110;
-        flagsData = (BtlFlagsData *)handle->data;
-        flagsData->flags |= g_btlAction.mask150;
+        ((BtlFlagsData *)handle->data)->flags |= g_btlAction.mask110;
+        ((BtlFlagsData *)handle->data)->flags |= g_btlAction.mask150;
         FUN_004fbeac(0, action, 0, 1, 0);
     }
 }

@@ -1,4 +1,6 @@
-/* NON_MATCHING: near (197 rows against 205): same control flow and calls; retail keeps the price in r7/menu flag in fp and tests the signed window/holder flag bytes with ldrsb, ours picks r8/sl and ldrb; retail also emits armcc nops around the calls */
+/* NON_MATCHING: 57 lines: same control flow and calls; retail gives the price, confirm flag, zero and menu flag
+ * r7/r8/sl/fp in another order, and passes the holder's flag byte as `add r0, r4, #32; add r0, r0, #16` (built
+ * folds the two adds). */
 #include "common.h"
 #include "classes/Obj422448.h"
 #include "code/Code0020.h"
@@ -92,9 +94,8 @@ void Obj422448::FUN_003abed8()
         cancel = inputIsQuestCancelPressed();
         confirm = inputConfirmPressed();
     }
-    StateWindow *window = &screen->window;
-    if (uiSubStateGetReady(window) != 0) {
-        if (stateCounterBelowLimit(&screen->holder, selectOwnerGetSelected(window)) != 0) {
+    if (uiSubStateGetReady((&screen->window)) != 0) {
+        if (stateCounterBelowLimit(&screen->holder, selectOwnerGetSelected((&screen->window))) != 0) {
             confirm = 1;
         }
     }

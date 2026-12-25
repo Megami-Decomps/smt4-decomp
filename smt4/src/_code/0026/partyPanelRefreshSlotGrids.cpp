@@ -1,4 +1,3 @@
-/* NON_MATCHING: only register allocation differs (retail spills the expanded-grid pointer to the stack and keeps the first row/column in r7/fp; build spills the first row). */
 #include "camp/CampMenuEntry.h"
 #include "ui/PartyPanelState.h"
 #include "ui/GridNavigation.h"
@@ -20,7 +19,7 @@ void scrollOwnerSelectIndex(GridNavigation *grid, s32 index);
 void partyPanelSortEntries(void);
 
 /* Counts the filled stock slots, copies them into the panel's entry list and lays out the four capacity grids. */
-void FUN_0026b9bc(void)
+void partyPanelRefreshSlotGrids(void)
 {
     PartyPanelState *panel = g_partyPanel;
     panel->occupiedCount = 0;
@@ -58,18 +57,16 @@ void FUN_0026b9bc(void)
     scrollOwnerSelectIndex(&panel->fullGrid, secondRow);
     scrollListSetSelectionMarkChanged(reinterpret_cast<ScrollSelection *>(&panel->fullGrid), secondColumn);
 
-    GridNavigation *base2 = &panel->stockGridAlternate;
-    GridNavigation *expanded2 = &panel->fullGridAlternate;
-    firstRow = objectPartRunUnlessLocked(base2);
-    firstColumn = listCursorGetRowIfUnblocked(base2);
-    secondRow = objectPartRunUnlessLocked(expanded2);
-    secondColumn = listCursorGetRowIfUnblocked(expanded2);
-    gridNavigationConfigure(base2, party->capacity, rows, 4, 1, 1);
-    gridNavigationConfigure(expanded2, party->capacity + 4, rows + 1, 4, 1, 1);
-    scrollOwnerSelectIndex(base2, firstRow);
-    scrollListSetSelectionMarkChanged(reinterpret_cast<ScrollSelection *>(base2), firstColumn);
-    scrollOwnerSelectIndex(expanded2, secondRow);
-    scrollListSetSelectionMarkChanged(reinterpret_cast<ScrollSelection *>(expanded2), secondColumn);
+    firstRow = objectPartRunUnlessLocked(&panel->stockGridAlternate);
+    firstColumn = listCursorGetRowIfUnblocked(&panel->stockGridAlternate);
+    secondRow = objectPartRunUnlessLocked(&panel->fullGridAlternate);
+    secondColumn = listCursorGetRowIfUnblocked(&panel->fullGridAlternate);
+    gridNavigationConfigure(&panel->stockGridAlternate, party->capacity, rows, 4, 1, 1);
+    gridNavigationConfigure(&panel->fullGridAlternate, party->capacity + 4, rows + 1, 4, 1, 1);
+    scrollOwnerSelectIndex(&panel->stockGridAlternate, firstRow);
+    scrollListSetSelectionMarkChanged(reinterpret_cast<ScrollSelection *>(&panel->stockGridAlternate), firstColumn);
+    scrollOwnerSelectIndex(&panel->fullGridAlternate, secondRow);
+    scrollListSetSelectionMarkChanged(reinterpret_cast<ScrollSelection *>(&panel->fullGridAlternate), secondColumn);
 }
 
 } /* extern "C" */

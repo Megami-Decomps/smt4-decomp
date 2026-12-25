@@ -14,7 +14,7 @@ int renderCtxSelectStereoLayout(...);
 int naviMapDraw(void);
 int FUN_00399d0c(...);
 int FUN_0039ba2c(...);
-int FUN_0039bd04(...);
+int loadingRingDraw(...);
 int MapNaviTable_GetAreaCount(void);
 int MapNaviTable_GetCategoryCount(void);
 int NaviMain_GetCurrentMap(int);
@@ -60,7 +60,7 @@ extern int gameFlagIsSet(unsigned int);
 /* Supplied declaration required: naviMapDraw. */
 /* Supplied declaration required: FUN_00399d0c. */
 /* Supplied declaration required: FUN_0039ba2c. */
-/* Supplied declaration required: FUN_0039bd04. */
+/* Supplied declaration required: loadingRingDraw. */
 /* Supplied declaration required: MapNaviTable_GetAreaCount. */
 extern int MapNaviTable_GetAreaRecord(unsigned char *, unsigned int);
 /* Supplied declaration required: MapNaviTable_GetCategoryCount. */
@@ -324,7 +324,7 @@ LAB_0039f450:
       renderCtxApplyTransforms(g_titleScene);
       renderCtxResetColorScale(g_titleScene);
       if ((*(char *)(param_1 + 0x9ec) != '\0') && (*(char *)(param_1 + 0x9ee) == '\0')) {
-        FUN_0039bd04(param_1);
+        loadingRingDraw(param_1);
       }
       if ((((*(char *)(param_1 + 0xa85) != '\0') && (*(char *)(param_1 + 0xa84) == '\0')) ||
           ((g_gameState.mapId == 0x13 && ((DAT_0049f920 == 6 || DAT_0049f920 == 7) || DAT_0049f920 == 8))

@@ -95,6 +95,10 @@ typedef struct BtlMainState {
             /* 0x58 */ u32 job;
         } editor;
         struct {
+            u8 prefix[0x5C];
+            /* 0x5C */ u32 job;       /* the job the debug flag menu's list is created under */
+        } flagMenu;
+        struct {
             u8 prefix[0x30];
             /* 0x0030 */ u32 job;
             u8 unk34[0x94];
@@ -250,6 +254,12 @@ typedef struct BtlMainState {
             u8 prefix1FD8[0xF5C];
             /* 0x2F34 */ s32 count;
         } slotSelection;
+        struct {
+            u8 prefix1FD8[0xF54];
+            /* 0x2F2C */ s32 lastSaveTime;   /* "last save time" */
+            /* 0x2F30 */ u32 unk2F30;
+            /* 0x2F34 */ s32 ddmDevilCount;  /* "DDM devil cnt" */
+        } debugValues;                       /* values the debug flag menu edits, by its labels */
     };
     union {
         /* 0x44A0 */ u32 battleFlags;
@@ -304,7 +314,9 @@ typedef struct BtlMainState {
     /* 0x49C0 */ s32 selectedGroup;  /* 0xff when no group is selected */
     /* 0x49C4 */ s8 supportTurn;     /* nonzero while the support unit still acts at the turn's end */
     /* 0x49C5 */ s8 hasActiveEntry;
-    /* 0x49C6 */ u8 unk49C6[0xA];
+    /* 0x49C6 */ u8 unk49C6[2];
+    /* 0x49C8 */ s32 debugEnemySkill; /* the debug flag menu's "enemy skill" value */
+    /* 0x49CC */ u8 unk49CC[4];
     /* 0x49D0 */ u64 flags49D0;
     /* 0x49D8 */ u8 unk49D8[4];
     /* 0x49DC */ u32 word49DC;
@@ -322,6 +334,10 @@ typedef struct BtlMainState {
             /* 0x4A34 */ u32 parameters[2];
             /* 0x4A3C */ u32 palette[2];
         } slotColorFade;
+        struct {
+            u8 prefix49E8[0x68];
+            /* 0x4A50 */ s32 damageControl; /* the debug flag menu's "damagecontrol" value */
+        } debugControl;
         struct {
             u8 prefix49E8[0x14];
             /* 0x49FC */ u16 flags;

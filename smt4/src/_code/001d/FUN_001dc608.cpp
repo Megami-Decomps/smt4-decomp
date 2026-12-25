@@ -13,7 +13,7 @@ s32 campCecViewExists(void);
 s32 campCecViewIsDone(void);
 void campCecViewDestroy(void);
 void buttonHelpSetPreset(s32 preset);
-void FUN_0026b9bc(void);
+void partyPanelRefreshSlotGrids(void);
 void FUN_0028a924(s32 a, s32 b, s32 c);
 void FUN_0028a368(s32 a);
 void campCecViewCreate(void);
@@ -30,7 +30,7 @@ s32 FUN_001dc608(CampState *camp)
         buttonHelpSetPreset(3);
         camp->state = 6;
         camp->substate = 0;
-        FUN_0026b9bc();
+        partyPanelRefreshSlotGrids();
         FUN_0028a924(1, 0, -1);
         FUN_0028a368(1);
         result = 2;

@@ -308370,13 +308370,13 @@
       "target_path": "orig/target/_code/0048/menuEnterState11.o"
     },
     {
-      "base_path": "build/obj/_code/0048/FUN_0048b514.o",
+      "base_path": "build/obj/_code/0048/loadingRingDraw.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0048b514",
+            "name": "loadingRingDraw",
             "size": 776,
             "vram": "0x48b514"
           }
@@ -308384,10 +308384,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0048/FUN_0048b514.cpp"
+        "source_path": "src/_code/0048/loadingRingDraw.cpp"
       },
-      "name": "_code/0048/FUN_0048b514",
-      "target_path": "orig/target/_code/0048/FUN_0048b514.o"
+      "name": "_code/0048/loadingRingDraw",
+      "target_path": "orig/target/_code/0048/loadingRingDraw.o"
     },
     {
       "base_path": "build/obj/_code/0048/stateSetterSetState5.o",

@@ -1,10 +1,6 @@
-/* NON_MATCHING: 96 lines (58 by shape; raw counts the rows three missing moves shift). The flow, the frame and
- * the saved registers are retail's. What differs: the preview test keeps the panel's demon in r0 and the card's
- * in r1 (retail r2 and r0, with a `mov r0, r2` before each devilIsTextureLoaded); the two inlined portrait-state
- * helpers use the caller's registers where retail copies the index (`mov r5, r7`) and the set (`movs r5, r4`,
- * the index in r4; requestTextureIsLoaded fixed the same choice in the out-of-line textureRequestCacheGet and
- * stateTableMarkIfUnlocked, here it removed 11 lines but not the copies); and
- * the two-dash strcpy calls __ARM_common_memcpy4_5, which retail's symbols still name __ARM_common_memcpy4_5. */
+/* NON_MATCHING: 14 lines. What differs: the preview test loads the demon's id before the panel's previewId
+ * (retail the other way round), and the inlined portrait request holds the state slot's address and the stored
+ * state in r0/r1 the other way round. */
 #include <string.h>
 #include "common.h"
 #include <stdio.h>
@@ -47,15 +43,15 @@ static __inline void resSetReleaseTexture(ResSet *set, u32 index)
     }
 }
 
-/* Marks portrait texture `index` as wanted: gfxAdvanceTextureRequestQueue loads it. */
-static __inline void resSetRequestTexture(ResSet *set, u32 index)
+/* Marks portrait texture `index` as wanted: gfxAdvanceTextureRequestQueue loads it (stateTableMarkIfUnlocked's
+ * body). */
+static void resSetRequestTexture(ResSet *set, u32 index)
 {
-    if (set == NULL) {
-        return;
-    }
-    if (!requestTextureIsLoaded(index)) {
-        if (set->states[index] != RES_SET_TEXTURE_LOADED && set->states[index] != RES_SET_TEXTURE_LOADING) {
-            set->states[index] = RES_SET_TEXTURE_REQUESTED;
+    if (set != NULL) {
+        if (!requestTextureIsLoaded(index)) {
+            if (set->states[index] != RES_SET_TEXTURE_LOADED && set->states[index] != RES_SET_TEXTURE_LOADING) {
+                set->states[index] = RES_SET_TEXTURE_REQUESTED;
+            }
         }
     }
 }
@@ -170,7 +166,8 @@ extern "C" void characterInfoPanelPopulate(ResSet *panel, const CecProcessSlotA 
     }
 
     /* The demon preview follows the card's demon. */
-    if (panel->previewId != demon->id && demon->id != 0) {
+    u16 demonId = demon->id;
+    if (panel->previewId != demonId && demonId != 0) {
         if (card->selectedDemon) {
             if (panel->previewId && devilIsTextureLoaded(panel->previewId, 1)) {
                 statusBustUpPortraitRelease(panel->previewId, 1);
@@ -178,7 +175,7 @@ extern "C" void characterInfoPanelPopulate(ResSet *panel, const CecProcessSlotA 
             panel->previewId = demon->id;
             statusBustUpPortraitAcquire(panel->previewId, 1);
         }
-    } else if (demon->id == 0) {
+    } else if (demonId == 0) {
         if (panel->previewId && devilIsTextureLoaded(panel->previewId, 1)) {
             statusBustUpPortraitRelease(panel->previewId, 1);
         }
