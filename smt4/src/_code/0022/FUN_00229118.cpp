@@ -7,10 +7,10 @@
 extern "C" {
 
 int btlGetListedSummaryValues(...);
-int btlEntryHasSkillCategory(...);
-int selectionCopySupportedValue(...);
+int btlEntryPiercesElement(...); // declcheck: local (kept as drafted until this unit is rewritten)
+int selectionCopySupportedValue(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_0023cd08(...);
-int btlSkillHitFlags(...);
+int btlSkillHitFlags(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlEntryBuildSummary(...);
 int targetSelectChangeDisplayMode(...);
 int btlTargetSelectSetEntry(...);
@@ -36,7 +36,7 @@ typedef struct {
 
 
 /* Supplied declaration required: btlGetListedSummaryValues. */
-/* Supplied declaration required: btlEntryHasSkillCategory. */
+/* Supplied declaration required: btlEntryPiercesElement. */
 /* Supplied declaration required: selectionCopySupportedValue. */
 /* Supplied declaration required: FUN_0023cd08. */
 /* Supplied declaration required: btlSkillHitFlags. */
@@ -145,7 +145,7 @@ void FUN_00229118(int *param_1,int param_2,unsigned int param_3,int param_4)
         btlGetListedSummaryValues((int)*(short *)(*(int *)(param_4 + 0x24) + 0x62),&temp_v11,temp_v13 + 5);
         selectionCopySupportedValue(temp_v11,temp_v13 + 6);
         temp_v8 = *(unsigned int *)(param_4 + 0x20);
-        btlEntryHasSkillCategory(temp_v8,temp_v13[6] & 0xff);
+        btlEntryPiercesElement(temp_v8,temp_v13[6] & 0xff);
       }
     }
     else {
@@ -258,7 +258,7 @@ LAB_002292ac:
           btlGetListedSummaryValues((int)*(short *)(*(int *)(param_4 + 0x24) + 0x62),&temp_v12,&temp_v16);
           selectionCopySupportedValue(temp_v12,temp_v17);
           temp_v3 = *(int *)(param_4 + 0x20);
-          btlEntryHasSkillCategory(temp_v3,temp_v17[0] & 0xff);
+          btlEntryPiercesElement(temp_v3,temp_v17[0] & 0xff);
         }
       }
       else {

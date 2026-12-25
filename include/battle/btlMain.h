@@ -125,6 +125,12 @@ typedef struct BtlMainState {
             /* 0x760 */ s32 unitIndex;
         } talk;
         struct {
+            u8 prefix[0xf4];
+            /* 0x00f4 */ u8 kind;           /* an ailment kind the battle favours, 0 for none */
+            u8 unused;
+            /* 0x00f6 */ s8 bonus;          /* added to its chance (btlRollAilments) */
+        } favouredAilment;
+        struct {
             u8 unk0000[8];
             /* 0x008 */ u32 drawJob;
             u8 unk0c[0xb4];
@@ -500,6 +506,12 @@ typedef struct BtlMainStateA {
             /* 0x00A1 */ s8 secondBonus;
         } statBonus;
         struct {
+            u8 prefix[0x94];
+            /* 0x0120 */ u8 kind;           /* an ailment kind the battle favours, 0 for none */
+            u8 unused;
+            /* 0x0122 */ s8 bonus;          /* added to its chance (btlRollAilments) */
+        } favouredAilment;
+        struct {
             u8 unk008C[0x80];
             /* 0x010C */ u32 statusFlags;
             /* 0x0110 */ u32 controlFlags;
@@ -763,7 +775,8 @@ typedef struct BtlMainStateA {
             /* 0x3034 */ s32 ddmDevilCount;  /* "DDM devil cnt" */
         } debugValues;                       /* values the debug flag menu edits, by its labels */
         struct {
-            u8 prefix[0x4BC4 - 0x2000];
+            u8 prefix[0x4BC0 - 0x2000];
+            /* 0x4BC0 */ u32 minimumPercentApplied; /* IV's affinity.minimumPercentApplied: an attack pierced */
             /* 0x4BC4 */ s32 ids[42]; /* encounter exclusion IDs, zero for an empty slot */
         } encounterExclusions;
     };

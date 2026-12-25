@@ -8,7 +8,7 @@ extern "C" {
 bool idIsAbove400(u32 id);
 u32 requestKindToId(u32 kind);
 
-s32 padGetMappedValue(u32 id);
+s32 playerGetSkillRank(u32 id); // declcheck: local (kept as drafted until this unit is rewritten)
 s32 dataTableCountRecordStages(u32 id);
 void drawSetColorFromRGBA8(u32 color);
 void gxResetColorQuadToWhite(void);
@@ -35,7 +35,7 @@ void FUN_00185e84(u32 id, s32 x, s32 y, s32 depth, s32 showUpgrade, s32 adjustme
     }
     texTableRecordCallWithParams(2, 0xB, sprite, x, y, depth);
     if (showUpgrade != 0) {
-        u32 upgrade = (padGetMappedValue(id) + adjustment) & 0xFF;
+        u32 upgrade = (playerGetSkillRank(id) + adjustment) & 0xFF;
         s32 maximum = dataTableCountRecordStages(id);
         if ((s32)upgrade > maximum)
             upgrade = maximum & 0xFF;

@@ -8,9 +8,9 @@ extern "C" {
 extern MenuState *g_menuState;
 void sysMemClear(void *destination, u32 size);
 void __aeabi_memcpy(void *destination, const void *source, u32 size);
-s32 padGetMappedValue(s32 id);
+s32 playerGetSkillRank(s32 id); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 partyFindSlotById(u32 id);
-s32 FUN_004bd098(void *unit, s32 skillId);
+s32 demonGetSkillAffinity(void *unit, s32 skillId); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 btlDemonSkillCategoryModifier(s16 id, const SkillDataRecordA *skill);
 
 // Set the short menu message and refresh its skill-use count for the current unit.
@@ -58,7 +58,7 @@ void btlMenuSetMessageText(const char *text)
                 return;
             s32 count;
             if (menu->useMappedCount != 0) {
-                count = padGetMappedValue(menu->skillId) - 1;
+                count = playerGetSkillRank(menu->skillId) - 1;
                 menu->tail.count = count;
                 count = count > 0 ? count : 0;
             } else {
@@ -71,7 +71,7 @@ void btlMenuSetMessageText(const char *text)
                         return;
                     }
                     SlotRecordA *unit = gameGetSlotRecord(slot);
-                    count = FUN_004bd098(unit, menu->skillId);
+                    count = demonGetSkillAffinity(unit, menu->skillId);
                 } else {
                     const SkillDataRecordA *skill = skillDataFindById(menu->skillId);
                     count = btlDemonSkillCategoryModifier(static_cast<s16>(menu->tail.unitId), skill);

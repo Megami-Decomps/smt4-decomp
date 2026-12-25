@@ -9,7 +9,7 @@
 
 extern "C" {
 BattleEntrySummary btlEntryBuildSummary(BtlMainState *state, BtlEntry *entry);
-void selectionCopySupportedValue(u16 value, u32 *output);
+void selectionCopySupportedValue(u16 value, u32 *output); // declcheck: local (the shared declaration does not compile here or changes this unit)
 u32 playerGetSkillRank(u32 skillId);
 
 // Damage of a magic skill: (power + magic * 4.5) / 3 per average hit, times the affinity rate, the buff steps of attacker

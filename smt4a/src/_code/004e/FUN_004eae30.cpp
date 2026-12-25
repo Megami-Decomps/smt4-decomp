@@ -11,11 +11,11 @@ int btlTargetSelectSetInfoPanel(...);
 int btlGetCombatantDrawPosition(...);
 int btlEntryBuildSummary(...);
 int btlMainFindEntryByListedId(...);
-int btlEntryPiercesElement(...);
+int btlEntryPiercesElement(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlFindEntryValue(...);
-int kindIdStore(...);
+int kindIdStore(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlCombatantGetSummaryValues(...);
-int btlGetAffinity(...);
+int btlGetAffinity(...); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* stack frame of param_4: 13 slot(s), 52 byte(s) */
 typedef struct {

@@ -22,7 +22,7 @@ extern "C" {
 s32 scrGetArg(u32 index);
 void scrSetResult(s32 value);
 void btlEntryBuildSummary(BattleAttackPreview *out, BtlMainStateA *battle, BtlCombatantEntryA *attacker);
-void kindIdStore(u32 kind, u32 *out);
+void kindIdStore(u32 kind, u32 *out); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 u32 btlScriptPreviewAttackDamageAgainstId(void)
 {

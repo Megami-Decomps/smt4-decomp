@@ -7,8 +7,10 @@
 
 extern "C" {
 
-/* Roll a unit-dependent chance, increasing it for enemies below forty percent HP. */
-u32 FUN_00228808(s32 listedId, u32 unused, s32 mode)
+/* Rolls whether a combatant smirks after its action: 85% after a critical hit (`critical` is btlRollCritical's result),
+ * else 30% for the party and 40% for an enemy, 70% at least for an enemy with 40% of its HP or less. An enemy whose
+ * affinity to ailment kind 4, the smirk, is null never does. */
+u32 btlRollSmirk(s32 listedId, u32 unused, s32 critical)
 {
     BtlMainState *state = btlGetMainState();
     if (state->editorMask & (1ULL << 32))
@@ -18,20 +20,20 @@ u32 FUN_00228808(s32 listedId, u32 unused, s32 mode)
     if (unit != NULL) {
         if (unit->flags & 10) {
             chance = 30;
-            if (mode == 1)
+            if (critical == 1)
                 chance = 85;
         } else if (!(unit->flags & 0x20) && (unit->flags & 0x10)) {
             if ((unit->data.values[10] >> 10) == 1)
                 return 0;
-            if (mode == 1)
+            if (critical == 1)
                 chance = 85;
         }
         if ((unit->flags & 0x10) && unit->data.hp * 100 / unit->data.maxHp <= 40 && chance < 70)
             chance = 70;
         if (unit->flags & 10)
-            chance = static_cast<s32>(btlGetBalanceRow()->partyMultiplier * static_cast<f32>(chance));
+            chance = static_cast<s32>(btlGetBalanceRow()->partySmirkRate * static_cast<f32>(chance));
         if (unit->flags & 0x10)
-            chance = static_cast<s32>(btlGetBalanceRow()->enemyMultiplier * static_cast<f32>(chance));
+            chance = static_cast<s32>(btlGetBalanceRow()->enemySmirkRate * static_cast<f32>(chance));
     }
     return (s32)randRange(99) < chance;
 }

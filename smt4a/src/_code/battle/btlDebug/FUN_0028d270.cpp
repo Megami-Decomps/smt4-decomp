@@ -19,7 +19,7 @@ int statDrawClampedDelta(...);
 int dataRecordGetKindValue(void);
 int playerSecondaryGetKindValue(void);
 int playerPrimaryGetKindValue(void);
-int FUN_004bd098(...);
+int demonGetSkillAffinity(...); // declcheck: local (kept as drafted until this unit is rewritten)
 
 int aocIndexValueOrDefault(...); // declcheck: local (romwright prototype; the shared declaration in AsdSDK/Source/Gfx/Text/AsdText.h does not compile here: too few arguments in function call)
 int dataFindKindRecordWithAocOverrides(...);
@@ -106,7 +106,7 @@ extern unsigned int skillGetCostWithRankReduction(int, unsigned int);
 /* Supplied declaration required: halfTableGet. */
 /* Supplied declaration required: FUN_0040082c. */
 extern unsigned int skillGetAdjustedCost(int, int);
-/* Supplied declaration required: FUN_004bd098. */
+/* Supplied declaration required: demonGetSkillAffinity. */
 extern int bitsAt60Test(int, unsigned int);
 
 
@@ -541,7 +541,7 @@ LAB_0028d9e0:
               if (puVar6 != (unsigned char *)0x0 && temp_v10 != 0) {
                 temp_v13 = temp_v4 == 0;
                 if (!temp_v13) {
-                  temp_v4 = FUN_004bd098(temp_v4,temp_v14[1]);
+                  temp_v4 = demonGetSkillAffinity(temp_v4,temp_v14[1]);
                   if (-1 < temp_v4) {
                     temp_v13 = 1;
                     temp_v14[0] = (unsigned char *)0x3d;
@@ -953,7 +953,7 @@ LAB_0028d9e0:
       if (temp_v3 != 0) {
         temp_v0 = *(short *)(temp_v3 + 0x86);
       }
-      if ((temp_v3 != 0 && temp_v0 != 0) && (temp_v3 = FUN_004bd098(temp_v18,temp_v15), -1 < temp_v3)) {
+      if ((temp_v3 != 0 && temp_v0 != 0) && (temp_v3 = demonGetSkillAffinity(temp_v18,temp_v15), -1 < temp_v3)) {
         temp_v17[0] = 1;
       }
     }

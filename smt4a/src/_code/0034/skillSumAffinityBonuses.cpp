@@ -3,7 +3,7 @@
 #include <string.h>
 
 /* Sums matching modifier kinds from the selected signed list, up to nine entries. */
-extern "C" s32 FUN_0034a304(const AttributeModifierLists *record, s32 count, s32 kind)
+extern "C" s32 skillSumAffinityBonuses(const AttributeModifierLists *record, s32 count, s32 kind)
 {
     if (!record) {
         return 0;

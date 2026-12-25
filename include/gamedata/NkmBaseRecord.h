@@ -68,7 +68,7 @@ struct NkmBaseRecord {
     /* 0x30 */ u8 talkTone;
     /* 0x31 */ u8 talkAlternate;
     /* 0x32 */ u8 unk32;
-    /* 0x33 */ u8 battleRace;        /* the race a battle summary shows */
+    /* 0x33 */ u8 deathRate;        /* percent: how often an instant kill that is not light or dark can work at all */
     /* 0x34 */ u16 prerequisite;     /* bit 0: needs a registry record; upper bits: its index (0 = own id) */
     /* 0x36 */ u16 requiredFlag;     /* unlock flag; 0 = always unlocked */
     /* 0x38 */ u16 innateFlag;       /* bit set in a new unit's state */
@@ -89,7 +89,7 @@ typedef char DevilRecordPrefixCheck[
     offsetof(NkmBaseRecord, element) == 0x0A ? 1 : -1];
 typedef char DevilRecordAttackCheck[
     offsetof(NkmBaseRecord, attackProperties) == 8 && offsetof(NkmBaseRecord, attackAilment) == 0x0C &&
-    offsetof(NkmBaseRecord, statGrowth) == 0x24 && offsetof(NkmBaseRecord, battleRace) == 0x33 &&
+    offsetof(NkmBaseRecord, statGrowth) == 0x24 && offsetof(NkmBaseRecord, deathRate) == 0x33 &&
     offsetof(NkmBaseRecord, effectGroup) == 0x92 ? 1 : -1];
 typedef char DevilRecordStatsCheck[
     offsetof(NkmBaseRecord, baseHp) == 0x14 && offsetof(NkmBaseRecord, baseMp) == 0x16 &&

@@ -33557,22 +33557,22 @@
     },
     {
       "address": "0x228220",
-      "function": "FUN_00228220",
+      "function": "btlRollHit",
       "module": "_code",
-      "object": "build/obj/_code/0022/FUN_00228220.o",
+      "object": "build/obj/_code/0022/btlRollHit.o",
       "size": 1508,
-      "source": "src/_code/0022/FUN_00228220.cpp",
-      "target": "orig/target/_code/0022/FUN_00228220.o",
+      "source": "src/_code/0022/btlRollHit.cpp",
+      "target": "orig/target/_code/0022/btlRollHit.o",
       "thumb": false
     },
     {
       "address": "0x228808",
-      "function": "FUN_00228808",
+      "function": "btlRollSmirk",
       "module": "_code",
-      "object": "build/obj/_code/0022/FUN_00228808.o",
+      "object": "build/obj/_code/0022/btlRollSmirk.o",
       "size": 288,
-      "source": "src/_code/0022/FUN_00228808.cpp",
-      "target": "orig/target/_code/0022/FUN_00228808.o",
+      "source": "src/_code/0022/btlRollSmirk.cpp",
+      "target": "orig/target/_code/0022/btlRollSmirk.o",
       "thumb": false
     },
     {
@@ -33600,12 +33600,12 @@
     },
     {
       "address": "0x22899c",
-      "function": "FUN_0022899c",
+      "function": "btlRollCritical",
       "module": "_code",
-      "object": "build/obj/_code/0022/FUN_0022899c.o",
+      "object": "build/obj/_code/0022/btlRollCritical.o",
       "size": 1764,
-      "source": "src/_code/0022/FUN_0022899c.cpp",
-      "target": "orig/target/_code/0022/FUN_0022899c.o",
+      "source": "src/_code/0022/btlRollCritical.cpp",
+      "target": "orig/target/_code/0022/btlRollCritical.o",
       "thumb": false
     },
     {
@@ -33985,12 +33985,12 @@
     },
     {
       "address": "0x22aa38",
-      "function": "btlEntryHasSkillCategory",
+      "function": "btlEntryPiercesElement",
       "module": "_code",
-      "object": "build/obj/_code/0022/btlEntryHasSkillCategory.o",
+      "object": "build/obj/_code/0022/btlEntryPiercesElement.o",
       "size": 208,
-      "source": "src/_code/0022/btlEntryHasSkillCategory.cpp",
-      "target": "orig/target/_code/0022/btlEntryHasSkillCategory.o",
+      "source": "src/_code/0022/btlEntryPiercesElement.cpp",
+      "target": "orig/target/_code/0022/btlEntryPiercesElement.o",
       "thumb": false
     },
     {
@@ -39106,12 +39106,12 @@
     },
     {
       "address": "0x2463e8",
-      "function": "FUN_002463e8",
+      "function": "ailmentGetAffinitySlot",
       "module": "_code",
-      "object": "build/obj/_code/0024/FUN_002463e8.o",
+      "object": "build/obj/_code/0024/ailmentGetAffinitySlot.o",
       "size": 108,
-      "source": "src/_code/0024/FUN_002463e8.cpp",
-      "target": "orig/target/_code/0024/FUN_002463e8.o",
+      "source": "src/_code/0024/ailmentGetAffinitySlot.cpp",
+      "target": "orig/target/_code/0024/ailmentGetAffinitySlot.o",
       "thumb": false
     },
     {
@@ -41801,12 +41801,12 @@
     },
     {
       "address": "0x255de0",
-      "function": "FUN_00255de0",
+      "function": "randomBetween",
       "module": "_code",
-      "object": "build/obj/_code/0025/FUN_00255de0.o",
+      "object": "build/obj/_code/0025/randomBetween.o",
       "size": 80,
-      "source": "src/_code/0025/FUN_00255de0.cpp",
-      "target": "orig/target/_code/0025/FUN_00255de0.o",
+      "source": "src/_code/0025/randomBetween.cpp",
+      "target": "orig/target/_code/0025/randomBetween.o",
       "thumb": false
     },
     {
@@ -103373,12 +103373,12 @@
     },
     {
       "address": "0x3bd2e0",
-      "function": "FUN_003bd2e0",
+      "function": "btlRollAilments",
       "module": "_code",
-      "object": "build/obj/_code/003b/FUN_003bd2e0.o",
+      "object": "build/obj/_code/003b/btlRollAilments.o",
       "size": 1772,
-      "source": "src/_code/003b/FUN_003bd2e0.cpp",
-      "target": "orig/target/_code/003b/FUN_003bd2e0.o",
+      "source": "src/_code/003b/btlRollAilments.cpp",
+      "target": "orig/target/_code/003b/btlRollAilments.o",
       "thumb": false
     },
     {

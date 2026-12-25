@@ -3785,7 +3785,7 @@
 002fdd80 uiComparePackedEntryRankAscending
 0034f3b4 uiCompareMaskedRecordRankDescending
 0037652c effResourceListHasActiveData
-0019f240 padGetMappedValue
+0019f240 playerGetSkillRank
 003a26fc mapEnemyGetEncounterTargetPosition
 00348cd0 freeCameraProcessUpdate
 0016572c jobBlendSetRate
@@ -8071,7 +8071,7 @@
 00187e08 moriCameraAnimLoad
 0028a538 uniteCollectInheritableSkills
 004c1114 btlRollAilment
-004bf348 btlAiRollActionChance
+004bf348 btlRollSmirk
 003c8b70 effectEditorUpdateOrbitCamera
 004ee5b4 btlUnitStartAction
 00165b08 messageDrawDemonNoticeList
@@ -8616,3 +8616,12 @@
 004c55e4 btlGetSkillHealBonus
 00243d30 btlGetAffinityPowerScale
 0028cb6c btlGetBalanceRow
+004c4604 btlRollHit
+004bfcfc btlRollCritical
+004c16c8 btlRollAilments
+004bf9a0 ailmentGetAffinitySlot
+004c60c0 btlGetPassiveAffinityOverride
+0034ef58 lcgRandomBetween
+004bd098 demonGetSkillAffinity
+0034a304 skillSumAffinityBonuses
+002efc44 skillSumRankBonuses

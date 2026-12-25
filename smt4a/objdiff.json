@@ -83684,13 +83684,13 @@
       "target_path": "orig/target/_code/0019/gameFlagEntryGetBit.o"
     },
     {
-      "base_path": "build/obj/_code/0019/padGetMappedValue.o",
+      "base_path": "build/obj/_code/0019/playerGetSkillRank.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "padGetMappedValue",
+            "name": "playerGetSkillRank",
             "size": 92,
             "vram": "0x19f240"
           }
@@ -83698,10 +83698,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0019/padGetMappedValue.cpp"
+        "source_path": "src/_code/0019/playerGetSkillRank.cpp"
       },
-      "name": "_code/0019/padGetMappedValue",
-      "target_path": "orig/target/_code/0019/padGetMappedValue.o"
+      "name": "_code/0019/playerGetSkillRank",
+      "target_path": "orig/target/_code/0019/playerGetSkillRank.o"
     },
     {
       "base_path": "build/obj/_code/0019/lookupNameEntry.o",
@@ -154413,13 +154413,13 @@
       "target_path": "orig/target/_code/002e/debugOverlaySetShown.o"
     },
     {
-      "base_path": "build/obj/_code/002e/FUN_002efc44.o",
+      "base_path": "build/obj/_code/002e/skillSumRankBonuses.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_002efc44",
+            "name": "skillSumRankBonuses",
             "size": 116,
             "vram": "0x2efc44"
           }
@@ -154427,10 +154427,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/002e/FUN_002efc44.cpp"
+        "source_path": "src/_code/002e/skillSumRankBonuses.cpp"
       },
-      "name": "_code/002e/FUN_002efc44",
-      "target_path": "orig/target/_code/002e/FUN_002efc44.o"
+      "name": "_code/002e/skillSumRankBonuses",
+      "target_path": "orig/target/_code/002e/skillSumRankBonuses.o"
     },
     {
       "base_path": "build/obj/_code/002e/FUN_002efcb8.o",
@@ -201380,13 +201380,13 @@
       "target_path": "orig/target/_code/0034/dataTable41FindById.o"
     },
     {
-      "base_path": "build/obj/_code/0034/FUN_0034a304.o",
+      "base_path": "build/obj/_code/0034/skillSumAffinityBonuses.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0034a304",
+            "name": "skillSumAffinityBonuses",
             "size": 176,
             "vram": "0x34a304"
           }
@@ -201394,10 +201394,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0034/FUN_0034a304.cpp"
+        "source_path": "src/_code/0034/skillSumAffinityBonuses.cpp"
       },
-      "name": "_code/0034/FUN_0034a304",
-      "target_path": "orig/target/_code/0034/FUN_0034a304.o"
+      "name": "_code/0034/skillSumAffinityBonuses",
+      "target_path": "orig/target/_code/0034/skillSumAffinityBonuses.o"
     },
     {
       "base_path": "build/obj/_code/status/StatusCamera/statusCameraInitialize.o",
@@ -202586,13 +202586,13 @@
       "target_path": "orig/target/_code/0034/saveSlotBeginTransition.o"
     },
     {
-      "base_path": "build/obj/_code/0034/FUN_0034ef58.o",
+      "base_path": "build/obj/_code/0034/lcgRandomBetween.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0034ef58",
+            "name": "lcgRandomBetween",
             "size": 80,
             "vram": "0x34ef58"
           }
@@ -202600,10 +202600,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0034/FUN_0034ef58.cpp"
+        "source_path": "src/_code/0034/lcgRandomBetween.cpp"
       },
-      "name": "_code/0034/FUN_0034ef58",
-      "target_path": "orig/target/_code/0034/FUN_0034ef58.o"
+      "name": "_code/0034/lcgRandomBetween",
+      "target_path": "orig/target/_code/0034/lcgRandomBetween.o"
     },
     {
       "base_path": "build/obj/_code/0034/battleTalkIsBustReady.o",
@@ -320742,13 +320742,13 @@
       "target_path": "orig/target/_code/004b/FUN_004bd068.o"
     },
     {
-      "base_path": "build/obj/_code/004b/FUN_004bd098.o",
+      "base_path": "build/obj/_code/004b/demonGetSkillAffinity.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004bd098",
+            "name": "demonGetSkillAffinity",
             "size": 64,
             "vram": "0x4bd098"
           }
@@ -320756,10 +320756,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004b/FUN_004bd098.cpp"
+        "source_path": "src/_code/004b/demonGetSkillAffinity.cpp"
       },
-      "name": "_code/004b/FUN_004bd098",
-      "target_path": "orig/target/_code/004b/FUN_004bd098.o"
+      "name": "_code/004b/demonGetSkillAffinity",
+      "target_path": "orig/target/_code/004b/demonGetSkillAffinity.o"
     },
     {
       "base_path": "build/obj/_code/004b/slotIsReservePick.o",
@@ -321322,13 +321322,13 @@
       "target_path": "orig/target/_code/004b/partnerMenuUpdateStatusPage.o"
     },
     {
-      "base_path": "build/obj/_code/004b/btlAiRollActionChance.o",
+      "base_path": "build/obj/_code/004b/btlRollSmirk.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlAiRollActionChance",
+            "name": "btlRollSmirk",
             "size": 804,
             "vram": "0x4bf348"
           }
@@ -321336,10 +321336,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004b/btlAiRollActionChance.cpp"
+        "source_path": "src/_code/004b/btlRollSmirk.cpp"
       },
-      "name": "_code/004b/btlAiRollActionChance",
-      "target_path": "orig/target/_code/004b/btlAiRollActionChance.o"
+      "name": "_code/004b/btlRollSmirk",
+      "target_path": "orig/target/_code/004b/btlRollSmirk.o"
     },
     {
       "base_path": "build/obj/_code/004b/btlCalcDiscountedMoneyCost.o",
@@ -321382,13 +321382,13 @@
       "target_path": "orig/target/_code/004b/btlGetStatStepRate.o"
     },
     {
-      "base_path": "build/obj/_code/004b/FUN_004bf9a0.o",
+      "base_path": "build/obj/_code/004b/ailmentGetAffinitySlot.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004bf9a0",
+            "name": "ailmentGetAffinitySlot",
             "size": 144,
             "vram": "0x4bf9a0"
           }
@@ -321396,10 +321396,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004b/FUN_004bf9a0.cpp"
+        "source_path": "src/_code/004b/ailmentGetAffinitySlot.cpp"
       },
-      "name": "_code/004b/FUN_004bf9a0",
-      "target_path": "orig/target/_code/004b/FUN_004bf9a0.o"
+      "name": "_code/004b/ailmentGetAffinitySlot",
+      "target_path": "orig/target/_code/004b/ailmentGetAffinitySlot.o"
     },
     {
       "base_path": "build/obj/_code/004b/btlGetCurableAilmentMaskForTarget.o",
@@ -321442,13 +321442,13 @@
       "target_path": "orig/target/_code/004b/btlCalcAilmentRateScale.o"
     },
     {
-      "base_path": "build/obj/_code/004b/FUN_004bfcfc.o",
+      "base_path": "build/obj/_code/004b/btlRollCritical.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004bfcfc",
+            "name": "btlRollCritical",
             "size": 2824,
             "vram": "0x4bfcfc"
           }
@@ -321456,10 +321456,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004b/FUN_004bfcfc.cpp"
+        "source_path": "src/_code/004b/btlRollCritical.cpp"
       },
-      "name": "_code/004b/FUN_004bfcfc",
-      "target_path": "orig/target/_code/004b/FUN_004bfcfc.o"
+      "name": "_code/004b/btlRollCritical",
+      "target_path": "orig/target/_code/004b/btlRollCritical.o"
     },
     {
       "base_path": "build/obj/_code/004c/mathScaleByCategory.o",
@@ -321602,13 +321602,13 @@
       "target_path": "orig/target/_code/004c/btlGetAffinityRate.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c16c8.o",
+      "base_path": "build/obj/_code/004c/btlRollAilments.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c16c8",
+            "name": "btlRollAilments",
             "size": 4572,
             "vram": "0x4c16c8"
           }
@@ -321616,10 +321616,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c16c8.cpp"
+        "source_path": "src/_code/004c/btlRollAilments.cpp"
       },
-      "name": "_code/004c/FUN_004c16c8",
-      "target_path": "orig/target/_code/004c/FUN_004c16c8.o"
+      "name": "_code/004c/btlRollAilments",
+      "target_path": "orig/target/_code/004c/btlRollAilments.o"
     },
     {
       "base_path": "build/obj/_code/004c/battleGetPassiveAffinityMultiplier.o",
@@ -321962,13 +321962,13 @@
       "target_path": "orig/target/_code/004c/btlEntryGetMpDrainRate.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c4604.o",
+      "base_path": "build/obj/_code/004c/btlRollHit.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c4604",
+            "name": "btlRollHit",
             "size": 2884,
             "vram": "0x4c4604"
           }
@@ -321976,10 +321976,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c4604.cpp"
+        "source_path": "src/_code/004c/btlRollHit.cpp"
       },
-      "name": "_code/004c/FUN_004c4604",
-      "target_path": "orig/target/_code/004c/FUN_004c4604.o"
+      "name": "_code/004c/btlRollHit",
+      "target_path": "orig/target/_code/004c/btlRollHit.o"
     },
     {
       "base_path": "build/obj/_code/004c/btlDowngradeRandomResistance.o",
@@ -322242,13 +322242,13 @@
       "target_path": "orig/target/_code/004c/FUN_004c600c.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c60c0.o",
+      "base_path": "build/obj/_code/004c/btlGetPassiveAffinityOverride.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c60c0",
+            "name": "btlGetPassiveAffinityOverride",
             "size": 348,
             "vram": "0x4c60c0"
           }
@@ -322256,10 +322256,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c60c0.cpp"
+        "source_path": "src/_code/004c/btlGetPassiveAffinityOverride.cpp"
       },
-      "name": "_code/004c/FUN_004c60c0",
-      "target_path": "orig/target/_code/004c/FUN_004c60c0.o"
+      "name": "_code/004c/btlGetPassiveAffinityOverride",
+      "target_path": "orig/target/_code/004c/btlGetPassiveAffinityOverride.o"
     },
     {
       "base_path": "build/obj/_code/004c/slotStreakUpdate.o",

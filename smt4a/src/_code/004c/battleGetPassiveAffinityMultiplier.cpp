@@ -25,7 +25,7 @@ struct SkillInfo {
 extern "C" {
 void source4CCopyHalves(BtlCombatantEntryA *entry, u16 *skills);
 void btlEntryBuildSummary(SkillInfo *info, BtlMainStateA *battle, BtlCombatantEntryA *entry);
-s32 FUN_004bd098(u32 owner, s32 skillId);
+s32 demonGetSkillAffinity(u32 owner, s32 skillId); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 /* Rate multiplier for the combatant's skills of the given kind: boosts from graded skills and from rate skills. */
 f32 battleGetPassiveAffinityMultiplier(s32 group, s32 kind)
@@ -102,7 +102,7 @@ f32 battleGetPassiveAffinityMultiplier(s32 group, s32 kind)
     if (info.valid != 0 && (entry->data.statusFlags & 0x10) != 0) {
         u64 flags = entry->flags;
         u64 mask = g_btlSkillResponseMasks.sourceKind;
-        if ((mask & flags) == 0 || FUN_004bd098(entry->data.sourceId, info.skillId) >= 0)
+        if ((mask & flags) == 0 || demonGetSkillAffinity(entry->data.sourceId, info.skillId) >= 0)
             rate *= 2.0f;
     }
     return rate;

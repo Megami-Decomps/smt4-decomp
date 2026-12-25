@@ -21,7 +21,7 @@ def setup(m, rng):
 def call(m, name, args):
     if name in ('btlSkillHitFlags', 'btlGetAffinity'):
         return m.rng.choice([0, 0x20000, 0x40000, 0x10000]) | m.rng.choice([0, 50, 100, 150])
-    if name in ('btlEntryHasSkillCategory', 'btlEntryPiercesElement'):
+    if name == 'btlEntryPiercesElement':
         return m.rng.randrange(2)
     if name in ('selectionCopySupportedValue', 'kindIdStore'):
         m.w32(m.uc.reg_read(m.arm.UC_ARM_REG_R1), args[0] % 21)

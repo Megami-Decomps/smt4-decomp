@@ -10,7 +10,7 @@ void btlEntryBuildSummary(BattleEntrySummary *summary, BtlMainState *state, cons
 void btlEntryGetPassiveSkillIds(const BtlEntry *entry, u16 *skills);
 
 /* Test the active skill and learned passive skills for a zero-based category. */
-u32 btlEntryHasSkillCategory(const BtlEntry *entry, s32 category)
+u32 btlEntryPiercesElement(const BtlEntry *entry, s32 category)
 {
     u32 found = 0;
     BattleEntrySummary summary;

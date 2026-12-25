@@ -13,7 +13,7 @@ typedef char SkillCostDiscountOffsetCheck[
     offsetof(SkillCostDiscountView, discount) == 0x38 ? 1 : -1];
 }
 
-/* The player's rank in a learned skill, 0 when not learned: the body of a real function (Apocalypse's padGetMappedValue),
+/* The player's rank in a learned skill, 0 when not learned: the body of a real function (Apocalypse's playerGetSkillRank),
    written as a plain static, which armcc inlines with retail's pair-unrolled search. */
 static s32 findLearnedSkillRank(u32 skillId)
 {

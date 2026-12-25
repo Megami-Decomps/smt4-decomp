@@ -12,7 +12,7 @@
 extern "C" {
 
 BattleEntrySummary btlEntryBuildSummary(BtlMainState* main, BtlEntry* entry);
-void selectionCopySupportedValue(u32 id, u32* out);
+void selectionCopySupportedValue(u32 id, u32* out); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 playerGetSkillRank(s32 id);
 
 // Damage of a physical skill: (power + (dexterity + strength / 2) * 4.5) / 3 per average hit; of a normal attack

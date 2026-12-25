@@ -20,7 +20,7 @@
 #define BTL_ENTRY_COUNT 0x6D
 
 extern "C" {
-s32 FUN_004bd098(u32 owner, s32 skillId);
+s32 demonGetSkillAffinity(u32 owner, s32 skillId);
 s32 flagsCountSelectedBits(u16 flags);
 }
 
@@ -48,13 +48,13 @@ static __inline f32 skillPower(const SkillDataRecordA *skill, s32 attackerId, s3
     return power;
 }
 
-/* Whether the attacker's smirk strengthens the skill (a party demon must be able to use it). */
+/* Whether the attacker's smirk strengthens the skill (not for a party demon with a negative affinity for it). */
 static __inline bool smirkApplies(const BattleEntrySummaryA &summary, const BtlCombatantEntryA *attacker)
 {
     if (!summary.smirkEffect || !(attacker->data.statusFlags & BTL_STATUS_SMIRK))
         return false;
     return !(attacker->flags & g_btlSkillResponseMasks.sourceKind) ||
-           FUN_004bd098(attacker->data.sourceId, summary.base.skillId) >= 0;
+           demonGetSkillAffinity(attacker->data.sourceId, summary.base.skillId) >= 0;
 }
 
 /* Damage after the two status bits that change it. */

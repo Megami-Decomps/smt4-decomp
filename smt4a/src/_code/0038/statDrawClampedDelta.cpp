@@ -4,7 +4,7 @@
 #include "ui/NumberFont.h"
 
 extern "C" {
-s32 FUN_004bd098(void *owner, u32 stat);
+s32 demonGetSkillAffinity(void *owner, u32 stat); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 partyRecordClampEquippedRankUp(u32 stat);
 s32 partyRecordClampEquippedRankDown(u32 stat);
 void drawSetColorFromRGBA8(u32 color);
@@ -23,7 +23,7 @@ void statDrawClampedDelta(void *owner, u32 stat, s32 x, s32 y, s32 depth, s32 de
     if (owner == NULL) {
         return;
     }
-    s32 value = delta + FUN_004bd098(owner, stat);
+    s32 value = delta + demonGetSkillAffinity(owner, stat);
     s32 maximum = partyRecordClampEquippedRankUp(stat);
     s32 minimum = partyRecordClampEquippedRankDown(stat);
     if (value > maximum) {

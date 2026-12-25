@@ -97,7 +97,7 @@ void btlUnitStateInitFromEnemyRecord(EnemyBattle *battle, BattleUnitState *unit,
         unit->learnable[i] = record->skills[i];
         unit->learnableCategory[i] = unit->learnable[i].category;
     }
-    unit->unk1BB = record->category;
+    unit->deathRate = record->category;
     NkmBaseRecordA *model = nkmBaseGetRecord(unit->sourceId);
     if (model->category == 1) {
         unit->unk1BC = 1;

@@ -68,7 +68,7 @@ extern unsigned int gameGetPlayerName(void);
 /* Supplied declaration required: efctSetSpeed. */
 /* Supplied declaration required: numberFontDrawFormatted. */
 /* Supplied declaration required: FUN_00185e84. */
-extern int padGetMappedValue(unsigned short);
+extern int playerGetSkillRank(unsigned short); // declcheck: local (kept as drafted until this unit is rewritten)
 extern int gameGetSlotRecord(int);
 /* Supplied declaration required: FUN_002685cc. */
 extern int recordGetModeForId(int);
@@ -273,7 +273,7 @@ LAB_004b1d78:
                        (int)*(short *)(temp_v4 + 8) + (int)*(short *)(temp_v3 + 8) + temp_v8,
                        (int)*(short *)(temp_v4 + 10) + (int)*(short *)(temp_v3 + 10) + temp_v5,0x6a,1,
                        temp_v9);
-          temp_v3 = padGetMappedValue(*(unsigned short *)(temp_v32 + 0xa4));
+          temp_v3 = playerGetSkillRank(*(unsigned short *)(temp_v32 + 0xa4));
           temp_v25 = FUN_003dfed4(*(unsigned short *)(temp_v32 + 0xa4),temp_v3 + temp_v9);
           if (temp_v9 != 0) {
             temp_v17 = 0x72e027ff;
@@ -355,7 +355,7 @@ LAB_004b1d78:
       if (temp_v8 != 0) {
         temp_v10 = 0x57d8ffff;
       }
-      temp_v8 = padGetMappedValue(*(unsigned short *)(temp_v1 + 0x76a4));
+      temp_v8 = playerGetSkillRank(*(unsigned short *)(temp_v1 + 0x76a4));
       temp_v25 = FUN_003dfed4(*(unsigned short *)(temp_v1 + 0x76a4),temp_v8 + temp_v9);
       if ((temp_v0 & 0xff) != 0) {
         temp_v10 = 0x72e027ff;

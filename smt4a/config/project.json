@@ -42515,12 +42515,12 @@
     },
     {
       "address": "0x19f240",
-      "function": "padGetMappedValue",
+      "function": "playerGetSkillRank",
       "module": "_code",
-      "object": "build/obj/_code/0019/padGetMappedValue.o",
+      "object": "build/obj/_code/0019/playerGetSkillRank.o",
       "size": 92,
-      "source": "src/_code/0019/padGetMappedValue.cpp",
-      "target": "orig/target/_code/0019/padGetMappedValue.o",
+      "source": "src/_code/0019/playerGetSkillRank.cpp",
+      "target": "orig/target/_code/0019/playerGetSkillRank.o",
       "thumb": false
     },
     {
@@ -78583,12 +78583,12 @@
     },
     {
       "address": "0x2efc44",
-      "function": "FUN_002efc44",
+      "function": "skillSumRankBonuses",
       "module": "_code",
-      "object": "build/obj/_code/002e/FUN_002efc44.o",
+      "object": "build/obj/_code/002e/skillSumRankBonuses.o",
       "size": 116,
-      "source": "src/_code/002e/FUN_002efc44.cpp",
-      "target": "orig/target/_code/002e/FUN_002efc44.o",
+      "source": "src/_code/002e/skillSumRankBonuses.cpp",
+      "target": "orig/target/_code/002e/skillSumRankBonuses.o",
       "thumb": false
     },
     {
@@ -103406,12 +103406,12 @@
     },
     {
       "address": "0x34a304",
-      "function": "FUN_0034a304",
+      "function": "skillSumAffinityBonuses",
       "module": "_code",
-      "object": "build/obj/_code/0034/FUN_0034a304.o",
+      "object": "build/obj/_code/0034/skillSumAffinityBonuses.o",
       "size": 176,
-      "source": "src/_code/0034/FUN_0034a304.cpp",
-      "target": "orig/target/_code/0034/FUN_0034a304.o",
+      "source": "src/_code/0034/skillSumAffinityBonuses.cpp",
+      "target": "orig/target/_code/0034/skillSumAffinityBonuses.o",
       "thumb": false
     },
     {
@@ -104012,12 +104012,12 @@
     },
     {
       "address": "0x34ef58",
-      "function": "FUN_0034ef58",
+      "function": "lcgRandomBetween",
       "module": "_code",
-      "object": "build/obj/_code/0034/FUN_0034ef58.o",
+      "object": "build/obj/_code/0034/lcgRandomBetween.o",
       "size": 80,
-      "source": "src/_code/0034/FUN_0034ef58.cpp",
-      "target": "orig/target/_code/0034/FUN_0034ef58.o",
+      "source": "src/_code/0034/lcgRandomBetween.cpp",
+      "target": "orig/target/_code/0034/lcgRandomBetween.o",
       "thumb": false
     },
     {
@@ -164558,12 +164558,12 @@
     },
     {
       "address": "0x4bd098",
-      "function": "FUN_004bd098",
+      "function": "demonGetSkillAffinity",
       "module": "_code",
-      "object": "build/obj/_code/004b/FUN_004bd098.o",
+      "object": "build/obj/_code/004b/demonGetSkillAffinity.o",
       "size": 64,
-      "source": "src/_code/004b/FUN_004bd098.cpp",
-      "target": "orig/target/_code/004b/FUN_004bd098.o",
+      "source": "src/_code/004b/demonGetSkillAffinity.cpp",
+      "target": "orig/target/_code/004b/demonGetSkillAffinity.o",
       "thumb": false
     },
     {
@@ -164848,12 +164848,12 @@
     },
     {
       "address": "0x4bf348",
-      "function": "btlAiRollActionChance",
+      "function": "btlRollSmirk",
       "module": "_code",
-      "object": "build/obj/_code/004b/btlAiRollActionChance.o",
+      "object": "build/obj/_code/004b/btlRollSmirk.o",
       "size": 804,
-      "source": "src/_code/004b/btlAiRollActionChance.cpp",
-      "target": "orig/target/_code/004b/btlAiRollActionChance.o",
+      "source": "src/_code/004b/btlRollSmirk.cpp",
+      "target": "orig/target/_code/004b/btlRollSmirk.o",
       "thumb": false
     },
     {
@@ -164878,12 +164878,12 @@
     },
     {
       "address": "0x4bf9a0",
-      "function": "FUN_004bf9a0",
+      "function": "ailmentGetAffinitySlot",
       "module": "_code",
-      "object": "build/obj/_code/004b/FUN_004bf9a0.o",
+      "object": "build/obj/_code/004b/ailmentGetAffinitySlot.o",
       "size": 144,
-      "source": "src/_code/004b/FUN_004bf9a0.cpp",
-      "target": "orig/target/_code/004b/FUN_004bf9a0.o",
+      "source": "src/_code/004b/ailmentGetAffinitySlot.cpp",
+      "target": "orig/target/_code/004b/ailmentGetAffinitySlot.o",
       "thumb": false
     },
     {
@@ -164908,12 +164908,12 @@
     },
     {
       "address": "0x4bfcfc",
-      "function": "FUN_004bfcfc",
+      "function": "btlRollCritical",
       "module": "_code",
-      "object": "build/obj/_code/004b/FUN_004bfcfc.o",
+      "object": "build/obj/_code/004b/btlRollCritical.o",
       "size": 2824,
-      "source": "src/_code/004b/FUN_004bfcfc.cpp",
-      "target": "orig/target/_code/004b/FUN_004bfcfc.o",
+      "source": "src/_code/004b/btlRollCritical.cpp",
+      "target": "orig/target/_code/004b/btlRollCritical.o",
       "thumb": false
     },
     {
@@ -164988,12 +164988,12 @@
     },
     {
       "address": "0x4c16c8",
-      "function": "FUN_004c16c8",
+      "function": "btlRollAilments",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c16c8.o",
+      "object": "build/obj/_code/004c/btlRollAilments.o",
       "size": 4572,
-      "source": "src/_code/004c/FUN_004c16c8.cpp",
-      "target": "orig/target/_code/004c/FUN_004c16c8.o",
+      "source": "src/_code/004c/btlRollAilments.cpp",
+      "target": "orig/target/_code/004c/btlRollAilments.o",
       "thumb": false
     },
     {
@@ -165168,12 +165168,12 @@
     },
     {
       "address": "0x4c4604",
-      "function": "FUN_004c4604",
+      "function": "btlRollHit",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c4604.o",
+      "object": "build/obj/_code/004c/btlRollHit.o",
       "size": 2884,
-      "source": "src/_code/004c/FUN_004c4604.cpp",
-      "target": "orig/target/_code/004c/FUN_004c4604.o",
+      "source": "src/_code/004c/btlRollHit.cpp",
+      "target": "orig/target/_code/004c/btlRollHit.o",
       "thumb": false
     },
     {
@@ -165312,12 +165312,12 @@
     },
     {
       "address": "0x4c60c0",
-      "function": "FUN_004c60c0",
+      "function": "btlGetPassiveAffinityOverride",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c60c0.o",
+      "object": "build/obj/_code/004c/btlGetPassiveAffinityOverride.o",
       "size": 348,
-      "source": "src/_code/004c/FUN_004c60c0.cpp",
-      "target": "orig/target/_code/004c/FUN_004c60c0.o",
+      "source": "src/_code/004c/btlGetPassiveAffinityOverride.cpp",
+      "target": "orig/target/_code/004c/btlGetPassiveAffinityOverride.o",
       "thumb": false
     },
     {

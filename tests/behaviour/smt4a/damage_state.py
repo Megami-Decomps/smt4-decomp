@@ -116,7 +116,7 @@ def call_battle(m, name, args):
         return m.rng.randrange(args[0] + 1)
     if name == 'flagsCountSelectedBits':
         return bin(args[0]).count('1')
-    if name == 'FUN_004bd098':
+    if name == 'demonGetSkillAffinity':
         return m.rng.choice([-1, 2])
     if name == 'bitsAt60Test':
         return m.rng.randrange(2)

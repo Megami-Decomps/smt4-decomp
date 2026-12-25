@@ -11,7 +11,7 @@
 #include "gamedata/SkillDataRecord.h"
 
 extern "C" {
-void kindIdStore(u32 kind, u32 *out);
+void kindIdStore(u32 kind, u32 *out); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void source4CCopyHalves(const BtlCombatantEntryA *entry, u16 *values);
 void btlEntryBuildSummary(BattleEntrySummaryA *summary, BtlMainStateA *battle, BtlCombatantEntryA *entry);
 

@@ -4,13 +4,13 @@
 struct BattleEntry { u64 flags; u8 unk008[1012]; void *owner; };
 
 extern "C" {
-s32 FUN_004bd098(void *, u32);
+s32 demonGetSkillAffinity(void *, u32); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Tests for a negative indexed status only in the masked battle state. */
 int FUN_004c6b8c(BattleEntry *entry, u32 id)
 {
     if ((entry->flags & g_btlSkillResponseMasks.sourceKind) != 0) {
-        if (FUN_004bd098(entry->owner, id) < 0) {
+        if (demonGetSkillAffinity(entry->owner, id) < 0) {
             return 1;
         }
     }

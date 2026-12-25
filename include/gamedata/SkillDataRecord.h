@@ -131,7 +131,7 @@ struct SkillDataRecord {
     };
     union {
         /* 0x3C */ u32 flags;
-        /* 0x3C */ u8 menuCategory; /* the category (1-based) battle code tests with btlEntryHasSkillCategory */
+        /* 0x3C */ u8 menuCategory; /* the category (1-based) battle code tests with btlEntryPiercesElement */
         struct {
             u8 prefix[2];
             /* 0x3E */ u8 hpDrain;   /* share of the damage the user gets back, in percent */
@@ -143,7 +143,7 @@ struct SkillDataRecord {
     /* 0x44 */ u8 defeats;     /* a skill of category 8 that takes all HP but one (btlCalcHpChange) */
     /* 0x45 */ u8 unk45[2];
     /* 0x47 */ u8 hpPercent;   /* damage in percent of the target's HP */
-    /* 0x48 */ u8 unk48;
+    /* 0x48 */ u8 sureAilment; /* nonzero: its ailment lands without a roll */
     /* 0x49 */ u8 halvesHp;    /* damage of half the target's HP */
     /* 0x4A */ u8 unk4A;
     /* 0x4B */ u8 slotCount; /* selected by the battle slot-count skill lookup */
@@ -239,7 +239,7 @@ struct SkillDataRecordA {
     };
     union {
         /* 0x3C */ u32 flags;       /* low 7 bits: the ailment kind cured (FUN_003ff524) */
-        /* 0x3C */ u8 menuCategory; /* the category (1-based) battle code tests with btlEntryHasSkillCategory */
+        /* 0x3C */ u8 menuCategory; /* the category (1-based) battle code tests with btlEntryPiercesElement */
     };
     union {
         /* 0x40 */ u8 unk40[0x22];
@@ -247,7 +247,7 @@ struct SkillDataRecordA {
             /* 0x40 */ u8 unk40;
             /* 0x41 */ s8 valueSlot;     /* 1-based slot of BtlUnitDataA.values, out of range when none */
             /* 0x42 */ u8 unk42[3];
-            /* 0x45 */ u8 secondCure;    /* a second ailment kind cured */
+            /* 0x45 */ u8 secondCure;    /* an ailment kind the target must have (btlRollHit misses one without it); also a second kind cured */
             /* 0x46 */ u8 unk46[0x11];
             /* 0x57 */ u8 raisesMaximum; /* nonzero: needs a unit whose maximum HP can still rise */
             /* 0x58 */ u8 unk58[8];
@@ -270,11 +270,18 @@ struct SkillDataRecordA {
             u8 unk56[2];
             /* 0x58 */ u16 fixedDamage;  /* damage no stat changes, 0 for none */
         } hpEffect;                      /* what btlCalcHpChange reads */
+        struct {
+            u8 unk40[0x14];
+            /* 0x54 */ u8 sureAilment;   /* nonzero: its ailment lands without a roll */
+            u8 unk55;
+            /* 0x56 */ u8 unk56;         /* nonzero: BTL_HIT_KIND7, no hit roll */
+        } hitEffect;                     /* what the hit and ailment rolls read */
     };
     /* 0x62 */ u8 stages[9][2];
     /* 0x74 */ u8 unk74[0x12];
     union {
         /* 0x86 */ u16 unk86;
+        /* 0x86 */ u16 smirkCondition; /* 1: works only with a smirk, 3: its daze does (btlRollAilments) */
         /* 0x86 */ s16 targetKind; /* 6: no target (read signed by the status-cure selection) */
     };
 };
@@ -298,6 +305,12 @@ struct Table04ExtraRecord {
             /* 0x34 */ s16 triggeredSkill;
             /* 0x36 */ s16 triggerChance;
         } trigger;
+        struct {
+            u8 unk22[0xC];
+            /* 0x2E */ u8 ailmentResist;   /* percent taken off the chance of ailments on the holder */
+            u8 unk2F;
+            /* 0x30 */ u8 criticalBonus;   /* percent added to the holder's critical chance */
+        } rolls;                           /* what the critical and ailment rolls read */
         struct {
             u8 unk22[0xD];
             /* 0x2F */ u8 percentage;      /* the value percentage an equipment modifier applies */

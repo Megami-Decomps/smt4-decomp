@@ -3,7 +3,7 @@
 #include "battle/btlMain.h"
 
 extern "C" {
-s16 FUN_00255de0(s32 minimum, s32 maximum);
+s16 randomBetween(s32 minimum, s32 maximum);
 void battleSortTurnOrder(BtlMainState *, s32);
 
 /* Lists the active entries of the battle's side in turn order, with each one's speed bonus rolled. */
@@ -37,7 +37,7 @@ void battleInitializeTurnOrder(BtlMainState *state)
                 if (state->entries[slot].flags & 2)
                     state->entries[slot].data.speedBonus += 5;
                 if (!(state->battleFlags & 0x40000))
-                    state->entries[slot].data.speedBonus += FUN_00255de0(-3, 3);
+                    state->entries[slot].data.speedBonus += randomBetween(-3, 3);
                 ++entries;
             }
         } while (end > ++slot);

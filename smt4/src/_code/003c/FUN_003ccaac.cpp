@@ -26,10 +26,10 @@ int FUN_003d0ac8(...);
 int btlReflectQueueTargetWithFollowup(...);
 int VectorSignedToFloat(...);
 
-int FUN_00228220(...);
+int btlRollHit(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_00228930(...);
 int mathScaleThreeHalves(...);
-int FUN_0022899c(unsigned int, unsigned int, unsigned int, int, int, int);
+int btlRollCritical(unsigned int, unsigned int, unsigned int, int, int, int); // declcheck: local (kept as drafted until this unit is rewritten)
 int frameRangeExtend(...);
 int FUN_00229a3c(...);
 int btlTargetSetFlag10(...);
@@ -42,7 +42,7 @@ int passiveSkillLookupRecord(void);
 int skillDataFindById(void);
 int FUN_003bcda0(int);
 int btlGetAffinityRate(int, int);
-int FUN_003bd2e0(...);
+int btlRollAilments(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlCalcHpChange(...); // declcheck: local (the raw calls below leave arguments out)
 int btlCalcMpChange(...); // declcheck: local (the raw calls below leave arguments out)
 int VectorUnsignedToFloat(unsigned int, int);
@@ -136,11 +136,11 @@ extern int btlEffectFindNamedEntry(int, unsigned int);
 /* Supplied declaration required: FUN_002280b0. */
 extern int FUN_0022810c(int, unsigned int);
 extern int FUN_002281a4(int);
-/* Supplied declaration required: FUN_00228220. */
-extern int FUN_00228808(int, unsigned int, unsigned int);
+/* Supplied declaration required: btlRollHit. */
+extern int btlRollSmirk(int, unsigned int, unsigned int); // declcheck: local (kept as drafted until this unit is rewritten)
 /* Supplied declaration required: FUN_00228930. */
 /* Supplied declaration required: mathScaleThreeHalves. */
-/* Supplied declaration required: FUN_0022899c. */
+/* Supplied declaration required: btlRollCritical. */
 /* Supplied declaration required: frameRangeExtend. */
 /* Supplied declaration required: FUN_00229a3c. */
 /* Supplied declaration required: btlTargetSetFlag10. */
@@ -169,7 +169,7 @@ extern int btlGetApplicableAilmentMask(unsigned int, unsigned int, int, int, uns
 /* Supplied declaration required: FUN_003bcda0. */
 /* Supplied declaration required: btlRollPassiveSkill. */
 /* Supplied declaration required: btlGetAffinityRate. */
-/* Supplied declaration required: FUN_003bd2e0. */
+/* Supplied declaration required: btlRollAilments. */
 /* Supplied declaration required: btlCalcHpChange. */
 /* Supplied declaration required: btlCalcMpChange. */
 /* Supplied declaration required: btlEntryGetHpDrainRate. */
@@ -291,13 +291,13 @@ void FUN_003ccaac(int *param_1,unsigned int *param_2,unsigned int param_3,unsign
   temp_v20 = in_s0 * temp_v20;
   temp_v23 = 0.0f;
   temp_v4 = temp_v71;
-  FUN_003bd2e0(temp_v71,param_5,param_6,param_7,param_8,0);
+  btlRollAilments(temp_v71,param_5,param_6,param_7,param_8,0);
   temp_v59 = temp_v4;
   temp_v38 = btlGetApplicableAilmentMask(temp_v71,param_6,param_7,param_8,0);
   temp_v32 = 0;
   temp_v16 = param_2[0x161];
   temp_v4 = temp_v71;
-  FUN_0022899c(temp_v71,param_5,param_6,param_7,param_8,0);
+  btlRollCritical(temp_v71,param_5,param_6,param_7,param_8,0);
   if (temp_v70 == 1) {
     param_2[0x161] = temp_v16;
   }
@@ -342,7 +342,7 @@ void FUN_003ccaac(int *param_1,unsigned int *param_2,unsigned int param_3,unsign
         }
       }
       else {
-        temp_v5 = FUN_00228808(param_8,3,temp_v33);
+        temp_v5 = btlRollSmirk(param_8,3,temp_v33);
         if (temp_v5 != 0) {
           btlTargetSetFlag10(*param_1,param_8,1);
         }
@@ -354,7 +354,7 @@ void FUN_003ccaac(int *param_1,unsigned int *param_2,unsigned int param_3,unsign
       }
     }
     else {
-      temp_v5 = FUN_00228808(param_8,2,temp_v33);
+      temp_v5 = btlRollSmirk(param_8,2,temp_v33);
       if (temp_v5 != 0) {
         btlTargetSetFlag10(*param_1,param_8,1);
       }
@@ -373,7 +373,7 @@ void FUN_003ccaac(int *param_1,unsigned int *param_2,unsigned int param_3,unsign
     if ((*puVar11 & 0x80000000) != 0) {
       temp_v57 = 1;
     }
-    temp_v5 = FUN_00228808(param_8,temp_v70,temp_v33);
+    temp_v5 = btlRollSmirk(param_8,temp_v70,temp_v33);
     if (temp_v5 != 0) {
       btlTargetSetFlag10(*param_1,param_8,1);
     }
@@ -383,7 +383,7 @@ void FUN_003ccaac(int *param_1,unsigned int *param_2,unsigned int param_3,unsign
     temp_v54 = 0;
     param_9 = 1;
     temp_v4 = temp_v71;
-    FUN_00228220(temp_v71,param_5,(int)*(short *)(param_2[10] + 0x14c),param_7,param_7,0,0,temp_v52)
+    btlRollHit(temp_v71,param_5,(int)*(short *)(param_2[10] + 0x14c),param_7,param_7,0,0,temp_v52)
     ;
     if (temp_v53 != 0) {
       temp_v16 = 6;
@@ -397,7 +397,7 @@ void FUN_003ccaac(int *param_1,unsigned int *param_2,unsigned int param_3,unsign
       }
     }
     temp_v4 = temp_v71;
-    FUN_003bd2e0(temp_v71,param_5,param_6,param_7,param_7,0);
+    btlRollAilments(temp_v71,param_5,param_6,param_7,param_7,0);
     temp_v59 = temp_v4;
     if (temp_v33 == 1) {
       mathScaleThreeHalves(param_7,0);
@@ -986,7 +986,7 @@ LAB_003ce43c:
   if (temp_v60 != 1) {
     if (temp_v33 == 2 || temp_v33 == 1) {
 LAB_003ce46c:
-      temp_v5 = FUN_00228808(param_7,temp_v70,temp_v33);
+      temp_v5 = btlRollSmirk(param_7,temp_v70,temp_v33);
       if (temp_v5 != 0) {
         btlTargetSetFlag10(*param_1,param_7,1);
       }
@@ -997,7 +997,7 @@ LAB_003ce46c:
     goto LAB_003ce46c;
   }
   if (((*(unsigned int *)(*param_1 + 0x44ac) & 1) != 0) &&
-     (temp_v5 = FUN_00228808(param_7,temp_v70,temp_v33), temp_v5 != 0)) {
+     (temp_v5 = btlRollSmirk(param_7,temp_v70,temp_v33), temp_v5 != 0)) {
     btlTargetSetFlag10(*param_1,param_7,1);
   }
   temp_v17 = temp_v33 != 5;

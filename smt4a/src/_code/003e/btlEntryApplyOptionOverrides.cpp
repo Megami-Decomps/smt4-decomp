@@ -39,7 +39,7 @@ struct BattleEntry {
     /* 0x152 */ TenSix slotsB[0x15];
     /* 0x17C */ u8 unk17c[0x2A];
     /* 0x1A6 */ u8 slotsC[0x15];
-    /* 0x1BB */ u8 unk1bb_[1];
+    /* 0x1BB */ u8 deathRate[1];
     /* 0x1BC */ u8 unk1bc_[1];
     /* 0x1BD */ u8 unk1bd;
     /* 0x1BE */ u8 clear[0x228 - 0x1BE];
@@ -116,7 +116,7 @@ void btlEntryApplyOptionOverrides(void *unused, BattleEntry *entry, MemberSource
             entry->slotsB[i].high = FUN_004da0b4(i & 0xFF);
             entry->slotsC[i] = entry->slotsB[i].high;
         }
-        entry->unk1bb_[0] = dataTableGetCategoryEntry((s16)member->category, member->variant)->value;
+        entry->deathRate[0] = dataTableGetCategoryEntry((s16)member->category, member->variant)->value;
     } else {
         for (s32 i = 0; i < 0x15; i++) {
             entry->slotsA[i].low = randomGetLowerTenBits(member, i & 0xFF);
@@ -126,7 +126,7 @@ void btlEntryApplyOptionOverrides(void *unused, BattleEntry *entry, MemberSource
             entry->slotsC[i] = entry->slotsB[i].high;
         }
         NkmBaseRecordA *info = nkmBaseGetRecord(entry->id);
-        entry->unk1bb_[0] = info->battleRace;
+        entry->deathRate[0] = info->deathRate;
         if (info->category == 1) {
             entry->unk1bc_[0] = 1;
         } else if (info->category == 4) {

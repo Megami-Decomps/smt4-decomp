@@ -20,9 +20,9 @@ union BattleModifierSkillView {
     } classification;
 };
 extern "C" {
-s32 FUN_002efc44(const AttributeModifierLists *record, s32 count, s32 kind);
-s32 FUN_0034a304(const AttributeModifierLists *record, s32 count, s32 kind);
-s32 FUN_004bd098(IdOwner *owner, u32 id);
+s32 skillSumRankBonuses(const AttributeModifierLists *record, s32 count, s32 kind);
+s32 skillSumAffinityBonuses(const AttributeModifierLists *record, s32 count, s32 kind);
+s32 demonGetSkillAffinity(IdOwner *owner, u32 id); // declcheck: local (the shared declaration does not compile here or changes this unit)
 }
 /* The combatant's id as retail reads it: a signed halfword at 0x166. */
 struct BtlCombatantIdView {
@@ -35,19 +35,19 @@ extern "C" s32 btlGetSkillPowerBonus(u32 entryId, u32 skillId)
     if (entry->flags & g_btlSkillResponseMasks.mappedKind) {
         const BattleModifierSkillView *skill = (const BattleModifierSkillView *)skillDataFindById(skillId);
         if (skill)
-            return FUN_002efc44(&skill->modifiers, padGetMappedValue(skillId), 1);
+            return skillSumRankBonuses(&skill->modifiers, playerGetSkillRank(skillId), 1);
     } else if (entry->flags & g_btlSkillResponseMasks.sourceKind) {
         const BattleModifierSkillView *skill = (const BattleModifierSkillView *)skillDataFindById(skillId);
         if (skill) {
-            s32 first = FUN_0034a304(&skill->modifiers, FUN_004bd098(reinterpret_cast<IdOwner *>(entry->data.secondaryRecord), skillId), 1);
-            s32 second = FUN_0034a304(&skill->modifiers, FUN_004bd098(reinterpret_cast<IdOwner *>(entry->data.secondaryRecord), skillId), 5);
+            s32 first = skillSumAffinityBonuses(&skill->modifiers, demonGetSkillAffinity(reinterpret_cast<IdOwner *>(entry->data.secondaryRecord), skillId), 1);
+            s32 second = skillSumAffinityBonuses(&skill->modifiers, demonGetSkillAffinity(reinterpret_cast<IdOwner *>(entry->data.secondaryRecord), skillId), 5);
             return first + second;
         }
     } else if (g_btlSkillResponseMasks.demonKind & entry->flags) {
         const BattleModifierSkillView *skill = (const BattleModifierSkillView *)skillDataFindById(skillId);
         if (skill) {
-            s32 first = FUN_0034a304(&skill->modifiers, demonCategoryModifier(reinterpret_cast<const BtlCombatantIdView *>(entry)->id, &skill->skill), 1);
-            s32 second = FUN_0034a304(&skill->modifiers, demonCategoryModifier(reinterpret_cast<const BtlCombatantIdView *>(entry)->id, &skill->skill), 5);
+            s32 first = skillSumAffinityBonuses(&skill->modifiers, demonCategoryModifier(reinterpret_cast<const BtlCombatantIdView *>(entry)->id, &skill->skill), 1);
+            s32 second = skillSumAffinityBonuses(&skill->modifiers, demonCategoryModifier(reinterpret_cast<const BtlCombatantIdView *>(entry)->id, &skill->skill), 5);
             return first + second;
         }
     }

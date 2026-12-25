@@ -61,8 +61,8 @@ extern u64 g_btlTargetableMask;
 
 s32 itemIsCollectedWithRelated(u16 recordId);
 s32 valueAtF0IsReady(SkillOwner *owner);
-s32 FUN_004c4604(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, s32 c, u32 d, u8 *out);
-s32 FUN_004bfcfc(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, u32 c, u32 d);
+s32 btlRollHit(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, s32 c, u32 d, u8 *out); // declcheck: local (kept as drafted until this unit is rewritten)
+s32 btlRollCritical(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, u32 c, u32 d); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Checks whether skill `skill` can be used on the candidate `targets` (`count` of them) in the
  * given use mode, marks the usable targets and records the skill in the outcome. Returns 1 when
@@ -124,7 +124,7 @@ u32 FUN_004e9bd0(SkillOwner **owner, SkillContext *context, SkillRecord *skill, 
         }
         context->outcome->state = 2;
         context->outcome->skillId = skill->id;
-        s32 result = FUN_004c4604(skill->id, 0, 2, context->caster->slot, targets[i]->slot, 0, 1, &out);
+        s32 result = btlRollHit(skill->id, 0, 2, context->caster->slot, targets[i]->slot, 0, 1, &out);
 
         if (result == 1 || result == 2 || result == 3) {
             blocked = 1;
@@ -133,7 +133,7 @@ u32 FUN_004e9bd0(SkillOwner **owner, SkillContext *context, SkillRecord *skill, 
             return 0;
         }
         if ((blocked & ~reviveKind) == 0) {
-            s32 check = FUN_004bfcfc(skill->id, 0, 0, context->caster->slot, targets[i]->slot, 1, 1);
+            s32 check = btlRollCritical(skill->id, 0, 0, context->caster->slot, targets[i]->slot, 1, 1);
 
             if ((anyTarget == 0 || check == 2) && (FUN_004c3a10(skill->category) & targets[i]->categoryMask) == 0) {
                 usable = 1;

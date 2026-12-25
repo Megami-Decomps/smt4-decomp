@@ -9487,3 +9487,14 @@
 0028cb6c btlGetBalanceRow inferred balance table row of the current difficulty
 004c4128 btlEntryGetHpDrainRate inferred counterpart of IV's: reads the summary byte of this drain
 004c45b4 btlEntryGetMpDrainRate inferred counterpart of IV's: reads the summary byte of this drain
+004c4604 btlRollHit inferred counterpart of IV's
+004bfcfc btlRollCritical inferred counterpart of IV's
+004bf348 btlRollSmirk inferred counterpart of IV's: the same chances and balance fields
+004c16c8 btlRollAilments inferred counterpart of IV's
+004bf9a0 ailmentGetAffinitySlot inferred counterpart of IV's
+004c60c0 btlGetPassiveAffinityOverride inferred counterpart of IV's
+0034ef58 lcgRandomBetween inferred inclusive random integer between two bounds
+004bd098 demonGetSkillAffinity inferred signed value beside the skill id in a demon's record; bonuses for positive, penalties for negative
+0034a304 skillSumAffinityBonuses inferred sums a skill's bonuses of one kind for a signed skill affinity
+002efc44 skillSumRankBonuses inferred counterpart of IV's
+0019f240 playerGetSkillRank inferred counterpart of IV's: reads the player's skillRanks

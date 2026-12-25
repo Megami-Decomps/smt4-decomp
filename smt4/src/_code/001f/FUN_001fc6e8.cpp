@@ -142,7 +142,7 @@ extern int gameDataEntryGetLevel(short);
 /* Supplied declaration required: battleGetEntryHalfword. */
 /* Supplied declaration required: FUN_00255180. */
 /* Supplied declaration required: FUN_002551ac. */
-extern int FUN_00255de0(unsigned int, unsigned int);
+extern int randomBetween(unsigned int, unsigned int);
 /* Supplied declaration required: FUN_00255e38. */
 /* Supplied declaration required: FUN_002560a4. */
 /* Supplied declaration required: FUN_00256124. */
@@ -426,7 +426,7 @@ void FUN_001fc6e8(unsigned int param_1)
         temp_v6 = *puVar9;
         if ((((temp_v6 & 1) != 0) && ((temp_v6 & 0x40) == 0)) && ((temp_v6 & 0x10) != 0)) {
           temp_v32 = *(int *)(temp_v4 + 0x1e98) + (short)puVar9[2] * 0x114;
-          temp_v12 = FUN_00255de0(5,0xf);
+          temp_v12 = randomBetween(5,0xf);
           temp_v18 = (int)*(short *)((int)puVar9 + 0x1b6);
           temp_v29 = 1;
           temp_v30 = 1;

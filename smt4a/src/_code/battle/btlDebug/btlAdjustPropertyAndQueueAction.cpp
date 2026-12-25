@@ -15,7 +15,7 @@ int gameCounterAddSaturating(...);
 
 int btlCombatantGetSummaryValues(...);
 int btlAdjustPropertyClamped(...);
-int btlGetAffinity(...);
+int btlGetAffinity(...); // declcheck: local (the shared declaration does not compile here or changes this unit)
 int btlQueueActionMessage(...);
 int FUN_004fd0ec(...);
 int FUN_004fd3f0(int, unsigned int, int);

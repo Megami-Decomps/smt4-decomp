@@ -6,13 +6,12 @@
 #include "battle/BattleUnitSlot.h"
 #include "battle/BtlMainAccess.h"
 #include "script/ScriptArgs.h"
+#include "battle/BtlRolls.h"
 
 struct BtlUnit;
 
 extern "C" {
 extern u32 g_btlScriptUnit;
-u32 FUN_002463e8(u32 status);
-u32 btlSkillHitFlags(s32 entryId, u32 resistance, s32 mode, s32 option);
 u32 btlReflectQueueTargetEntryAction(s16 priority, s16 mode, BtlUnit* source,
                  BtlActionRecord* target, s32 kind);
 u32 FUN_00246d38(s16 priority, BtlUnit* source, BtlActionRecord* target, u32 mask);
@@ -37,7 +36,7 @@ u32 btlScriptSetPartyStatus()
                 FUN_00246d38(0, source, &state->actions[entry->ids[0]], 1u << status);
             } else {
                 if (checkResistance &&
-                    (btlSkillHitFlags(entry->ids[0], FUN_002463e8(status), 2, -1) & 0x10000)) {
+                    (btlSkillHitFlags(entry->ids[0], ailmentGetAffinitySlot(status), 2, -1) & 0x10000)) {
                     btlReflectQueueTargetEntryAction(0, 0, source, &state->actions[entry->ids[0]], 4);
                     btlQueueKeyedScalarReflectAction(0, source, 0x10001ea, 0, 1, 0, 0);
                     continue;

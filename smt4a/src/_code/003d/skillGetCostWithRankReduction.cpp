@@ -5,10 +5,10 @@
 
 extern "C" {
 s32 gameDataFlagTestBit(u32 flag);
-s32 FUN_002efc44(const SkillDataRecordA *record, s32 rank, s32 kind);
+s32 skillSumRankBonuses(const SkillDataRecordA *record, s32 rank, s32 kind);
 }
 
-/* The player's rank in a learned skill, 0 when not learned: the body of padGetMappedValue, written as a plain static,
+/* The player's rank in a learned skill, 0 when not learned: the body of playerGetSkillRank, written as a plain static,
    which armcc inlines with retail's pair-unrolled search (as in IV's skillGetDiscountedCost). */
 static s32 findEquippedSkillRank(u32 id)
 {
@@ -47,7 +47,7 @@ extern "C" s32 skillGetCostWithRankReduction(u32 id, s32 useSkillRank)
     /* Its own test after the flag block: retail adds the rank bonus with the add the last flag shares, which an
        else arm (discount known to be zero) folds into a mov. */
     if (useSkillRank != 0) {
-        reduction += FUN_002efc44(record, findEquippedSkillRank(id), 4);
+        reduction += skillSumRankBonuses(record, findEquippedSkillRank(id), 4);
     }
     s32 cost = baseCost - reduction;
     return cost > 0 ? cost : 1;

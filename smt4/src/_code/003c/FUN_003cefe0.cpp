@@ -8,8 +8,8 @@
 extern "C" {
 void *asdOperatorNewC(u32);
 void asdMemFreeIfNotNull(void *);
-u32 btlSkillHitFlags(s32, u32, s32, s32);
-u32 btlGetPassiveAffinityOverride(u32, u32);
+u32 btlSkillHitFlags(s32, u32, s32, s32); // declcheck: local (kept as drafted until this unit is rewritten)
+u32 btlGetPassiveAffinityOverride(u32, u32); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_00246e24(u32, u32, BtlActionRecord *, u32, s32);
 void btlSubmitAction(u32, BtlEntry *, s32);
 

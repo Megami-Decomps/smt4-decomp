@@ -21,7 +21,7 @@ typedef struct SkillMenuWork {
 SkillUser *gameGetSlotRecord(s32 slot);
 SkillUser *btlMainGetUnk14(void);
 s32 bitsAt60Test(SkillUser *user, u32 bit);
-s32 FUN_004bd098(SkillUser *user, s32 id);
+s32 demonGetSkillAffinity(SkillUser *user, s32 id); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 /* Returns whether the user under the menu cursor (flag bit 4 set) can use skill `id`; with no `user` only the player is accepted. */
 u32 skillMenuCanCurrentUserUseSkill(SkillMenuWork *work, s32 id, SkillUser *user)
@@ -46,7 +46,7 @@ u32 skillMenuCanCurrentUserUseSkill(SkillMenuWork *work, s32 id, SkillUser *user
         usable = 0;
         if (enabled) {
             SkillTableEntry *entry = (SkillTableEntry *)skillDataFindById(id);
-            if (entry != NULL && entry->unk86 != 0 && (user == NULL || FUN_004bd098(user, id) >= 0)) {
+            if (entry != NULL && entry->unk86 != 0 && (user == NULL || demonGetSkillAffinity(user, id) >= 0)) {
                 usable = 1;
             }
         }

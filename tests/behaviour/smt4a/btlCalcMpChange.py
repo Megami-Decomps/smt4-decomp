@@ -5,7 +5,7 @@ from damage_state import ATTACKER, CALLS as SHARED, DATA, RESERVE, TARGET, call_
 ARGS = 6
 RETURNS = True
 CALLS = {**SHARED, 'btlCalcMagicDamage': (5, 2), 'itemTableGetItemRecord': 1, 'gameGetSlotRecord': 1,
-         'bitsAt60Test': 2, 'lcgRandomRange': 1, 'flagsCountSelectedBits': 1, 'FUN_004bd098': 2}
+         'bitsAt60Test': 2, 'lcgRandomRange': 1, 'flagsCountSelectedBits': 1, 'demonGetSkillAffinity': 2}
 
 
 def setup(m, rng):

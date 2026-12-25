@@ -4,7 +4,7 @@ from damage_state import ATTACKER, CALLS as SHARED, TARGET, call_battle, setup_b
 
 ARGS = 2
 RETURNS = 'float'
-CALLS = {**SHARED, 'btlSkillHitFlags': 4, 'selectionCopySupportedValue': 1, 'btlEntryHasSkillCategory': 2,
+CALLS = {**SHARED, 'btlSkillHitFlags': 4, 'selectionCopySupportedValue': 1, 'btlEntryPiercesElement': 2,
          'battleGetPassiveAffinityMultiplier': 2}
 
 
@@ -19,7 +19,7 @@ def setup(m, rng):
 def call(m, name, args):
     if name in ('btlSkillHitFlags', 'btlGetAffinity'):
         return m.rng.choice([0, 0x20000, 0x40000, 0x10000]) | m.rng.choice([0, 50, 100, 150])
-    if name in ('btlEntryHasSkillCategory', 'btlEntryPiercesElement'):
+    if name == 'btlEntryPiercesElement':
         return m.rng.randrange(2)
     if name in ('selectionCopySupportedValue', 'kindIdStore'):
         m.w32(m.uc.reg_read(m.arm.UC_ARM_REG_R1), args[0] % 21)

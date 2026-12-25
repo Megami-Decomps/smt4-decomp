@@ -4466,7 +4466,7 @@
 001590b8 fileWorkerInvokeEntry
 00389528 aocLoadWorldDataFile
 002571e8 renderCtxSelectBlendPreset
-0022aa38 btlEntryHasSkillCategory
+0022aa38 btlEntryPiercesElement
 003dcf34 btlFindEffectNameValue
 0030aee4 scrCommHasReadyBattleUnitId
 0020ffe0 modelGetCurrentMotion
@@ -6721,3 +6721,9 @@
 003be670 btlGetPassiveTargetFlagRate
 003bd1d8 btlGetAffinityRate
 0023ea94 btlGetBalanceRow
+00228220 btlRollHit
+0022899c btlRollCritical
+00228808 btlRollSmirk
+003bd2e0 btlRollAilments
+002463e8 ailmentGetAffinitySlot
+00255de0 randomBetween

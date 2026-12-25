@@ -83,7 +83,7 @@ int FUN_003f2aac(...);
 int FUN_004a92d0(int, int, int);
 int FUN_004a9308(int, int, int, int);
 int btlUiSelectCommandTargetState(int);
-int FUN_004c4604(...);
+int btlRollHit(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004dd0c4(int *, unsigned int *);
 int FUN_004e20c0(...);
 int FUN_004e5a40(...);
@@ -205,7 +205,7 @@ extern unsigned int skillGetAdjustedCost(unsigned int, unsigned int);
 extern unsigned int btlCalcDiscountedMoneyCost(unsigned int);
 extern int btlFindEntryValue(int, unsigned int);
 /* Supplied declaration required: btlSlotSetStoreValue. */
-/* Supplied declaration required: FUN_004c4604. */
+/* Supplied declaration required: btlRollHit. */
 /* Supplied declaration required: btlAdjustPropertyClamped. */
 extern int valueRangeSameSide(int, int);
 extern int FUN_004c87e0(void);
@@ -500,7 +500,7 @@ LAB_004ebd00:
       btlMainFindEntryByListedId();
       acStack_44[0] = '\0';
       temp_v18 = uStack_74;
-      FUN_004c4604(uStack_74,temp_v7,(int)*(short *)(*(int *)(temp_v20 + 0x2c) + 0x1be),
+      btlRollHit(uStack_74,temp_v7,(int)*(short *)(*(int *)(temp_v20 + 0x2c) + 0x1be),
                    (int)*(short *)(*(int *)(temp_v20 + 0x28) + 0x6a),(int)*psVar17,
                    (*puVar25 & 0x8000) >> 0xf,0,acStack_44);
       piVar16 = piStack_30;

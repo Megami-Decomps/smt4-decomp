@@ -65972,13 +65972,13 @@
       "target_path": "orig/target/_code/0022/FUN_002281a4.o"
     },
     {
-      "base_path": "build/obj/_code/0022/FUN_00228220.o",
+      "base_path": "build/obj/_code/0022/btlRollHit.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00228220",
+            "name": "btlRollHit",
             "size": 1508,
             "vram": "0x228220"
           }
@@ -65986,19 +65986,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/FUN_00228220.cpp"
+        "source_path": "src/_code/0022/btlRollHit.cpp"
       },
-      "name": "_code/0022/FUN_00228220",
-      "target_path": "orig/target/_code/0022/FUN_00228220.o"
+      "name": "_code/0022/btlRollHit",
+      "target_path": "orig/target/_code/0022/btlRollHit.o"
     },
     {
-      "base_path": "build/obj/_code/0022/FUN_00228808.o",
+      "base_path": "build/obj/_code/0022/btlRollSmirk.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00228808",
+            "name": "btlRollSmirk",
             "size": 288,
             "vram": "0x228808"
           }
@@ -66006,10 +66006,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/FUN_00228808.cpp"
+        "source_path": "src/_code/0022/btlRollSmirk.cpp"
       },
-      "name": "_code/0022/FUN_00228808",
-      "target_path": "orig/target/_code/0022/FUN_00228808.o"
+      "name": "_code/0022/btlRollSmirk",
+      "target_path": "orig/target/_code/0022/btlRollSmirk.o"
     },
     {
       "base_path": "build/obj/_code/0022/FUN_00228930.o",
@@ -66052,13 +66052,13 @@
       "target_path": "orig/target/_code/0022/mathScaleThreeHalves.o"
     },
     {
-      "base_path": "build/obj/_code/0022/FUN_0022899c.o",
+      "base_path": "build/obj/_code/0022/btlRollCritical.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0022899c",
+            "name": "btlRollCritical",
             "size": 1764,
             "vram": "0x22899c"
           }
@@ -66066,10 +66066,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/FUN_0022899c.cpp"
+        "source_path": "src/_code/0022/btlRollCritical.cpp"
       },
-      "name": "_code/0022/FUN_0022899c",
-      "target_path": "orig/target/_code/0022/FUN_0022899c.o"
+      "name": "_code/0022/btlRollCritical",
+      "target_path": "orig/target/_code/0022/btlRollCritical.o"
     },
     {
       "base_path": "build/obj/_code/0022/FUN_00229098.o",
@@ -66794,13 +66794,13 @@
       "target_path": "orig/target/_code/0022/btlGetPassiveAffinityOverride.o"
     },
     {
-      "base_path": "build/obj/_code/0022/btlEntryHasSkillCategory.o",
+      "base_path": "build/obj/_code/0022/btlEntryPiercesElement.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlEntryHasSkillCategory",
+            "name": "btlEntryPiercesElement",
             "size": 208,
             "vram": "0x22aa38"
           }
@@ -66808,10 +66808,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/btlEntryHasSkillCategory.cpp"
+        "source_path": "src/_code/0022/btlEntryPiercesElement.cpp"
       },
-      "name": "_code/0022/btlEntryHasSkillCategory",
-      "target_path": "orig/target/_code/0022/btlEntryHasSkillCategory.o"
+      "name": "_code/0022/btlEntryPiercesElement",
+      "target_path": "orig/target/_code/0022/btlEntryPiercesElement.o"
     },
     {
       "base_path": "build/obj/_code/0022/selectionCopySupportedValue.o",
@@ -76696,13 +76696,13 @@
       "target_path": "orig/target/_code/0024/btlSkillHitFlags.o"
     },
     {
-      "base_path": "build/obj/_code/0024/FUN_002463e8.o",
+      "base_path": "build/obj/_code/0024/ailmentGetAffinitySlot.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_002463e8",
+            "name": "ailmentGetAffinitySlot",
             "size": 108,
             "vram": "0x2463e8"
           }
@@ -76710,10 +76710,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0024/FUN_002463e8.cpp"
+        "source_path": "src/_code/0024/ailmentGetAffinitySlot.cpp"
       },
-      "name": "_code/0024/FUN_002463e8",
-      "target_path": "orig/target/_code/0024/FUN_002463e8.o"
+      "name": "_code/0024/ailmentGetAffinitySlot",
+      "target_path": "orig/target/_code/0024/ailmentGetAffinitySlot.o"
     },
     {
       "base_path": "build/obj/_code/0024/btlReflectQueueSelectionMarks.o",
@@ -81976,13 +81976,13 @@
       "target_path": "orig/target/_code/battle/btlUnit/FUN_002551ac.o"
     },
     {
-      "base_path": "build/obj/_code/0025/FUN_00255de0.o",
+      "base_path": "build/obj/_code/0025/randomBetween.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00255de0",
+            "name": "randomBetween",
             "size": 80,
             "vram": "0x255de0"
           }
@@ -81990,10 +81990,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0025/FUN_00255de0.cpp"
+        "source_path": "src/_code/0025/randomBetween.cpp"
       },
-      "name": "_code/0025/FUN_00255de0",
-      "target_path": "orig/target/_code/0025/FUN_00255de0.o"
+      "name": "_code/0025/randomBetween",
+      "target_path": "orig/target/_code/0025/randomBetween.o"
     },
     {
       "base_path": "build/obj/_code/0025/FUN_00255e38.o",
@@ -201768,13 +201768,13 @@
       "target_path": "orig/target/_code/003b/btlGetAffinityRate.o"
     },
     {
-      "base_path": "build/obj/_code/003b/FUN_003bd2e0.o",
+      "base_path": "build/obj/_code/003b/btlRollAilments.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003bd2e0",
+            "name": "btlRollAilments",
             "size": 1772,
             "vram": "0x3bd2e0"
           }
@@ -201782,10 +201782,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003b/FUN_003bd2e0.cpp"
+        "source_path": "src/_code/003b/btlRollAilments.cpp"
       },
-      "name": "_code/003b/FUN_003bd2e0",
-      "target_path": "orig/target/_code/003b/FUN_003bd2e0.o"
+      "name": "_code/003b/btlRollAilments",
+      "target_path": "orig/target/_code/003b/btlRollAilments.o"
     },
     {
       "base_path": "build/obj/_code/003b/battleGetPassiveAffinityMultiplier.o",

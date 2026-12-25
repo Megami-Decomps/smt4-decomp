@@ -88,7 +88,7 @@ void btlSummaryInitializeSavedDemon(u32 unused, DemonBattleSummary *summary, Sum
         summary->baseResistances[i].kind = randomGetUpperSixBits(source, (u8)i);
     }
     NkmBaseRecord *definition = nkmBaseGetRecord(summary->id);
-    summary->race = definition->battleRace;
+    summary->race = definition->deathRate;
     u8 type = definition->category;
     if (type == 1)
         summary->type = type;

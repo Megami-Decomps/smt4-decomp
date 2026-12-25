@@ -77,7 +77,7 @@ struct BattleUnitState {
     /* 0x17C */ u8 flagsA[0x15];
     /* 0x191 */ UnitFlagBlock flagsB;
     /* 0x1A6 */ u8 learnableCategory[21];
-    /* 0x1BB */ u8 unk1BB;
+    /* 0x1BB */ u8 deathRate;
     /* 0x1BC */ u8 unk1BC;
     /* 0x1BD */ u8 unk1BD;
     /* 0x1BE */ u8 clear1BE[8];

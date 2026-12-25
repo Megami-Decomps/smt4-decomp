@@ -9,15 +9,15 @@ struct BattleEntrySummary {
     /* 0x00 */ u16 targeting;      /* 1, 3, 6: scope 1; 5: scope 2 */
     /* 0x02 */ u16 element;         /* 0: physical, 1: gun, then as BtlUnitData.values */
     /* 0x04 */ s16 category;       /* a skill's category; 3 for a plain item, 0 for a normal attack */
-    /* 0x06 */ u16 unk06;
+    /* 0x06 */ u16 accuracy;       /* percent: scales the hit chance */
     /* 0x08 */ u16 powerPercent;   /* scales the damage: 100 but for a demon, whose record sets it */
     /* 0x0A */ u16 power;          /* a gun's and its bullet's are added */
-    /* 0x0C */ u16 unk0C;
+    /* 0x0C */ u16 criticalRate;   /* percent: the critical chance before luck */
     /* 0x0E */ u8 targetTypePercent[3]; /* scales the damage by the target's targetType; 0: unchanged */
     /* 0x11 */ u8 ailment;
     /* 0x12 */ u8 ailmentRate;
     /* 0x13 */ u8 ailmentGroup;
-    /* 0x14 */ u8 unk14;
+    /* 0x14 */ u8 dazeRate;        /* Apocalypse: chance of ailment kind 12 on top of `ailment`, 0: none */
     /* 0x15 */ u8 unk15;
     /* 0x16 */ s16 skillId;        /* -1 for the actions that use none */
     /* 0x18 */ u16 equipmentId;

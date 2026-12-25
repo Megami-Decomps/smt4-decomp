@@ -9,9 +9,9 @@
 
 extern "C" {
 void btlEntryBuildSummary(void *, BtlMainState *, BtlEntry *);
-u32 btlSkillHitFlags(u32, u32, s32, u32);
-void selectionCopySupportedValue(u32, u32 *);
-s32 btlEntryHasSkillCategory(BtlEntry *, u32);
+u32 btlSkillHitFlags(u32, u32, s32, u32); // declcheck: local (the shared declaration does not compile here or changes this unit)
+void selectionCopySupportedValue(u32, u32 *); // declcheck: local (the shared declaration does not compile here or changes this unit)
+s32 btlEntryPiercesElement(BtlEntry *, u32); // declcheck: local (the shared declaration does not compile here or changes this unit)
 f32 battleGetPassiveAffinityMultiplier(u32, u32);
 
 f32 btlGetAffinityRate(u32 listedId, u32 request)
@@ -48,7 +48,7 @@ f32 btlGetAffinityRate(u32 listedId, u32 request)
     entry = btlMainFindEntryByListedId(mainState, listedId);
     u32 attributes;
     selectionCopySupportedValue(entryId, &attributes);
-    if (btlEntryHasSkillCategory(entry, attributes & 0xFFu) != 0 && percent < 100) {
+    if (btlEntryPiercesElement(entry, attributes & 0xFFu) != 0 && percent < 100) {
         percent = 100;
         mainState->affinity.minimumPercentApplied = 1;
     }

@@ -1,5 +1,5 @@
 /* NON_MATCHING: readable rebuild (same shape as FUN_002277d4 inside a per-mode loop); retail shares one zero register
- * between FUN_00228220's first and sixth arguments and numbers two scratch registers of the marking loop the other way
+ * between btlRollHit's first and sixth arguments and numbers two scratch registers of the marking loop the other way
  * round (69 lines). */
 #include "common.h"
 #include "gamedata/PlayerDataBlock.h"
@@ -42,8 +42,8 @@ struct BtlMainState;
 extern "C" {
 
 s32 itemIsCollectedWithRelated(u16 recordId);
-s32 FUN_00228220(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, s32 c, u32 d, u8 *out);
-s32 FUN_0022899c(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, u32 c);
+s32 btlRollHit(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, s32 c, u32 d, u8 *out); // declcheck: local (kept as drafted until this unit is rewritten)
+s32 btlRollCritical(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, u32 c); // declcheck: local (kept as drafted until this unit is rewritten)
 void btlEntryBuildSummary(u16 *summary, BtlMainState *state, u32 *actor);
 
 /* Looks for a use of the actor's skill (the first mode in its list that works) on one candidate
@@ -90,7 +90,7 @@ s32 FUN_003d10a0(BtlMainState **state, AiSkillContext *context, AiSkillTarget **
             s32 blocked = 0;
 
             if ((targets[i]->flags & 0x400) != 0 && itemIsCollectedWithRelated(targets[i]->recordId) != 0) {
-                s32 result = FUN_00228220(0, 0, 1, context->caster->slot, targets[i]->slot, 0, 1, &out);
+                s32 result = btlRollHit(0, 0, 1, context->caster->slot, targets[i]->slot, 0, 1, &out);
 
                 if (result == 1 || result == 2 || result == 3) {
                     blocked = 1;
@@ -99,7 +99,7 @@ s32 FUN_003d10a0(BtlMainState **state, AiSkillContext *context, AiSkillTarget **
                     return 0;
                 }
                 if ((blocked & ~reviveKind) == 0) {
-                    s32 check = FUN_0022899c(0, 0, 0, context->caster->slot, targets[i]->slot, 1);
+                    s32 check = btlRollCritical(0, 0, 0, context->caster->slot, targets[i]->slot, 1);
 
                     if (anyTarget == 0 || check == 2) {
                         usable = 1;

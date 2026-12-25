@@ -75,7 +75,7 @@ struct NkmBaseRecordA {
     /* 0x38 */ u8 talkTone;            /* selects the talk tone archive (battle/talk/Tone%s.tbb) */
     /* 0x39 */ u8 talkAlternate;
     /* 0x3A */ u8 unk3A;
-    /* 0x3B */ u8 battleRace;          /* the race a battle unit shows */
+    /* 0x3B */ u8 deathRate;          /* percent: how often an instant kill that is not light or dark can work at all */
     /* 0x3C */ u16 saveRequirement;    /* bit 0: needs a save entry; bits 1-15: its index (0 = own id) */
     /* 0x3E */ u16 unlockFlag;
     union {

@@ -36,8 +36,8 @@ extern "C" {
 extern const f32 DAT_0057ffa8[];  // multiplier per equipped bonus count
 SlotView *gameGetSlotRecord(s32 slot);
 void playerGetWords(u16 *words, s32 count);
-u32 padGetMappedValue(u16 button);
-void *FUN_002efc44(SkillRecord *skill, u32 value, s32 flag);
+u32 playerGetSkillRank(u16 button); // declcheck: local (kept as drafted until this unit is rewritten)
+void *skillSumRankBonuses(SkillRecord *skill, u32 value, s32 flag);
 s32 mathApplyReductionMultiplier(s32 value, void *source, u32 flags, f32 multiplier);
 s32 FUN_004c6c8c(s32 level, void *source, u32 flags, s32 value, f32 effect, f32 first, f32 second, f32 third);
 
@@ -54,7 +54,7 @@ s32 FUN_0023e6d8(SkillRecord *skill, s32 value, s32 slot)
     if (slot < 0) {
         level = gameGetPlayerData()->stats[2];
         playerGetWords(words, 1);
-        source = FUN_002efc44(skill, padGetMappedValue(skill->padButton), 2);
+        source = skillSumRankBonuses(skill, playerGetSkillRank(skill->padButton), 2);
     } else {
         SlotView *record = gameGetSlotRecord(slot);
         if (record == NULL) {

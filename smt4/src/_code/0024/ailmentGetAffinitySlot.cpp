@@ -3,7 +3,7 @@
 extern "C" {
 
 /* Maps id 3 and 5-10 to their result (9, 11-16); every other id gives 0. */
-u32 FUN_002463e8(u32 id)
+u32 ailmentGetAffinitySlot(u32 id)
 {
     u32 result = 0;
 

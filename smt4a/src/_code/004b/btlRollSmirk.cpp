@@ -6,8 +6,6 @@
 #include "battle/BattleSkillResponseMasks.h"
 #include "util/Random.h"
 
-/* The action-kind masks the AI chance logic tests a unit's input word against (observed fields). */
-
 /* The unit the chance is for (observed fields). */
 struct BtlAiUnit {
     /* 0x000 */ u64 input;
@@ -41,10 +39,11 @@ static __inline bool btlAiUnitHasQueuedAction(void *actor)
     return unit != NULL && unit->queuedAction > 0;
 }
 
-/* Rolls whether `actor` takes its action: the base chance comes from the kind of action it has
- * chosen, scaled by the unit's tendencies; returns 1 when the roll succeeds. `mode` 2 and `flag` 1
- * select the ally and aggressive variants. */
-u32 btlAiRollActionChance(void *actor, s32 mode, s32 flag)
+/* Rolls whether a combatant smirks after its action: 85% after a critical hit (`critical` is btlRollCritical's result),
+ * else 30% for the player and the demons and 40% for the others, 80% at least for an enemy with 40% of its HP or less.
+ * An enemy whose affinity to ailment kind 4, the smirk, is null never does. In `mode` 2 an entry of the ally kind with
+ * a queued action always does. */
+u32 btlRollSmirk(void *actor, s32 mode, s32 critical)
 {
     BtlAiState *state = reinterpret_cast<BtlAiState *>(btlGetMainState());
     BtlAiUnit *unit;
@@ -62,7 +61,7 @@ u32 btlAiRollActionChance(void *actor, s32 mode, s32 flag)
     if (unit != NULL) {
         if ((unit->input & g_btlSkillResponseMasks.mappedKind) != 0 || (unit->input & g_btlSkillResponseMasks.sourceKind) != 0) {
             chance = 30;
-            if (flag == 1) {
+            if (critical == 1) {
                 chance = 85;
                 if ((unit->input & g_btlSkillResponseMasks.boostKind) != 0) {
                     chance = 100;
@@ -91,7 +90,7 @@ u32 btlAiRollActionChance(void *actor, s32 mode, s32 flag)
             if ((unit->category >> 10) == 1) {
                 return 0;
             }
-            if (flag == 1) {
+            if (critical == 1) {
                 chance = 85;
                 if ((unit->input & g_btlSkillResponseMasks.boostKind) != 0) {
                     chance = 100;
@@ -111,10 +110,10 @@ u32 btlAiRollActionChance(void *actor, s32 mode, s32 flag)
             chance = 80;
         }
         if ((unit->input & g_btlSkillResponseMasks.mappedKind) != 0 || (unit->input & g_btlSkillResponseMasks.sourceKind) != 0) {
-            chance = (s32)(btlGetBalanceRow()->partyMultiplier * (f32)chance);
+            chance = (s32)(btlGetBalanceRow()->partySmirkRate * (f32)chance);
         }
         if ((unit->input & g_btlSkillResponseMasks.demonKind) != 0) {
-            chance = (s32)(btlGetBalanceRow()->enemyMultiplier * (f32)chance);
+            chance = (s32)(btlGetBalanceRow()->enemySmirkRate * (f32)chance);
         }
     }
     roll = lcgRandomRange(99);

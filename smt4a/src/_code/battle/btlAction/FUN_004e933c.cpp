@@ -14,7 +14,7 @@ int __ARM_common_memcpy4_8(...);
 int skillDataFindById(void);
 int sysMemClear(int [109], int);
 int btlEntryBuildSummary(...);
-int btlGetAffinity(...);
+int btlGetAffinity(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004c9160(...);
 int btlMarkReachableEntries(...);
 int btlUnitMarkTargetCandidates(...);

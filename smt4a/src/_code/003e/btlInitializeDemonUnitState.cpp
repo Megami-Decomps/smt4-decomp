@@ -63,7 +63,7 @@ void btlInitializeDemonUnitState(u32 unused, BattleUnitState *unit, UnitSourceRe
         unit->learnable[i].category = randomGetUpperSixBits(record, i & 0xFF);
         unit->learnableCategory[i] = unit->learnable[i].category;
     }
-    unit->unk1BB = model->battleRace;
+    unit->deathRate = model->deathRate;
     switch (model->category) {
     case 1:
         unit->unk1BC = 1;

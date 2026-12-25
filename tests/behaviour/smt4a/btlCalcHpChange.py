@@ -6,7 +6,7 @@ ARGS = 8
 RETURNS = True
 CALLS = {**SHARED, 'btlCalcMagicDamage': (5, 2), 'btlCalcPhysicalDamage': (7, 2), 'btlCalcHealAmount': (4, 1),
          'itemTableGetEquipmentRecord': 1, 'recordGetScaledMaximum': 1, 'itemTableGetItemRecord': 1, 'gameGetSlotRecord': 1,
-         'bitsAt60Test': 2, 'lcgRandomRange': 1, 'flagsCountSelectedBits': 1, 'FUN_004bd098': 2}
+         'bitsAt60Test': 2, 'lcgRandomRange': 1, 'flagsCountSelectedBits': 1, 'demonGetSkillAffinity': 2}
 
 
 def setup(m, rng):

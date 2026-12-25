@@ -6,9 +6,9 @@
 #include "battle/BtlGlobals.h"
 extern "C" {
 void btlEntryBuildSummary(BattleActionEvaluation *result, BtlMainStateA *state, BtlCombatantEntryA *actor);
-u32 btlGetAffinity(u32 actor, u32 target, u32 skill, s32 kind, s32 flags);
-void kindIdStore(u32 skill, u32 *kind);
-s32 btlEntryPiercesElement(BtlCombatantEntryA *actor, u32 kind);
+u32 btlGetAffinity(u32 actor, u32 target, u32 skill, s32 kind, s32 flags); // declcheck: local (the shared declaration does not compile here or changes this unit)
+void kindIdStore(u32 skill, u32 *kind); // declcheck: local (the shared declaration does not compile here or changes this unit)
+s32 btlEntryPiercesElement(BtlCombatantEntryA *actor, u32 kind); // declcheck: local (the shared declaration does not compile here or changes this unit)
 f32 battleGetPassiveAffinityMultiplier(u32 actor, u32 skill);
 
 // Combine the action's percentage and skill multiplier, flooring protected attacks at 100%.

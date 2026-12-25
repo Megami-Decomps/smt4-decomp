@@ -31,7 +31,7 @@ int btlReflectQueueDepthOverlays(...);
 int FUN_003de978(...);
 
 int btlEffectOwnerGetBestSlotValue(...);
-int FUN_00228220(unsigned int, int, int, int, int, unsigned int, int, char [16]);
+int btlRollHit(unsigned int, int, int, int, int, unsigned int, int, char [16]); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_00228930(...);
 int frameRangeExtend(...);
 int FUN_00229a3c(...);
@@ -119,7 +119,7 @@ extern int FUN_00227630(int);
 extern int valueRangeSameSide(int, int);
 extern int FUN_0022810c(int, unsigned int);
 extern int FUN_002281a4(int);
-/* Supplied declaration required: FUN_00228220. */
+/* Supplied declaration required: btlRollHit. */
 /* Supplied declaration required: FUN_00228930. */
 /* Supplied declaration required: frameRangeExtend. */
 /* Supplied declaration required: FUN_00229a3c. */
@@ -270,7 +270,7 @@ void FUN_003d3ba8(unsigned int *param_1,unsigned int *param_2)
     btlMainFindEntryByListedId(reinterpret_cast<BtlMainState *>(temp_v18), *psVar12);
     temp_v34[0] = '\0';
     temp_v19 = temp_v27;
-    FUN_00228220(temp_v27,(int)temp_v25,(int)*(short *)(param_2[10] + 0x14c),
+    btlRollHit(temp_v27,(int)temp_v25,(int)*(short *)(param_2[10] + 0x14c),
                  (int)*(short *)(param_2[9] + 0x62),(int)*psVar12,(*param_2 & 0x8000) >> 0xf,0,
                  temp_v34);
     temp_v12 = temp_v27;

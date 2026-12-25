@@ -3,7 +3,7 @@
 
 extern "C" {
 
-s32 padGetMappedValue(u32 id)
+s32 playerGetSkillRank(u32 id)
 {
     const PlayerDataA* pad = reinterpret_cast<const PlayerDataA*>(gameGetPlayerData());
     for (s32 slot = 0; slot < 8; ++slot) {

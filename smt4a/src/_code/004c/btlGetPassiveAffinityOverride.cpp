@@ -8,7 +8,7 @@ extern "C" {
 Source4C *btlMainFindEntryByListedId(BtlMainStateA *, u32);
 void source4CCopyHalves(Source4C *, u16 *);
 
-u32 FUN_004c60c0(u32 unitId, u32 property)
+u32 btlGetPassiveAffinityOverride(u32 unitId, u32 property)
 {
     u32 result = 0;
     Source4C *source = btlMainFindEntryByListedId(btlGetMainState(), unitId);

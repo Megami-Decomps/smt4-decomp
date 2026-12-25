@@ -8,7 +8,7 @@
  * test the battle's state flags (stateFlags64) and marker masks. */
 struct BattleSkillResponseMasks {
     /* 0x000 */ u64 present;         // 0x1: the entry holds a unit
-    /* 0x008 */ u64 mappedKind;      // 0x2: skill values come from padGetMappedValue
+    /* 0x008 */ u64 mappedKind;      // 0x2: skill values come from playerGetSkillRank
     /* 0x010 */ u64 actionBlocked;   // 0x4: the entry cannot act
     /* 0x018 */ u64 sourceKind;      // 0x8: skill values come from the entry's source record
     /* 0x020 */ u64 demonKind;       // 0x10: skill values come from the demon's NKM base record

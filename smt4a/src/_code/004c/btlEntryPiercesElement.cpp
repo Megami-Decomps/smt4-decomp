@@ -32,8 +32,8 @@ struct CombatantAffinityValueView {
 extern "C" {
 CombatantAffinityPreview btlEntryBuildSummary(BtlMainStateA *battle, BtlCombatantEntryA *entry);
 void source4CCopyHalves(BtlCombatantEntryA *entry, u16 *skills);
-s32 FUN_004bd098(u32 source, s32 skill);
-void kindIdStore(u32 kind, u32 *value);
+s32 demonGetSkillAffinity(u32 source, s32 skill); // declcheck: local (the shared declaration does not compile here or changes this unit)
+void kindIdStore(u32 kind, u32 *value); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 u32 btlEntryPiercesElement(BtlCombatantEntryA *entry, u32 element)
 {
@@ -73,7 +73,7 @@ u32 btlEntryPiercesElement(BtlCombatantEntryA *entry, u32 element)
         if (result == 0) {
             if (action.enabled && (entry->data.statusFlags & 16) &&
                 (!(entry->flags & g_btlSkillResponseMasks.sourceKind) ||
-                    FUN_004bd098(entry->data.sourceId, action.skill) >= 0)) {
+                    demonGetSkillAffinity(entry->data.sourceId, action.skill) >= 0)) {
                 kindIdStore(action.targetKind, skills);
                 if (element == skills[0]) {
                     result = 1;

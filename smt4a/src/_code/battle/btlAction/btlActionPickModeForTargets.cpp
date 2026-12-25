@@ -15,14 +15,13 @@
 #include "shard/W6_W6Match3_BtlCombatantEntryA.h"
 #include "shard/W6_W6Match8_BattleRosterRecordA.h"
 #include "code/Code003e_Smt4a.h"
+#include "battle/BtlRolls.h"
 
 extern "C" {
 extern u64 g_btlTargetableMask;
 
 void btlEntryBuildSummary(BattleEntrySummaryA *summary, BtlMainStateA *battle, BtlCombatantEntryA *entry);
 s32 itemIsCollectedWithRelated(u16 recordId);
-s32 FUN_004c4604(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, s32 c, u32 d, u8 *out);
-s32 FUN_004bfcfc(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, u32 c, u32 d);
 
 /* Picks the unit's action mode for the candidate `targets` (`count` of them): tries each mode the unit can use
  * (its equipment adds a second), stops at a blocking summary kind, and marks the first usable target (or all
@@ -80,7 +79,7 @@ u32 btlActionPickModeForTargets(BtlMainStateA **owner, BtlUnitA *unit, BtlCombat
                     continue;
                 }
             }
-            s32 result = FUN_004c4604(0, 0, 1, unit->record->combatant.parameterIndex, targets[i]->ids[0], 0, 1, &out);
+            s32 result = btlRollHit(0, 0, 1, unit->record->combatant.parameterIndex, targets[i]->ids[0], 0, 1, &out);
 
             if (result == 1 || result == 2 || result == 3) {
                 blocked = 1;
@@ -89,7 +88,7 @@ u32 btlActionPickModeForTargets(BtlMainStateA **owner, BtlUnitA *unit, BtlCombat
                 return 0;
             }
             if ((blocked & ~reviveKind) == 0) {
-                s32 check = FUN_004bfcfc(0, 0, 0, unit->record->combatant.parameterIndex, targets[i]->ids[0], 1, 1);
+                s32 check = btlRollCritical(0, 0, 0, unit->record->combatant.parameterIndex, targets[i]->ids[0], 1, 1);
 
                 if (anyTarget == 0 || check == 2) {
                     usable = 1;

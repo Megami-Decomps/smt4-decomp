@@ -18,7 +18,7 @@ struct AmountRecord {
 };
 
 /* Sums the amounts of the leading entries of one kind; a zero kind ends the list. */
-s32 FUN_002efc44(AmountRecord *record, s32 slotCount, s32 kind)
+s32 skillSumRankBonuses(AmountRecord *record, s32 slotCount, s32 kind)
 {
     if (record != NULL && (record->flags & 0x20000000) == 0) {
         s32 limit = slotCount - 1;

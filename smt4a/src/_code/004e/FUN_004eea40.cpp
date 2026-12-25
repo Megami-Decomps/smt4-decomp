@@ -131,7 +131,7 @@ void FUN_004eea40(int *param_1,unsigned int *param_2)
     btlMainFindEntryByListedId();
     acStack_44[0] = '\0';
     uVar20 = uStack_74;
-    FUN_004c4604(uStack_74,iVar6,(int)*(short *)(param_2[10] + 0x1be),
+    btlRollHit(uStack_74,iVar6,(int)*(short *)(param_2[10] + 0x1be),
                  (int)*(short *)(param_2[9] + 0x6a),(int)*psVar15,(*param_2 & 0x8000) >> 0xf,0,
                  acStack_44);
     piVar14 = piStack_30;

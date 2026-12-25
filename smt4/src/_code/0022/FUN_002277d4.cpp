@@ -54,8 +54,8 @@ typedef struct SkillContext {
 
 s32 itemIsCollectedWithRelated(u16 recordId);
 int categoryMaskFromId(u32 id);
-s32 FUN_00228220(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, s32 c, u32 d, u8 *out);
-s32 FUN_0022899c(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, u32 c);
+s32 btlRollHit(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, s32 c, u32 d, u8 *out); // declcheck: local (kept as drafted until this unit is rewritten)
+s32 btlRollCritical(u32 id, s32 a, s32 b, s32 casterSlot, s32 targetSlot, u32 c); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Checks whether skill `skill` can be used on the candidate `targets` (`count` of them) in the
  * given use mode, marks the usable targets and records the skill in the outcome. Returns 1 when
@@ -108,7 +108,7 @@ u32 FUN_002277d4(u32 unused, SkillContext *context, SkillRecord *skill, SkillTar
         if ((targets[i]->flags & 0x400) != 0 && itemIsCollectedWithRelated(targets[i]->recordId) != 0) {
             context->outcome->state = 2;
             context->outcome->skillId = skill->id;
-            s32 result = FUN_00228220(skill->id, 0, 2, context->caster->slot, targets[i]->slot, 0, 1, &out);
+            s32 result = btlRollHit(skill->id, 0, 2, context->caster->slot, targets[i]->slot, 0, 1, &out);
 
             if (result == 1 || result == 2 || result == 3) {
                 blocked = 1;
@@ -117,7 +117,7 @@ u32 FUN_002277d4(u32 unused, SkillContext *context, SkillRecord *skill, SkillTar
                 return 0;
             }
             if ((blocked & ~reviveKind) == 0) {
-                s32 check = FUN_0022899c(skill->id, 0, 0, context->caster->slot, targets[i]->slot, 1);
+                s32 check = btlRollCritical(skill->id, 0, 0, context->caster->slot, targets[i]->slot, 1);
 
                 if ((anyTarget == 0 || check == 2) && (categoryMaskFromId(skill->category) & targets[i]->categoryMask) == 0) {
                     usable = 1;

@@ -3,7 +3,7 @@
 extern "C" {
 
 /* Maps a category id (3, 5-13) to its slot id; 0 for any other id. */
-u32 FUN_004bf9a0(u32 id)
+u32 ailmentGetAffinitySlot(u32 id)
 {
     u32 slot = 0;
 

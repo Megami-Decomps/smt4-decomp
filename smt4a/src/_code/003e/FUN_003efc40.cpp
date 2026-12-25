@@ -33,7 +33,7 @@ typedef struct CandidateState {
 
 
 void battleSortTurnOrder(CandidateState *state, s32 count);
-s16 FUN_0034ef58(s32 low, s32 high);
+s16 lcgRandomBetween(s32 low, s32 high);
 
 enum {
     SPECIAL_ENTRY = 54      /* the entry that stands in for the whole party */
@@ -88,7 +88,7 @@ void FUN_003efc40(CandidateState *state)
                 entry->value = 5;
             }
             if ((state->flags & g_btlMain.fixedScore.mask) == 0) {
-                entry->value += FUN_0034ef58(-3, 3);
+                entry->value += lcgRandomBetween(-3, 3);
             }
             found++;
         }

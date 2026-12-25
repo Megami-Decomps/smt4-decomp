@@ -13,6 +13,6 @@ void gpuWriteVertexUniformVec4(UniformContext* context, const u32 values[4]);
 
 void acmpUnpackInPlace(u32 unused, AcmpHeader *header, u32 capacity);
 
-s32 padGetMappedValue(u32 id);
+s32 playerGetSkillRank(u32 id);
 
 } /* extern "C" */

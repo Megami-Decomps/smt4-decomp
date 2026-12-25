@@ -11,7 +11,7 @@
 
 extern "C" {
 void btlEntryBuildSummary(void *snapshot, BtlMainStateA *battle, BtlCombatantEntryA *subject);
-s32 FUN_004bd098(u32 source, u32 item);
+s32 demonGetSkillAffinity(u32 source, u32 item); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 u32 btlGetCurableAilmentMaskForTarget(u32 itemId, u32 skillId, u32 subjectId, s32 target)
 {
@@ -45,7 +45,7 @@ u32 btlGetCurableAilmentMaskForTarget(u32 itemId, u32 skillId, u32 subjectId, s3
     btlEntryBuildSummary(&snapshot, battle, subject);
     if (snapshot.restricted) {
         if ((subject->data.statusFlags & 0x10) == 0 ||
-            ((g_btlSkillResponseMasks.sourceKind & subject->flags) && FUN_004bd098(subject->data.sourceId, itemId) < 0)) {
+            ((g_btlSkillResponseMasks.sourceKind & subject->flags) && demonGetSkillAffinity(subject->data.sourceId, itemId) < 0)) {
             return 0;
         }
     }

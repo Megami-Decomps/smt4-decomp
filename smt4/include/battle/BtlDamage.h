@@ -13,7 +13,7 @@
 extern "C" {
 
 /* Rate of one of a combatant's buff steps: `stat` 7 physical attack, 8 magic attack, 10 defense (9, 11: used by the
- * hit roll). The combatant's id travels as a float. */
+ * hit chance, 9 of evasion and 11 of accuracy). The combatant's id travels as a float. */
 f32 btlGetStatStepRate(s32 stat, f32 listedId);
 
 /* Rate of the attacker's passive skills against a target with entry flag 0x100. */

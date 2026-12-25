@@ -45,7 +45,7 @@ struct BattleUnit {
     /* 0x100 */ u16 variant;
     /* 0x102 */ PackedSkillSlot skillsA[18];
     /* 0x126 */ PackedSkillSlot skillsB[18];
-    /* 0x14A */ u8 unk14A;
+    /* 0x14A */ u8 deathRate;
     /* 0x14B */ u8 unk14B;
     /* 0x14C */ u32 unk14C[14];
     /* 0x184 */ u32 unk184;
@@ -96,7 +96,7 @@ void FUN_00337cfc(u32 unused, BattleUnit *unit, SourceUnit *source)
             unit->skillsB[i].id = FUN_003c8538(i & 0xFF);
             unit->skillsB[i].unk00 = FUN_003c862c(i & 0xFF);
         }
-        unit->unk14A = (supportUnitGetEntry(source->supportKind, source->supportIndex)->packed << 2) >> 24;
+        unit->deathRate = (supportUnitGetEntry(source->supportKind, source->supportIndex)->packed << 2) >> 24;
     } else {
         for (i = 0; i < 18; i++) {
             unit->skillsA[i].id = randomGetLowerTenBits(source, i & 0xFF);
@@ -105,7 +105,7 @@ void FUN_00337cfc(u32 unused, BattleUnit *unit, SourceUnit *source)
             unit->skillsB[i].unk00 = randomGetUpperSixBits(source, i & 0xFF);
         }
         const NkmBaseRecord *record = nkmBaseGetRecord(unit->id);
-        unit->unk14A = record->battleRace;
+        unit->deathRate = record->deathRate;
         u8 kind = record->category;
         if (kind == 1) {
             unit->unk14B = 1;

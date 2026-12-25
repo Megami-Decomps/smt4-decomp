@@ -64,7 +64,7 @@ void btlUnitStateInitFromRecord(u32 unused, BattleUnitState *unit, UnitSourceRec
         unit->learnableCategory[i] = unit->learnable[i].category;
     }
     model = nkmBaseGetRecord(unit->sourceId);
-    unit->unk1BB = model->battleRace;
+    unit->deathRate = model->deathRate;
     switch (model->category) {
     case 1:
         unit->unk1BC = 1;

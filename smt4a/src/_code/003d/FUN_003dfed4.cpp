@@ -6,7 +6,7 @@ struct EntryData {
     /* 0x22 */ u8 maximum;
 };
 extern "C" {
-s32 FUN_002efc44(EntryData *entry, u32 index, s32 kind);
+s32 skillSumRankBonuses(EntryData *entry, u32 index, s32 kind);
 /* Returns the nonnegative amount remaining below the entry maximum. */
 s32 FUN_003dfed4(u32 id, u32 index)
 {
@@ -14,7 +14,7 @@ s32 FUN_003dfed4(u32 id, u32 index)
     if (entry == NULL)
         return 0;
     s32 maximum = entry->maximum;
-    s32 remaining = maximum - FUN_002efc44(entry, index, 4);
+    s32 remaining = maximum - skillSumRankBonuses(entry, index, 4);
     if (remaining > 0)
         return remaining;
     return 1;

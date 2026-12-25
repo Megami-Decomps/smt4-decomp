@@ -113,7 +113,7 @@ typedef struct BtlUnitData {
     /* 0x100 */ u16 level;          /* [0x1CC] */
     /* 0x102 */ u8 unk102[0x24];
     /* 0x126 */ u16 values[0x12];   /* [0x1F2] bits 10 and up hold a kind */
-    /* 0x14A */ u8 unk14A;
+    /* 0x14A */ u8 deathRate;       /* [0x216] percent: how often an instant kill that is not light or dark can work at all */
     /* 0x14B */ u8 targetType;     /* [0x217] 0, 1 or 2 by the category of the demon's record (4, 1 or 5): the
                                      * index into an attack summary's targetTypePercent */
     /* 0x14C */ s16 actionKind;     /* [0x218] the action the unit takes next */

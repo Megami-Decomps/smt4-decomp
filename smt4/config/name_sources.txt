@@ -6702,3 +6702,10 @@
 0023ea94 btlGetBalanceRow inferred balance table row of the current difficulty
 003be8c8 btlEntryGetHpDrainRate inferred share of the damage the action gives its user as HP (FUN_003ccaac)
 003beb58 btlEntryGetMpDrainRate inferred share of the MP damage the action gives its user
+00228220 btlRollHit inferred whether an action hits: repelled, drained, nulled, missed or the skill kind that needs no roll
+0022899c btlRollCritical inferred 1 critical, 2 hits a weakness, 3 is resisted; rolls the critical rate against luck
+00228808 btlRollSmirk inferred its caller sets status bit 0x10 (smirk) when it succeeds; 85% after a critical
+003bd2e0 btlRollAilments inferred mask of the ailments the action inflicts, rolled per ailment
+002463e8 ailmentGetAffinitySlot inferred affinity slot (BtlUnitData.values) of an ailment kind
+00255de0 randomBetween inferred inclusive random integer between two bounds
+0022aa38 btlEntryPiercesElement inferred the hit roll ignores null, drain and repel for the element when true; Apocalypse's counterpart has this name

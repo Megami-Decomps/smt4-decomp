@@ -9,7 +9,7 @@ extern "C" {
 void btlSelectSingleRandomTarget(BtlMainStateA *state);
 void FUN_003efc40(BtlMainStateExtA *state);
 void battleSortTurnOrder(BtlMainStateA *state, s32 firstSlot);
-s16 FUN_0034ef58(s32 minimum, s32 maximum);
+s16 lcgRandomBetween(s32 minimum, s32 maximum);
 
 /* Picks the AI's candidate targets for the current turn and the one it acts on first. */
 void btlAiBuildTurnOrder(BtlMainStateExtA *state)
@@ -54,7 +54,7 @@ void btlAiBuildTurnOrder(BtlMainStateExtA *state)
                 state->entries[index].data.speedBonus += 5;
             }
             if (!(state->stateFlags64.bits & g_btlMain.fixedScore.mask)) {
-                state->entries[index].data.speedBonus += FUN_0034ef58(-3, 3);
+                state->entries[index].data.speedBonus += lcgRandomBetween(-3, 3);
             }
             found++;
         }

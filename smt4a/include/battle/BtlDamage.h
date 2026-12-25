@@ -15,12 +15,15 @@
  * party: 1.0 / 1.0, 1.7 / 0.3, 0.7 / 1.3, 2.0 / 0.2 and 0.6 / 1.4. */
 struct BattleBalanceRowA {
     /* 0x00 */ f32 damageToEnemies;
-    /* 0x04 */ f32 unk04;
+    /* 0x04 */ f32 partyHitRate;      /* scales the hit chance of everyone but the enemies */
     /* 0x08 */ f32 damageToParty;
-    /* 0x0C */ f32 unk0C;
-    /* 0x10 */ f32 partyMultiplier;   /* scales btlAiRollActionChance's chance for the player's side */
-    /* 0x14 */ f32 enemyMultiplier;   /* and for the others */
-    /* 0x18 */ f32 unk18[4];
+    /* 0x0C */ f32 partyAilmentRate;  /* scales the chance of ailments on the party */
+    /* 0x10 */ f32 partySmirkRate;    /* scales the smirk chance of the party */
+    /* 0x14 */ f32 enemySmirkRate;    /* and of the enemies */
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 partyCriticalRate; /* scales the critical chance of everyone but the enemies */
+    /* 0x20 */ f32 partyDeathRate;    /* scales the chance of an instant kill on the party, after partyAilmentRate */
+    /* 0x24 */ f32 enemyDeathRate;    /* and on the enemies */
 };
 typedef char BattleBalanceRowASizeCheck[sizeof(BattleBalanceRowA) == 0x28 ? 1 : -1];
 
@@ -30,7 +33,7 @@ extern "C" {
 BattleBalanceRowA *btlGetBalanceRow(void);
 
 /* Rate of one of a combatant's buff steps: `stat` 7 physical attack, 8 magic attack, 10 defense (9, 11: used by the
- * hit roll). The combatant's id travels as a float. */
+ * hit chance, 9 of evasion and 11 of accuracy). The combatant's id travels as a float. */
 f32 btlGetStatStepRate(s32 stat, f32 listedId);
 
 /* IV's rate against a target with entry flag 0x100; always 1.0 here. */

@@ -95,13 +95,20 @@ addition; and the target's `damageTakenBonus` is a percentage on top.
 `btlGetBalanceRow` returns the current difficulty's row of a table of floats, which is the simplest thing to change in
 a mod (`BattleBalanceRow`, 0x439AE8 in IV; `BattleBalanceRowA`, 0x57A6EC in Apocalypse):
 
-| Row | IV: to enemies / to the party | Apocalypse: to enemies / to the party |
-|---|---|---|
-| 0 | 1.0 / 1.0 | 1.0 / 1.0 |
-| 1 | 1.3 / 0.5 | 1.7 / 0.3 |
-| 2 | 0.7 / 1.4 | 0.7 / 1.3 |
-| 3 | - | 2.0 / 0.2 |
-| 4 | - | 0.6 / 1.4 |
+Each cell is IV / Apocalypse; IV has the rows 0 to 2 only. Row 0 is 1.0 everywhere, and `-` means the game has no such
+value.
+
+| Multiplies | Row 1 | Row 2 | Row 3 | Row 4 |
+|---|---|---|---|---|
+| damage to enemies | 1.3 / 1.7 | 0.7 / 0.7 | - / 2.0 | - / 0.6 |
+| damage to the party | 0.5 / 0.3 | 1.4 / 1.3 | - / 0.2 | - / 1.4 |
+| the party's hit chance (`partyHitRate`) | 1.5 / 1.5 | 1.0 / 1.0 | - / 1.5 | - / 0.9 |
+| ailments on the party (`partyAilmentRate`) | 0.5 / 0.5 | 1.5 / 1.5 | - / 0.1 | - / 1.5 |
+| the party's smirks (`partySmirkRate`) | 1.5 / 1.5 | 1.0 / 1.0 | - / 1.5 | - / 1.0 |
+| the enemies' smirks (`enemySmirkRate`) | 0.5 / 0.5 | 1.3 / 1.3 | - / 0.1 | - / 1.3 |
+| the party's critical chance (`partyCriticalRate`) | - / 1.3 | - / 1.0 | - / 1.3 | - / 1.0 |
+| instant kills on the party (`partyDeathRate`) | - / 0.3 | - / 1.0 | - / 0.1 | - / 1.0 |
+| instant kills on enemies (`enemyDeathRate`) | - / 1.0 | - / 0.75 | - / 1.0 | - / 0.5 |
 
 ### After the formula
 
@@ -113,3 +120,77 @@ a mod (`BattleBalanceRow`, 0x439AE8 in IV; `BattleBalanceRowA`, 0x57A6EC in Apoc
 - Some skills skip the formula: fixed damage, a percentage or half of the target's HP, all but one HP. In IV fixed
   damage can be multiplied by the number of elements the target nulls, repels or drains (999 at most).
 - Healing of 4000 means all HP. A target with status bit 8 is healed by 1 at most.
+
+## Hits, criticals, smirks and ailments
+
+Four functions roll the dice of an action, `btlRollHit`, `btlRollCritical`, `btlRollSmirk` and `btlRollAilments`, with
+their results in `battle/BtlRollResults.h` and `battle/BtlRolls.h`. All chances are percentages. The attacker's and
+the target's stats come in as differences. In Apocalypse a difference counts in full only up to a limit; the part
+beyond it is divided by the lower of the two values and multiplied by a factor (`statGapBonus`).
+
+### Hits
+
+    chance = (95 + 0.35 x agility difference + 0.1 x luck difference) x accuracy steps x evasion steps x accuracy
+
+1. The affinity comes first: an attack that is repelled, drained or nulled never rolls, unless it pierces. Piercing
+   does not get through repelling in IV; in Apocalypse it does.
+2. Only attacks roll. An ailment skill always hits unless the target blocks one of its ailments; healing, summons and
+   the like have results of their own.
+3. A target with status bit 0x80, 0x100 or 0x200 cannot evade, in Apocalypse nor with 0x1000 (a daze).
+4. The chance is kept within 50-98. In Apocalypse a unit of the party below level 16 then loses 10 at level 1 and
+   0.625 less for each level above. `partyHitRate` multiplies the party's chance.
+5. An attacker with a smirk always hits a target without one. In IV a target with a smirk is hit 15% of the time by an
+   attacker without one; Apocalypse has no such rule.
+
+`accuracy` is the weapon's or the skill's (`summary.accuracy`). The limit in Apocalypse is 50 for both stats, with the
+factors 10 and 3 beyond it. The attack hits when a roll of 0-99 is not above the chance, so 98 misses one time in 100.
+
+### Criticals and weaknesses
+
+    chance = critical rate + 0.25 x luck difference + 1        (kept within 1-99)
+
+- Only physical and gun attacks roll. `criticalRate` is the weapon's or the skill's; passive skills add a percentage
+  of the chance (`rolls.criticalBonus`), and `partyCriticalRate` multiplies the party's in Apocalypse. Its limit for
+  the luck difference is 50, with the factor 7 beyond.
+- A weakness takes the place of the roll. It does not count on a target with a smirk. In IV a passive skill can hide
+  the weaknesses of a target without ailments (`rolls.hidesWeakness`) from attacks that do not pierce.
+- A target with a smirk never takes a critical hit from the roll.
+- A smirk of the attacker raises normal attacks in IV: to 95% at least, 70% with a gun. In Apocalypse it makes every
+  physical, gun and magic attack critical, before weaknesses are looked at.
+- A skill of category 8 finishes a target that has the ailment it asks for, at the target's `deathRate`.
+
+### Smirks
+
+| | IV | Apocalypse |
+|---|---|---|
+| the party | 30% | 30% |
+| an enemy | 40% | 40% |
+| after a critical hit | 85% | 85%, or 100% with an entry flag |
+| an enemy at 40% of its HP or less | 70% at least | 80% at least |
+
+`partySmirkRate` and `enemySmirkRate` multiply the result. An enemy whose affinity to the smirk itself (ailment kind 4)
+is null never smirks.
+
+### Ailments
+
+An ailment kind is the number of a bit in `statusFlags`; a skill can also name a group of kinds, each with a roll of
+its own (`ailmentListFill`). Kind 1 is an instant kill, which uses the attack's element as its affinity.
+
+    IV            chance = rate + 0.25 x agility difference + 0.5 x luck difference + skill bonus
+    Apocalypse    chance = rate + 0.2 x agility difference + 0.4 x luck difference + skill bonus
+
+1. If the target blocks one of the kinds, the skill inflicts nothing at all.
+   A `rate` of 255 skips this and always works.
+2. The chance varies by up to 5% of itself, then the target's passive skills take their percentage off
+   (`rolls.ailmentResist`; not from instant kills or kinds 4 and 10, nor 2 in IV).
+3. It is kept between half (a quarter in Apocalypse) and twice the rate, then multiplied by the target's affinity.
+4. Apocalypse takes 35% off what an enemy's attack on several targets inflicts (`summary.targeting` is 1), and 75% off
+   the party's skills made for targets with an ailment.
+5. `partyAilmentRate` multiplies the chance of ailments on the party.
+   Apocalypse also has the two rates for instant kills.
+6. An instant kill that is neither light nor dark first has to pass the target's `deathRate`, a percentage in the
+   demon's record: 0 makes a demon immune.
+
+The limits in Apocalypse are 30 for both stats, with the factors 4 and 8 beyond. Some Apocalypse skills inflict their
+ailment only with a smirk (`smirkCondition`). A daze (kind 12) does not stand beside kinds 6, 7, 8 and 11: it does not
+take hold on a target with one of them and ends when one of them does.

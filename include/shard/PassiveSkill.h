@@ -27,6 +27,14 @@ struct PassiveSkillRecord {
             /* 0x32 */ u8 category;
         } classification;
         struct {
+            u8 unk28[6];
+            /* 0x2E */ u8 ailmentResist;  /* percent taken off the chance of ailments on the holder */
+            u8 unk2F;
+            /* 0x30 */ u8 criticalBonus;  /* percent added to the holder's critical chance */
+            u8 unk31[2];
+            /* 0x33 */ u8 hidesWeakness;  /* attacks do not count as hitting a weakness while the holder has no ailment */
+        } rolls;                          /* what the hit, critical and ailment rolls read */
+        struct {
             u8 unk28[0xE];
             /* 0x36 */ u16 percent;
         } scaling;

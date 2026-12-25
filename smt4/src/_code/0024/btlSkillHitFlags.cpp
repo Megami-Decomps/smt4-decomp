@@ -7,7 +7,7 @@
 
 extern "C" {
 
-void selectionCopySupportedValue(u32 skill, s32* out);
+void selectionCopySupportedValue(u32 skill, s32* out); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void btlEntryGetPassiveSkillIds(BtlEntry* entry, u16* passiveIds);
 
 static __inline BtlEntry* findEntry(u32 unitId)
