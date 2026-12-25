@@ -4547,7 +4547,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0010/FUN_00106e60.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/0010/FUN_00106e60",
       "target_path": "orig/target/_code/0010/FUN_00106e60.o"
@@ -4567,7 +4567,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0010/FUN_00106f70.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/0010/FUN_00106f70",
       "target_path": "orig/target/_code/0010/FUN_00106f70.o"
@@ -8379,7 +8379,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0011/FUN_00110110.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/0011/FUN_00110110",
       "target_path": "orig/target/_code/0011/FUN_00110110.o"
@@ -8399,7 +8399,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0011/FUN_00110124.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/0011/FUN_00110124",
       "target_path": "orig/target/_code/0011/FUN_00110124.o"
@@ -11538,7 +11538,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0011/nn_applet_CTR_CloseAppletHook.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/0011/nn_applet_CTR_CloseAppletHook",
       "target_path": "orig/target/_code/0011/nn_applet_CTR_CloseAppletHook.o"
@@ -11578,7 +11578,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0011/appletTransitionInitialize.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/0011/appletTransitionInitialize",
       "target_path": "orig/target/_code/0011/appletTransitionInitialize.o"
@@ -11658,7 +11658,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0011/appletSleepHookRemove.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/0011/appletSleepHookRemove",
       "target_path": "orig/target/_code/0011/appletSleepHookRemove.o"
@@ -16909,7 +16909,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0012/FUN_0012a294.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/0012/FUN_0012a294",
       "target_path": "orig/target/_code/0012/FUN_0012a294.o"
@@ -106469,7 +106469,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/002a/FUN_002a7d9c.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/002a/FUN_002a7d9c",
       "target_path": "orig/target/_code/002a/FUN_002a7d9c.o"
@@ -114100,7 +114100,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/002b/FUN_002bb0d0.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/002b/FUN_002bb0d0",
       "target_path": "orig/target/_code/002b/FUN_002bb0d0.o"
@@ -120116,7 +120116,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/002c/sleepAllow.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/002c/sleepAllow",
       "target_path": "orig/target/_code/002c/sleepAllow.o"
@@ -120196,7 +120196,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/002c/sleepQueryAnswer.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/002c/sleepQueryAnswer",
       "target_path": "orig/target/_code/002c/sleepQueryAnswer.o"
@@ -174727,7 +174727,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0036/FUN_003618b8.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/0036/FUN_003618b8",
       "target_path": "orig/target/_code/0036/FUN_003618b8.o"
@@ -215710,7 +215710,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003f/FUN_003f2028.cpp"
+        "source_path": "src/_code/nn/applet/AppletApi.cpp"
       },
       "name": "_code/003f/FUN_003f2028",
       "target_path": "orig/target/_code/003f/FUN_003f2028.o"

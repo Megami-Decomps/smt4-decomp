@@ -6,10 +6,12 @@
 #include "common.h"
 #include <stddef.h>
 
-/* A registered hook's list links. */
+/* A registered hook: its list links, and the priority the list is sorted by (lowest first). */
 struct AppletSleepHook {
     /* 0x00 */ AppletSleepHook *prev;
     /* 0x04 */ AppletSleepHook *next;
+    /* 0x08 */ u8 unk08[8];
+    /* 0x10 */ s32 priority;
 };
 
 #define APPLET_SLEEP_HANDLER_COUNT 16

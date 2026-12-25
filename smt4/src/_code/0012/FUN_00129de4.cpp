@@ -33,32 +33,32 @@ typedef struct {
 } void_stack;
 
 extern unsigned int DAT_0042c000; /* 0x42c000 */
-extern signed char g_appletSleepModuleState; /* 0x44e3b0 */
-extern int DAT_0044e3b4; /* 0x44e3b4 */
-extern romwright_code *DAT_0044e3bc; /* 0x44e3bc */
-extern romwright_code *DAT_0044e3c0; /* 0x44e3c0 */
-extern romwright_code *DAT_0044e3c4; /* 0x44e3c4 */
-extern romwright_code *DAT_0044e3c8; /* 0x44e3c8 */
-extern romwright_code *DAT_0044e3cc; /* 0x44e3cc */
-extern romwright_code *DAT_0044e3d0; /* 0x44e3d0 */
-extern romwright_code *DAT_0044e3d4; /* 0x44e3d4 */
-extern romwright_code *DAT_0044e3d8; /* 0x44e3d8 */
-extern romwright_code *DAT_0044e3dc; /* 0x44e3dc */
-extern romwright_code *DAT_0044e3e0; /* 0x44e3e0 */
-extern romwright_code *DAT_0044e3e4; /* 0x44e3e4 */
-extern romwright_code *DAT_0044e3ec; /* 0x44e3ec */
-extern unsigned int DAT_0044e3fc; /* 0x44e3fc */
-extern unsigned int DAT_0044e400; /* 0x44e400 */
-extern unsigned int DAT_0044e404; /* 0x44e404 */
-extern unsigned int DAT_0044e408; /* 0x44e408 */
-extern unsigned int DAT_0044e40c; /* 0x44e40c */
-extern unsigned int DAT_0044e410; /* 0x44e410 */
-extern unsigned int DAT_0044e414; /* 0x44e414 */
-extern unsigned int DAT_0044e418; /* 0x44e418 */
-extern unsigned int DAT_0044e41c; /* 0x44e41c */
-extern unsigned int DAT_0044e420; /* 0x44e420 */
-extern unsigned int DAT_0044e424; /* 0x44e424 */
-extern unsigned int DAT_0044e42c; /* 0x44e42c */
+extern signed char g_appletSleepAllowed; /* 0x44e3b0 */
+extern int g_appletFirstHook; /* 0x44e3b4 */
+extern romwright_code *g_appletHandler0; /* 0x44e3bc */
+extern romwright_code *g_appletHandler1; /* 0x44e3c0 */
+extern romwright_code *g_appletHandler2; /* 0x44e3c4 */
+extern romwright_code *g_appletHandler3; /* 0x44e3c8 */
+extern romwright_code *g_appletHandler4; /* 0x44e3cc */
+extern romwright_code *g_appletHandler5; /* 0x44e3d0 */
+extern romwright_code *g_appletHandler6; /* 0x44e3d4 */
+extern romwright_code *g_appletHandler7; /* 0x44e3d8 */
+extern romwright_code *g_appletHandler8; /* 0x44e3dc */
+extern romwright_code *g_appletHandler9; /* 0x44e3e0 */
+extern romwright_code *g_appletHandler10; /* 0x44e3e4 */
+extern romwright_code *g_appletHandler12; /* 0x44e3ec */
+extern unsigned int g_appletArgument0; /* 0x44e3fc */
+extern unsigned int g_appletArgument1; /* 0x44e400 */
+extern unsigned int g_appletArgument2; /* 0x44e404 */
+extern unsigned int g_appletArgument3; /* 0x44e408 */
+extern unsigned int g_appletArgument4; /* 0x44e40c */
+extern unsigned int g_appletArgument5; /* 0x44e410 */
+extern unsigned int g_appletArgument6; /* 0x44e414 */
+extern unsigned int g_appletArgument7; /* 0x44e418 */
+extern unsigned int g_appletArgument8; /* 0x44e41c */
+extern unsigned int g_appletArgument9; /* 0x44e420 */
+extern unsigned int g_appletArgument10; /* 0x44e424 */
+extern unsigned int g_appletArgument12; /* 0x44e42c */
 extern unsigned int g_appletSleepCriticalSection; /* 0x4c644c */
 
 /* Unsupported intrinsic, declaration required: software_interrupt (CALLOTHER). */
@@ -106,25 +106,25 @@ unsigned int FUN_00129de4(void)
   temp_v0 = FUN_002ad234();
   temp_v1 = FUN_0013b648();
   if (temp_v1 != 0) {
-    if (DAT_0044e3e0 != (romwright_code *)0x0) {
-      (*DAT_0044e3e0)(DAT_0044e420);
+    if (g_appletHandler9 != (romwright_code *)0x0) {
+      (*g_appletHandler9)(g_appletArgument9);
     }
     FUN_0013b658();
   }
   temp_v1 = appletIsExitRequested();
   if (temp_v1 != 0) {
-    if (DAT_0044e3ec == (romwright_code *)0x0) {
+    if (g_appletHandler12 == (romwright_code *)0x0) {
       return 1;
     }
-    (*DAT_0044e3ec)(DAT_0044e42c);
+    (*g_appletHandler12)(g_appletArgument12);
     return 1;
   }
   if ((temp_v0 == 1) || (temp_v0 == 2)) {
     temp_v0 = FUN_002bc7e4();
     temp_v2 = FUN_002ad234();
     FUN_0013b88c();
-    if (((DAT_0044e3bc == (romwright_code *)0x0) ||
-        (temp_v1 = (*DAT_0044e3bc)(DAT_0044e3fc,temp_v0,temp_v2), temp_v1 != 0)) &&
+    if (((g_appletHandler0 == (romwright_code *)0x0) ||
+        (temp_v1 = (*g_appletHandler0)(g_appletArgument0,temp_v0,temp_v2), temp_v1 != 0)) &&
        ((temp_v0 != 0 && (temp_v0 = FUN_002c12d0(), temp_v0 == 0)))) {
       appletSetUnlockFlag(temp_v2);
       temp_v0 = FUN_002c12d0();
@@ -138,8 +138,8 @@ unsigned int FUN_00129de4(void)
   if (temp_v0 == 0) {
     temp_v0 = FUN_0013b680();
     if (temp_v0 != 0) {
-      if (DAT_0044e3e4 != (romwright_code *)0x0) {
-        (*DAT_0044e3e4)(DAT_0044e424);
+      if (g_appletHandler10 != (romwright_code *)0x0) {
+        (*g_appletHandler10)(g_appletArgument10);
       }
       FUN_0013b690();
       return 1;
@@ -157,15 +157,15 @@ unsigned int FUN_00129de4(void)
         if (temp_v9[0] != 8) {
           if (temp_v9[0] == 9) {
             FUN_002b5904(1);
-            if (DAT_0044e3cc != (romwright_code *)0x0) {
-              (*DAT_0044e3cc)(DAT_0044e40c);
+            if (g_appletHandler4 != (romwright_code *)0x0) {
+              (*g_appletHandler4)(g_appletArgument4);
             }
             temp_v2 = 0;
           }
         }
         else {
-          if (DAT_0044e3c8 != (romwright_code *)0x0) {
-            (*DAT_0044e3c8)(DAT_0044e408);
+          if (g_appletHandler3 != (romwright_code *)0x0) {
+            (*g_appletHandler3)(g_appletArgument3);
           }
           FUN_002b5904(0);
           temp_v2 = 0;
@@ -173,8 +173,8 @@ unsigned int FUN_00129de4(void)
       }
       else {
         nn_applet_CTR_detail_CancelParameter(1,temp_v7,0);
-        if (DAT_0044e3c4 != (romwright_code *)0x0) {
-          (*DAT_0044e3c4)(DAT_0044e404,temp_v7,&DAT_0042c000,temp_v8,temp_v0);
+        if (g_appletHandler2 != (romwright_code *)0x0) {
+          (*g_appletHandler2)(g_appletArgument2,temp_v7,&DAT_0042c000,temp_v8,temp_v0);
         }
         temp_v2 = 0;
       }
@@ -186,8 +186,8 @@ unsigned int FUN_00129de4(void)
         temp_v4 = 0;
       }
       temp_v2 = 0;
-      if (DAT_0044e3c0 != (romwright_code *)0x0) {
-        (*DAT_0044e3c0)(DAT_0044e400,temp_v4,&temp_v5);
+      if (g_appletHandler1 != (romwright_code *)0x0) {
+        (*g_appletHandler1)(g_appletArgument1,temp_v4,&temp_v5);
       }
       nn_applet_CTR_detail_CancelParameter(1,temp_v7,0);
       FUN_002b563c(temp_v7,3,0,0,temp_v5);
@@ -202,16 +202,16 @@ unsigned int FUN_00129de4(void)
   if (temp_v0 != 1) {
     if (temp_v0 != 2) {
       if (temp_v0 != 3) {
-        if (((temp_v0 == 4) && (DAT_0044e3d4 != (romwright_code *)0x0)) &&
+        if (((temp_v0 == 4) && (g_appletHandler6 != (romwright_code *)0x0)) &&
            ((temp_v0 = appletIsExitRequested(), temp_v0 == 0 && (temp_v0 = FUN_002c55b4(), temp_v0 == 0)))) {
-          (*DAT_0044e3d4)(DAT_0044e414);
+          (*g_appletHandler6)(g_appletArgument6);
         }
       }
       else {
         FUN_0013a354();
-        if (((DAT_0044e3dc != (romwright_code *)0x0) && (temp_v0 = appletIsExitRequested(), temp_v0 == 0)) &&
+        if (((g_appletHandler8 != (romwright_code *)0x0) && (temp_v0 = appletIsExitRequested(), temp_v0 == 0)) &&
            (temp_v0 = FUN_002c55b4(), temp_v0 == 0)) {
-          (*DAT_0044e3dc)(DAT_0044e41c);
+          (*g_appletHandler8)(g_appletArgument8);
         }
         temp_v2 = 5;
         appletSetSleepQueryState(temp_v2);
@@ -219,12 +219,12 @@ unsigned int FUN_00129de4(void)
     }
     else {
       appletSetSleepQueryState(4);
-      if (((DAT_0044e3d8 != (romwright_code *)0x0) && (temp_v0 = appletIsExitRequested(), temp_v0 == 0)) &&
+      if (((g_appletHandler7 != (romwright_code *)0x0) && (temp_v0 = appletIsExitRequested(), temp_v0 == 0)) &&
          (temp_v0 = FUN_002c55b4(), temp_v0 == 0)) {
-        (*DAT_0044e3d8)(DAT_0044e418);
+        (*g_appletHandler7)(g_appletArgument7);
       }
       nn_os_CriticalSection_Enter((unsigned int)&g_appletSleepCriticalSection);
-      for (temp_v0 = DAT_0044e3b4; temp_v0 != 0; temp_v0 = *(int *)(temp_v0 + 4)) {
+      for (temp_v0 = g_appletFirstHook; temp_v0 != 0; temp_v0 = *(int *)(temp_v0 + 4)) {
         if (*(romwright_code **)(temp_v0 + 8) != (romwright_code *)0x0) {
           (**(romwright_code **)(temp_v0 + 8))();
         }
@@ -239,10 +239,10 @@ unsigned int FUN_00129de4(void)
     if (temp_v1 == 0) {
       temp_v1 = FUN_002c55b4();
       if (temp_v1 == 0) {
-        if (DAT_0044e3d0 != (romwright_code *)0x0) {
-          temp_v0 = (*DAT_0044e3d0)(DAT_0044e410);
+        if (g_appletHandler5 != (romwright_code *)0x0) {
+          temp_v0 = (*g_appletHandler5)(g_appletArgument5);
         }
-        if ((g_appletSleepModuleState != '\0') || (temp_v1 = FUN_002bc7e4(), temp_v1 == 0)) goto LAB_00129f70;
+        if ((g_appletSleepAllowed != '\0') || (temp_v1 = FUN_002bc7e4(), temp_v1 == 0)) goto LAB_00129f70;
         temp_v0 = 0;
       }
       temp_v2 = 3;

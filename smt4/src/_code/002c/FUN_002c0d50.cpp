@@ -36,8 +36,8 @@ typedef struct {
 } param_8_stack;
 
 extern unsigned int g_appletCloseReason; /* 0x44e368 */
-extern romwright_code *DAT_0044e3f8; /* 0x44e3f8 */
-extern unsigned int DAT_0044e438; /* 0x44e438 */
+extern romwright_code *g_appletHandler15; /* 0x44e3f8 */
+extern unsigned int g_appletArgument15; /* 0x44e438 */
 
 extern int FUN_0011d1fc(void);
 /* Supplied declaration required: FUN_0011d2c0. */
@@ -124,8 +124,8 @@ int FUN_002c0d50(unsigned int *param_1,unsigned int param_2,unsigned int param_3
       temp_v3 = 0xfbc00000;
       if (((unsigned int)puVar3 & 0x3ff) != 0x3ef) {
         temp_v0 = '\x01';
-        if ((-1 < (int)puVar3) && (DAT_0044e3f8 != (romwright_code *)0x0)) {
-          temp_v0 = (*DAT_0044e3f8)(DAT_0044e438,temp_v11,temp_v12[0],temp_v8,temp_v9,temp_v10,
+        if ((-1 < (int)puVar3) && (g_appletHandler15 != (romwright_code *)0x0)) {
+          temp_v0 = (*g_appletHandler15)(g_appletArgument15,temp_v11,temp_v12[0],temp_v8,temp_v9,temp_v10,
                                   temp_v7);
           temp_v3 = temp_v4;
         }

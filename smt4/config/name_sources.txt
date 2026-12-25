@@ -6612,3 +6612,40 @@
 004d4924 g_camPos inferred size:0xc the default scene camera's position (0, 100, 1280)
 004d4930 g_camTarget inferred size:0xc the default scene camera's target (0, 0, 0)
 004d493c g_camUp inferred size:0xc the default scene camera's up vector (0, 1, 0)
+0044e3b0 DAT_0044e3b0 inferred renamed: separate variables of AppletApi.cpp
+0044e448 DAT_0044e448 inferred not an object: WAIT_TIME_ZERO of nn/os/WaitTimeSpans.h
+0044e3b0 g_appletSleepAllowed inferred size:0x1 whether nn::applet may let the console sleep (sleepAllow, sleepQueryAnswer)
+0044e3b4 g_appletFirstHook inferred size:0x4 first sleep hook of the list FUN_0012a294 inserts into
+0044e3b8 g_appletLastHook inferred size:0x4 last sleep hook of the list FUN_0012a294 inserts into
+0044e3bc g_appletHandler0 inferred size:0x4 handler 0 of the applet module, cleared by appletTransitionInitialize
+0044e3c0 g_appletHandler1 inferred size:0x4 handler 1 of the applet module, cleared by appletTransitionInitialize
+0044e3c4 g_appletHandler2 inferred size:0x4 handler 2 of the applet module, cleared by appletTransitionInitialize
+0044e3c8 g_appletHandler3 inferred size:0x4 handler 3 of the applet module, cleared by appletTransitionInitialize
+0044e3cc g_appletHandler4 inferred size:0x4 handler 4 of the applet module, cleared by appletTransitionInitialize
+0044e3d0 g_appletHandler5 inferred size:0x4 handler 5 of the applet module, cleared by appletTransitionInitialize
+0044e3d4 g_appletHandler6 inferred size:0x4 handler 6 of the applet module, cleared by appletTransitionInitialize
+0044e3d8 g_appletHandler7 inferred size:0x4 handler 7 of the applet module, cleared by appletTransitionInitialize
+0044e3dc g_appletHandler8 inferred size:0x4 handler 8 of the applet module, cleared by appletTransitionInitialize
+0044e3e0 g_appletHandler9 inferred size:0x4 handler 9 of the applet module, cleared by appletTransitionInitialize
+0044e3e4 g_appletHandler10 inferred size:0x4 handler 10 of the applet module, cleared by appletTransitionInitialize
+0044e3e8 g_appletHandler11 inferred size:0x4 handler 11 of the applet module, cleared by appletTransitionInitialize
+0044e3ec g_appletHandler12 inferred size:0x4 handler 12 of the applet module, cleared by appletTransitionInitialize
+0044e3f0 g_appletHandler13 inferred size:0x4 handler 13 of the applet module, cleared by appletTransitionInitialize
+0044e3f4 g_appletHandler14 inferred size:0x4 handler 14 of the applet module, cleared by appletTransitionInitialize
+0044e3f8 g_appletHandler15 inferred size:0x4 handler 15 of the applet module, cleared by appletTransitionInitialize
+0044e3fc g_appletArgument0 inferred size:0x4 argument of the applet module's handler 0
+0044e400 g_appletArgument1 inferred size:0x4 argument of the applet module's handler 1
+0044e404 g_appletArgument2 inferred size:0x4 argument of the applet module's handler 2
+0044e408 g_appletArgument3 inferred size:0x4 argument of the applet module's handler 3
+0044e40c g_appletArgument4 inferred size:0x4 argument of the applet module's handler 4
+0044e410 g_appletArgument5 inferred size:0x4 argument of the applet module's handler 5
+0044e414 g_appletArgument6 inferred size:0x4 argument of the applet module's handler 6
+0044e418 g_appletArgument7 inferred size:0x4 argument of the applet module's handler 7
+0044e41c g_appletArgument8 inferred size:0x4 argument of the applet module's handler 8
+0044e420 g_appletArgument9 inferred size:0x4 argument of the applet module's handler 9
+0044e424 g_appletArgument10 inferred size:0x4 argument of the applet module's handler 10
+0044e428 g_appletArgument11 inferred size:0x4 argument of the applet module's handler 11
+0044e42c g_appletArgument12 inferred size:0x4 argument of the applet module's handler 12
+0044e430 g_appletArgument13 inferred size:0x4 argument of the applet module's handler 13
+0044e434 g_appletArgument14 inferred size:0x4 argument of the applet module's handler 14
+0044e438 g_appletArgument15 inferred size:0x4 argument of the applet module's handler 15

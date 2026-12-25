@@ -20,8 +20,8 @@ typedef struct {
     unsigned int sp68; /* 0x68: local_68 */
 } param_2_stack;
 
-extern romwright_code *DAT_0044e3f8; /* 0x44e3f8 */
-extern unsigned int DAT_0044e438; /* 0x44e438 */
+extern romwright_code *g_appletHandler15; /* 0x44e3f8 */
+extern unsigned int g_appletArgument15; /* 0x44e438 */
 extern unsigned int DAT_0044e440; /* 0x44e440 */
 extern unsigned int DAT_0044e444; /* 0x44e444 */
 
@@ -57,8 +57,8 @@ unsigned int * FUN_00147fd0(unsigned int param_1,unsigned int *param_2)
       temp_v1 = 0;
       if (((unsigned int)puVar2 & 0x3ff) != 0x3ef) {
         unaff_r10 = '\x01';
-        if ((-1 < (int)puVar2) && (DAT_0044e3f8 != (romwright_code *)0x0)) {
-          unaff_r10 = (*DAT_0044e3f8)(DAT_0044e438,temp_v4,temp_v5[0],temp_v6,0,temp_v7[0],
+        if ((-1 < (int)puVar2) && (g_appletHandler15 != (romwright_code *)0x0)) {
+          unaff_r10 = (*g_appletHandler15)(g_appletArgument15,temp_v4,temp_v5[0],temp_v6,0,temp_v7[0],
                                       temp_v3);
         }
         temp_v1 = temp_v4;
