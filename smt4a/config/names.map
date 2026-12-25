@@ -1771,7 +1771,7 @@
 0035db58 objBInitBlocks274300
 0035dbf0 stateHolder4IsD
 0035e998 scrCommSetPanelValue
-0035ef38 scrCommBattleMaxAtMost
+0035ef38 scrComm_Battle_PressTurnsAtMost
 0035f6e0 scrCommGetPartyWord0
 0035f9fc menu32State387CIs2
 0035fb28 menu32State387CIs7
@@ -4308,7 +4308,7 @@
 00349b38 saveLoadReadThreadWorker
 00478778 _ZN7AocMenu20releaseStepResourcesEv
 0035cb1c scrCommShowHowTo
-004a9a64 btlUiStartCommandSelection
+004a9a64 btlUiStartTurn
 00470340 aocFindTable03RecordByKey
 003afe2c npc2dCreateDemonPortrait
 004e84fc btlAiMarkLowestLevelTarget
@@ -4963,7 +4963,7 @@
 003f5268 dialogEnterState
 00341f4c helpReleaseDataTable
 00317c3c gpuSubmitFloatVectorsOrDefault
-004abb94 btlUiClearSelectionSlots
+004abb94 btlUiClearPressTurns
 00141260 renderSceneUpdateCallback
 0039dce0 scrCommBtlTalkBustUpCreate
 004f1530 mathVectorClear
@@ -7703,7 +7703,7 @@
 004a559c bibleAnalyzeDrawMenu
 004a998c btlUiPanelShow
 004a9c04 btlUiPanelHide
-004a9d1c btlUiEnterStateEntryStartup
+004a9d1c btlUiEndTurn
 004a9d40 btlUiPanelIsAnimationDone
 004aa2bc btlUiIsSpriteInactive
 004aa8b0 btlUiObjCApplyVisibility
@@ -8233,7 +8233,7 @@
 0041b204 saveSlotRowDrawIcons
 0041af74 saveSlotRowDrawNumber
 00190aec soundArchiveLoaderConvertWaveArchiveToIndividual
-003e82d4 btlGetTurnEntryAfterPicker
+003e82d4 btlGetActingEntry
 00231574 uniteSyncPreviewPortraits
 001860e4 asdFileHashPackContains
 00372d60 scrCommBtlAverageLevelAtLeast
@@ -8642,3 +8642,18 @@
 004c5ec0 btlRollFollowUpSkill
 004c65e8 btlGetAttackAnswerSkill
 004c5848 btlHasWeaknessAnswer
+004fd508 btlQueuePressTurnChange
+00410410 btlApplyPressTurnChange
+003ebc08 btlShowPressTurns
+004a9a50 btlUiChangePressTurns
+004aaa80 btlUiSetPressTurns
+003a9004 scrComm_Battle_GetSolidPressTurns
+003a9020 scrComm_Battle_GetPressTurns
+0035efa0 scrComm_Battle_GetPressTurnsLeft
+003cac6c scrComm_Battle_RestorePressTurns
+003bca1c scrComm_Battle_ChangePressTurns
+00385c44 btlTurnStart
+003984ac btlTurnEnd
+003f034c btlPassTurn
+003e892c btlTurnOrderAdvance
+003ed6e8 btlRollGuestCutIn

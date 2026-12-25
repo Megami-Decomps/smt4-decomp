@@ -40,7 +40,7 @@ void memClearTwo200(void *object);
 s32 btlScriptUnitIsIncapacitated(BtlMainState *state); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 btlUiIsSceneTransitionReady(BtlUi *ui);
 s32 btlSceneIsReady(BtlUi *ui);
-void btlMenuCursorStepReflectAction(s32 chance, CommandState *work, s32 a, BtlActionRecord *record, s32 b);
+void btlQueuePressTurnChange(s32 chance, CommandState *work, s32 a, BtlActionRecord *record, s32 b); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 FUN_00256940(void *main, BtlMainState *state, u32 flag);
 void btlReflectQueueKind34(s32 a, CommandState *work);
 void btlReflectCreateKind18(s32 a, CommandState *work, s32 kind, s32 b, s32 c);
@@ -107,7 +107,7 @@ u32 btlCommandStart(BtlMainState **block, CommandState *work)
     if (((*block)->battleMask & 0x20000) != 0) {
         if (btlSceneIsReady(g_btlUiBlock) == 0)
             return 0;
-        btlMenuCursorStepReflectAction(0, work, 15, work->record, 1);
+        btlQueuePressTurnChange(0, work, 15, work->record, 1);
         (*block)->battleMask |= 0x2000;
         (*block)->battleMask &= ~0x20000ull;
         g_btlUiBlock->panelState.state = 0;

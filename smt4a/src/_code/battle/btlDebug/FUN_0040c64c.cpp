@@ -71,7 +71,7 @@ extern BlockedStateMasks g_btlActionReflect;
 extern BattleAuxView *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 extern UiMarkerLayout g_btlMarkerTimings;
 
-void btlPruneTurnOrderEntries(BattleStateView *state);
+void btlPruneTurnOrderEntries(BattleStateView *state); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_003ed238(BattleStateView *state, u32 flags);
 s32 FUN_003f1534(BattleStateView *state, UnitRecordView *unit, u32 first, u32 second);
 void FUN_003f24e0(BattleStateView *state, s32 unit);

@@ -31,10 +31,10 @@ int btlReflectCreateKind19(...);
 int sysPlaySe(...);
 int scrScriptProcessStartEntry(...);
 int buttonHelpGetValue(...);
-int btlPruneTurnOrderEntries(...);
+int btlPruneTurnOrderEntries(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlGetCombatantDrawPosition(...);
 int FUN_0040c64c(...);
-int FUN_00410410(...);
+int btlApplyPressTurnChange(...);
 int FUN_0047effc(...);
 int btlUiReserveActionSlot(...);
 int FUN_004aa008(...);
@@ -52,7 +52,7 @@ int btlResetMatchingBoundObjects(...);
 int keyedValueFindPair(...);
 int btlQueueActionMessage(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlQueueHeal(...); // declcheck: local (kept as drafted until this unit is rewritten)
-int FUN_004fd508(...);
+int btlQueuePressTurnChange(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlReflectQueuePendingRosterFade(...);
 int btlReflectQueueTransitionPair(...);
 
@@ -196,7 +196,7 @@ void btlAppendPendingCommand(BtlMainStateA *state, u32 kind, s32 unitIndex, s32 
 extern int btlIsExtendedState(unsigned int, unsigned int);
 /* Supplied declaration required: btlPruneTurnOrderEntries. */
 /* Supplied declaration required: btlGetCombatantDrawPosition. */
-extern unsigned int btlGetTurnEntryAfterPicker(int);
+extern unsigned int btlGetActingEntry(int);
 /* Supplied declaration required: btlScriptUnitHasFlags. */
 extern int btlSlotStateIsNot456(unsigned int, unsigned int);
 /* Supplied declaration required: stateFinishIfPresent. */
@@ -215,7 +215,7 @@ extern int controllerGetRecordValue(void);
 /* Supplied declaration required: FUN_0040d274. */
 /* Supplied declaration required: btlMarkerStepShow. */
 /* Supplied declaration required: FUN_0040dcdc. */
-/* Supplied declaration required: FUN_00410410. */
+/* Supplied declaration required: btlApplyPressTurnChange. */
 /* Supplied declaration required: FUN_004112b0. */
 /* Supplied declaration required: btlPartnerMessageSetSlot. */
 extern unsigned int FUN_0047ecc8(void);
@@ -287,7 +287,7 @@ extern int FUN_004fa7bc(int);
 /* Supplied declaration required: btlQueueDuplicateSuppressedAction. */
 /* Supplied declaration required: btlQueueHeal. */
 /* Supplied declaration required: btlReflectCreateKind19. */
-/* Supplied declaration required: FUN_004fd508. */
+/* Supplied declaration required: btlQueuePressTurnChange. */
 /* Supplied declaration required: btlReflectQueuePendingRosterFade. */
 /* Supplied declaration required: btlReflectQueueTransitionPair. */
 /* Supplied declaration required: btlReflectSetValuePair. */
@@ -931,7 +931,7 @@ joined_r0x0040ec14:
     }
     else {
       if ((*unaff_r8 & 0x2000) == 0) {
-        temp_v8 = btlGetTurnEntryAfterPicker(temp_v3);
+        temp_v8 = btlGetActingEntry(temp_v3);
       }
       if (psVar2[0x12] == 0) {
         temp_v8 = 0xffffffff;
@@ -1059,10 +1059,10 @@ LAB_0040f258:
     }
     break;
   case '\'':
-    FUN_00410410(param_1,psVar2);
+    btlApplyPressTurnChange(param_1,psVar2);
     break;
   case '(':
-    FUN_004fd508(0,*(unsigned int *)(psVar2 + 4),*(unsigned int *)(psVar2 + 0x14),0,1);
+    btlQueuePressTurnChange(0,*(unsigned int *)(psVar2 + 4),*(unsigned int *)(psVar2 + 0x14),0,1);
     break;
   case '*':
     btlReflectQueuePendingRosterFade(0,*(unsigned int *)(psVar2 + 4));
@@ -1209,7 +1209,7 @@ LAB_0040f684:
       temp_v3 = reinterpret_cast<int>(btlGetMainState());
       temp_v6 = btlScriptUnitHasFlags();
       if (temp_v6 != 0) {
-        FUN_004fd508(0,*(unsigned int *)(psVar2 + 4),0,0,1);
+        btlQueuePressTurnChange(0,*(unsigned int *)(psVar2 + 4),0,0,1);
       }
       else {
         if (*(int *)(psVar2 + 0x26) == 0) {
@@ -1235,7 +1235,7 @@ LAB_0040f684:
           psVar2[1] = temp_v4;
           break;
         }
-        FUN_004fd508(0,*(unsigned int *)(psVar2 + 4),0,0,1);
+        btlQueuePressTurnChange(0,*(unsigned int *)(psVar2 + 4),0,0,1);
         buttonHelpGetValue();
         sysPlaySe();
       }

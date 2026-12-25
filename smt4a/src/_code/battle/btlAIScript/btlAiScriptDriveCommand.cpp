@@ -124,7 +124,7 @@ u32 btlAiScriptDriveCommand(BattleUnitRecordState *units, BtlAiCommand *cmd)
                 btlSelectTargetByRule(reinterpret_cast<BtlMainStateA **>(units), BTL_TARGET_RANDOM, 0, 1);
                 gameFlagSetValue(0x596, 0, 1);
             }
-            if (units->battle->completion.pending[0] == 0 && units->battle->completion.pending[1] == 0) {
+            if (units->battle->pressTurns.shownSolid == 0 && units->battle->pressTurns.shownTotal == 0) {
                 cmd->record->state = 0x10;
                 cmd->record->param = 0;
                 sysMemClear(cmd->scratch, 0x85);

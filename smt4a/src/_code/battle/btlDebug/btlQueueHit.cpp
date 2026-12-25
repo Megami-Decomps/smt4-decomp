@@ -46,7 +46,7 @@ typedef struct {
 extern unsigned char FUN_00221a7c; /* 0x221a7c */
 extern unsigned int g_btlScriptUnit; /* 0x57113c */
 extern int g_btlAux; /* 0x573808 */ // declcheck: local (the shared declaration does not compile here or changes this unit)
-extern unsigned int DAT_00573c08; /* 0x573c08 */
+extern unsigned int g_btlReflectFlags; /* 0x573c08 */
 extern unsigned int DAT_00573c0c; /* 0x573c0c */
 extern unsigned int DAT_00573c10; /* 0x573c10 */
 extern unsigned int DAT_00573c14; /* 0x573c14 */
@@ -494,7 +494,7 @@ LAB_004fca64:
       }
       countersRaiseA(0xe,param_6);
     }
-    else if ((*temp_v19 & (DAT_00573c08 | DAT_00573c10)) != 0 ||
+    else if ((*temp_v19 & (g_btlReflectFlags | DAT_00573c10)) != 0 ||
              (temp_v19[1] & (DAT_00573c0c | DAT_00573c14)) != 0) {
       gameCounterAddSaturating(7,param_6);
     }

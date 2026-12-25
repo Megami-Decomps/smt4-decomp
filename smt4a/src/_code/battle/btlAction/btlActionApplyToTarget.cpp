@@ -317,7 +317,7 @@ static s32 answerAffinity(ActionOnTarget *action, s32 hits)
         action->ailments = 0;
         action->countsDamage = false;
         hits = 1;
-        if (static_cast<BtlMainStateExtA *>(action->battle())->count > 0) {
+        if (static_cast<BtlMainStateExtA *>(action->battle())->guestCutInTurns > 0) {
             action->battle()->stateFlags64.bits |= g_btlAction.aiTargetStands;
         }
         break;

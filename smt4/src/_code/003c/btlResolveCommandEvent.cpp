@@ -14,7 +14,7 @@ struct CommandEventChoice {
 };
 extern "C" {
 void btlReflectQueueSelectionMarks(u32, CommandEventChoice *, BtlEntry *);
-void btlMenuCursorStepReflectAction(u32, CommandEventChoice *, u32, u32, u32);
+void btlQueuePressTurnChange(u32, CommandEventChoice *, u32, u32, u32); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void FUN_002569ac(CommandEventContext *, u32);
 
 void btlResolveCommandEvent(CommandEventContext *context, CommandEventChoice *choice)
@@ -59,7 +59,7 @@ void btlResolveCommandEvent(CommandEventContext *context, CommandEventChoice *ch
                 btlReflectQueueSelectionMarks(0, choice, unit);
         }
         if (queueEffect)
-            btlMenuCursorStepReflectAction(0, choice, effect, choice->effectHandle, 1);
+            btlQueuePressTurnChange(0, choice, effect, choice->effectHandle, 1);
     }
     BtlMainState *battle = context->battle;
     enum { FIRST_ENEMY_SLOT = 4, END_ENEMY_SLOT = 54 };

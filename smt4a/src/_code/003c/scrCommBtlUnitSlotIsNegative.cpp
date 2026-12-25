@@ -9,7 +9,7 @@ typedef struct UnitSlots {
 } UnitSlots;
 
 extern s32 scrGetArg(u32 index);
-extern UnitSlots *btlFindFirstEntryMatchingCategoryAndRequiredMask(void);
+extern UnitSlots *btlFindFirstEntryMatchingCategoryAndRequiredMask(void); // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern void scrSetResult(s32 value);
 
 /* Script command: pushes whether the selected slot (0..3 mapped to 7, 8, 10, 11) of the current unit is negative. */

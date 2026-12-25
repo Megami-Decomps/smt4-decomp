@@ -11,9 +11,9 @@
 #include "shard/W6_W6Match3_BtlCombatantEntryA.h"
 #include "shard/W6_W6Match7_BattleCandidateMasks.h"
 #include "util/SlotRangeSelect.h"
+#include "battle/BtlGuest.h"
 
 extern "C" {
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state);
 
 /* Chooses a random eligible group member whose available action matches the requested category. */
 u32 btlScriptChooseRandomMatchingCategory(void)

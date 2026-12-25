@@ -50,7 +50,7 @@ extern "C" s32 btlRollHit(u32 skillId, s32 equipmentId, s32 useKind, s32 attacke
             return BTL_HIT_ESCAPE;
         if (skill->unk4A)
             return BTL_HIT_KIND7;
-        if (skill->needsMenuRoom)
+        if (skill->extraTurns)
             return BTL_HIT_SUMMONS;
         if (skill->costs.fixedCostHigh & SKILL_HIGH_KIND14)
             return BTL_HIT_KIND14;

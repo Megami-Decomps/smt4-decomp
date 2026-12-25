@@ -12,7 +12,7 @@ int FUN_004c9160(...);
 int btlAiChooseSkillOrAttack(...);
 int FUN_004e5c10(...);
 int btlUnitClearRecordFields(int *, unsigned int);
-int FUN_004fd508(...);
+int btlQueuePressTurnChange(...); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* stack frame of param_2: 2 slot(s), 8 byte(s) */
 typedef struct {
@@ -39,7 +39,7 @@ extern int btlFindEntryValue(int, unsigned int);
 /* Supplied declaration required: btlAiChooseSkillOrAttack. */
 /* Supplied declaration required: FUN_004e5c10. */
 /* Supplied declaration required: btlUnitClearRecordFields. */
-/* Supplied declaration required: FUN_004fd508. */
+/* Supplied declaration required: btlQueuePressTurnChange. */
 
 
 unsigned int FUN_004ed14c(int *param_1,unsigned int *param_2)
@@ -83,7 +83,7 @@ unsigned int FUN_004ed14c(int *param_1,unsigned int *param_2)
       FUN_004a9308(g_btlUiBlock,(short)param_2[0xb],0);
     }
     FUN_004c9160(0xb,param_2[8],0,1);
-    FUN_004fd508(temp_v3,param_2,0,param_2[9],1);
+    btlQueuePressTurnChange(temp_v3,param_2,0,param_2[9],1);
     btlCommandExtendAnimationWindow((BtlActorRef*)param_1,(BtlCommand*)param_2,(int)*(short *)(param_2[9] + 0x6a),0,0x1e,0x1e);
     *(unsigned char *)(g_btlScriptUnit + *(int *)(*param_1 + 0xa4) * 0x1254 + 9) = 0x1d;
   }
@@ -95,7 +95,7 @@ unsigned int FUN_004ed14c(int *param_1,unsigned int *param_2)
     puVar9 = (unsigned int *)param_2[8];
     temp_v4 = 0xc;
     FUN_004c9160(temp_v4,puVar9,0,1);
-    FUN_004fd508(temp_v3,param_2,0,param_2[9],1);
+    btlQueuePressTurnChange(temp_v3,param_2,0,param_2[9],1);
     btlCommandExtendAnimationWindow((BtlActorRef*)param_1,(BtlCommand*)param_2,(int)*(short *)(param_2[9] + 0x6a),0,0x1e,0x1e);
     *(unsigned char *)(g_btlScriptUnit + *(int *)(*param_1 + 0xa4) * 0x1254 + 9) = 0x1d;
   }
@@ -120,7 +120,7 @@ unsigned int FUN_004ed14c(int *param_1,unsigned int *param_2)
         temp_v4 = 0xf;
       }
       FUN_004c9160(temp_v4,puVar9,0,1);
-      FUN_004fd508(temp_v3,param_2,0,param_2[9],1);
+      btlQueuePressTurnChange(temp_v3,param_2,0,param_2[9],1);
     btlCommandExtendAnimationWindow((BtlActorRef*)param_1,(BtlCommand*)param_2,(int)*(short *)(param_2[9] + 0x6a),0,0x1e,0x1e);
       *(unsigned char *)(g_btlScriptUnit + *(int *)(*param_1 + 0xa4) * 0x1254 + 9) = 0x1d;
     }
@@ -137,7 +137,7 @@ unsigned int FUN_004ed14c(int *param_1,unsigned int *param_2)
       }
       btlAdjustPropertyClamped((int)*(short *)(param_2[9] + 0x6a),0x20,1,0);
       FUN_004c9160(0x26,param_2[8],0,1);
-      FUN_004fd508(temp_v3,param_2,0,param_2[9],1);
+      btlQueuePressTurnChange(temp_v3,param_2,0,param_2[9],1);
     btlCommandExtendAnimationWindow((BtlActorRef*)param_1,(BtlCommand*)param_2,(int)*(short *)(param_2[9] + 0x6a),0,0x1e,0x1e);
       *(unsigned char *)(g_btlScriptUnit + *(int *)(*param_1 + 0xa4) * 0x1254 + 9) = 0x1d;
     }

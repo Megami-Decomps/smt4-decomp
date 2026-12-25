@@ -22,7 +22,7 @@ void btlAiBuildTurnOrder(BtlMainStateExtA *state)
         btlSelectSingleRandomTarget(state);
         return;
     }
-    if (state->count > 0 && !(state->stateFlags64.bits & g_btlMain.partyTarget.mask) &&
+    if (state->guestCutInTurns > 0 && !(state->stateFlags64.bits & g_btlMain.partyTarget.mask) &&
         !(state->stateFlags64.bits & g_btlMain.transition.mask)) {
         FUN_003efc40(state);
         return;

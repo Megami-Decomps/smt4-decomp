@@ -7,14 +7,14 @@
 extern "C" {
 s32 btlFindSelectionIndexByOrdinal(const BtlMainStateA *battle, s32 ordinal);
 bool FUN_0047f78c();
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_003f1b3c(BtlMainStateA *battle, u32 category, s32 kind, u32 *entry, u32 *sound);
 u32 FUN_0047f4cc(u32 sound, f32 volume, f32 gain, f32 pitch);
 
 /* Make at most one random voice attempt for a qualifying special combatant. */
 void FUN_003eed44(BtlMainStateA *battle)
 {
-    if (battle->voiceGate.blocked == 0 && battle->encounterGate.disabled == 0) {
+    if (battle->turnCounts.rounds == 0 && battle->encounterGate.disabled == 0) {
         if (!btlScriptUnitHasFlagsInline() && btlFindSelectionIndexByOrdinal(battle, 1) < 0) {
             if ((battle->stateFlags64.bits & g_btlMain.voiceBlocking.blocked) == 0 &&
                 (battle->stateFlags64.bits & g_btlMain.voiceState.attempted) == 0) {

@@ -51,7 +51,7 @@ int FUN_0033449c(...);
 int buttonHelpGetValue(void);
 int uniteCreatePreviewModel(void);
 int itemApplyToParty(...);
-int FUN_004fd508(...);
+int btlQueuePressTurnChange(...); // declcheck: local (kept as drafted until this unit is rewritten)
 
 int sysPlaySe(...);
 int partyPanelShowButtonHelp(void);
@@ -283,7 +283,7 @@ extern int FUN_0049fbb8(unsigned int, int, unsigned short);
 /* Supplied declaration required: partyRecordSetEquippedItemClampRank. */
 extern unsigned int partyFindFirstUnusedEntry(void);
 /* Supplied declaration required: FUN_004d0d70. */
-/* Supplied declaration required: FUN_004fd508. */
+/* Supplied declaration required: btlQueuePressTurnChange. */
 /* Supplied declaration required: __aeabi_memcpy4. */
 
 
@@ -2415,7 +2415,7 @@ LAB_00266850:
       }
     }
     else {
-      FUN_004fd508(0,0,0,0,1);
+      btlQueuePressTurnChange(0,0,0,0,1);
       temp_v4 = 0;
       do {
         if ((-1 < *(int *)(temp_v1 + temp_v4 * 8 + 0xa80)) &&

@@ -8,7 +8,7 @@
 #include "script/ScriptArgs.h"
 extern "C" {
 s32 btlResolveEntryChoice(s32 choice);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Tests whether the named combatant has a negative value for the selected property. */
 u32 FUN_003bbf60(void)

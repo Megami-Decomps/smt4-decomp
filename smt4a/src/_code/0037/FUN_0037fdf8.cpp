@@ -8,7 +8,7 @@ extern "C" {
 s32 scrGetArg(s32);
 u32 btlResolveEntryChoice(s32);
 void scrSetResult(s32);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Check a resolved combatant range and the partner for an encoded status level of one.
 u32 FUN_0037fdf8(void)

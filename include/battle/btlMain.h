@@ -36,6 +36,16 @@ typedef char BtlScriptStatusRecordLayout[
     offsetof(BtlScriptStatusRecord, statusA) == 6 &&
     offsetof(BtlScriptStatusRecord, statusB) == 7 ? 1 : -1];
 
+/* Apocalypse: the same for a unit its flags name. */
+struct BtlScriptStatusRecordA {
+    /* 0x0 */ u32 flags;
+    /* 0x4 */ u16 unitId;
+    /* 0x6 */ u8 statusA;
+    /* 0x7 */ u8 statusB;
+    /* 0x8 */ u8 turnStatus;     /* cleared when the unit's side starts its turn */
+    /* 0x9 */ u8 unk9[3];
+};
+
 struct BtlLoadedActionResource {
     u32 unk00;
     s32 id; /* 0x04 */
@@ -288,8 +298,8 @@ typedef struct BtlMainState {
         } editorControl;
         struct {
             u8 unk44a8[0xC];
-            /* 0x44B4 */ u8 busyA;
-            /* 0x44B5 */ u8 bonus;
+            /* 0x44B4 */ u8 rounds;       /* turns the enemies have ended */
+            /* 0x44B5 */ u8 sideTurns;    /* turns either side has ended */
             /* 0x44B6 */ u8 difficulty;
             /* 0x44B7 */ u8 blocked;
         } encounterControl;
@@ -307,13 +317,13 @@ typedef struct BtlMainState {
         } unitStatus;
         struct {
             u8 unk44a8[0x4968 - 0x44A8];
-            /* 0x4968 */ s16 x;
-            /* 0x496A */ s16 y;
-            /* 0x496C */ s16 stepsX;            /* positive while the cursor is still moving */
-            /* 0x496E */ s16 stepsY;
-            /* 0x4970 */ s16 targetX;
-            /* 0x4972 */ s16 targetY;
-        } menuCursor;
+            /* 0x4968 */ s16 solid;        /* the icons that do not blink */
+            /* 0x496A */ s16 total;        /* all icons; the difference is the blinking ones */
+            /* 0x496C */ s16 shownSolid;   /* the pair the UI shows (btlShowPressTurns); the turn ends when it is 0 */
+            s16 shownTotal;
+            /* 0x4970 */ s16 startSolid;   /* the pair the side's turn began with */
+            /* 0x4972 */ s16 startTotal;
+        } pressTurns;
         struct {
             u8 unk44a8[0x4978 - 0x44A8];
             /* 0x4978 */ s32 complete;
@@ -405,10 +415,12 @@ typedef char BtlMainStateTailOffsetCheck[
 typedef char BtlMainStateViewOffsetCheck[
     offsetof(BtlMainState, core.mode) == 0x64 && offsetof(BtlMainState, devil.devilId) == 0xF2 &&
     offsetof(BtlMainState, encounter.flagsE4) == 0xE4 && offsetof(BtlMainState, dialog.messageWindow) == 0x2234 &&
-    offsetof(BtlMainState, turnOrder.order) == 0x2F06 && offsetof(BtlMainState, menuCursor.x) == 0x4968 &&
-    offsetof(BtlMainState, menuCursor.y) == 0x496A && offsetof(BtlMainState, menuCursor.targetX) == 0x4970 &&
-    offsetof(BtlMainState, menuCursor.targetY) == 0x4972 && offsetof(BtlMainState, encounterControl.busyA) == 0x44B4 &&
-    offsetof(BtlMainState, encounterControl.bonus) == 0x44B5 && offsetof(BtlMainState, encounterControl.difficulty) == 0x44B6 &&
+    offsetof(BtlMainState, turnOrder.order) == 0x2F06 && offsetof(BtlMainState, pressTurns.solid) == 0x4968 &&
+    offsetof(BtlMainState, pressTurns.total) == 0x496A && offsetof(BtlMainState, pressTurns.startSolid) == 0x4970 &&
+    offsetof(BtlMainState, pressTurns.startTotal) == 0x4972 &&
+    offsetof(BtlMainState, encounterControl.rounds) == 0x44B4 &&
+    offsetof(BtlMainState, encounterControl.sideTurns) == 0x44B5 &&
+    offsetof(BtlMainState, encounterControl.difficulty) == 0x44B6 &&
     offsetof(BtlMainState, unitStatus.records) == 0x44B8 && offsetof(BtlMainState, pending) == 0x49E0 &&
     offsetof(BtlMainState, resolution.second) == 0x1FCA && offsetof(BtlMainState, word49DC) == 0x49DC &&
     offsetof(BtlMainState, completion.complete) == 0x4978 ? 1 : -1];
@@ -539,11 +551,17 @@ typedef struct BtlMainStateA {
             /* 0x008C */ u8 unk008C[0x1C];
             /* 0x00A8 */ u32 mode;
             /* 0x00AC */ s32 availabilityOverride; /* 1 permits the kind-9 list entry */
-            /* 0x00B0 */ u8 unk00B0[0x30];
+            /* 0x00B0 */ u8 unk00B0[4];
+            /* 0x00B4 */ s32 overrideTurns; /* with availabilityOverride 2: the party's turns until the entry is back */
+            /* 0x00B8 */ u8 unk00B8[0x28];
             /* 0x00E0 */ s16 partyListCount; /* entries of the command menu's party list (btlCommandMenuSetupLists) */
             /* 0x00E2 */ u8 unk00E2[2];
             /* 0x00E4 */ s32 unk00E4;      /* 1: a surviving protected target switches the command mode to 13 (btlUnitLandHit) */
         } commandFilter;
+        struct {
+            u8 prefix[0x11C];
+            /* 0x01A8 */ s32 waitCount;   /* positive while the turn's end has to wait (main state 9) */
+        } turnEnd;
         struct {
             /* 0x008C */ u8 unk008C[0x18];
             /* 0x00A4 */ u32 currentSlot;
@@ -630,15 +648,18 @@ typedef struct BtlMainStateA {
             /* 0x2008 */ u64 extraTargets;  /* the second mask the target panel reports (btlUnitTargetPanelStep) */
         } commandEntry;
         struct {
-            u8 prefix[0x2C74];
-            /* 0x4C74 */ u16 pending[2];
-        } completion;
-        struct {
             u8 prefix[0x2C70];
-            /* 0x4C70 */ s16 counts[2];
-            /* 0x4C74 */ u8 unk4C74[4];
-            /* 0x4C78 */ s16 requested[2];
-        } targetCapacity;
+            /* 0x4C70 */ s16 solid;        /* the icons that do not blink */
+            /* 0x4C72 */ s16 total;        /* all icons; the difference is the blinking ones */
+            /* 0x4C74 */ s16 shownSolid;   /* the pair the UI shows (btlShowPressTurns); the turn ends when it is 0 */
+            /* 0x4C76 */ s16 shownTotal;
+            /* 0x4C78 */ s16 startSolid;   /* the pair the side's turn began with */
+            /* 0x4C7A */ s16 startTotal;
+        } pressTurns;
+        struct {
+            u8 prefix[0x35C];
+            /* 0x235C */ u32 event;        /* how a talk ended; 4: it failed and ends the turn */
+        } commandEvent;
         struct {
             /* 0x2000 */ u8 unk2000BeforePending[0x410];
             /* 0x2410 */ BtlPendingCommand *commands;
@@ -683,8 +704,9 @@ typedef struct BtlMainStateA {
         } encounterGate;
         struct {
             u8 prefix[0x25B8];
-            /* 0x45B8 */ u8 blocked;
-        } voiceGate;
+            /* 0x45B8 */ u8 rounds;       /* turns the enemies have ended */
+            /* 0x45B9 */ u8 sideTurns;    /* turns either side has ended */
+        } turnCounts;
         struct {
             /* 0x2000 */ u8 unk2000BeforeSort[0x1006];
             /* 0x3006 */ s16 indices[12];
@@ -758,7 +780,7 @@ typedef struct BtlMainStateA {
         } counters;
         struct {
             u8 prefix[0x25C0];
-            u8 records[0x600]; /* 0x45C0, 128 records of 0xC bytes */
+            BtlScriptStatusRecordA records[128]; /* 0x45C0 */
         } history;
         struct {
             u8 prefix[0x2CCC];
@@ -785,12 +807,12 @@ typedef struct BtlMainStateA {
             /* 0x4BC4 */ s32 ids[42]; /* encounter exclusion IDs, zero for an empty slot */
         } encounterExclusions;
     };
-    /* 0x4CD0 */ u8 unk4cd0;
+    /* 0x4CD0 */ u8 guestPresent;  /* nonzero while a guest fights with the party */
     /* 0x4CD1 */ s8 unk4cd1;
     /* 0x4CD2 */ u8 unk4cd2[2];
     /* 0x4CD4 */ s32 debugEnemySkill; /* the debug flag menu's "enemy skill" value */
     /* 0x4CD8 */ u64 scriptFlags;
-    /* 0x4CE0 */ u8 unk4ce0[4];
+    /* 0x4CE0 */ s32 turnCount;    /* turns of either side since it was started, -1 = not counting */
     /* 0x4CE4 */ s32 currentSoundId; /* the sound btlSwitchId4CE4 last started, -1 = none */
     /* 0x4CE8 */ s32 actionSoundId;  /* the sound an action switches to (btlUnitStartAction) */
     /* 0x4CEC */ s32 specialEffect; /* effect handle for the special combatant, 0 = none */
@@ -822,7 +844,7 @@ typedef char BtlMainStateABattleMaskViewOffsetCheck[
     offsetof(BtlMainStateA, activity.second) == 0x10C && sizeof(BattleCountSlot) == 4 &&
     offsetof(BtlMainStateA, outcome.result) == 0x4554 && offsetof(BtlMainStateA, counters.slots) == 0x455C &&
     offsetof(BtlMainStateA, history.records) == 0x45C0 && offsetof(BtlMainStateA, selectedEntry.index) == 0x4CCC &&
-    offsetof(BtlMainStateA, targetCapacity.requested) == 0x4C78 && offsetof(BtlMainStateA, devil.devilId) == 0x11E &&
+    offsetof(BtlMainStateA, pressTurns.startSolid) == 0x4C78 && offsetof(BtlMainStateA, devil.devilId) == 0x11E &&
     offsetof(BtlMainStateA, scriptFlags) == 0x4CD8 && offsetof(BtlMainStateA, timing.frame) == 0x98 &&
     offsetof(BtlMainStateA, gameOver.kind) == 0x4C80 && offsetof(BtlMainStateA, escapes.count) == 0x45BA &&
     offsetof(BtlMainStateA, statBonus.firstBonus) == 0xA0 && offsetof(BtlMainStateA, statBonus.secondBonus) == 0xA1 &&
@@ -883,7 +905,7 @@ typedef char BtlMainStateAEncounterTaskOffsetCheck[
 typedef char BtlMainStateACompletionOffsetCheck[
     offsetof(BtlMainStateA, commandEntry.selection) == 0x2004 &&
     offsetof(BtlMainStateA, commandEntry.extraTargets) == 0x2008 &&
-    offsetof(BtlMainStateA, completion.pending) == 0x4C74 ? 1 : -1];
+    offsetof(BtlMainStateA, pressTurns.shownSolid) == 0x4C74 ? 1 : -1];
 typedef char BtlMainStateAPendingCommandOffsetsCheck[
     offsetof(BtlMainStateA, commandFilter.mode) == 0xA8 &&
     offsetof(BtlMainStateA, commandFilter.availabilityOverride) == 0xAC &&
@@ -1035,12 +1057,12 @@ typedef struct BtlMainGlobalsA {
         } fullRoster;
         struct {
             u8 prefix[0x10];
-            /* 0x150 */ u64 mask;  /* the state flag set once the picker has advanced (IV: battleMask bit 0x1000000) */
-        } pickerAdvanced;
+            /* 0x150 */ u64 mask;  /* set once the turn order has moved on (IV: battleMask 0x1000000) */
+        } orderAdvanced;
     };
     /* 0x1C8 */ u64 suppressDefeat;
     /* 0x1D0 */ u8 unk1D0[0x20];
-    /* 0x1F0 */ u64 pickerHoldMask;  /* the marker that holds the picker (IV: editor flag 0x10) */
+    /* 0x1F0 */ u64 markerHoldOrder;  /* the marker that holds the turn order (IV: editor flag 0x10) */
 } BtlMainGlobalsA;
 typedef char BtlMainGlobalsASizeCheck[sizeof(BtlMainGlobalsA) == 0x1F8 ? 1 : -1];
 typedef char BtlMainPhaseTransitionOffsetsCheck[
@@ -1050,8 +1072,8 @@ typedef char BtlMainPhaseTransitionOffsetsCheck[
 typedef char BtlMainSelectionMaskOffsetCheck[offsetof(BtlMainGlobalsA, selectionMask) == 0x88 ? 1 : -1];
 typedef char BtlMainSuppressionMaskOffsetCheck[offsetof(BtlMainGlobalsA, suppressionMask) == 0x138 ? 1 : -1];
 typedef char BtlMainSuppressDefeatOffsetCheck[offsetof(BtlMainGlobalsA, suppressDefeat) == 0x1C8 ? 1 : -1];
-typedef char BtlMainPickerMaskOffsetsCheck[offsetof(BtlMainGlobalsA, pickerAdvanced.mask) == 0x150 &&
-    offsetof(BtlMainGlobalsA, pickerHoldMask) == 0x1F0 ? 1 : -1];
+typedef char BtlMainOrderMaskOffsetsCheck[offsetof(BtlMainGlobalsA, orderAdvanced.mask) == 0x150 &&
+    offsetof(BtlMainGlobalsA, markerHoldOrder) == 0x1F0 ? 1 : -1];
 typedef char BtlMainTurnOrderMaskOffsetCheck[offsetof(BtlMainGlobalsA, turnOrderMasks.excluded) == 0xA8 ? 1 : -1];
 typedef char BtlMainCompatibilityMaskOffsetCheck[
     offsetof(BtlMainGlobalsA, compatibility.excluded) == 0xB8 ? 1 : -1];
@@ -1060,12 +1082,12 @@ typedef char BtlMainSelectionGateOffsetCheck[
     offsetof(BtlMainGlobalsA, selectionGate.words) == 0x190 &&
     sizeof(BtlMainGlobalsA) == 0x1F8 ? 1 : -1];
 typedef char BtlMainVoiceStateOffsetsCheck[
-    offsetof(BtlMainStateA, voiceGate.blocked) == 0x45B8 &&
+    offsetof(BtlMainStateA, turnCounts.rounds) == 0x45B8 &&
     offsetof(BtlMainGlobalsA, voiceBlocking.blocked) == 0x100 &&
     offsetof(BtlMainGlobalsA, voiceState.attempted) == 0x168 &&
     sizeof(BtlMainStateA) == 0x4CF0 && sizeof(BtlMainGlobalsA) == 0x1F8 ? 1 : -1];
-typedef char BtlMainTargetCapacityOffsetCheck[
-    offsetof(BtlMainStateA, targetCapacity.counts) == 0x4C70 &&
+typedef char BtlMainStateAPressTurnsOffsetCheck[
+    offsetof(BtlMainStateA, pressTurns.solid) == 0x4C70 &&
     sizeof(BtlMainStateA) == 0x4CF0 ? 1 : -1];
 
 /* A step block the battle updates, as FUN_004d7fe4 sees it (Apocalypse). */
@@ -1135,7 +1157,7 @@ typedef char BtlMainReinforcementOffsets[
     offsetof(BtlMainStateA, reinforcement.group) == 0x180 &&
     offsetof(BtlMainStateA, reinforcement.variant) == 0x184 &&
     offsetof(BtlMainStateA, reinforcementState.state) == 0x3030 &&
-    offsetof(BtlMainStateA, reinforcementChance.chanceBonus) == 0x45B9 &&
+    offsetof(BtlMainStateA, turnCounts.sideTurns) == 0x45B9 &&
     sizeof(BtlMainStateA) == 0x4CF0 ? 1 : -1];
 
 

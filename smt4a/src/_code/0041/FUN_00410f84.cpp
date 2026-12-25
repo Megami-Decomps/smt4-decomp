@@ -75,7 +75,7 @@ s32 btlStageGetModeIndex(u32 context);
 s32 FUN_00411c04(StageState *state, s32 flag);
 s32 partyCountActiveSlots(void);
 s32 controllerGroupSetPosition(u32 model, f32 x, f32 y, f32 z);
-BattleUnitBlock *btlFindFirstEntryMatchingCategoryAndRequiredMask(void);
+BattleUnitBlock *btlFindFirstEntryMatchingCategoryAndRequiredMask(void); // declcheck: local (kept as drafted until this unit is rewritten)
 u32 partyFindActiveRecordById(u32 id);
 u32 saveSlotFindSelected(void);
 s32 btlUnitStateInitFromRecord(BtlMainView *mainState, void *unit, u32 record, s32 flag);

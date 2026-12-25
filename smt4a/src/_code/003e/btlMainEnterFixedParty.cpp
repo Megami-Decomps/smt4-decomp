@@ -102,7 +102,7 @@ void btlMainEnterFixedParty(BtlMainStateExtA *state)
             }
             state->snapshot->flags |= BTL_SNAPSHOT_FIXED_READY;
         }
-        state->unk4cd0 = 0;
+        state->guestPresent = 0;
     }
     state->entryCounts.units = 0;
     for (s32 i = 0; i < BTL_SNAPSHOT_PARTY_UNITS; ++i) {

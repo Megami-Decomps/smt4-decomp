@@ -7,7 +7,7 @@ typedef struct Target {
     /* 0x08 */ s16 id;
 } Target;
 
-Target *btlFindFirstEntryMatchingCategoryAndRequiredMask(void);
+Target *btlFindFirstEntryMatchingCategoryAndRequiredMask(void); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004c6e24(s32 id);
 
 /* Passes the id of btlFindFirstEntryMatchingCategoryAndRequiredMask's target (if any) to FUN_004c6e24. */

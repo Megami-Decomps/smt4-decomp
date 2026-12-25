@@ -124,7 +124,7 @@ void btlEntryRemove(s32 index, s32 unused, s32 removeLinked, s32 keepLink)
             ((SlotRecordA *)entry->data.specialRecord)->hp = 0;
             btlSelectMode4D74(state);
         }
-        state->unk4cd0 = 0;
+        state->guestPresent = 0;
     } else {
         if (entry->flags & g_battleEffectSettings.entryFlags.party) {
             if (keepLink == 0) {

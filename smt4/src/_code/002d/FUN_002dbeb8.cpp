@@ -11,7 +11,7 @@ u32 FUN_002dbeb8(void)
     int arg = scrGetArg(0);
     BtlMainState *btl = btlGetMainState();
 
-    scrSetResult((int)(btl->encounterControl.busyA + 1) <= arg);
+    scrSetResult((int)(btl->encounterControl.rounds + 1) <= arg);
     return 1;
 }
 

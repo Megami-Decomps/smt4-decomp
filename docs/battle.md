@@ -219,7 +219,7 @@ with retail.
 7. **Counters.** Only attacks that count as physical are countered, by the target first and then by its allies.
 8. **The fall** (`defeatTarget`): rewards, the battle's special win conditions and its event script.
 
-### Press turns
+### What the action costs
 
 Each target raises `turnResult` of the acting unit to one of these, so the worst target decides (`BtlTurnResult` in
 `battle/BtlActionResult.h`):
@@ -236,7 +236,7 @@ Each target raises `turnResult` of the acting unit to one of these, so the worst
 | 8 | drained |
 
 An action on one's own side counts as 0 when it is repelled, drained or nulled; in Apocalypse also when it is critical
-or meets a weakness. What the numbers cost is worked out later, by the code that ends the turn.
+or meets a weakness. The next section says what the numbers cost.
 
 ### Only in one of the games
 
@@ -247,3 +247,67 @@ or meets a weakness. What the numbers cost is worked out later, by the code that
 - Apocalypse has two more answers beside counters: one to normal attacks (`btlGetAttackAnswerSkill`) and one to a hit on
   a weakness, once for each target (`btlHasWeaknessAnswer`).
 - Apocalypse holds everything back until the attacker's motion has run (`getMotionDelay`).
+
+## Press turns
+
+The side that acts has a row of icons, some of them blinking. The battle keeps two numbers for it (`pressTurns` in
+`battle/btlMain.h`): `solid`, the icons that do not blink, and `total`, all of them. It keeps the pair three times: the
+real one, the one the UI shows (`shownSolid`, `shownTotal`) and the one the turn began with (`startSolid`, `startTotal`).
+
+### What costs and gives icons
+
+`btlQueuePressTurnChange` turns a `BtlTurnResult` into a change of the two numbers and queues it, so that it happens in
+step with what the player sees. "One icon" below is a blinking one while there is any, otherwise a solid one.
+
+| Value | When | Change |
+|---|---|---|
+| 0, 4 | a normal action; no effect; a turn skipped because of an ailment | loses one icon |
+| 1 | pass | loses a blinking icon, or makes a solid one blink |
+| 11 | command kind 9 | the same |
+| 2, 3 | weakness, critical hit | makes a solid icon blink, or loses a blinking one when none is solid |
+| 5, 6 | missed, nulled | loses two icons |
+| 7, 8 | repelled, drained | loses all |
+| 12 | a talk ends | loses one icon |
+| 14 | a talk fails | loses all |
+| 15 | an attempt to escape | loses all |
+| 16 to 19 | a skill or script gives 1 to 4 icons | adds blinking icons |
+| 20 to 23 | a skill or script takes 1 to 4 icons | loses blinking icons first, then solid ones |
+| 24 | only Apocalypse | makes a blinking icon solid, or adds a solid one when none blinks |
+| 25 | only Apocalypse | adds 8 solid icons |
+
+- Pass and weakness differ: with two solid icons and one blinking, a pass uses up the blinking one, while a weakness
+  makes a second one blink.
+- 5 and 6 cost three icons while a battle flag is set (IV `battleFlags` 0x400, Apocalypse bit 10).
+- There are never more than nine icons.
+- Losing icons through 5 to 8, 14, 15 and 21 to 23 shows a message. In Apocalypse 20 does too.
+- A skill can give or take icons of its own (`extraTurns` in the acting unit). That change is queued after the one for
+  the action itself.
+- The battle editor has a switch that makes actions free (flag 8 of its options).
+
+### A side's turn
+
+The turn starts in main state 10 in IV (`startTurn` in `battleMainEnterState.cpp`) and in `btlTurnStart` in Apocalypse:
+
+- The party gets one icon for each member standing, the hero included. Each enemy standing gives as many as its record
+  says (`pressTurns`, a halfword at 0x22 in IV, a byte at 0x1F in Apocalypse), so one boss can have several.
+- What lasts "until the next turn" ends here for the side that starts.
+- The turn order is built, unless something has set it already.
+
+After each action `btlTurnEnd` looks at the icons the UI shows. While any is left, the next one in the order acts
+(`btlTurnOrderAdvance`, which starts over at the end of the order). When none is left, the side's combatants may recover
+from their ailments, the ailments' turns are counted, and the other side's turn starts.
+
+In both games the guest may act between the party's turn and the enemies'.
+
+### Only in Apocalypse
+
+- Skills can add icons to every turn of the party (`bonusPressTurns`), up to eight icons in all.
+- While game flag 0x590 is set, the party's next turn has eight icons. The flag is cleared then.
+- The enemies can get more in the part of the game `gameProgressIsAdvanced` tests for: half of a number from the save
+  data, up to six icons in all.
+- The guest can cut in during the party's turn. When the turn starts, `btlRollGuestCutIn` rolls the guest's chance and
+  then after how many icons it happens: one (40%), two (30%), three (20%) or four (10%). An action that takes four or
+  more icons at once and ends the turn cancels it. The cut-in costs no icons.
+- After the party's turn the partners can attack together instead of the guest (`g_btlPartnerAttack`).
+- At the end of the enemies' turn the guest may answer with a skill (`btlSelectSourceTriggeredSkill`).
+- A smirk may end at the end of both sides' turns, for everyone. In IV the turn's end does not touch it.

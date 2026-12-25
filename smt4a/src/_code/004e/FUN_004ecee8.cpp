@@ -47,11 +47,11 @@ typedef struct BtlModelOwner {
 } BtlModelOwner;
 
 void FUN_004a9308(BtlUiA *block, u16 entry, s32 flag, s32 arg);
-void FUN_004fd508(s32 delay, BtlCommand *command, s32 mode, BtlSkill *skill, s32 flag);
+void btlQueuePressTurnChange(s32 delay, BtlCommand *command, s32 mode, BtlSkill *skill, s32 flag); // declcheck: local (kept as drafted until this unit is rewritten)
 void btlQueueHelpMessage(s32 delay, BtlCommand *command, s32 mode, s32 kind, s32 flag); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_004c9160(s32 effect, BtlInputUnit *unit, s32 a, s32 b);
 s32 FUN_003e7adc(BtlInputUnit *unit);
-BtlModelOwner *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlInputUnit *unit);
+BtlModelOwner *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlInputUnit *unit); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_003f1b3c(BtlInputUnit *unit, u32 id, s32 slot, u32 *outA, u32 *outB);
 void FUN_0047f4cc(u32 value, f32 x, f32 y, f32 z);
 
@@ -65,7 +65,7 @@ void FUN_004ecee8(BtlActorRef *ref, BtlCommand *command)
         if ((command->unit->input & (g_btlAction.entryEnemy | g_btlAction.entryGuest)) == 0) {
             FUN_004a9308(g_btlUiBlock, command->uiEntry, 0, 0);
         }
-        FUN_004fd508(delay, command, 0, command->skill, 1);
+        btlQueuePressTurnChange(delay, command, 0, command->skill, 1);
         FUN_004c9160(50, command->unit, 0, 1);
         btlCommandExtendAnimationWindow((BtlActorRef *)ref, (BtlCommand *)command, command->skill->animation, 0, 5, 5);
         return;
@@ -78,7 +78,7 @@ void FUN_004ecee8(BtlActorRef *ref, BtlCommand *command)
     }
     switch (command->target->kind) {
     case 15:
-        FUN_004fd508(delay, command, 0, command->skill, 1);
+        btlQueuePressTurnChange(delay, command, 0, command->skill, 1);
         break;
     case 17:
         return;
@@ -86,7 +86,7 @@ void FUN_004ecee8(BtlActorRef *ref, BtlCommand *command)
         FUN_004c9160(0x2E, command->unit, 0, 1);
         break;
     case 6:
-        FUN_004fd508(0, command, 1, command->skill, 1);
+        btlQueuePressTurnChange(0, command, 1, command->skill, 1);
         break;
     case 19: {
         BtlModelOwner *owner;

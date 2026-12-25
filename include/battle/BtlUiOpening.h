@@ -27,10 +27,10 @@ union BtlUiOpeningView {
     } notice;
 };
 
-/* Callees of the command-selection openers (btlUiStartCommandSelection, FUN_004abe2c). */
+/* Callees of the command-selection openers (btlUiStartTurn, FUN_004abe2c). */
 extern "C" {
 extern BtlUiGlobalsA g_btlUi;
-void btlUiStartCommandSelection(u32 unused, s32 mode, s8 first, s8 second, bool firstStrike, bool options);
+void btlUiStartTurn(u32 unused, s32 mode, s8 first, s8 second, bool firstStrike, bool options);
 void FUN_004abe2c(BtlUiA *unused, s32 mode, s8 first, s8 second, bool firstStrike, bool options);
 void eventPanelSelectSpritePreset(BtlUiObjBA *panel, s32 mode, u8 optionB, u8 optionA, u8 animated);
 void btlMenuSetMessageText(const char *message);

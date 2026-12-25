@@ -12,7 +12,7 @@ extern "C" {
 s32 scrGetArg(s32 argument);
 void scrSetResult(s32 value);
 s32 btlResolveEntryChoice(s32 choice);
-BtlCombatantEntryA* btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA* battle);
+BtlCombatantEntryA* btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA* battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Test selected eligible combatants, then the special combatant, for a parameter equal to argument 2.
 s32 FUN_0037308c(void)

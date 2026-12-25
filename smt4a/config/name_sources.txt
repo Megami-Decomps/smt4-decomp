@@ -9526,3 +9526,24 @@
 004c5ec0 btlRollFollowUpSkill inferred the skill an ally of the target answers an attack with
 004c65e8 btlGetAttackAnswerSkill inferred skill 0x105 for a target whose flags let it answer any normal attack
 004c5848 btlHasWeaknessAnswer inferred a passive skill answers a hit on a weakness (btlActionApplyToTarget)
+004fd508 btlQueuePressTurnChange inferred queues the change of the press turns for a BtlTurnResult (twin of IV's function)
+00410410 btlApplyPressTurnChange inferred adds a queued change to the press turns and counts down to the guest's cut-in
+003ebc08 btlShowPressTurns inferred shows the press turns' change since the last call and copies them to the shown pair
+004a9a50 btlUiChangePressTurns inferred animates the change of the press turn icons (btlShowPressTurns mode 0)
+004aaa80 btlUiSetPressTurns inferred sets the press turn icons at once (btlShowPressTurns mode 1)
+004a9a64 btlUiStartTurn inferred opens the battle UI for a side's turn with its press turn icons; says when the enemy strikes first
+004a9d1c btlUiEndTurn inferred closes the press turn icons when a side's turn ends (btlPassTurn)
+004abb94 btlUiClearPressTurns inferred drops the press turn icons before they are set anew
+003a9004 scrComm_Battle_GetSolidPressTurns inferred result is the number of press turns that are not blinking
+003a9020 scrComm_Battle_GetPressTurns inferred result is the number of all press turns
+0035efa0 scrComm_Battle_GetPressTurnsLeft inferred result is the larger of the two press turn counts
+0035ef38 scrComm_Battle_PressTurnsAtMost inferred tests the larger of the two press turn counts against the argument
+003cac6c scrComm_Battle_RestorePressTurns inferred puts back the press turns the side's turn began with
+003bca1c scrComm_Battle_ChangePressTurns inferred adds or takes 1 to 4 press turns
+00385c44 btlTurnStart inferred starts a side's turn: counts its press turns, resets its counters and opens the UI
+003984ac btlTurnEnd inferred twin of IV's btlTurnEnd: recovery from ailments, the guest's turn, then the other side's
+003f034c btlPassTurn inferred passes the turn to the other side (the end of IV's btlTurnEnd)
+003e892c btlTurnOrderAdvance inferred moves to the next entry of the turn order and starts it over at its end
+003e82d4 btlGetActingEntry inferred the entry whose turn it is, -1 when no press turns are left
+003ed6e8 btlRollGuestCutIn inferred rolls whether the guest cuts in during the party's turn and after how many press turns
+00573c08 g_btlReflectFlags inferred the battle and entry flag masks of the functions that queue reflect actions

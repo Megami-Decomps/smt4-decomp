@@ -1,10 +1,10 @@
 #include "battle/BtlMainAccess.h"
 #include "battle/btlMain.h"
 #include "shard/W6_W6Match3_BtlCombatantEntryA.h"
+#include "battle/BtlGuest.h"
 
 extern "C" {
 u32 scrGetArg(u32 argument);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
 void scrSetResult(s32 result);
 
 // Test the requested status bit on the selected combatant, if one exists.

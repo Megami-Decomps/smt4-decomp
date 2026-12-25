@@ -7,7 +7,7 @@
 
 extern "C" {
 u32 scrGetArg(u32 index);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 void scrSetResult(s32 result);
 
 // Check whether any eligible combatant has a positive value in entry category 19.

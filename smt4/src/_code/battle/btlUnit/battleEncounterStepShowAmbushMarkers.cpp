@@ -18,6 +18,7 @@
 #include "battle/BattleHelpers.h"
 #include "shard/W6_W6Match1_BattleVersionResources.h"
 #include "AsdSDK/Source/Gfx/Effect/effGeometry.h"
+#include "battle/BtlTurns.h"
 
 extern "C" {
 
@@ -25,7 +26,6 @@ extern BtlEffectWork *g_btlAux; // declcheck: local (the shared declaration does
 extern BattleMarkerTimings g_btlMarkerTimings;
 
 void btlCameraStartMove(BtlCamera *camera, s32 frames);
-void battleInitializeTurnOrder(BtlMainState *battle);
 void btlSetSelectedListedValue(s32 value);
 void FUN_003ae720(BtlUi *ui, s32 immediate);
 u32 battleEncounterStepAwaitCompletion(BattleEncounterQuery *query, BtlMainState *battle);

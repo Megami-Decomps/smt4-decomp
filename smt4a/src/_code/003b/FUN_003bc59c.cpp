@@ -45,7 +45,7 @@ struct BattleChoiceSpan {
 extern "C" {
 u32 scrGetArg(s32 index);
 void scrSetResult(s32 value);
-const BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state);
+const BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state); // declcheck: local (kept as drafted until this unit is rewritten)
 s32 battleCountActionsByAttribute(const BtlCombatantEntryA *combatant, u32 attribute);
 
 /* Script command: counts the skills of one attribute (arg 0) among the actions of the chosen combatants,

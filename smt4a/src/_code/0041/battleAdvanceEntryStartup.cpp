@@ -23,7 +23,7 @@ s32 screenFaderIsSettled(u32 slot);
 s32 btlStageGetModeIndex(u32 context);
 void FUN_004f5238(BtlAuxA *context, u32 first, u32 second, u32 kind,
                   u32 enabled, u32 mode, u32 flags, u32 active, u32 extra, f32 x, f32 y);
-void btlUiEnterStateEntryStartup(BtlUiA *ui);
+void btlUiEndTurn(BtlUiA *ui);
 s32 dialogIsActive(void);
 void dialogClose(s32 mode);
 s32 btlUiIsIdleB(BtlUiA *ui);
@@ -42,7 +42,7 @@ void battleAdvanceEntryStartup(EntryStartupStep *step)
             if (index >= 0)
                 height = DAT_00529780[index].height;
             FUN_004f5238(g_btlAux, 0, 0, 9, 0, 6, 0, 1, 0, 0.0f, height);
-            btlUiEnterStateEntryStartup(g_btlUiBlock);
+            btlUiEndTurn(g_btlUiBlock);
             if (dialogIsActive())
                 dialogClose(1);
             ++step->phase;

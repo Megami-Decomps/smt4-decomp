@@ -2,10 +2,10 @@
 #include "battle/BtlMainAccess.h"
 #include "battle/btlHelp.h"
 #include "shard/W6_W6Match3_BtlCombatantEntryA.h"
+#include "battle/BtlGuest.h"
 
 extern "C" {
 extern BtlHelpGlobalsA g_btlHelp;
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
 
 /* Issues a targeted resource request unless the help state suppresses new requests. */
 u32 btlHelpRequestGuestQuest(u32 object, s32 index, u8 option)

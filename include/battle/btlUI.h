@@ -535,7 +535,6 @@ extern "C" {
 #endif
 
 /* Apocalypse: selects the global turn-icon panel; the supplied owner is unused. */
-void FUN_004a9a50(void *owner, s32 totalChange, s32 partialChange);
 
 #ifdef __cplusplus
 }
@@ -545,7 +544,6 @@ void FUN_004a9a50(void *owner, s32 totalChange, s32 partialChange);
 extern "C" {
 #endif
 
-void FUN_003ae120(BtlUi *arg0, s8 arg1, s8 arg2);
 
 #ifdef __cplusplus
 }

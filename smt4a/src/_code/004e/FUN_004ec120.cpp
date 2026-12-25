@@ -26,7 +26,7 @@ int FUN_004ed5b4(int *, unsigned int *, int, unsigned int);
 int btlStageResetAndClearCameraFlag(...);
 int FUN_004f94b8(...);
 int stateSnapshotIsReady(void);
-int FUN_004fd508(...);
+int btlQueuePressTurnChange(...); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* stack frame of param_4: 1 slot(s), 4 byte(s) */
 typedef struct {
@@ -82,7 +82,7 @@ extern int *battleActionSnapshotCommand(int *, unsigned int *, int, unsigned int
 /* Supplied declaration required: FUN_004f94b8. */
 /* Supplied declaration required: stateSnapshotIsReady. */
 extern int FUN_004fa0c4(int);
-/* Supplied declaration required: FUN_004fd508. */
+/* Supplied declaration required: btlQueuePressTurnChange. */
 
 
 int * FUN_004ec120(int *param_1,unsigned int param_2,unsigned int param_3,unsigned int param_4)
@@ -330,7 +330,7 @@ int * FUN_004ec120(int *param_1,unsigned int param_2,unsigned int param_3,unsign
       if (temp_v6 == 0) {
         return (int *)0x0;
       }
-      FUN_004fd508(0,puVar9,0xf,*(unsigned int *)(temp_v4 + 0x28),1);
+      btlQueuePressTurnChange(0,puVar9,0xf,*(unsigned int *)(temp_v4 + 0x28),1);
       temp_v4 = *param_1;
       temp_v5 = *(unsigned int *)(temp_v4 + 0x45a0) | DAT_00571248;
       temp_v2 = *(unsigned int *)(temp_v4 + 0x45a4) | DAT_0057124c;

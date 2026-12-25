@@ -4,10 +4,10 @@
 #include "shard/W6_W6Match7_BattleCandidateMasks.h"
 #include "util/SlotRangeSelect.h"
 #include "script/ScriptArgs.h"
+#include "battle/BtlGuest.h"
 
 extern "C" {
 s32 btlResolveEntryChoice(s32);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *);
 s32 FUN_003249c0(const BtlCombatantEntryA *entry, s32 id);
 }
 

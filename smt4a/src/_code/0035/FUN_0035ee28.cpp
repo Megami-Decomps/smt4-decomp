@@ -8,7 +8,7 @@ extern "C" {
 s32 scrGetArg(s32);
 s32 btlResolveEntryChoice(s32);
 void scrSetResult(s32);
-s32 btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *);
+s32 btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Test whether the eligible entries in the requested group fit within a limit.
 u32 FUN_0035ee28(void)

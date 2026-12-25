@@ -6,7 +6,7 @@
 #include "script/ScriptArgs.h"
 
 extern "C" {
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Check eligible selected combatants and the active override for a unit ID.
 u32 FUN_0034e27c(void)

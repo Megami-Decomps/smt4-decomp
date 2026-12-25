@@ -4,12 +4,12 @@
 #include "battle/BtlMainAccess.h"
 #include "battle/BattleHelpers_Smt4a.h"
 #include "util/SlotRangeSelect.h"
+#include "battle/BtlGuest.h"
 
 extern "C" {
 s32 scrGetArg(s32 index);
 void scrSetResult(s32 value);
 s32 btlResolveEntryChoice(s32 selector);
-BtlCombatantEntryA* btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA*);
 
 u32 scrAnyEligibleUnitIdMatchesCondition()
 {

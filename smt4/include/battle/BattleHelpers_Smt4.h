@@ -7,7 +7,7 @@ struct BattleUnitSnapshot;
 struct SnapshotUnitSource;
 extern "C" {
 
-void btlUiInvalidateIndexedEntries(void);
+void btlUiClearPressTurns(void);
 
 void btlBuildUnitSnapshot(BattleUnitSnapshot *snapshot, const SnapshotUnitSource *unit);
 

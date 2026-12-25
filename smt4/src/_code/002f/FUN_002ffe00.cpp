@@ -12,7 +12,7 @@ u32 FUN_002ffe00(void)
     u32 divisor = scrGetArg(0);
     BtlMainState *btl = btlGetMainState();
 
-    scrSetResult((btl->encounterControl.busyA + 1) % (int)divisor);
+    scrSetResult((btl->encounterControl.rounds + 1) % (int)divisor);
     return 1;
 }
 

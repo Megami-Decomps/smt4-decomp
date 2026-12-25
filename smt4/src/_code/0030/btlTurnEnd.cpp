@@ -3,7 +3,7 @@
  * after the turn-pass test, the u64 sign); the 32-bit view at some sites scored better (110) but chose the view per
  * site by score, which the wave 76 review rejected. Left: retail's first state request (12, after the listed-action
  * test) has the value in r0 and the block in r1 with its own epilogue (it shares the others' store here, which shifts
- * every later branch target); the clear of 0x1002080 before FUN_003ae3cc uses r0 in retail; the turn-pass update is
+ * every later branch target); the clear of 0x1002080 before btlUiEndTurn uses r0 in retail; the turn-pass update is
  * scheduled after the counter address; the second loop's entry base is r1 in retail (r2 here). */
 #include "battle/BtlGlobals.h"
 #include "battle/BtlUiGlobal.h"
@@ -12,6 +12,7 @@
 #include "ui/UiControl.h"
 #include "AsdSDK/Source/Sys/Gx/AsdGxCommandList.h"
 #include "battle/BtlActionResolve.h"
+#include "battle/BtlTurns.h"
 
 extern "C" {
 
@@ -22,7 +23,7 @@ void btlUiRefreshSlotRanks(BtlUi *ui);
 void FUN_00255180(u32 id, s32 index, s32 value);
 void btlClearEntryStatusModifiers(BtlMainState *battle, s32 mode);
 void FUN_0033b100(BtlMainState *battle, s32 mode);
-void FUN_003ae3cc(BtlUi *ui);
+void btlUiEndTurn(BtlUi *ui);
 void FUN_003af0c4(BtlUi *ui, u32 value);
 void FUN_003ddc44(u32 slot, u32 extra);
 void FUN_003bef8c(void);
@@ -84,8 +85,8 @@ static __inline void btlTurnCounterAdd(u8 *counter)
     *counter = *counter < 255 ? *counter : 255;
 }
 
-/* Ends a side's turn. While actions are still listed or the cursor moves, the main process is sent back to wait;
- * otherwise the ending side's units roll for recovery from their ailments (sleep, panic, bind and poison bits) and
+/* Ends a side's turn. While it still has press turns the next combatant in the order acts;
+ * otherwise the ending side's units roll for recovery from their ailments (kinds 3, 6, 7 and 8) and
  * count the ailments' turns, the support unit may comment, and the turn passes to the other side. */
 void btlTurnEnd(BtlMainState *battle)
 {
@@ -98,11 +99,11 @@ void btlTurnEnd(BtlMainState *battle)
         btlRequestState(8);
         return;
     }
-    if (battle->menuCursor.stepsX > 0 || battle->menuCursor.stepsY > 0) {
+    if (battle->pressTurns.shownSolid > 0 || battle->pressTurns.shownTotal > 0) {
         if ((battle->editorControl.flags & 0x10) == 0) {
             if ((battle->battleFlags & 0x80) == 0) {
                 if ((battle->battleFlags & 0x1000000) == 0)
-                    pickerAdvance(battle);
+                    btlTurnOrderAdvance(battle);
             }
         }
         btlUiRefreshSlotRanks(g_btlUiBlock);
@@ -174,11 +175,11 @@ void btlTurnEnd(BtlMainState *battle)
     }
 
     battle->battleMask &= ~0x1002080ULL;
-    FUN_003ae3cc(g_btlUiBlock);
+    btlUiEndTurn(g_btlUiBlock);
     if (battle->battleMask & 4) {
         battle->battleMask &= ~0x1004ULL;
-        btlTurnCounterAdd(&battle->encounterControl.busyA);
-        btlTurnCounterAdd(&battle->encounterControl.bonus);
+        btlTurnCounterAdd(&battle->encounterControl.rounds);
+        btlTurnCounterAdd(&battle->encounterControl.sideTurns);
         btlRequestState(17);
         btlClearEntryStatusModifiers(battle, 0);
         FUN_0033b100(battle, 1);
@@ -187,7 +188,7 @@ void btlTurnEnd(BtlMainState *battle)
         FUN_003ddc44(0, 0);
         battle->battleMask &= ~0x1000ULL;
         battle->battleMask |= 4;
-        btlTurnCounterAdd(&battle->encounterControl.bonus);
+        btlTurnCounterAdd(&battle->encounterControl.sideTurns);
         btlRequestState(17);
         btlClearEntryStatusModifiers(battle, 1);
         FUN_0033b100(battle, 0);

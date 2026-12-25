@@ -3,7 +3,7 @@
 
 extern "C" {
 
-UnitCategoryState *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state);
+UnitCategoryState *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void FUN_003f1b3c(BtlMainStateA *state, s32 category, s32 kind, u8 info[8], s32 *effectId);
 s32 FUN_0047f4cc(s32 effectId, f32 scale, f32 alphaA, f32 alphaB);
 

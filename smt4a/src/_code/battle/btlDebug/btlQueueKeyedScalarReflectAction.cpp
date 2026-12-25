@@ -30,14 +30,14 @@ u32 btlQueueKeyedScalarReflectAction(s32 actorId, u32 parameter, BtlActionRecord
         u64 secondary;
     };
     extern EventDebugGlobalsView g_btlEvent;
-    extern EventDebugMasksView DAT_00573c08;
+    extern EventDebugMasksView g_btlReflectFlags;
     if ((command->status & 1) && (command->status & 0x80)) {
         BtlMainStateA *state = btlGetMainState();
         BtlCombatantEntryA *entry = btlMainFindEntryByListedId(state, command->apocalypse.memberId);
-        entry->flags |= (DAT_00573c08.secondary | DAT_00573c08.primary);
+        entry->flags |= (g_btlReflectFlags.secondary | g_btlReflectFlags.primary);
         if (btlEventSelectDefeatTrigger(g_btlEvent.owner, command, 1) == 0 ||
             (btlHasDuplicateEnemyDemonId(state, command) != NULL && FUN_003f0254(state, command) == NULL) ||
-            (DAT_00573c08.required & entry->flags) == 0) {
+            (g_btlReflectFlags.required & entry->flags) == 0) {
             queueEntryAction(actorId, parameter, entry, 1);
         }
     }

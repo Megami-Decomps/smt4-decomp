@@ -17,7 +17,7 @@ extern "C" {
 u32 scrGetArg(s32 argument);
 u32 btlResolveEntryChoice(u32 choice);
 void scrSetResult(s32 result);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Test eligible group entries and the special active entry for a positive counter. */
 u32 FUN_003bbe24(void)

@@ -8,7 +8,7 @@ typedef struct BtlUnitState {
     /* 0x74 */ s32 counters[12];
 } BtlUnitState;
 
-extern BtlUnitState *btlFindFirstEntryMatchingCategoryAndRequiredMask(void *mainState);
+extern BtlUnitState *btlFindFirstEntryMatchingCategoryAndRequiredMask(void *mainState); // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern int scrGetArg(u32 index);
 extern int scrSetResult(int value);
 

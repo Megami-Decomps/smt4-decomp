@@ -87,8 +87,8 @@ u32 btlSkillCheckApplicable(BtlEntry *entry, const SkillDataRecord *skill, s32 c
     if (skill->use.target == 4) {
         needs |= NEED_DEAD;
     }
-    if (skill->needsMenuRoom != 0) {
-        needs |= NEED_MENU_ROOM;
+    if (skill->extraTurns != 0) {
+        needs |= NEED_TURN_ROOM;
     }
 
     if ((needs & NEED_HEAL) != 0) {
@@ -185,12 +185,12 @@ u32 btlSkillCheckApplicable(BtlEntry *entry, const SkillDataRecord *skill, s32 c
     if ((needs & NEED_DEAD) != 0 && entry->data.statusFlags == 0) {
         met |= NEED_DEAD;
     }
-    if ((needs & NEED_MENU_ROOM) != 0) {
+    if ((needs & NEED_TURN_ROOM) != 0) {
         BtlMainState *state = btlGetMainState();
-        s16 cursorX = state->menuCursor.x;
-        s16 cursorY = state->menuCursor.y;
+        s16 cursorX = state->pressTurns.solid;
+        s16 cursorY = state->pressTurns.total;
         if ((cursorY > cursorX ? cursorY : cursorX) < 8) {
-            met |= NEED_MENU_ROOM;
+            met |= NEED_TURN_ROOM;
         }
     }
     if ((needs & NEED_STAT_CHANGE) != 0) {

@@ -8,7 +8,7 @@ extern "C" {
 u32 scrGetArg(u32 index);
 s32 btlResolveEntryChoice(u32 choice);
 void scrSetResult(s32 result);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Test whether any eligible selected combatant has a zero encoded stat level.
 u32 FUN_0037fb04(void)

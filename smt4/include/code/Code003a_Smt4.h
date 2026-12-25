@@ -6,7 +6,9 @@ struct Scene;
 struct BtlUi;
 extern "C" {
 
-void btlUiRefreshSpriteRowMarks(BtlUi *unused, s8 rowDelta, s8 markDelta);
+/* Adds icons and blinking ones to the row the UI shows: at once, or with an animation. */
+void btlUiSetPressTurns(BtlUi *unused, s8 iconChange, s8 blinkingChange);
+void btlUiChangePressTurns(BtlUi *unused, s8 iconChange, s8 blinkingChange);
 
 void FUN_003a3914(Scene *scene);
 

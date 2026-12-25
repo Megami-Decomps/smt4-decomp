@@ -58,14 +58,14 @@ int scrScriptProcessStartEntry(...);
 int sysMemClear(...);
 int btlPlayMenuConfirmSe(void);
 int stateAtCIs4(...);
-int btlFindFirstEntryMatchingCategoryAndRequiredMask(void);
+int btlFindFirstEntryMatchingCategoryAndRequiredMask(void); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlHasFilteredCommand(void);
 int btlFindSelectionIndexByOrdinal(unsigned int, int);
-int FUN_003f034c(...);
-int btlAiBuildTurnOrder(unsigned int);
+int btlPassTurn(...); // declcheck: local (kept as drafted until this unit is rewritten)
+int btlAiBuildTurnOrder(unsigned int); // declcheck: local (kept as drafted until this unit is rewritten)
 int chainCountIdUnflagged(...);
 int jyoucyuEnsureResidentEntry(void);
-int btlUiEnterStateEntryStartup(...);
+int btlUiEndTurn(...);
 int FUN_004aa2e0(unsigned int, int);
 int FUN_004ac0bc(...);
 int FUN_004c5da4(int, int);
@@ -224,7 +224,7 @@ extern int FUN_003ed878(unsigned int);
 /* Supplied declaration required: btlTurnEndApplyRegenSkills. */
 /* Supplied declaration required: btlFindSelectionIndexByOrdinal. */
 /* Supplied declaration required: btlDecideEnemyFlee. */
-/* Supplied declaration required: FUN_003f034c. */
+/* Supplied declaration required: btlPassTurn. */
 /* Supplied declaration required: btlAiBuildTurnOrder. */
 /* Supplied declaration required: FUN_003fda64. */
 /* Supplied declaration required: resourceReleaseReference. */
@@ -234,7 +234,7 @@ extern int isZero(unsigned int);
 /* Supplied declaration required: FUN_0047dd4c. */
 /* Supplied declaration required: jyoucyuEnsureResidentEntry. */
 /* Supplied declaration required: callJyoucyuGetTableEntry1. */
-/* Supplied declaration required: btlUiEnterStateEntryStartup. */
+/* Supplied declaration required: btlUiEndTurn. */
 /* Supplied declaration required: FUN_004aa2e0. */
 extern int FUN_004aaa4c(unsigned int);
 extern int FUN_004aaf94(unsigned int);
@@ -678,7 +678,7 @@ LAB_0024c88c:
   case 0x15:
     temp_v3 = chainCountIdUnflagged(g_btlActionReflect,0);
     if ((temp_v3 < 1) && (temp_v3 = FUN_003ed878(temp_v2), temp_v3 == 0)) {
-      FUN_003f034c(temp_v2);
+      btlPassTurn(temp_v2);
     }
     goto LAB_0024d75c;
   case 0x16:
@@ -711,7 +711,7 @@ LAB_0024c88c:
             goto joined_r0x0024cba8;
           }
           *(unsigned int *)(temp_v2 + 0xa8) = 0;
-          FUN_003f034c(temp_v2);
+          btlPassTurn(temp_v2);
           temp_v5 = *(unsigned int *)(temp_v2 + 0x45a4) | DAT_00573afc;
           *puVar16 = *puVar16 | DAT_00573af8;
           *(unsigned int *)(temp_v2 + 0x45a4) = temp_v5;
@@ -752,7 +752,7 @@ joined_r0x0024cba8:
         temp_v3 = temp_v3 + 1;
       } while (temp_v3 < 0xc);
       FUN_004ac0bc(g_btlUiBlock);
-      btlUiEnterStateEntryStartup(g_btlUiBlock);
+      btlUiEndTurn(g_btlUiBlock);
       if (*(int *)(temp_v2 + 0x1ec4) != 0) {
         asdMemFree();
         *(int *)(temp_v2 + 0x1ec4) = 0;

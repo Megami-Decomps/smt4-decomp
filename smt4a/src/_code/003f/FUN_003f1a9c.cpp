@@ -24,7 +24,7 @@ struct BattleEntryView {
 
 extern "C" {
 extern BattleMaskView g_btlMain;
-BattleEntryView* btlFindFirstEntryMatchingCategoryAndRequiredMask(BattleObjectView* object);
+BattleEntryView* btlFindFirstEntryMatchingCategoryAndRequiredMask(BattleObjectView* object); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Resolve a valid table ID and optionally test and set the object's battle mask.
 s32 FUN_003f1a9c(BattleObjectView* object, s32 mode)

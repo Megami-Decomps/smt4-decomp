@@ -6732,3 +6732,19 @@
 0027e3e8 btlEventSelectDefeatTrigger inferred calls btlEventSelectTrigger with type 5 for a defeated combatant
 00245cc0 btlGetStatMinimum inferred the minimum of a combatant's stat or counter; btlAdjustPropertyClamped keeps the value within the two
 0023dcfc btlGetStatMaximum inferred the maximum of a combatant's stat or counter; btlAdjustPropertyClamped keeps the value within the two
+0026beb4 btlQueuePressTurnChange inferred queues the change of the press turns for a BtlTurnResult (twin of the Apocalypse function)
+00338060 btlShowPressTurns inferred shows the press turns' change since the last call and copies them to the shown pair
+003ae120 btlUiChangePressTurns inferred animates the change of the press turn icons (btlShowPressTurns mode 0)
+003aea90 btlUiSetPressTurns inferred sets the press turn icons at once (btlShowPressTurns mode 1)
+003ae134 btlUiStartTurn inferred opens the battle UI for a side's turn with its press turn icons; says when the enemy strikes first
+003ae3cc btlUiEndTurn inferred closes the press turn icons when a side's turn ends (btlTurnEnd)
+003af0b0 btlUiClearPressTurns inferred drops the press turn icons before they are set anew
+00312508 scrComm_Battle_GetSolidPressTurns inferred result is the number of press turns that are not blinking
+00312524 scrComm_Battle_GetPressTurns inferred result is the number of all press turns
+002e3f28 scrComm_Battle_GetPressTurnsLeft inferred result is the larger of the two press turn counts
+002e3ec0 scrComm_Battle_PressTurnsAtMost inferred tests the larger of the two press turn counts against the argument
+00327b2c scrComm_Battle_RestorePressTurns inferred puts back the press turns the side's turn began with
+0031f2b8 scrComm_Battle_ChangePressTurns inferred adds or takes 1 to 4 press turns
+00254ec8 btlTurnOrderAdvance inferred moves to the next entry of the turn order and starts it over at its end
+00336740 btlGetActingEntry inferred the entry whose turn it is, -1 when no press turns are left
+001fc6e8 battleMainEnterState inferred runs once when the battle's main process changes its state (battleMainProcessUpdate)

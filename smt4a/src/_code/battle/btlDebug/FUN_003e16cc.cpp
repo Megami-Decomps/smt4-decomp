@@ -65,8 +65,8 @@ void btlReflectQueueKind44(s32 offset, StateObject* object, BattleUnitEntry* uni
 void btlReflectInitKind10(s32 offset, StateObject* object, BattleUnitEntry* unit, u32 kind, s32 arg); // declcheck: local (kept as drafted until this unit is rewritten)
 void btlQueueActionMessage(s32 offset, StateObject* object, s32 id, s32 a, s32 b, s32 c, s32 d); // declcheck: local (kept as drafted until this unit is rewritten)
 void btlCameraStartMove(s32 camera, s32 arg);
-void FUN_003ed6e8(BattleState* state);
-void btlAiBuildTurnOrder(BattleState* state);
+void btlRollGuestCutIn(BattleState* state); // declcheck: local (kept as drafted until this unit is rewritten)
+void btlAiBuildTurnOrder(BattleState* state); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_004aa2e0(BtlUiA *ui, s32 arg);
 s32 FUN_003e0cd4(StateObject* object, BattleState* state);
 
@@ -128,7 +128,7 @@ s32 FUN_003e16cc(StateObject* object, BattleState* state)
         btlCameraStartMove(g_btlCamera, 0);
     }
     if ((g_btlEncount.initialStateMask & state->pendingMask) == 0) {
-        FUN_003ed6e8(state);
+        btlRollGuestCutIn(state);
         btlAiBuildTurnOrder(state);
         state->pendingMask = g_btlEncount.order.mask | state->pendingMask | g_btlEncount.orderBuiltMask;
         FUN_004aa2e0(g_btlUiBlock, 0);

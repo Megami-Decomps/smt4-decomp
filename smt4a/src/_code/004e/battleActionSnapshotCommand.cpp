@@ -38,7 +38,7 @@ static inline UnitCommandState *unitCommandState(BtlUnitA *source)
 }
 
 extern "C" {
-void btlPruneTurnOrderEntries(BattleCommandState *battle);
+void btlPruneTurnOrderEntries(BattleCommandState *battle); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 u32 battleActionSnapshotCommand(BattleCommandOwner *owner, BtlUnitA *source)
 {

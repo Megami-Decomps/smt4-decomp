@@ -9,7 +9,7 @@ struct BattleEntity {
 
 extern "C" {
 s32 scrGetArg(u32 index);
-BattleEntity *btlFindFirstEntryMatchingCategoryAndRequiredMask(BattleMainState *);
+BattleEntity *btlFindFirstEntryMatchingCategoryAndRequiredMask(BattleMainState *); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void scrSetResult(s32);
 
 // Compare the selected battle entity's statistic with the script threshold.

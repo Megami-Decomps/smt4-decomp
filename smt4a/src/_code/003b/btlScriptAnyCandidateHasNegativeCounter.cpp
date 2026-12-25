@@ -4,9 +4,9 @@
 #include "shard/W6_W6Match7_BattleCandidateMasks.h"
 #include "util/SlotRangeSelect.h"
 #include "script/ScriptArgs.h"
+#include "battle/BtlGuest.h"
 
 extern "C" {
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
 
 /* Tests whether any eligible combatant has a negative value for the selected stat. */
 u32 btlScriptAnyCandidateHasNegativeCounter(void)

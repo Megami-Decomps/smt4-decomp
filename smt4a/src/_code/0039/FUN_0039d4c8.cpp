@@ -7,7 +7,7 @@
 extern "C" {
 s32 scrGetArg(u32);
 u32 btlResolveEntryChoice(s32);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *); // declcheck: local (kept as drafted until this unit is rewritten)
 void scrSetResult(s32);
 
 /* Test selected eligible combatants, including the special entry, for enough missing HP. */

@@ -5,7 +5,7 @@
 /* The party action gate inlined here, with its out-of-line copy in FUN_003ec7b0. */
 static __inline u32 btlPartyActionsAllowed(const BtlMainStateExtA *battle)
 {
-    if (battle->count > 0) {
+    if (battle->guestCutInTurns > 0) {
         if ((g_btlMain.partyTarget.mask & battle->stateFlags64.bits) == 0 &&
             (g_btlMain.transition.mask & battle->stateFlags64.bits) == 0) {
             return 1;

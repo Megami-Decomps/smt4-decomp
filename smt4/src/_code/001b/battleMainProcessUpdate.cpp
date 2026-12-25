@@ -160,7 +160,7 @@ void btlAiScriptIsFinished(void *script);
 s32 btlHasFilteredCommand(BattleTaskContext *work);
 s32 btlUiIsIdleForCommand(void *ui);
 void btlUiRecountParty(void *ui);
-void FUN_003ae3cc(void *ui);
+void btlUiEndTurn(void *ui);
 void asdMemFree(void *allocation);
 void memClear(void *memory, u32 size);
 void wordTripleClear(u32 *values);
@@ -202,7 +202,7 @@ s32 tmnlHasSelection();
 void tmnlResetSelection();
 void titleSetSlotValueState2(u32 screen, u32 duration);
 void jyoucyuGetSecondTableEntry();
-void FUN_001fc6e8(s32 state);
+void battleMainEnterState(s32 state);
 void battleUpdateScreenFade(BattleTaskContext *work, u32 screen);
 }
 
@@ -244,7 +244,7 @@ static inline void restoreBattleTaskData()
 static inline void resetBattleTaskRound(BattleTaskContext *work)
 {
     btlUiRecountParty(g_btlUiBlock);
-    FUN_003ae3cc(g_btlUiBlock);
+    btlUiEndTurn(g_btlUiBlock);
     if (work->allocation) {
         asdMemFree(work->allocation);
         work->allocation = NULL;
@@ -628,7 +628,7 @@ extern "C" s32 battleMainProcessUpdate()
         ++work->timer;
     ++work->frames;
     if (work->nextState >= 0)
-        FUN_001fc6e8(work->nextState);
+        battleMainEnterState(work->nextState);
     battleUpdateScreenFade(work, 0);
     battleUpdateScreenFade(work, 1);
     return 0;

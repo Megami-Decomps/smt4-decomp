@@ -6,7 +6,7 @@
 #include "gamedata/GameDataAccess_VariantI.h"
 
 extern "C" {
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 void scrSetResult(s32 value);
 
 /* Report an eligible combatant whose maximum HP does not exceed its source maximum. */

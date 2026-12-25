@@ -20,7 +20,7 @@ int btlReflectSetValuePair(...);
 unsigned int FUN_0023f27c(int, unsigned int, unsigned int, unsigned int, void *, int, int, int, int);
 int btlSlotManagerResetAll(...);
 int saveFlagClearOrSubtractCounter(...);
-int btlMenuCursorStepReflectAction(...);
+int btlQueuePressTurnChange(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int gameSavedFlagSet(void);
 int itemTableGetItemRecord(void);
 int FUN_0033b33c(...);
@@ -142,7 +142,7 @@ extern int battleGetEntryHalfword(int, unsigned int);
 /* Supplied declaration required: btlQueueHit. */
 /* Supplied declaration required: FUN_00256898. */
 /* Supplied declaration required: btlReflectQueueKind34. */
-/* Supplied declaration required: btlMenuCursorStepReflectAction. */
+/* Supplied declaration required: btlQueuePressTurnChange. */
 /* Supplied declaration required: FUN_00282820. */
 /* Supplied declaration required: btlMainFindEntryByListedId. */
 extern int btlEffectGetRepeatDelay(int); // declcheck: local (kept as drafted until this unit is rewritten)
@@ -588,18 +588,18 @@ LAB_003d444c:
     if (*(short *)(param_2[10] + 0x14c) != 9) {
       if (temp_v14 >= 1) {
         if (param_2[0xc] == 0) {
-          btlMenuCursorStepReflectAction(temp_v20 + temp_v4,param_2,param_2[4],param_2[9],1);
+          btlQueuePressTurnChange(temp_v20 + temp_v4,param_2,param_2[4],param_2[9],1);
         }
       }
       else {
-        btlMenuCursorStepReflectAction(temp_v20 + temp_v4,param_2,0,param_2[9],1);
+        btlQueuePressTurnChange(temp_v20 + temp_v4,param_2,0,param_2[9],1);
       }
       if (0 < (int)param_2[6]) {
-        btlMenuCursorStepReflectAction(temp_v20 + temp_v4 + 0x14,param_2,param_2[6],param_2[9],1);
+        btlQueuePressTurnChange(temp_v20 + temp_v4 + 0x14,param_2,param_2[6],param_2[9],1);
       }
     }
     else {
-      btlMenuCursorStepReflectAction(temp_v20 + temp_v4,param_2,0xb,param_2[9],1);
+      btlQueuePressTurnChange(temp_v20 + temp_v4,param_2,0xb,param_2[9],1);
     }
   }
   if ((*param_2 & 0x1080) == 0) {

@@ -8,7 +8,7 @@ extern "C" {
 s32 scrGetArg(s32 argument);
 u32 btlResolveEntryChoice(s32 choice);
 void scrSetResult(s32 result);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Test the selected encoded affinity on eligible group entries and the active special entry. */
 u32 FUN_0038cd98(void)

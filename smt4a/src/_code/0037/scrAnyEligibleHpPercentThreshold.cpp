@@ -3,6 +3,7 @@
 #include "shard/W6_W6Match7_BattleCandidateMasks.h"
 #include "battle/BtlMainAccess.h"
 #include "util/SlotRangeSelect.h"
+#include "battle/BtlGuest.h"
 
 namespace {
 inline s32 hpPercent(s32 hp, s32 maxHp)
@@ -15,7 +16,6 @@ extern "C" {
 s32 scrGetArg(s32);
 void scrSetResult(s32);
 s32 btlResolveEntryChoice(s32);
-BtlCombatantEntryA* btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA*);
 
 /* Check eligible HP percentages, preserving the special entry's opposite comparison. */
 u32 scrAnyEligibleHpPercentThreshold(void)

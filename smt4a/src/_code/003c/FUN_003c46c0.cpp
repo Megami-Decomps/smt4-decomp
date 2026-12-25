@@ -7,7 +7,7 @@
 
 extern "C" {
 
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Tests selected eligible copies of a unit, including the active override, for a pending effect in columns 14 or 16. */
 u32 FUN_003c46c0(void)

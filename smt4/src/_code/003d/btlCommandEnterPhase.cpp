@@ -43,7 +43,7 @@ void FUN_00256898(s32 a, s32 b);
 u32 FUN_003d3ba8(BtlMainState **block, CommandState *work);
 u32 FUN_001d2710(BtlMainState *state, CommandState *work, s32 a, s32 target);
 u32 btlResolveCommandEvent(BtlMainState **block, CommandState *work);
-void btlMenuCursorStepReflectAction(s32 chance, CommandState *work, s32 a, BtlActionRecord *record, s32 b);
+void btlQueuePressTurnChange(s32 chance, CommandState *work, s32 a, BtlActionRecord *record, s32 b); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 questGetCurrentRecordHalf4(void);
 u32 btlReflectCreateKind10(s32 a, CommandState *work, s32 value, s32 b);
 void frameRangeExtend(BtlMainState **block, CommandState *work, s32 id, s32 a, s32 b, s32 c); // declcheck: local (the shared declaration does not compile here or changes this unit)
@@ -195,7 +195,7 @@ void btlCommandEnterPhase(BtlMainState **block, s32 phase)
         return;
     case 18: {
         s32 chance = (work->flags & 0x1080) == 0 ? 50 : 0;
-        btlMenuCursorStepReflectAction(chance, work, 0, NULL, 1);
+        btlQueuePressTurnChange(chance, work, 0, NULL, 1);
         if (s32 value = questGetCurrentRecordHalf4())
             btlReflectCreateKind10(0, work, value, -1);
         return;
@@ -204,10 +204,10 @@ void btlCommandEnterPhase(BtlMainState **block, s32 phase)
         s32 chance = (work->flags & 0x1080) == 0 ? 50 : 0;
         s32 kind = work->selection->kind;
         if (kind == 6) {
-            btlMenuCursorStepReflectAction(0, work, 1, work->record, 1);
+            btlQueuePressTurnChange(0, work, 1, work->record, 1);
             frameRangeExtend(block, work, work->record->memberId, 0, 5, 5);
         } else if (kind == 15) {
-            btlMenuCursorStepReflectAction(chance, work, 0, work->record, 1);
+            btlQueuePressTurnChange(chance, work, 0, work->record, 1);
             frameRangeExtend(block, work, work->record->memberId, 0, 5, 5);
         }
         return;

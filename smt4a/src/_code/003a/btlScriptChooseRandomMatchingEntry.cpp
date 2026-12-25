@@ -9,10 +9,10 @@
 #include "shard/W6_W6Match7_BattleCandidateMasks.h"
 #include "util/SlotRangeSelect.h"
 #include "script/ScriptArgs.h"
+#include "battle/BtlGuest.h"
 
 extern "C" {
 s32 btlCombatantHasSkillAction(BtlCombatantEntryA *, u32 condition);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *);
 
 // Pick a random battle entry satisfying the current masks and script-supplied condition.
 u32 btlScriptChooseRandomMatchingEntry(void)

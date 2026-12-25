@@ -5,7 +5,7 @@
 #include "battle/BtlGlobals.h"
 
 extern "C" {
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state); // declcheck: local (kept as drafted until this unit is rewritten)
 u32 FUN_004c5da4(s32 unitIndex, s32 markQueued);
 
 /* Resolve the active actor's queued skill and optionally mark this queue as consumed. */

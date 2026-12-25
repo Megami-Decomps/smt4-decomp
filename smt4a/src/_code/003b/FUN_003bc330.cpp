@@ -6,7 +6,7 @@
 extern "C" {
 u32 scrGetArg(u32 index);
 s32 battleUnitHasElementEntry(BtlCombatantEntryA *entry, u32 first, u32 second);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 void scrSetResult(s32 result);
 
 // Count eligible combatants satisfying the requested predicate; active override returns one.

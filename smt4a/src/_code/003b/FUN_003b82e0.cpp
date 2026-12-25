@@ -6,7 +6,7 @@
 #include "script/ScriptArgs.h"
 extern "C" {
 s32 btlResolveEntryChoice(s32 choice);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Test whether a matching active unit has a positive value in the selected battle stat.
 u32 FUN_003b82e0()

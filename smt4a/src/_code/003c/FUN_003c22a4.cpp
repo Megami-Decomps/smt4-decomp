@@ -3,7 +3,7 @@
 
 extern "C" {
 
-void *btlFindFirstEntryMatchingCategoryAndRequiredMask(void *battle);
+void *btlFindFirstEntryMatchingCategoryAndRequiredMask(void *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 void scrSetResult(s32 result);
 
 /* Script command: returns 1 when btlFindFirstEntryMatchingCategoryAndRequiredMask finds an entry for the battle. */

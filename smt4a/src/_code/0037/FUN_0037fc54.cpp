@@ -7,7 +7,7 @@ extern "C" {
 s32 scrGetArg(s32 argument);
 void scrSetResult(s32 value);
 s32 btlResolveEntryChoice(s32 choice);
-BtlCombatantEntryA* btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA* battle);
+BtlCombatantEntryA* btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA* battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Test for a selected combatant with demon id argument 0 that has status bit argument 1 set.
 s32 FUN_0037fc54(void)

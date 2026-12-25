@@ -36,7 +36,7 @@ s32 FUN_0040082c(u32 id)
     if (battle->markerMasks.bits & DAT_00573c90.excluded)
         return 0;
     if ((properties->flags & 0x10) &&
-        (battle->targetCapacity.counts[0] >= 8 || battle->targetCapacity.counts[1] >= 8))
+        (battle->pressTurns.solid >= 8 || battle->pressTurns.total >= 8))
         return 3;
     for (s32 index = 0; index < 4; ++index) {
         BtlCombatantEntryA *entry = &battle->entries[index];

@@ -24,7 +24,7 @@ int libc_strcpy(...);
 int scrSetStringSlot(...);
 int FUN_0031cd00(...);
 int FUN_0031f138(...);
-int FUN_003984ac(...);
+int btlTurnEnd(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int soundChannelStopAll(...);
 int btlMainEnterFixedParty(...);
 int btlMainLeaveFixedParty(...);
@@ -43,13 +43,13 @@ int btlEventTaskCreate(...);
 void btlActionRingStartCalc(BtlMainStateA *, unsigned int mode, int combatantIndex, BattleActionScale scale, unsigned int option);
 int btlEncountInitialize(...);
 int FUN_00363990(...);
-int FUN_00385c44(...);
+int btlTurnStart(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_003e49e8(void);
 int battleInitializeEnemyFormation(...);
-int FUN_003e892c(...);
-int btlFindFirstEntryMatchingCategoryAndRequiredMask(void);
+int btlTurnOrderAdvance(...); // declcheck: local (kept as drafted until this unit is rewritten)
+int btlFindFirstEntryMatchingCategoryAndRequiredMask(void); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlHasFilteredCommand(void);
-int btlAiBuildTurnOrder(...);
+int btlAiBuildTurnOrder(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlPopFilteredCommand(...);
 int gameCounterAddSaturating(...);
 int FUN_004aa2e0(...);
@@ -218,14 +218,14 @@ extern int gameDataGetEntryFlags(short);
 /* Supplied declaration required: FUN_00363990. */
 /* Supplied declaration required: FUN_0037693c. */
 /* Supplied declaration required: btlPartnerAttackInitialize. */
-/* Supplied declaration required: FUN_00385c44. */
-/* Supplied declaration required: FUN_003984ac. */
+/* Supplied declaration required: btlTurnStart. */
+/* Supplied declaration required: btlTurnEnd. */
 /* Supplied declaration required: soundChannelRequestIfEnabled. */
 /* Supplied declaration required: soundChannelStopAll. */
 extern int gameDataFlagTestBit(unsigned int);
 /* Supplied declaration required: FUN_003e49e8. */
 /* Supplied declaration required: battleInitializeEnemyFormation. */
-/* Supplied declaration required: FUN_003e892c. */
+/* Supplied declaration required: btlTurnOrderAdvance. */
 /* Supplied declaration required: btlInitializeDemonUnitState. */
 /* Supplied declaration required: btlActionPrepareFromSource. */
 /* Supplied declaration required: FUN_003ea69c. */
@@ -667,7 +667,7 @@ LAB_002bb21c:
     } while (temp_v6 < 0x36);
     break;
   case 10:
-    FUN_00385c44(temp_v7);
+    btlTurnStart(temp_v7);
     break;
   case 0xb:
     temp_v6 = isEntryUsable(g_btlEvent);
@@ -725,7 +725,7 @@ LAB_002bb21c:
           temp_v15 = temp_v15 - 1;
           temp_v6 = temp_v6 + 1;
         } while (temp_v15 != 0);
-        FUN_003e892c(temp_v7);
+        btlTurnOrderAdvance(temp_v7);
         btlUiIdsRefresh(g_btlUiBlock);
       }
       piVar12 = (int *)(temp_v7 + 0x2410);
@@ -991,7 +991,7 @@ LAB_002bbdec:
     }
     break;
   case 0x17:
-    FUN_003984ac(temp_v7);
+    btlTurnEnd(temp_v7);
     break;
   case 0x19:
     puVar20 = (unsigned int *)(temp_v7 + 0x45a0);

@@ -3,9 +3,9 @@
 
 extern "C" {
 void FUN_003e0cd4(BtlStep *step, BtlMainStateA *battle);
-void FUN_003ed6e8(BtlMainStateA *battle);
+void btlRollGuestCutIn(BtlMainStateA *battle); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 btlFindSelectionIndexByOrdinal(BtlMainStateA *battle, s32 mode);
-void btlAiBuildTurnOrder(BtlMainStateA *battle);
+void btlAiBuildTurnOrder(BtlMainStateA *battle); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void btlPlaySelectedEntryVoice(s32 mode);
 void FUN_004aa2e0(BtlUiA *ui, s32 mode);
 void btlCameraStartMove(void *camera, s32 duration);
@@ -30,13 +30,13 @@ void btlStepInitEncounterFlags(BtlStep *step, BtlMainStateA *battle)
     else
         btlCameraStartMove(g_btlCamera, g_btlCamera->duration);
     if ((g_btlEncount.initial & battle->stateFlags64.bits) == 0) {
-        FUN_003ed6e8(battle);
+        btlRollGuestCutIn(battle);
         btlAiBuildTurnOrder(battle);
         battle->stateFlags64.bits |= g_btlEncount.transition;
         battle->stateFlags64.bits |= g_btlEncount.finished;
         FUN_004aa2e0(g_btlUiBlock, 0);
     } else {
-        FUN_003ed6e8(battle);
+        btlRollGuestCutIn(battle);
         btlAiBuildTurnOrder(battle);
         battle->stateFlags64.bits |= g_btlEncount.transition;
         battle->stateFlags64.bits |= g_btlEncount.finished;

@@ -4,6 +4,7 @@
 #include "battle/BattleUnitSlot.h"
 #include "battle/ActorCardAnimationApi.h"
 #include "battle/BtlGlobals.h"
+#include "battle/btlReflect.h"
 
 extern "C" {
 
@@ -28,7 +29,7 @@ int FUN_0023c428(...);
 int modelSetAnimationChannels(...);
 int FUN_0024057c(...);
 int effectAreAllCompletionChecksReady(...);
-int btlMenuCursorStepReflectAction(...);
+int btlQueuePressTurnChange(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int scrScriptProcessStartEntry(...);
 int buttonHelpGetMode(...);
 int buttonHelpSetPreset(...);
@@ -48,7 +49,7 @@ int btlQueueKeyedScalarReflectAction(...); // declcheck: local (kept as drafted 
 int btlReflectQueueKind34(...);
 int FUN_0027e5e4(...);
 int btlScriptUnitIsIncapacitated(...); // declcheck: local (kept as drafted until this unit is rewritten)
-int FUN_00338060(...);
+int btlShowPressTurns(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_003445f8(...);
 int btlUiInitializeDisplayChannel(...);
 int btlUiReserveActionSlot(...);
@@ -134,7 +135,7 @@ extern int FUN_002485b8(void);
 /* Supplied declaration required: btlReflectQueueKind34. */
 extern int FUN_00256940(int, int, unsigned int);
 /* Supplied declaration required: effectAreAllCompletionChecksReady. */
-/* Supplied declaration required: btlMenuCursorStepReflectAction. */
+/* Supplied declaration required: btlQueuePressTurnChange. */
 /* Supplied declaration required: FUN_0027dbc8. */
 /* Supplied declaration required: btlQueueHeal. */
 /* Supplied declaration required: FUN_0027e5e4. */
@@ -155,8 +156,8 @@ extern unsigned int FUN_002bf80c(unsigned int);
 /* Supplied declaration required: asdMemFree. */
 extern int FUN_002d8e10(void);
 /* Supplied declaration required: asdModelBankGetModelUnk08. */
-extern unsigned int btlGetTurnEntryAfterPicker(int);
-/* Supplied declaration required: FUN_00338060. */
+extern unsigned int btlGetActingEntry(int);
+/* Supplied declaration required: btlShowPressTurns. */
 /* Supplied declaration required: btlScriptQueueRequestIfIdle. */
 /* Supplied declaration required: FUN_00343f44. */
 /* Supplied declaration required: btlNumberPopupStep. */
@@ -194,6 +195,19 @@ extern int handlePoolRequestIsDone(int, int);
 /* Supplied declaration required: FUN_003d9f74. */
 /* Supplied declaration required: keyedValueFindPair. */
 /* Supplied declaration required: btlReflectQueuePendingRosterFade. */
+
+/* Makes the change btlQueuePressTurnChange queued (reflect action 30). */
+static __inline void applyPressTurnChange(BtlMainState *battle, const ReflectAction *action)
+{
+    if ((battle->editorControl.flags & 8) != 0)     /* the editor's free actions */
+        return;
+    s32 solid = (s16)action->first + battle->pressTurns.solid;
+    battle->pressTurns.solid = solid < 0 ? 0 : solid;
+    s32 total = (s16)action->second + battle->pressTurns.total;
+    battle->pressTurns.total = total < 0 ? 0 : total;
+    if (action->value != 0)
+        btlShowPressTurns(battle, 0);
+}
 
 
 unsigned int FUN_00344f5c(int *param_1)
@@ -697,7 +711,7 @@ LAB_00345938:
       }
     }
     else {
-      temp_v4 = btlGetTurnEntryAfterPicker(temp_v5);
+      temp_v4 = btlGetActingEntry(temp_v5);
       if (psVar2[0x12] == 0) {
         temp_v4 = 0xffffffff;
       }
@@ -793,18 +807,8 @@ LAB_00345938:
     }
     break;
   case '\x1e':
-    temp_v5 = *param_1;
-    if ((*(unsigned int *)(temp_v5 + 0x44a8) & 8) == 0) {
-      temp_v9 = (int)psVar2[0x12] + (int)*(short *)(temp_v5 + 0x4968);
-      temp_v9 = temp_v9 < 0 ? 0 : temp_v9;
-      *(short *)(temp_v5 + 0x4968) = (short)temp_v9;
-      temp_v5 = (int)psVar2[0x13] + (int)*(short *)(*param_1 + 0x496a);
-      temp_v5 = temp_v5 < 0 ? 0 : temp_v5;
-      *(short *)(*param_1 + 0x496a) = (short)temp_v5;
-      if (*(int *)(psVar2 + 0x14) != 0) {
-        FUN_00338060(*param_1,0);
-      }
-    }
+    applyPressTurnChange(reinterpret_cast<BtlMainState *>(*param_1),
+                         reinterpret_cast<const ReflectAction *>(psVar2));
     break;
   case ' ':
     btlReflectQueuePendingRosterFade(0,*(unsigned int *)(psVar2 + 4));
@@ -1006,7 +1010,7 @@ LAB_00346258:
     temp_v5 = btlGetMainState();
     temp_v9 = btlScriptUnitIsIncapacitated();
     if (temp_v9 != 0) {
-      btlMenuCursorStepReflectAction(0,*(unsigned int *)(psVar2 + 4),0,0,1);
+      btlQueuePressTurnChange(0,*(unsigned int *)(psVar2 + 4),0,0,1);
       break;
     }
     if (*(int *)(psVar2 + 0x26) == 0) {
@@ -1023,7 +1027,7 @@ LAB_00346258:
     }
     if ((*(int *)(psVar2 + 0x26) == 1) &&
        (temp_v5 = scrRunOpcodesStub(*(unsigned int *)(temp_v5 + 0x2254)), temp_v5 == 2)) {
-      btlMenuCursorStepReflectAction(0,*(unsigned int *)(psVar2 + 4),0,0,1);
+      btlQueuePressTurnChange(0,*(unsigned int *)(psVar2 + 4),0,0,1);
       buttonHelpGetMode();
       buttonHelpSetPreset();
       break;

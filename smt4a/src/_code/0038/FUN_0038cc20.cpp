@@ -7,7 +7,7 @@
 extern "C" {
 u32 scrGetArg(u32 index);
 void scrSetResult(s32 result);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Test for a selected combatant with the requested id and encoded affinity state two.
 u32 FUN_0038cc20(void)

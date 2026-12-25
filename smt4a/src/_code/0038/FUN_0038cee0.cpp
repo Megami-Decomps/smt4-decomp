@@ -6,7 +6,7 @@
 extern "C" {
 s32 scrGetArg(s32 argument);
 s32 btlResolveEntryChoice(s32 choice);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 void scrSetResult(s32 result);
 
 // Test whether any eligible member of a script-selected group lacks a status bit.

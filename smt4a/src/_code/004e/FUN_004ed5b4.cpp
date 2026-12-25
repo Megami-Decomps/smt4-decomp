@@ -15,7 +15,7 @@ int btlUnitMarkTargetCandidates(...);
 int FUN_004eb838(...);
 
 int btlScriptUnitHasFlags(...);
-int btlFindFirstEntryMatchingCategoryAndRequiredMask(void);
+int btlFindFirstEntryMatchingCategoryAndRequiredMask(void); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlSlotManagerResetStates(int);
 int FUN_003f1244(void);
 int btlUIClearWorkTables(void);
@@ -28,7 +28,7 @@ int FUN_004c9160(...);
 int clearTwo200Buffers(unsigned int);
 int btlQueueDuplicateSuppressedAction(int, unsigned int *);
 int FUN_004fcffc(int, int, unsigned int, int);
-int FUN_004fd508(int, unsigned int *, int, unsigned int);
+int btlQueuePressTurnChange(int, unsigned int *, int, unsigned int); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlReflectRequestPairScalar(int, unsigned int *, int);
 
 /* stack frame of param_2: 2 slot(s), 5 byte(s) */
@@ -123,7 +123,7 @@ extern int btlCameraCanAdvance(int, int, unsigned int);
 /* Supplied declaration required: clearTwo200Buffers. */
 /* Supplied declaration required: btlQueueDuplicateSuppressedAction. */
 /* Supplied declaration required: FUN_004fcffc. */
-/* Supplied declaration required: FUN_004fd508. */
+/* Supplied declaration required: btlQueuePressTurnChange. */
 /* Supplied declaration required: btlReflectRequestPairScalar. */
 
 
@@ -281,7 +281,7 @@ unsigned int FUN_004ed5b4(int *param_1,unsigned int *param_2)
       return 0;
     }
     temp_v27[0] = 1;
-    FUN_004fd508(0,param_2,0xf,param_2[9]);
+    btlQueuePressTurnChange(0,param_2,0xf,param_2[9]);
     temp_v19 = *param_1;
     temp_v18 = DAT_00571248 | *(unsigned int *)(temp_v19 + 0x45a0);
     temp_v17 = DAT_0057124c | *(unsigned int *)(temp_v19 + 0x45a4);

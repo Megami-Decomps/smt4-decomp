@@ -27,8 +27,8 @@ void effectRequestByName(BtlAuxA *effects, const char *name);
 s32 btlPollVersionedEffectTexture(BtlAuxA *effects);
 void FUN_003e2840(BtlStep *step, BtlMainStateA *battle, s32 mode);
 void btlCameraStartMove(BtlCameraA *camera, u32 duration);
-void FUN_003ed6e8(BtlMainStateA *battle);
-void btlAiBuildTurnOrder(BtlMainStateA *battle);
+void btlRollGuestCutIn(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
+void btlAiBuildTurnOrder(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_004aa2e0(BtlUiA *ui, s32 value);
 void FUN_003e0cd4(BtlStep *step, BtlMainStateA *battle);
 
@@ -46,7 +46,7 @@ void FUN_003e1a30(BtlStep *step, BtlMainStateA *battle)
         else
             btlCameraStartMove(g_btlCamera, g_btlCamera->movement.duration);
         if ((g_btlEncount.initial & battle->stateFlags64.bits) == 0) {
-            FUN_003ed6e8(battle);
+            btlRollGuestCutIn(battle);
             btlAiBuildTurnOrder(battle);
             battle->stateFlags64.bits |= g_btlEncount.completed | g_btlEncount.queued;
             FUN_004aa2e0(g_btlUiBlock, 0);

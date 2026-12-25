@@ -30,7 +30,7 @@ int table5Type9MarkEntrySeen(...);
 int FUN_003ae34c(...);
 
 int scrRunOpcodesStub(...);
-int btlMenuCursorStepReflectAction(...);
+int btlQueuePressTurnChange(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_0026c214(void);
 int skillUseOnParty(...);
 int uniteLoadPreviewRoomModel(void);
@@ -127,7 +127,7 @@ extern int FUN_002015a4(void);
 /* Supplied declaration required: FUN_0026b7c0. */
 /* Supplied declaration required: partyPanelRefreshSlotGrids. */
 /* Supplied declaration required: partyPanelSortEntries. */
-/* Supplied declaration required: btlMenuCursorStepReflectAction. */
+/* Supplied declaration required: btlQueuePressTurnChange. */
 /* Supplied declaration required: FUN_0026c214. */
 /* Supplied declaration required: skillUseOnParty. */
 /* Supplied declaration required: uniteLoadPreviewRoomModel. */
@@ -2176,7 +2176,7 @@ LAB_001c7720:
       }
     }
     else {
-      btlMenuCursorStepReflectAction(0,0,0,0,1);
+      btlQueuePressTurnChange(0,0,0,0,1);
       temp_v6 = 0;
       do {
         if ((-1 < *(int *)(temp_v1 + temp_v6 * 8 + 0x738)) &&

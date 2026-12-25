@@ -50,7 +50,7 @@ typedef struct BtlUnit {
     /* 0x00C */ u8 unk00C[4];
     /* 0x010 */ s32 turnResult;     /* the worst BtlTurnResult among the action's targets */
     /* 0x014 */ u8 unk014[4];
-    /* 0x018 */ u32 drawState;
+    /* 0x018 */ s32 extraTurns;     /* the BtlTurnResult of the skill's own press turns, paid after turnResult */
     /* 0x01C */ s32 lastFrame;      /* the last frame at which the queued action still shows something */
     /* 0x020 */ BtlEntry *entry;    /* the unit's battle entry */
     /* 0x024 */ BtlActionRecord *record;
@@ -109,7 +109,8 @@ typedef struct BtlUnitA {
     /* 0x008 */ u32 elapsed;        /* reset together with ticks when the command changes */
     /* 0x00C */ u32 unk00C;         /* cleared when an action starts (btlUnitStartAction) */
     /* 0x010 */ s32 turnResult;     /* the worst BtlTurnResult among the action's targets */
-    /* 0x014 */ u8 unk014[8];
+    /* 0x014 */ u8 unk014[4];
+    /* 0x018 */ s32 extraTurns;     /* the BtlTurnResult of the skill's own press turns, paid after turnResult */
     /* 0x01C */ s32 lastFrame;      /* the last frame at which the queued action still shows something */
     /* 0x020 */ BtlCombatantEntryA *entry; /* the unit's battle entry */
     /* 0x024 */ BattleRosterRecordA *record; /* the roster record of the action's current target */

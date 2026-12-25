@@ -30,7 +30,7 @@ typedef char BattleTransitionCommandOffsetCheck[
 extern "C" {
 extern BtlPartnerAttackA *g_btlPartnerAttack;
 extern u32 g_btlScriptUnit;
-BattleTransitionSource *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BattleTransitionSource *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 s32 hasFlag80Or1000(u32 id, BtlUnitA* unit);
 
 /* Begin the next partner-attack phase or queue the current unit's transition command. */

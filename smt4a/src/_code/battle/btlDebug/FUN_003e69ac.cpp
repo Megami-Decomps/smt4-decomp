@@ -29,8 +29,8 @@ void dialogClose(s32 arg);
 void btlUiPanelStart(BtlUiA *block);
 void sysPlaySe(u32 id);
 s32 gameFlagIsSet(u32 flag);
-void btlUiClearSelectionSlots(BtlUiA *block);
-void FUN_003ebc08(BtlMainStateA *state, s32 arg);
+void btlUiClearPressTurns(BtlUiA *block);
+void btlShowPressTurns(BtlMainStateA *state, s32 arg); // declcheck: local (kept as drafted until this unit is rewritten)
 
 void btlPlayMenuConfirmSe(s32 arg);
 void btlStageResetAndClearCameraFlag(u32 aux);
@@ -76,10 +76,10 @@ u32 FUN_003e69ac(ContinueState *continueState)
         if (gameFlagIsSet(0x590) != 0) {
             BtlMainStateA *battle = btlGetMainState();
             if ((DAT_005715d0[0].whole & battle->stateFlags64.bits) == 0) {
-                battle->targetCapacity.counts[0] = 8;
-                battle->targetCapacity.counts[1] = 8;
-                btlUiClearSelectionSlots(g_btlUiBlock);
-                FUN_003ebc08(battle, 1);
+                battle->pressTurns.solid = 8;
+                battle->pressTurns.total = 8;
+                btlUiClearPressTurns(g_btlUiBlock);
+                btlShowPressTurns(battle, 1);
                 battle->stateFlags64.bits = battle->stateFlags64.bits & ~DAT_005715d0[3].whole & ~DAT_005715d0[4].whole;
                 gameFlagSetValue(0x590, 0, 1);
                 return 0;

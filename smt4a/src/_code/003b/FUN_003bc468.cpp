@@ -7,7 +7,7 @@
 
 extern "C" {
 s32 btlResolveEntryChoice(s32 choice);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Count eligible combatants missing at least the requested amount of HP.
 u32 FUN_003bc468(void)

@@ -13,8 +13,8 @@ void FUN_004d7fe4(BtlEventStateA *event);
 void frameTexApplyMode(s32 kind);
 u32 pairedAvailabilityGetState(u32 display);
 void screenFadeStartIn(u32 display, s32 frames, u32 alpha);
-void FUN_003ed6e8(BtlMainStateA *state);
-void btlAiBuildTurnOrder(BtlMainStateA *state);
+void btlRollGuestCutIn(BtlMainStateA *state); // declcheck: local (kept as drafted until this unit is rewritten)
+void btlAiBuildTurnOrder(BtlMainStateA *state); // declcheck: local (kept as drafted until this unit is rewritten)
 s32 btlFindSelectionIndexByOrdinal(BtlMainStateA *state, s32 flags);
 void btlPlaySelectedEntryVoice(s32 kind);
 void FUN_004aa2e0(BtlUiA *ui, s32 mode);
@@ -38,7 +38,7 @@ u32 FUN_003e2504(BtlStep *step, BtlMainStateA *state)
             return 0;
         }
         bool special = (state->stateFlags64.bits & g_btlEncount.initialStateMask) != 0;
-        FUN_003ed6e8(state);
+        btlRollGuestCutIn(state);
         btlAiBuildTurnOrder(state);
         state->stateFlags64.bits |= masks->transition | masks->completed;
         if (!special) {

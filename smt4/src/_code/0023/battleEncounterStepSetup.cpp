@@ -5,6 +5,7 @@
 #include "shard/W6_W6Match2_ScrollList.h"
 #include "battle/BtlGlobals.h"
 #include "code/Code0013.h"
+#include "battle/BtlTurns.h"
 
 extern "C" {
 
@@ -24,7 +25,6 @@ void battleSaveCameraVectors(BtlMainState *context);
 void vec3CopyFromOffsetC(void *main);
 s32 pairedEntryTableContains(BtlMainState *context, u16 id);
 void btlQueueKeyedScalarReflectAction(s32, s32, s32, s32, s32, s32, s32); // declcheck: local (the shared declaration does not compile here or changes this unit)
-void battleInitializeTurnOrder(BtlMainState *context);
 void btlSetSelectedListedValue(s32 value);
 void screenFadeStartIn(u32 channel, u32 frames, u32 volume);
 

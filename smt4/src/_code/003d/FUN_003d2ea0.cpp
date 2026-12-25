@@ -21,7 +21,7 @@ extern "C" {
 void FUN_002569ac(BtlMainState **turn, s32 bank);
 void FUN_00227b14(BtlUi *ui, u16 member, s32 mode);
 void btlSubmitAction(s32 effect, BtlEntry *entry, s32 mode);
-void btlMenuCursorStepReflectAction(s32 chance, CommandState *work, s32 a, BtlActionRecord *record, s32 b);
+void btlQueuePressTurnChange(s32 chance, CommandState *work, s32 a, BtlActionRecord *record, s32 b); // declcheck: local (kept as drafted until this unit is rewritten)
 void frameRangeExtend(BtlMainState **turn, CommandState *work, s32 id, s32 a, s32 b, s32 c); // declcheck: local (kept as drafted until this unit is rewritten)
 void btlAdjustPropertyClamped(s32 id, s32 stat, s32 delta, s32 preview); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_003c0484(BtlEntry *entry, s32 conditions, s32 context);
@@ -60,7 +60,7 @@ u32 FUN_003d2ea0(BtlMainState **turn, CommandState *work)
     }
     if (effect != 0) {
         btlSubmitAction(effect, work->entry, 1);
-        btlMenuCursorStepReflectAction(chance, work, 0, work->record, 1);
+        btlQueuePressTurnChange(chance, work, 0, work->record, 1);
         frameRangeExtend(turn, work, work->record->memberId, 0, 0x1e, 0x1e);
         reinterpret_cast<ActionStateChannels *>(g_btlAction.slots)->entries[(*turn)->actionState.index].pending = 0x1b;
     } else {

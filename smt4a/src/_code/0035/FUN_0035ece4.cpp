@@ -6,7 +6,7 @@
 extern "C" {
 s32 scrGetArg(s32);
 void scrSetResult(s32);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *); // declcheck: local (kept as drafted until this unit is rewritten)
 s32 btlResolveEntryChoice(s32);
 
 // Test the selected eligible combatants and active combatant for a status flag.

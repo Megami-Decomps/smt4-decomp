@@ -4,7 +4,7 @@
 #include "script/ScriptArgs.h"
 
 extern "C" {
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Sets the script result and reports the command as done. */
 static s32 commandResult(s32 value)

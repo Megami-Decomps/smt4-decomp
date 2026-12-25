@@ -151,7 +151,7 @@ struct SkillDataRecord {
     /* 0x4E */ u8 timesResists; /* multiplies fixedDamage by the elements the target nulls, repels or drains */
     /* 0x4F */ u8 needsBaseMaxHp; /* usable only while the target's maximum HP is not above its record's (btlSkillCheckApplicable) */
     /* 0x50 */ u8 unk50[6];
-    /* 0x56 */ u8 needsMenuRoom;  /* usable only while both menu cursor coordinates are below 8 (btlSkillCheckApplicable) */
+    /* 0x56 */ u8 extraTurns;  /* press turns it adds; usable only with fewer than eight (btlSkillCheckApplicable) */
     /* 0x57 */ u8 unk57;
     /* 0x58 */ SkillRankBonus rankBonuses[8]; /* (kind, amount) pairs, a zero kind ends the list */
 };
@@ -164,7 +164,7 @@ typedef char Table04RecordSizeCheck[sizeof(SkillDataRecord) == 0x68 &&
     offsetof(SkillDataRecord, use.target) == 0x2F && offsetof(SkillDataRecord, use.statChanges) == 0x32 &&
     offsetof(SkillDataRecord, needsBaseMaxHp) == 0x4F && offsetof(SkillDataRecord, hpPercent) == 0x47 &&
     offsetof(SkillDataRecord, halvesHp) == 0x49 && offsetof(SkillDataRecord, fixedDamage) == 0x4C &&
-    offsetof(SkillDataRecord, needsMenuRoom) == 0x56 ? 1 : -1];
+    offsetof(SkillDataRecord, extraTurns) == 0x56 ? 1 : -1];
 
 /* Apocalypse's skill record: one row of battle/SkillData.tbb table 0 (data table 4, section 0; 0x88 bytes): skills and items. skillDataFindById()
  * searches the records with a stride of 0x88 bytes (retail passes 0x88 to libc_bsearch). */

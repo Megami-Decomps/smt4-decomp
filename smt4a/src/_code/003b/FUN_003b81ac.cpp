@@ -7,7 +7,7 @@
 
 extern "C" {
 s32 btlCombatantTestApplicableActions(BtlCombatantEntryA *entry);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Check the requested group and the special combatant against candidate masks and a predicate.
 u32 FUN_003b81ac(void)

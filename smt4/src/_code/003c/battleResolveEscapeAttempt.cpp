@@ -6,6 +6,7 @@
 #include "battle/btlHelp.h"
 #include "battle/btlEditor.h"
 #include "battle/BtlGlobals.h"
+#include "battle/BtlTurns.h"
 
 enum {
     BTL_ESCAPE_RESTRICTED = 0x40000,
@@ -33,7 +34,6 @@ extern BattleVersionResources *g_btlAux; // declcheck: local (the shared declara
 extern BtlEvent *g_btlEvent; // declcheck: local (the shared declaration does not compile here or changes this unit)
 bool FUN_00256940(BtlCamera *, const BtlMainState *, s32);
 void btlReflectQueueKind34(s16, u32);
-u32 btlMenuCursorStepReflectAction(u32, u32, u32, u32, u32);
 s32 FUN_003bf1e4();
 void gameCounterAddSaturating(s32, u32);
 u32 isEntryUsable(BtlEvent *); // declcheck: local (the shared declaration in code/Code0027.h does not compile here: argument of type "BtlEvent *" is incompatible with parameter of type "int *")
@@ -54,7 +54,7 @@ void battleResolveEscapeAttempt(BattleRetreatOwner *owner, BattleRetreatAction *
         FUN_00256940(main, script, 1))
         btlReflectQueueKind34(0, 0);
     FUN_00256898(1, 0);
-    btlMenuCursorStepReflectAction(0, (u32)action, 15, action->argument, 1);
+    btlQueuePressTurnChange(0, (u32)action, 15, action->argument, 1);
     s32 chance = FUN_003bf1e4();
     s32 roll = randRange(99);
     bool success = roll < chance;

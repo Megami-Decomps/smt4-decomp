@@ -6,7 +6,7 @@ struct BtlMainStateA;
 extern "C" {
 u32 scrGetArg(u32);
 void scrSetResult(s32);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *); // declcheck: local (kept as drafted until this unit is rewritten)
 
 u32 FUN_003a8734(void)
 {

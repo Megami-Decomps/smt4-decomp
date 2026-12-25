@@ -46,7 +46,7 @@ extern "C" {
 extern void *g_btlActionReflect;
 
 s32 chainCountIdUnflagged(void *owner);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state); // declcheck: local (kept as drafted until this unit is rewritten)
 u32 FUN_004c9160(s32 kind, void *object, s32 mode, s32 option);
 void btlReflectInitKind10(s32 unit, CommandMenu *menu, s32 target, s32 value, s32 mode); // declcheck: local (kept as drafted until this unit is rewritten)
 void btlQueueActionMessage(s32 actor, CommandMenu *menu, u32 options, s32 a, s32 b, s32 c, s32 d); // declcheck: local (kept as drafted until this unit is rewritten)

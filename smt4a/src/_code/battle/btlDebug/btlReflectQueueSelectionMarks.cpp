@@ -9,7 +9,7 @@ struct BattleReflectMarkingState {
     /* 0x18 */ u64 marked;
 };
 extern "C" {
-extern BattleReflectMarkingState DAT_00573c08;
+extern BattleReflectMarkingState g_btlReflectFlags;
 
 /* Queues a kind-0x2c action on every active roster record that targets the combatant's selected unit, then
  * marks the combatant and queues its final kind-0x2e action. */
@@ -27,7 +27,7 @@ u32 btlReflectQueueSelectionMarks(s32 actor, u32 options, BtlCombatantEntryA* co
             }
         }
     }
-    combatant->flags |= DAT_00573c08.marked;
+    combatant->flags |= g_btlReflectFlags.marked;
     reflectCreateKind2e(actor + 20, options, (u32)combatant, 0);
     return 1;
 }

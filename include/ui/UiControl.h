@@ -31,7 +31,6 @@ void msgBoxFlagsSetBit7(void *obj);
 
 u32 panelSetTarget(u32 value, u8 flag);
 
-void pickerAdvance(void *picker);
 
 void screenStartOrClear(s32 id, u32 arg);
 

@@ -14,7 +14,7 @@ typedef struct BattleGaugeOwner {
 } BattleGaugeOwner;
 
 s32 scrSetResult(s32 value);
-BattleGaugeOwner *btlFindFirstEntryMatchingCategoryAndRequiredMask(void);
+BattleGaugeOwner *btlFindFirstEntryMatchingCategoryAndRequiredMask(void); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 scrGetArg(s32 index);
 
 static s32 gaugePercent(BattleGauge *gauge)

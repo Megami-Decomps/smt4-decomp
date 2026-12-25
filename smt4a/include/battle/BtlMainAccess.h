@@ -29,24 +29,29 @@ struct BtlMainStateExtA : BtlMainStateA {
     } slotColorFade;
     /* 0x4D50 */ u8 unk4D50[0xC];
     /* 0x4D5C */ s32 debugDamage;     /* the debug flag menu's "damagecontrol" value */
-    /* 0x4D60 */ u8 unk4D60[4];
+    /* 0x4D60 */ u32 unk4D60;       /* cleared when a side's turn starts */
     /* 0x4D64 */ s32 infoWindow;
-    /* 0x4D68 */ PartySlotA *selectedSlot;
-    /* 0x4D6C */ s32 count;
-    /* 0x4D70 */ u8 unk4D70[8];
+    /* 0x4D68 */ PartySlotA *selectedSlot; /* the guest's slot in its turn */
+    /* 0x4D6C */ s32 guestCutInTurns; /* press turns until the guest acts in the middle of the party's turn, 0 = not */
+    /* 0x4D70 */ s32 forcedCutInTurns;
+    /* 0x4D74 */ s32 selectedSlotTurns; /* the party's turns left until main state 21, -1 = none */
     /* 0x4D78 */ BtlPanelSlotA slots[12];
     /* 0x4E38 */ u8 unk4E38[0x10];
     /* 0x4E48 */ BtlFixedPartySnapshotA *snapshot; /* 0x34A0 bytes, allocated with the battle's party data (battle/BtlFixedPartySnapshot.h) */
-    /* 0x4E4C */ u8 unk4E4C[0xC];
+    /* 0x4E4C */ u8 unk4E4C[2];
+    /* 0x4E4E */ u16 partyTurnsTaken;
+    /* 0x4E50 */ u8 bonusPressTurns;  /* icons a skill adds to each of the party's turns */
+    /* 0x4E51 */ u8 unk4E51[7];
     /* 0x4E58 */ std::vector<u16> members; /* the ids of the battle members, in order */
 };
 
 typedef char BtlMainStateExtAOffsetCheck[
     sizeof(BtlMainStateA) == 0x4CF0 && offsetof(BtlMainStateExtA, slotColorFade.baseColor) == 0x4D18 &&
     offsetof(BtlMainStateExtA, slotColorFade.palette) == 0x4D48 && offsetof(BtlMainStateExtA, infoWindow) == 0x4D64 &&
-    offsetof(BtlMainStateExtA, selectedSlot) == 0x4D68 && offsetof(BtlMainStateExtA, count) == 0x4D6C &&
+    offsetof(BtlMainStateExtA, selectedSlot) == 0x4D68 && offsetof(BtlMainStateExtA, guestCutInTurns) == 0x4D6C &&
     offsetof(BtlMainStateExtA, slots) == 0x4D78 && offsetof(BtlMainStateExtA, debugDamage) == 0x4D5C &&
-    offsetof(BtlMainStateExtA, snapshot) == 0x4E48 && offsetof(BtlMainStateExtA, members) == 0x4E58 ? 1 : -1];
+    offsetof(BtlMainStateExtA, snapshot) == 0x4E48 && offsetof(BtlMainStateExtA, bonusPressTurns) == 0x4E50 &&
+    offsetof(BtlMainStateExtA, selectedSlotTurns) == 0x4D74 && offsetof(BtlMainStateExtA, members) == 0x4E58 ? 1 : -1];
 
 extern "C" {
 

@@ -7,7 +7,7 @@
 extern "C" {
 u32 scrGetArg(u32 index);
 void scrSetResult(s32 result);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Test for a selected combatant with the requested id whose indexed encoded stat has kind four.
 u32 FUN_003a8c10(void)

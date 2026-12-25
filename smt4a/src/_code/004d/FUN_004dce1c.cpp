@@ -66,7 +66,7 @@ void FUN_004d7fe4(s32 event);
 void nameEntriesRegisterVerNames(void *work);
 void btlQueueDuplicateSuppressedAction(s32 a, s32 b, s32 c);
 void btlQueueHelpMessage(s32 a, BtlAiAction *action, s32 b, s32 c, s32 d); // declcheck: local (kept as drafted until this unit is rewritten)
-void FUN_004fd508(s32 a, BtlAiAction *action, s32 kind, u32 uiIndex, s32 flag);
+void btlQueuePressTurnChange(s32 a, BtlAiAction *action, s32 kind, u32 uiIndex, s32 flag); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_004feecc(s32 a, s32 b);
 s32 btlCameraCanAdvance(BtlCamera *camera, BtlBattleData *data, s32 flag);
 s32 isEntryUsable(s32 event);
@@ -90,7 +90,7 @@ void FUN_004dce1c(BtlUnitHandle *handle, BtlAiAction *action)
         }
         FUN_004feecc(1, 0);
     }
-    FUN_004fd508(0, action, 15, action->uiIndex, 1);
+    btlQueuePressTurnChange(0, action, 15, action->uiIndex, 1);
     s32 chance = FUN_004c67d0();
     s32 escaped = lcgRandomRange(99) < chance;
     /* Retail checks the upper bound after the increment has narrowed to the stored byte. */

@@ -83,7 +83,7 @@ extern "C" {
 extern BtlActionMasks g_btlAction;
 BtlUnitRecord *btlMainFindEntryByListedId(BtlBattleData *data, s32 index);
 void btlReflectQueueSelectionMarks(s32 arg, BtlAiAction *action, BtlUnitRecord *record);
-void FUN_004fd508(s32 arg, BtlAiAction *action, u32 kind, u32 uiIndex, s32 flag);
+void btlQueuePressTurnChange(s32 arg, BtlAiAction *action, u32 kind, u32 uiIndex, s32 flag); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 /* Per-actor battle step: raises the priority high-water mark, applies the current phase's flag changes
    and commands, and refreshes the action's per-unit command table. */
@@ -137,7 +137,7 @@ void btlActionStepUnit(BtlUnitHandle *handle, BtlAiAction *action)
             }
         }
         if (command) {
-            FUN_004fd508(0, action, kind, action->uiIndex, 1);
+            btlQueuePressTurnChange(0, action, kind, action->uiIndex, 1);
         }
     }
     s32 active = 0;

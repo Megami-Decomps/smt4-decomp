@@ -7,7 +7,7 @@
 extern "C" {
 s32 scrGetArg(u32 index);
 u32 btlResolveEntryChoice(u32 choice);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 void scrSetResult(s32 value);
 
 /* Compare the eligible candidates' average threshold value to the script argument. */

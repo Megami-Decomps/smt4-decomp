@@ -10,9 +10,9 @@ int dataTableGetEntries(void);
 int dataTableFileGetTable(...);
 int frameTexApplyMode(int);
 int FUN_003e0cd4(unsigned int *, int);
-int FUN_003ed6e8(int);
+int btlRollGuestCutIn(int); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlLoadBossAppearData(...);
-int btlAiBuildTurnOrder(int);
+int btlAiBuildTurnOrder(int); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004aa2e0(unsigned int, int);
 int cameraBeginScalarTransition(...);
 int FUN_004f41b0(int, int, int);
@@ -49,7 +49,7 @@ extern int dataTableGetCount(unsigned int);
 /* Supplied declaration required: dataTableFileGetTable. */
 /* Supplied declaration required: frameTexApplyMode. */
 /* Supplied declaration required: FUN_003e0cd4. */
-/* Supplied declaration required: FUN_003ed6e8. */
+/* Supplied declaration required: btlRollGuestCutIn. */
 extern int FUN_003f1230(int);
 /* Supplied declaration required: btlLoadBossAppearData. */
 /* Supplied declaration required: btlAiBuildTurnOrder. */
@@ -90,7 +90,7 @@ void FUN_003e1b80(unsigned int *param_1,int param_2,int param_3)
           return;
         }
         if ((*(unsigned int *)(param_2 + 0x45a4) & DAT_0057385c) == 0 && (DAT_00573858 & *puVar10) == 0) {
-          FUN_003ed6e8(param_2);
+          btlRollGuestCutIn(param_2);
           btlAiBuildTurnOrder(param_2);
           temp_v5 = DAT_0057387c | *(unsigned int *)(param_2 + 0x45a4) | DAT_00573894;
           *puVar10 = *puVar10 | DAT_00573878 | DAT_00573890;

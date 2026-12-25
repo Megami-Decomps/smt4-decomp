@@ -30,7 +30,7 @@ enum {
     NEED_RESERVE = 0x1000000,       /* a reserve member can take the place */
     NEED_REVIVE = 0x2000000,        /* FUN_0033fc50 finds a stock unit */
     NEED_DEAD = 0x4000000,          /* the target has no status bit */
-    NEED_MENU_ROOM = 0x8000000      /* both menu cursor coordinates are below 8 */
+    NEED_TURN_ROOM = 0x8000000      /* the side has fewer than eight press turns */
 };
 
 extern "C" {

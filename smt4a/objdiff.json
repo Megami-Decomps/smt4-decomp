@@ -208231,13 +208231,13 @@
       "target_path": "orig/target/_code/0035/FUN_0035ee28.o"
     },
     {
-      "base_path": "build/obj/_code/0035/scrCommBattleMaxAtMost.o",
+      "base_path": "build/obj/_code/0035/scrComm_Battle_PressTurnsAtMost.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrCommBattleMaxAtMost",
+            "name": "scrComm_Battle_PressTurnsAtMost",
             "size": 72,
             "vram": "0x35ef38"
           }
@@ -208245,10 +208245,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0035/scrCommBattleMaxAtMost.cpp"
+        "source_path": "src/_code/0035/scrComm_Battle_PressTurnsAtMost.cpp"
       },
-      "name": "_code/0035/scrCommBattleMaxAtMost",
-      "target_path": "orig/target/_code/0035/scrCommBattleMaxAtMost.o"
+      "name": "_code/0035/scrComm_Battle_PressTurnsAtMost",
+      "target_path": "orig/target/_code/0035/scrComm_Battle_PressTurnsAtMost.o"
     },
     {
       "base_path": "build/obj/_code/0035/FUN_0035ef84.o",
@@ -208271,13 +208271,13 @@
       "target_path": "orig/target/_code/0035/FUN_0035ef84.o"
     },
     {
-      "base_path": "build/obj/_code/0035/FUN_0035efa0.o",
+      "base_path": "build/obj/_code/0035/scrComm_Battle_GetPressTurnsLeft.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0035efa0",
+            "name": "scrComm_Battle_GetPressTurnsLeft",
             "size": 52,
             "vram": "0x35efa0"
           }
@@ -208285,10 +208285,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0035/FUN_0035efa0.cpp"
+        "source_path": "src/_code/0035/scrComm_Battle_GetPressTurnsLeft.cpp"
       },
-      "name": "_code/0035/FUN_0035efa0",
-      "target_path": "orig/target/_code/0035/FUN_0035efa0.o"
+      "name": "_code/0035/scrComm_Battle_GetPressTurnsLeft",
+      "target_path": "orig/target/_code/0035/scrComm_Battle_GetPressTurnsLeft.o"
     },
     {
       "base_path": "build/obj/_code/0035/FUN_0035efd8.o",
@@ -222250,13 +222250,13 @@
       "target_path": "orig/target/_code/0038/scrCommScreenFaderIn.o"
     },
     {
-      "base_path": "build/obj/_code/0038/FUN_00385c44.o",
+      "base_path": "build/obj/_code/0038/btlTurnStart.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00385c44",
+            "name": "btlTurnStart",
             "size": 2272,
             "vram": "0x385c44"
           }
@@ -222264,10 +222264,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0038/FUN_00385c44.cpp"
+        "source_path": "src/_code/0038/btlTurnStart.cpp"
       },
-      "name": "_code/0038/FUN_00385c44",
-      "target_path": "orig/target/_code/0038/FUN_00385c44.o"
+      "name": "_code/0038/btlTurnStart",
+      "target_path": "orig/target/_code/0038/btlTurnStart.o"
     },
     {
       "base_path": "build/obj/_code/0038/FUN_00386548.o",
@@ -227273,13 +227273,13 @@
       "target_path": "orig/target/_code/0039/FUN_00398484.o"
     },
     {
-      "base_path": "build/obj/_code/0039/FUN_003984ac.o",
+      "base_path": "build/obj/_code/0039/btlTurnEnd.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003984ac",
+            "name": "btlTurnEnd",
             "size": 3440,
             "vram": "0x3984ac"
           }
@@ -227287,10 +227287,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0039/FUN_003984ac.cpp"
+        "source_path": "src/_code/0039/btlTurnEnd.cpp"
       },
-      "name": "_code/0039/FUN_003984ac",
-      "target_path": "orig/target/_code/0039/FUN_003984ac.o"
+      "name": "_code/0039/btlTurnEnd",
+      "target_path": "orig/target/_code/0039/btlTurnEnd.o"
     },
     {
       "base_path": "build/obj/_code/battle/btlTargetSelect/btlTargetSelectDestroy.o",
@@ -233741,13 +233741,13 @@
       "target_path": "orig/target/_code/003a/btlScriptChooseRandomMatchingEntry.o"
     },
     {
-      "base_path": "build/obj/_code/003a/FUN_003a9004.o",
+      "base_path": "build/obj/_code/003a/scrComm_Battle_GetSolidPressTurns.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003a9004",
+            "name": "scrComm_Battle_GetSolidPressTurns",
             "size": 28,
             "vram": "0x3a9004"
           }
@@ -233755,19 +233755,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003a/FUN_003a9004.cpp"
+        "source_path": "src/_code/003a/scrComm_Battle_GetSolidPressTurns.cpp"
       },
-      "name": "_code/003a/FUN_003a9004",
-      "target_path": "orig/target/_code/003a/FUN_003a9004.o"
+      "name": "_code/003a/scrComm_Battle_GetSolidPressTurns",
+      "target_path": "orig/target/_code/003a/scrComm_Battle_GetSolidPressTurns.o"
     },
     {
-      "base_path": "build/obj/_code/003a/FUN_003a9020.o",
+      "base_path": "build/obj/_code/003a/scrComm_Battle_GetPressTurns.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003a9020",
+            "name": "scrComm_Battle_GetPressTurns",
             "size": 28,
             "vram": "0x3a9020"
           }
@@ -233775,10 +233775,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003a/FUN_003a9020.cpp"
+        "source_path": "src/_code/003a/scrComm_Battle_GetPressTurns.cpp"
       },
-      "name": "_code/003a/FUN_003a9020",
-      "target_path": "orig/target/_code/003a/FUN_003a9020.o"
+      "name": "_code/003a/scrComm_Battle_GetPressTurns",
+      "target_path": "orig/target/_code/003a/scrComm_Battle_GetPressTurns.o"
     },
     {
       "base_path": "build/obj/_code/003a/btlSetReserveParameterById.o",
@@ -241081,13 +241081,13 @@
       "target_path": "orig/target/_code/003b/FUN_003bc83c.o"
     },
     {
-      "base_path": "build/obj/_code/003b/FUN_003bca1c.o",
+      "base_path": "build/obj/_code/003b/scrComm_Battle_ChangePressTurns.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003bca1c",
+            "name": "scrComm_Battle_ChangePressTurns",
             "size": 176,
             "vram": "0x3bca1c"
           }
@@ -241095,10 +241095,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003b/FUN_003bca1c.cpp"
+        "source_path": "src/_code/003b/scrComm_Battle_ChangePressTurns.cpp"
       },
-      "name": "_code/003b/FUN_003bca1c",
-      "target_path": "orig/target/_code/003b/FUN_003bca1c.o"
+      "name": "_code/003b/scrComm_Battle_ChangePressTurns",
+      "target_path": "orig/target/_code/003b/scrComm_Battle_ChangePressTurns.o"
     },
     {
       "base_path": "build/obj/_code/003b/FUN_003bcad0.o",
@@ -246008,13 +246008,13 @@
       "target_path": "orig/target/_code/003c/FUN_003cab30.o"
     },
     {
-      "base_path": "build/obj/_code/003c/FUN_003cac6c.o",
+      "base_path": "build/obj/_code/003c/scrComm_Battle_RestorePressTurns.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003cac6c",
+            "name": "scrComm_Battle_RestorePressTurns",
             "size": 124,
             "vram": "0x3cac6c"
           }
@@ -246022,10 +246022,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003c/FUN_003cac6c.cpp"
+        "source_path": "src/_code/003c/scrComm_Battle_RestorePressTurns.cpp"
       },
-      "name": "_code/003c/FUN_003cac6c",
-      "target_path": "orig/target/_code/003c/FUN_003cac6c.o"
+      "name": "_code/003c/scrComm_Battle_RestorePressTurns",
+      "target_path": "orig/target/_code/003c/scrComm_Battle_RestorePressTurns.o"
     },
     {
       "base_path": "build/obj/_code/003c/scrBtlResetEligibleEntryById.o",
@@ -253318,13 +253318,13 @@
       "target_path": "orig/target/_code/003e/dataTable4dSelectRowEntry.o"
     },
     {
-      "base_path": "build/obj/_code/003e/btlGetTurnEntryAfterPicker.o",
+      "base_path": "build/obj/_code/003e/btlGetActingEntry.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlGetTurnEntryAfterPicker",
+            "name": "btlGetActingEntry",
             "size": 216,
             "vram": "0x3e82d4"
           }
@@ -253332,10 +253332,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003e/btlGetTurnEntryAfterPicker.cpp"
+        "source_path": "src/_code/003e/btlGetActingEntry.cpp"
       },
-      "name": "_code/003e/btlGetTurnEntryAfterPicker",
-      "target_path": "orig/target/_code/003e/btlGetTurnEntryAfterPicker.o"
+      "name": "_code/003e/btlGetActingEntry",
+      "target_path": "orig/target/_code/003e/btlGetActingEntry.o"
     },
     {
       "base_path": "build/obj/_code/003e/FUN_003e83b4.o",
@@ -253538,13 +253538,13 @@
       "target_path": "orig/target/_code/003e/btlIncrementSaturatingSlotCounter.o"
     },
     {
-      "base_path": "build/obj/_code/003e/FUN_003e892c.o",
+      "base_path": "build/obj/_code/003e/btlTurnOrderAdvance.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003e892c",
+            "name": "btlTurnOrderAdvance",
             "size": 144,
             "vram": "0x3e892c"
           }
@@ -253552,10 +253552,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003e/FUN_003e892c.cpp"
+        "source_path": "src/_code/003e/btlTurnOrderAdvance.cpp"
       },
-      "name": "_code/003e/FUN_003e892c",
-      "target_path": "orig/target/_code/003e/FUN_003e892c.o"
+      "name": "_code/003e/btlTurnOrderAdvance",
+      "target_path": "orig/target/_code/003e/btlTurnOrderAdvance.o"
     },
     {
       "base_path": "build/obj/_code/battle/btlDebug/FUN_003e89bc.o",
@@ -254362,13 +254362,13 @@
       "target_path": "orig/target/_code/003e/FUN_003ebad4.o"
     },
     {
-      "base_path": "build/obj/_code/003e/FUN_003ebc08.o",
+      "base_path": "build/obj/_code/003e/btlShowPressTurns.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003ebc08",
+            "name": "btlShowPressTurns",
             "size": 148,
             "vram": "0x3ebc08"
           }
@@ -254376,10 +254376,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003e/FUN_003ebc08.cpp"
+        "source_path": "src/_code/003e/btlShowPressTurns.cpp"
       },
-      "name": "_code/003e/FUN_003ebc08",
-      "target_path": "orig/target/_code/003e/FUN_003ebc08.o"
+      "name": "_code/003e/btlShowPressTurns",
+      "target_path": "orig/target/_code/003e/btlShowPressTurns.o"
     },
     {
       "base_path": "build/obj/_code/003e/btlHasFilteredCommand.o",
@@ -254843,13 +254843,13 @@
       "target_path": "orig/target/_code/003e/FUN_003ed238.o"
     },
     {
-      "base_path": "build/obj/_code/003e/FUN_003ed6e8.o",
+      "base_path": "build/obj/_code/003e/btlRollGuestCutIn.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003ed6e8",
+            "name": "btlRollGuestCutIn",
             "size": 392,
             "vram": "0x3ed6e8"
           }
@@ -254857,10 +254857,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003e/FUN_003ed6e8.cpp"
+        "source_path": "src/_code/003e/btlRollGuestCutIn.cpp"
       },
-      "name": "_code/003e/FUN_003ed6e8",
-      "target_path": "orig/target/_code/003e/FUN_003ed6e8.o"
+      "name": "_code/003e/btlRollGuestCutIn",
+      "target_path": "orig/target/_code/003e/btlRollGuestCutIn.o"
     },
     {
       "base_path": "build/obj/_code/003e/FUN_003ed878.o",
@@ -255623,13 +255623,13 @@
       "target_path": "orig/target/_code/003f/FUN_003f0254.o"
     },
     {
-      "base_path": "build/obj/_code/003f/FUN_003f034c.o",
+      "base_path": "build/obj/_code/003f/btlPassTurn.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003f034c",
+            "name": "btlPassTurn",
             "size": 872,
             "vram": "0x3f034c"
           }
@@ -255637,10 +255637,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003f/FUN_003f034c.cpp"
+        "source_path": "src/_code/003f/btlPassTurn.cpp"
       },
-      "name": "_code/003f/FUN_003f034c",
-      "target_path": "orig/target/_code/003f/FUN_003f034c.o"
+      "name": "_code/003f/btlPassTurn",
+      "target_path": "orig/target/_code/003f/btlPassTurn.o"
     },
     {
       "base_path": "build/obj/_code/003f/btlHasDuplicateEnemyDemonId.o",
@@ -264165,13 +264165,13 @@
       "target_path": "orig/target/_code/battle/btlActionReflect/btlQueueReflectAction.o"
     },
     {
-      "base_path": "build/obj/_code/0041/FUN_00410410.o",
+      "base_path": "build/obj/_code/0041/btlApplyPressTurnChange.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00410410",
+            "name": "btlApplyPressTurnChange",
             "size": 532,
             "vram": "0x410410"
           }
@@ -264179,10 +264179,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0041/FUN_00410410.cpp"
+        "source_path": "src/_code/0041/btlApplyPressTurnChange.cpp"
       },
-      "name": "_code/0041/FUN_00410410",
-      "target_path": "orig/target/_code/0041/FUN_00410410.o"
+      "name": "_code/0041/btlApplyPressTurnChange",
+      "target_path": "orig/target/_code/0041/btlApplyPressTurnChange.o"
     },
     {
       "base_path": "build/obj/_code/0041/FUN_00410628.o",
@@ -315982,13 +315982,13 @@
       "target_path": "orig/target/_code/004a/btlUiSetDefaultLimits.o"
     },
     {
-      "base_path": "build/obj/_code/004a/FUN_004a9a50.o",
+      "base_path": "build/obj/_code/004a/btlUiChangePressTurns.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004a9a50",
+            "name": "btlUiChangePressTurns",
             "size": 16,
             "vram": "0x4a9a50"
           }
@@ -315996,19 +315996,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004a/FUN_004a9a50.cpp"
+        "source_path": "src/_code/004a/btlUiChangePressTurns.cpp"
       },
-      "name": "_code/004a/FUN_004a9a50",
-      "target_path": "orig/target/_code/004a/FUN_004a9a50.o"
+      "name": "_code/004a/btlUiChangePressTurns",
+      "target_path": "orig/target/_code/004a/btlUiChangePressTurns.o"
     },
     {
-      "base_path": "build/obj/_code/004a/btlUiStartCommandSelection.o",
+      "base_path": "build/obj/_code/004a/btlUiStartTurn.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlUiStartCommandSelection",
+            "name": "btlUiStartTurn",
             "size": 352,
             "vram": "0x4a9a64"
           }
@@ -316016,10 +316016,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004a/btlUiStartCommandSelection.cpp"
+        "source_path": "src/_code/004a/btlUiStartTurn.cpp"
       },
-      "name": "_code/004a/btlUiStartCommandSelection",
-      "target_path": "orig/target/_code/004a/btlUiStartCommandSelection.o"
+      "name": "_code/004a/btlUiStartTurn",
+      "target_path": "orig/target/_code/004a/btlUiStartTurn.o"
     },
     {
       "base_path": "build/obj/_code/004a/btlUiPanelHide.o",
@@ -316122,13 +316122,13 @@
       "target_path": "orig/target/_code/004a/FUN_004a9ca0.o"
     },
     {
-      "base_path": "build/obj/_code/004a/btlUiEnterStateEntryStartup.o",
+      "base_path": "build/obj/_code/004a/btlUiEndTurn.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlUiEnterStateEntryStartup",
+            "name": "btlUiEndTurn",
             "size": 28,
             "vram": "0x4a9d1c"
           }
@@ -316136,10 +316136,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004a/btlUiEnterStateEntryStartup.cpp"
+        "source_path": "src/_code/004a/btlUiEndTurn.cpp"
       },
-      "name": "_code/004a/btlUiEnterStateEntryStartup",
-      "target_path": "orig/target/_code/004a/btlUiEnterStateEntryStartup.o"
+      "name": "_code/004a/btlUiEndTurn",
+      "target_path": "orig/target/_code/004a/btlUiEndTurn.o"
     },
     {
       "base_path": "build/obj/_code/004a/btlUiPanelIsAnimationDone.o",
@@ -316622,13 +316622,13 @@
       "target_path": "orig/target/_code/004a/FUN_004aaa4c.o"
     },
     {
-      "base_path": "build/obj/_code/004a/FUN_004aaa80.o",
+      "base_path": "build/obj/_code/004a/btlUiSetPressTurns.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004aaa80",
+            "name": "btlUiSetPressTurns",
             "size": 16,
             "vram": "0x4aaa80"
           }
@@ -316636,10 +316636,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004a/FUN_004aaa80.cpp"
+        "source_path": "src/_code/004a/btlUiSetPressTurns.cpp"
       },
-      "name": "_code/004a/FUN_004aaa80",
-      "target_path": "orig/target/_code/004a/FUN_004aaa80.o"
+      "name": "_code/004a/btlUiSetPressTurns",
+      "target_path": "orig/target/_code/004a/btlUiSetPressTurns.o"
     },
     {
       "base_path": "build/obj/_code/004a/btlUiEnterStateSpawnEffects.o",
@@ -317262,13 +317262,13 @@
       "target_path": "orig/target/_code/004a/btlUiIsMenuReady.o"
     },
     {
-      "base_path": "build/obj/_code/004a/btlUiClearSelectionSlots.o",
+      "base_path": "build/obj/_code/004a/btlUiClearPressTurns.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlUiClearSelectionSlots",
+            "name": "btlUiClearPressTurns",
             "size": 16,
             "vram": "0x4abb94"
           }
@@ -317276,10 +317276,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004a/btlUiClearSelectionSlots.cpp"
+        "source_path": "src/_code/004a/btlUiClearPressTurns.cpp"
       },
-      "name": "_code/004a/btlUiClearSelectionSlots",
-      "target_path": "orig/target/_code/004a/btlUiClearSelectionSlots.o"
+      "name": "_code/004a/btlUiClearPressTurns",
+      "target_path": "orig/target/_code/004a/btlUiClearPressTurns.o"
     },
     {
       "base_path": "build/obj/_code/004a/FUN_004abba8.o",
@@ -333709,13 +333709,13 @@
       "target_path": "orig/target/_code/004f/FUN_004fd3f0.o"
     },
     {
-      "base_path": "build/obj/_code/battle/btlDebug/FUN_004fd508.o",
+      "base_path": "build/obj/_code/battle/btlDebug/btlQueuePressTurnChange.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004fd508",
+            "name": "btlQueuePressTurnChange",
             "size": 1108,
             "vram": "0x4fd508"
           }
@@ -333724,10 +333724,10 @@
           "_code",
           "battle/btlDebug"
         ],
-        "source_path": "src/_code/battle/btlDebug/FUN_004fd508.cpp"
+        "source_path": "src/_code/battle/btlDebug/btlQueuePressTurnChange.cpp"
       },
-      "name": "_code/battle/btlDebug/FUN_004fd508",
-      "target_path": "orig/target/_code/battle/btlDebug/FUN_004fd508.o"
+      "name": "_code/battle/btlDebug/btlQueuePressTurnChange",
+      "target_path": "orig/target/_code/battle/btlDebug/btlQueuePressTurnChange.o"
     },
     {
       "base_path": "build/obj/_code/004f/btlReflectQueueMemberAction.o",

@@ -6,7 +6,7 @@
 extern "C" {
 s32 scrGetArg(u32);
 void scrSetResult(s32);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *); // declcheck: local (kept as drafted until this unit is rewritten)
 
 static s32 remainingPercent(s32 current, s32 maximum)
 {

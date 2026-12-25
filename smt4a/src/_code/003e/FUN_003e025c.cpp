@@ -24,7 +24,7 @@ struct BattleCameraAuxView {
 };
 struct BattleCameraCandidateView {
     BattleCandidateRecord prefix;
-    u8 unk18[0x74];
+    u8 unk22[0x6A];
     s16 cameraId;
 };
 typedef char BattleCameraViewOffsetsCheck[

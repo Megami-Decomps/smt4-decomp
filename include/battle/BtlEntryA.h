@@ -17,6 +17,9 @@ struct BattleCandidateRecord {
         /* 0x00 */ u16 id;          /* the demon's id (nkmBaseGetRecord) */
     };
     /* 0x16 */ u16 flags;
+    /* 0x18 */ u8 unk18[7];
+    /* 0x1F */ u8 pressTurns;    /* the icons an enemy gives its side */
+    /* 0x20 */ u8 unk20[2];
 };
 
 struct BattleSlotSourceRecordA {

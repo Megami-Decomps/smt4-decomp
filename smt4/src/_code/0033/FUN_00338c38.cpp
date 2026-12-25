@@ -16,7 +16,7 @@ void FUN_00338c38(BtlMainState *script)
 {
     BtlUnit *unit;
 
-    if (script->encounterControl.busyA == 0 && script->encounterControl.blocked == 0) {
+    if (script->encounterControl.rounds == 0 && script->encounterControl.blocked == 0) {
         unit = btlUnitGet(reinterpret_cast<BtlMainState *const *>(g_btlScriptUnit));
         if (unit == NULL || (unit->flags & BTL_UNIT_FLAG_BUSY_A) == 0) {
             if (unit == NULL || (unit->flags & BTL_UNIT_FLAG_BUSY_B) == 0) {

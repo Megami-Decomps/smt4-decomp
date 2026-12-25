@@ -8,7 +8,7 @@
 #include "battle/BtlScriptUnitFlags.h"
 
 extern "C" {
-UnitCategoryState *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state);
+UnitCategoryState *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_0047f780(s32 category, s32 first, s32 second);
 
 /* Request the scripted unit's category effect unless the current battle selection blocks it. */

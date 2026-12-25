@@ -6,7 +6,7 @@
 #include "shard/W6_W6Match8_BattleRosterRecordA.h"
 
 extern "C" {
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(void);
+BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(void); // declcheck: local (kept as drafted until this unit is rewritten)
 s32 jobIsValid(u32 handle);
 void btlQueueHit(s32, ScriptUnit *, s32, BattleRosterRecordA *, // declcheck: local (kept as drafted until this unit is rewritten)
     s32, s32, s32, s32, s32, s32, s32, s32, s32,

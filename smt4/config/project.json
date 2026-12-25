@@ -27697,12 +27697,12 @@
     },
     {
       "address": "0x1fc6e8",
-      "function": "FUN_001fc6e8",
+      "function": "battleMainEnterState",
       "module": "_code",
-      "object": "build/obj/_code/001f/FUN_001fc6e8.o",
+      "object": "build/obj/_code/001f/battleMainEnterState.o",
       "size": 4876,
-      "source": "src/_code/001f/FUN_001fc6e8.cpp",
-      "target": "orig/target/_code/001f/FUN_001fc6e8.o",
+      "source": "src/_code/001f/battleMainEnterState.cpp",
+      "target": "orig/target/_code/001f/battleMainEnterState.o",
       "thumb": false
     },
     {
@@ -41736,12 +41736,12 @@
     },
     {
       "address": "0x254ec8",
-      "function": "pickerAdvance",
+      "function": "btlTurnOrderAdvance",
       "module": "_code",
-      "object": "build/obj/_code/0025/pickerAdvance.o",
+      "object": "build/obj/_code/0025/btlTurnOrderAdvance.o",
       "size": 144,
-      "source": "src/_code/0025/pickerAdvance.cpp",
-      "target": "orig/target/_code/0025/pickerAdvance.o",
+      "source": "src/_code/0025/btlTurnOrderAdvance.cpp",
+      "target": "orig/target/_code/0025/btlTurnOrderAdvance.o",
       "thumb": false
     },
     {
@@ -44663,12 +44663,12 @@
     },
     {
       "address": "0x26beb4",
-      "function": "btlMenuCursorStepReflectAction",
+      "function": "btlQueuePressTurnChange",
       "module": "_code",
-      "object": "build/obj/_code/0026/btlMenuCursorStepReflectAction.o",
+      "object": "build/obj/_code/0026/btlQueuePressTurnChange.o",
       "size": 852,
-      "source": "src/_code/0026/btlMenuCursorStepReflectAction.cpp",
-      "target": "orig/target/_code/0026/btlMenuCursorStepReflectAction.o",
+      "source": "src/_code/0026/btlQueuePressTurnChange.cpp",
+      "target": "orig/target/_code/0026/btlQueuePressTurnChange.o",
       "thumb": false
     },
     {
@@ -67156,12 +67156,12 @@
     },
     {
       "address": "0x2e3ec0",
-      "function": "FUN_002e3ec0",
+      "function": "scrComm_Battle_PressTurnsAtMost",
       "module": "_code",
-      "object": "build/obj/_code/002e/FUN_002e3ec0.o",
+      "object": "build/obj/_code/002e/scrComm_Battle_PressTurnsAtMost.o",
       "size": 72,
-      "source": "src/_code/002e/FUN_002e3ec0.cpp",
-      "target": "orig/target/_code/002e/FUN_002e3ec0.o",
+      "source": "src/_code/002e/scrComm_Battle_PressTurnsAtMost.cpp",
+      "target": "orig/target/_code/002e/scrComm_Battle_PressTurnsAtMost.o",
       "thumb": false
     },
     {
@@ -67176,12 +67176,12 @@
     },
     {
       "address": "0x2e3f28",
-      "function": "FUN_002e3f28",
+      "function": "scrComm_Battle_GetPressTurnsLeft",
       "module": "_code",
-      "object": "build/obj/_code/002e/FUN_002e3f28.o",
+      "object": "build/obj/_code/002e/scrComm_Battle_GetPressTurnsLeft.o",
       "size": 52,
-      "source": "src/_code/002e/FUN_002e3f28.cpp",
-      "target": "orig/target/_code/002e/FUN_002e3f28.o",
+      "source": "src/_code/002e/scrComm_Battle_GetPressTurnsLeft.cpp",
+      "target": "orig/target/_code/002e/scrComm_Battle_GetPressTurnsLeft.o",
       "thumb": false,
       "cflags": [
         "--cpu=MPCore",
@@ -74735,22 +74735,22 @@
     },
     {
       "address": "0x312508",
-      "function": "FUN_00312508",
+      "function": "scrComm_Battle_GetSolidPressTurns",
       "module": "_code",
-      "object": "build/obj/_code/0031/FUN_00312508.o",
+      "object": "build/obj/_code/0031/scrComm_Battle_GetSolidPressTurns.o",
       "size": 28,
-      "source": "src/_code/0031/FUN_00312508.cpp",
-      "target": "orig/target/_code/0031/FUN_00312508.o",
+      "source": "src/_code/0031/scrComm_Battle_GetSolidPressTurns.cpp",
+      "target": "orig/target/_code/0031/scrComm_Battle_GetSolidPressTurns.o",
       "thumb": false
     },
     {
       "address": "0x312524",
-      "function": "FUN_00312524",
+      "function": "scrComm_Battle_GetPressTurns",
       "module": "_code",
-      "object": "build/obj/_code/0031/FUN_00312524.o",
+      "object": "build/obj/_code/0031/scrComm_Battle_GetPressTurns.o",
       "size": 28,
-      "source": "src/_code/0031/FUN_00312524.cpp",
-      "target": "orig/target/_code/0031/FUN_00312524.o",
+      "source": "src/_code/0031/scrComm_Battle_GetPressTurns.cpp",
+      "target": "orig/target/_code/0031/scrComm_Battle_GetPressTurns.o",
       "thumb": false
     },
     {
@@ -76933,12 +76933,12 @@
     },
     {
       "address": "0x31f2b8",
-      "function": "scrCommBtlUnitSetStateFromArg",
+      "function": "scrComm_Battle_ChangePressTurns",
       "module": "_code",
-      "object": "build/obj/_code/0031/scrCommBtlUnitSetStateFromArg.o",
+      "object": "build/obj/_code/0031/scrComm_Battle_ChangePressTurns.o",
       "size": 176,
-      "source": "src/_code/0031/scrCommBtlUnitSetStateFromArg.cpp",
-      "target": "orig/target/_code/0031/scrCommBtlUnitSetStateFromArg.o",
+      "source": "src/_code/0031/scrComm_Battle_ChangePressTurns.cpp",
+      "target": "orig/target/_code/0031/scrComm_Battle_ChangePressTurns.o",
       "thumb": false
     },
     {
@@ -78354,12 +78354,12 @@
     },
     {
       "address": "0x327b2c",
-      "function": "scrComm_BattleUI_SyncCursorPosition",
+      "function": "scrComm_Battle_RestorePressTurns",
       "module": "_code",
-      "object": "build/obj/_code/0032/scrComm_BattleUI_SyncCursorPosition.o",
+      "object": "build/obj/_code/0032/scrComm_Battle_RestorePressTurns.o",
       "size": 104,
-      "source": "src/_code/0032/scrComm_BattleUI_SyncCursorPosition.cpp",
-      "target": "orig/target/_code/0032/scrComm_BattleUI_SyncCursorPosition.o",
+      "source": "src/_code/0032/scrComm_Battle_RestorePressTurns.cpp",
+      "target": "orig/target/_code/0032/scrComm_Battle_RestorePressTurns.o",
       "thumb": false
     },
     {
@@ -79750,12 +79750,12 @@
     },
     {
       "address": "0x336740",
-      "function": "btlGetTurnEntryAfterPicker",
+      "function": "btlGetActingEntry",
       "module": "_code",
-      "object": "build/obj/_code/0033/btlGetTurnEntryAfterPicker.o",
+      "object": "build/obj/_code/0033/btlGetActingEntry.o",
       "size": 124,
-      "source": "src/_code/0033/btlGetTurnEntryAfterPicker.cpp",
-      "target": "orig/target/_code/0033/btlGetTurnEntryAfterPicker.o",
+      "source": "src/_code/0033/btlGetActingEntry.cpp",
+      "target": "orig/target/_code/0033/btlGetActingEntry.o",
       "thumb": false
     },
     {
@@ -79995,12 +79995,12 @@
     },
     {
       "address": "0x338060",
-      "function": "FUN_00338060",
+      "function": "btlShowPressTurns",
       "module": "_code",
-      "object": "build/obj/_code/0033/FUN_00338060.o",
+      "object": "build/obj/_code/0033/btlShowPressTurns.o",
       "size": 148,
-      "source": "src/_code/0033/FUN_00338060.cpp",
-      "target": "orig/target/_code/0033/FUN_00338060.o",
+      "source": "src/_code/0033/btlShowPressTurns.cpp",
+      "target": "orig/target/_code/0033/btlShowPressTurns.o",
       "thumb": false
     },
     {
@@ -101643,22 +101643,22 @@
     },
     {
       "address": "0x3ae120",
-      "function": "FUN_003ae120",
+      "function": "btlUiChangePressTurns",
       "module": "_code",
-      "object": "build/obj/_code/003a/FUN_003ae120.o",
+      "object": "build/obj/_code/003a/btlUiChangePressTurns.o",
       "size": 16,
-      "source": "src/_code/003a/FUN_003ae120.cpp",
-      "target": "orig/target/_code/003a/FUN_003ae120.o",
+      "source": "src/_code/003a/btlUiChangePressTurns.cpp",
+      "target": "orig/target/_code/003a/btlUiChangePressTurns.o",
       "thumb": false
     },
     {
       "address": "0x3ae134",
-      "function": "FUN_003ae134",
+      "function": "btlUiStartTurn",
       "module": "_code",
-      "object": "build/obj/_code/003a/FUN_003ae134.o",
+      "object": "build/obj/_code/003a/btlUiStartTurn.o",
       "size": 340,
-      "source": "src/_code/003a/FUN_003ae134.cpp",
-      "target": "orig/target/_code/003a/FUN_003ae134.o",
+      "source": "src/_code/003a/btlUiStartTurn.cpp",
+      "target": "orig/target/_code/003a/btlUiStartTurn.o",
       "thumb": false
     },
     {
@@ -101713,12 +101713,12 @@
     },
     {
       "address": "0x3ae3cc",
-      "function": "FUN_003ae3cc",
+      "function": "btlUiEndTurn",
       "module": "_code",
-      "object": "build/obj/_code/003a/FUN_003ae3cc.o",
+      "object": "build/obj/_code/003a/btlUiEndTurn.o",
       "size": 28,
-      "source": "src/_code/003a/FUN_003ae3cc.cpp",
-      "target": "orig/target/_code/003a/FUN_003ae3cc.o",
+      "source": "src/_code/003a/btlUiEndTurn.cpp",
+      "target": "orig/target/_code/003a/btlUiEndTurn.o",
       "thumb": false
     },
     {
@@ -101883,12 +101883,12 @@
     },
     {
       "address": "0x3aea90",
-      "function": "btlUiRefreshSpriteRowMarks",
+      "function": "btlUiSetPressTurns",
       "module": "_code",
-      "object": "build/obj/_code/003a/btlUiRefreshSpriteRowMarks.o",
+      "object": "build/obj/_code/003a/btlUiSetPressTurns.o",
       "size": 16,
-      "source": "src/_code/003a/btlUiRefreshSpriteRowMarks.cpp",
-      "target": "orig/target/_code/003a/btlUiRefreshSpriteRowMarks.o",
+      "source": "src/_code/003a/btlUiSetPressTurns.cpp",
+      "target": "orig/target/_code/003a/btlUiSetPressTurns.o",
       "thumb": false
     },
     {
@@ -102033,12 +102033,12 @@
     },
     {
       "address": "0x3af0b0",
-      "function": "btlUiInvalidateIndexedEntries",
+      "function": "btlUiClearPressTurns",
       "module": "_code",
-      "object": "build/obj/_code/003a/btlUiInvalidateIndexedEntries.o",
+      "object": "build/obj/_code/003a/btlUiClearPressTurns.o",
       "size": 16,
-      "source": "src/_code/003a/btlUiInvalidateIndexedEntries.cpp",
-      "target": "orig/target/_code/003a/btlUiInvalidateIndexedEntries.o",
+      "source": "src/_code/003a/btlUiClearPressTurns.cpp",
+      "target": "orig/target/_code/003a/btlUiClearPressTurns.o",
       "thumb": false
     },
     {

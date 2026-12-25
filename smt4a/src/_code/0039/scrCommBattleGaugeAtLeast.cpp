@@ -22,7 +22,7 @@ static __inline s32 gaugePercent(Gauge0039d35c *gauge)
 }
 
 s32 scrGetArg(s32 index);
-BattleGaugeOwner0039d35c *btlFindFirstEntryMatchingCategoryAndRequiredMask(void *state);
+BattleGaugeOwner0039d35c *btlFindFirstEntryMatchingCategoryAndRequiredMask(void *state); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void scrSetResult(s32 value);
 
 /* Script command: true when the battle gauge is filled to at least arg0 percent. */

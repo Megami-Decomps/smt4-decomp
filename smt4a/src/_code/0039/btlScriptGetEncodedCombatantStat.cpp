@@ -5,11 +5,11 @@
 #include "shard/W6_W6Match7_BattleCandidateMasks.h"
 #include "util/SlotRangeSelect.h"
 #include "script/ScriptArgs.h"
+#include "battle/BtlGuest.h"
 
 
 extern "C" {
 s32 btlResolveEntryChoice(s32 choice);
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *battle);
 
 // Find the requested combatant with an encoded statistic whose high six bits equal one.
 u32 btlScriptGetEncodedCombatantStat()

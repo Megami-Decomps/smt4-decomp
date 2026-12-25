@@ -227,7 +227,7 @@ u32 FUN_003ff998(BtlCombatantEntryA *unit, SkillDataRecordA *skill)
     }
     if (requested & 0x8000000) {
         BtlMainStateA *battle = btlGetMainState();
-        s32 count = battle->targetCapacity.counts[0] < battle->targetCapacity.counts[1] ? battle->targetCapacity.counts[1] : battle->targetCapacity.counts[0];
+        s32 count = battle->pressTurns.solid < battle->pressTurns.total ? battle->pressTurns.total : battle->pressTurns.solid;
         if (count < 8) {
             effective |= 0x8000000;
         }

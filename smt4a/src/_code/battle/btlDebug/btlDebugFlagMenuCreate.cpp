@@ -68,7 +68,7 @@ void btlDebugFlagMenuCreate(BattleFlagMenu *menu, BtlMainStateExtA *battle)
     asdListBoxSetToggleItem(menu->listBox, 29, (battle->markerMasks.bits & g_btlDebugGlobals.notRand) != 0);
     asdListBoxSetIntItem(menu->listBox, 30, FUN_003e53ec(), 0, 8, 0);
     asdListBoxSetToggleItem(menu->listBox, 31, (battle->markerMasks.bits & g_btlDebugGlobals.stopPartnerAttack) != 0);
-    asdListBoxSetIntItem(menu->listBox, 32, battle->count, 0, 10, 0);
+    asdListBoxSetIntItem(menu->listBox, 32, battle->guestCutInTurns, 0, 10, 0);
 }
 
 } /* extern "C" */

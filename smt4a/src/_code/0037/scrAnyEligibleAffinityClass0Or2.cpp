@@ -3,13 +3,13 @@
 #include "shard/W6_W6Match7_BattleCandidateMasks.h"
 #include "battle/BtlMainAccess.h"
 #include "util/SlotRangeSelect.h"
+#include "battle/BtlGuest.h"
 
 
 extern "C" {
 s32 scrGetArg(s32);
 void scrSetResult(s32);
 s32 btlResolveEntryChoice(s32);
-BtlCombatantEntryA* btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA*);
 
 /* Test eligible combatants, then the optional special combatant, for an accepted affinity. */
 u32 scrAnyEligibleAffinityClass0Or2(void)

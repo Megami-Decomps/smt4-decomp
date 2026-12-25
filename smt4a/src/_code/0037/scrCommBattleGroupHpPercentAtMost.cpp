@@ -6,9 +6,9 @@
 #include "battle/BtlMainAccess.h"
 #include "script/ScriptArgs.h"
 #include "util/SlotRangeSelect.h"
+#include "battle/BtlGuest.h"
 
 extern "C" {
-BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state);
 
 /* Tests whether the selected group's combined HP percentage is at most the script threshold. */
 u32 scrCommBattleGroupHpPercentAtMost()

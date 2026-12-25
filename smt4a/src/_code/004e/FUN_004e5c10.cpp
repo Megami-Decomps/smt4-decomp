@@ -20,7 +20,7 @@ void btlActionMarkRandomTargetableUnit(BtlMainStateA **owner);
 void FUN_004eb838(BtlMainStateA **owner, BtlUnitA *unit);
 void FUN_004c9220(u32 first, const void *snapshotA, const void *snapshotB, u8 mode);
 void FUN_004c9160(s32 effect, BtlCombatantEntryA *entry, s32 a, s32 b);
-void FUN_004fd508(s32 weight, BtlUnitA *unit, s32 a, BattleRosterRecordA *record, s32 b);
+void btlQueuePressTurnChange(s32 weight, BtlUnitA *unit, s32 a, BattleRosterRecordA *record, s32 b); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_004a9308(BtlUiA *block, u16 id, s32 a, s32 b);
 
 /* Sets the command of the owner's action slot (FUN_004eb838's setScriptState). */
@@ -90,7 +90,7 @@ void FUN_004e5c10(BtlMainStateA **owner, BtlUnitA *unit)
         } else {
             s32 weight = (unit->flags & 0x1080) == 0 ? 50 : 0;
             FUN_004c9160(9, unit->entry, 0, 1);
-            FUN_004fd508(weight, unit, 0, unit->record, 1);
+            btlQueuePressTurnChange(weight, unit, 0, unit->record, 1);
             btlCommandExtendAnimationWindow((BtlActorRef *)owner, (BtlCommand *)unit,
                                             unit->record->combatant.parameterIndex, 0, 30, 30);
             setScriptState(owner, 29);

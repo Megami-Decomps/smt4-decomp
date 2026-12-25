@@ -63,7 +63,7 @@ int btlAdjustPropertyClamped(...); // declcheck: local (kept as drafted until th
 int btlSelectTargetByScoreRank(...);
 int btlQueueHelpMessage(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlReflectCreateKind15(...);
-int FUN_004fd508(...);
+int btlQueuePressTurnChange(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlReflectCreateKind34(...);
 int btlQueueMessageTableReflectAction(...);
 int btlActionReflectSetStateArg(...);
@@ -253,7 +253,7 @@ extern unsigned int FUN_004fa030(int);
 /* Supplied declaration required: btlQueueHit. */
 /* Supplied declaration required: btlReflectQueueSelectionMarks. */
 /* Supplied declaration required: btlReflectCreateKind15. */
-/* Supplied declaration required: FUN_004fd508. */
+/* Supplied declaration required: btlQueuePressTurnChange. */
 /* Supplied declaration required: btlReflectCreateKind34. */
 /* Supplied declaration required: btlReflectQueueTargetEntryAction. */
 /* Supplied declaration required: btlReflectQueueValueAction. */
@@ -905,18 +905,18 @@ code_r0x004ef7f0:
         if (temp_v3 == 0) {
           if (temp_v22 >= 1) {
             if (*(int *)(temp_v20 + 0x34) == 0) {
-              FUN_004fd508(temp_v9 + temp_v7,puVar29,*(unsigned int *)(temp_v20 + 0x14),
+              btlQueuePressTurnChange(temp_v9 + temp_v7,puVar29,*(unsigned int *)(temp_v20 + 0x14),
                            *(unsigned int *)(temp_v20 + 0x28),1);
             }
           }
           else {
-            FUN_004fd508(temp_v9 + temp_v7,puVar29,0,*(unsigned int *)(temp_v20 + 0x28),1);
+            btlQueuePressTurnChange(temp_v9 + temp_v7,puVar29,0,*(unsigned int *)(temp_v20 + 0x28),1);
           }
         }
         temp_v3 = *(int *)(temp_v20 + 0x1c);
         if (temp_v3 != 0) {
           if (temp_v3 != 0x18) {
-            FUN_004fd508(temp_v9 + temp_v7 + 0x14,puVar29,temp_v3,*(unsigned int *)(temp_v20 + 0x28),1);
+            btlQueuePressTurnChange(temp_v9 + temp_v7 + 0x14,puVar29,temp_v3,*(unsigned int *)(temp_v20 + 0x28),1);
           }
           else {
             FUN_004fe7b0(temp_v9 + temp_v7 + 0x14,puVar29);
@@ -924,7 +924,7 @@ code_r0x004ef7f0:
         }
       }
       else if (temp_v3 == 0) {
-        FUN_004fd508(temp_v9 + temp_v7,puVar29,0xb,*(unsigned int *)(temp_v20 + 0x28),1);
+        btlQueuePressTurnChange(temp_v9 + temp_v7,puVar29,0xb,*(unsigned int *)(temp_v20 + 0x28),1);
       }
     }
     if ((*puVar25 & 0x1080) == 0) {
@@ -1346,7 +1346,7 @@ code_r0x004f054c:
     else {
       temp_v4 = 0;
     }
-    FUN_004fd508(temp_v4,puVar25,0);
+    btlQueuePressTurnChange(temp_v4,puVar25,0);
     return;
   case 0x11:
     *(unsigned short *)(*(int *)(temp_v20 + 0x2c) + 0x1be) = 2;
@@ -1378,7 +1378,7 @@ code_r0x004f054c:
     temp_v3 = FUN_003efb18(*param_1);
     if (temp_v3 == 0) {
       temp_v27 = 1;
-      FUN_004fd508(0,puVar25,0,*(unsigned int *)(temp_v20 + 0x28));
+      btlQueuePressTurnChange(0,puVar25,0,*(unsigned int *)(temp_v20 + 0x28));
     }
     btlCommandExtendAnimationWindow((BtlActorRef*)param_1,(BtlCommand*)puVar25,(int)*(short *)(*(int *)(temp_v20 + 0x28) + 0x6a),0,5,5);
     return;

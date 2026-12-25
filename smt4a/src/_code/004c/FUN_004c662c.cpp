@@ -31,7 +31,7 @@ u32 FUN_004c662c()
     s32 random = lcgRandomRange(99);
     if (battle->markerMasks.bits & g_btlSkillResponseMasks.reinforceForced)
         random = -1;
-    if (static_cast<s32>(battle->reinforcementChance.chanceBonus + chance) <= random)
+    if (static_cast<s32>(battle->turnCounts.sideTurns + chance) <= random)
         return 0;
     if (!id) {
         id = FUN_004bc420(battle->reinforcement.group, battle->reinforcement.variant, 1);

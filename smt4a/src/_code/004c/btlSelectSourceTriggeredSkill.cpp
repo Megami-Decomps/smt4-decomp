@@ -16,7 +16,7 @@ s32 btlSelectSourceTriggeredSkill(u32 id, s32 randomize)
     BtlMainStateA *state = btlGetMainState();
     BtlCombatantEntryA *entry = btlMainFindEntryByListedId(state, id);
     /* This unknown byte at 0x45B9 overrides the current-action exclusions. */
-    if (!state->reinforcementChance.chanceBonus) {
+    if (!state->turnCounts.sideTurns) {
         switch (state->activity.currentAction) {
         case 0x169:
         case 0x16A:
