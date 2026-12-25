@@ -1,4 +1,3 @@
-/* NON_MATCHING: only FP load scheduling differs (retail loads from.x/from.y with one vldmia and from.z separately; built pairs from.y/from.z) */
 #include "common.h"
 #include <math.h>
 
@@ -19,6 +18,13 @@ struct MovingObject {
     u32 unk72C;        // 0x72C
 };
 
+/* The distance between two points (the operation of smt4a distSpatial). */
+static __inline f32 positionDistance(const Position &a, const Position &b)
+{
+    f32 squared = (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z);
+    return sqrtf(squared);
+}
+
 extern "C" {
 
 /* Records the new value, flags the object as moving and clears the flag again when it is within 0.01 of its target. */
@@ -28,10 +34,7 @@ void btlCameraStartMove(MovingObject *object, u32 value)
     object->unk728 = 0;
     object->flags |= 0x80000;
 
-    f32 dx = object->from.x - object->to.x;
-    f32 dy = object->from.y - object->to.y;
-    f32 dz = object->from.z - object->to.z;
-    f32 distance = sqrtf(dx * dx + dy * dy + dz * dz);
+    f32 distance = positionDistance(object->from, object->to);
 
     if (distance >= -0.01f && distance <= 0.01f) {
         object->flags &= ~0x80000;

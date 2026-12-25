@@ -1,4 +1,5 @@
-/* NON_MATCHING: only the two findReference walks after the index compare differ: retail keeps the resource in r1 and the flags in r0 (r0/r2 in the second walk), the build exchanges them. */
+/* NON_MATCHING: 12 lines: only the last findReference walk differs: retail keeps the resource in r0 and the flags in
+ * r2, the build exchanges them. */
 #include "shard/W5_W5Match2_LinkedItems.h"
 #include "AsdSDK/Source/Gfx/Effect/effPartsBlock.h"
 
@@ -52,8 +53,9 @@ extern "C" void linkedItemsRedirectToReplacement(LinkedItems *items, LinkedItem 
             block->sizeB = 0;
             block->ownedB = NULL;
         }
-        EffBlock *source = static_cast<EffBlock *>(replacement->resource);
-        effBlockSetBlobB(static_cast<EffBlock *>(item->resource), source->dataB, source->sizeB, source->tagB);
+        effBlockSetBlobB(static_cast<EffBlock *>(item->resource), static_cast<EffBlock *>(replacement->resource)->dataB,
+                         static_cast<EffBlock *>(replacement->resource)->sizeB,
+                         static_cast<EffBlock *>(replacement->resource)->tagB);
     }
     item->reference.flags |= 2;
     item->reference.source = replacement->resource;

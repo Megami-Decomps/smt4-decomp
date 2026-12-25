@@ -1,4 +1,3 @@
-/* NON_MATCHING: retail stores group/firstItem/itemCount with one stmib before the other fields (built: strd+str scheduled after them). */
 #include "shard/MessageIdList.h"
 
 extern "C" {
@@ -13,9 +12,7 @@ void messageIdListSetRange(MessageIdList *list, u32 group, s32 firstItem, s32 it
     list->group = group;
     list->firstItem = firstItem;
     list->itemCount = itemCount;
-    list->selected = 0xffff;
-    list->unk11 = 0;
-    list->unk12 = 0;
+    messageIdListClearSelection(list);
     list->unk16 = 0;
     if (list->idCount > 0) {
         s32 i;

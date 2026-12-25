@@ -1,6 +1,12 @@
-/* NON_MATCHING: VFP load scheduling only: retail loads the first two coordinates of the from point with one vldmia (s1-s2) and the third separately; the logic and the two-sided integer compare match. Tried the coordinates in z, x, y order, a Sub/Len vector helper pair and __sqrtf. */
 #include "battle/btlCamera.h"
 #include <math.h>
+
+/* The distance between two points (the operation of smt4a distSpatial). */
+static __inline f32 positionDistance(const BtlCameraVector3 &a, const BtlCameraVector3 &b)
+{
+    f32 squared = (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z);
+    return sqrtf(squared);
+}
 
 extern "C" {
 
@@ -10,10 +16,7 @@ void btlCameraStartMove(BtlCameraA *camera, u32 mode)
     camera->settleMode = mode;
     camera->settleState = 0;
     camera->flags |= 0x80000;
-    f32 dx = camera->span.from.x - camera->span.to.x;
-    f32 dy = camera->span.from.y - camera->span.to.y;
-    f32 dz = camera->span.from.z - camera->span.to.z;
-    f32 distance = sqrtf(dx * dx + dy * dy + dz * dz);
+    f32 distance = positionDistance(camera->span.from, camera->span.to);
     if (distance >= -0.01f && distance <= 0.01f) {
         camera->flags &= ~0x80000;
     }

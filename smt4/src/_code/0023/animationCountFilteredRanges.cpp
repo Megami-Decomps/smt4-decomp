@@ -1,5 +1,5 @@
-/* NON_MATCHING: 24 lines: the prologue and scan match retail; retail tests the weight against 1.0 first and branches
- * out of line to the category-4 test (cmp ip, #1.0; bne; b), where the if/else-if chain here tests category 6 inline. */
+/* NON_MATCHING: 22 lines: the range loop and the control flow match retail; only the setup's registers differ (retail
+ * keeps the range offset in r0 and the ranges pointer in r4, the build the other way round). */
 #include "shard/W5_W5Match2_AnimationFilter.h"
 extern "C" {
 /* Count selected range entries according to the requested weight category. */
@@ -18,16 +18,18 @@ s32 animationCountFilteredRanges(const AnimationFilterTable *table, u32 range, s
     default:
         return 0;
     }
-    if (category == 5)
-        return last - first + 1;
-    s32 count = 0;
-    for (s32 index = first; index <= last; ++index) {
-        const AnimationFilterEntry *entry = &table->entries[index];
-        if (entry->weight != 1.0f && category == 6)
+    if (category != 5) {
+        s32 count = 0;
+        for (s32 index = first; index <= last; ++index) {
+            const AnimationFilterEntry *entry = &table->entries[index];
+            if (entry->weight == 1.0f && category != 4)
+                continue;
+            if (entry->weight < 1.0f && category != 6)
+                continue;
             ++count;
-        else if (entry->weight >= 1.0f && category == 4)
-            ++count;
+        }
+        return count;
     }
-    return count;
+    return last - first + 1;
 }
 }

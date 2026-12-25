@@ -1,4 +1,5 @@
-/* NON_MATCHING: 40 lines: retail reads the repeating flag before incrementing the hold count (and compares repeatDelay against it with cmp/strle), and the reader's -1 and the held-state constants get other registers. */
+/* NON_MATCHING: 30 lines: retail reads the repeating flag before incrementing the hold count and compares repeatDelay
+ * against the count (cmp/strle), and the held-state constants get other registers. */
 #include "common.h"
 
 extern "C" {
@@ -23,11 +24,12 @@ typedef struct {
 } TouchInput;
 
 /* The touch panel reader: the panel and the last sample it read (index and tick, -1 before the first read). */
-typedef struct {
+struct TouchReader {
+    TouchReader(u32 panel) : handle(panel), lastIndex(-1), lastTick(-1) {}
     /* 0x00 */ u32 handle;
     /* 0x04 */ s32 lastIndex;
     /* 0x08 */ s64 lastTick;
-} TouchReader;
+};
 
 extern TouchInput g_touchInput;
 
@@ -37,11 +39,7 @@ u8 nn_hid_CTR_TouchPanelReader_ReadLatest(TouchReader *reader, TouchStatus *stat
 /* Samples the touch panel and updates the held state and the key-repeat style trigger. */
 s32 touchInputUpdate(void)
 {
-    TouchReader reader;
-
-    reader.handle = FUN_0011c448();
-    reader.lastIndex = -1;
-    reader.lastTick = -1;
+    TouchReader reader(FUN_0011c448());
     g_touchInput.prev = g_touchInput.cur;
     g_touchInput.prevHeld = g_touchInput.held;
     if (g_touchInput.cur.touch == 1) {

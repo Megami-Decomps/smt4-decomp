@@ -1,5 +1,4 @@
-/* NON_MATCHING: 30 lines: retail converts the width before the filter test and the height after it (this build loads
- * the height first), and addresses the quad corners through ip where this build uses r1. */
+/* NON_MATCHING: 20 lines: retail addresses the quad corners through ip where this build uses r1. */
 #include "ui/UiSpriteApi.h"
 #include "camp/RenderCtx.h"
 #include "util/BitsAndBytes_VariantA.h"
@@ -49,9 +48,8 @@ void FUN_00117da4(s32 usePrimary)
     f32 scale = FUN_002b99b8(2.0f, 1.0f);
     viewHeight /= scale;
     viewWidth /= scale;
-    f32 width = (f32)work->dimensions.width;
     f32 height = (f32)work->dimensions.height;
-    f32 maxU = viewWidth / width;
+    f32 maxU = viewWidth / (f32)work->dimensions.width;
     f32 maxV = viewHeight / height;
     if (tex->zan.filtered != 0) {
         work->filterX = 1;

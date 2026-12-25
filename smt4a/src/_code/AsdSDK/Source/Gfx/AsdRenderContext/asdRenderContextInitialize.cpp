@@ -1,4 +1,5 @@
-/* NON_MATCHING: the initial dirty-flag stores and the eye/up/target setup have different register scheduling from retail. */
+/* NON_MATCHING: 22 lines: registers in the slot-flag loop (retail takes its zero from the other counter) and of one camera
+ * vector constant differ. */
 #include "common.h"
 #include "map/MapVector.h"
 #include "AsdSDK/AsdLoadFileSyncDefault.h"
@@ -54,6 +55,14 @@ f32 (*mathCopyIdentityMatrix(f32 (*matrix)[4]))[4];
 void FUN_00156fd8(RenderContextSlot *slot, s32 index);
 u32 FUN_00154c94(s32 index);
 
+/* Sets a vector's components. */
+static void mapVectorSet(MapVector *vector, f32 x, f32 y, f32 z)
+{
+    vector->x = x;
+    vector->y = y;
+    vector->z = z;
+}
+
 /* Sets up the render context: its flags, the default texture shader, the screen projections, the two
  * cameras and the twelve render slots. */
 void asdRenderContextInitialize(RenderContext *context)
@@ -94,15 +103,9 @@ void asdRenderContextInitialize(RenderContext *context)
         MapVector eye;
         MapVector up;
         MapVector target;
-        eye.x = 0.0f;
-        eye.y = 100.0f;
-        eye.z = 600.0f;
-        up.x = 0.0f;
-        up.y = 1.0f;
-        up.z = 0.0f;
-        target.x = 0.0f;
-        target.y = 0.0f;
-        target.z = 0.0f;
+        mapVectorSet(&eye, 0.0f, 100.0f, 600.0f);
+        mapVectorSet(&up, 0.0f, 1.0f, 0.0f);
+        mapVectorSet(&target, 0.0f, 0.0f, 0.0f);
         asdCameraInitializeDefaults(camera, 1);
         cameraMatrixCacheSetLookAt(camera, &eye, &target, &up);
         stereoCameraSetPerspective(camera, 1, 30.0f, 20.0f, 25600.0f, 400.0f / 240.0f);

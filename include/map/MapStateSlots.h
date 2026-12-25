@@ -31,7 +31,7 @@ typedef struct MapStateSlot {
             /* 0x20 */ u8 mode;
             /* 0x21 */ u8 unk21;
             /* 0x22 */ u16 timer;
-            /* 0x24 */ u16 modelIndex;
+            /* 0x24 */ s16 modelIndex;
             /* 0x26 */ u8 unk26[2];
             /* 0x28 */ s32 speed;
             /* 0x2C */ u8 ready;

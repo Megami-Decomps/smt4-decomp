@@ -1,4 +1,3 @@
-/* NON_MATCHING: the extra-slot loop hoists the model flag load into both paths; the ordinary-slot loop also schedules the flag load and loading-state check differently. */
 #include "map/MapStateSlots.h"
 #include "map/mapDepart.h"
 #include "AsdSDK/Source/Gfx/Model/AsdMdlManager.h"
@@ -54,26 +53,24 @@ void FUN_00275364(void)
     for (s32 index = 0; index < 32; ++index) {
         MapStateSlot *slot = &g_mapStateSlots->slots[index];
         s32 state = 0;
-        bool active = slot->active != 0;
-        if (active) {
+        if (slot->active != 0) {
             state = slot->state;
         }
-        if (active && state != 3 && slot->ranking.eligible == 0) {
+        if (slot->active != 0 && state != 3 && slot->ranking.eligible == 0) {
             AsdMdlObject *model;
             if (slot->motion.ready != 0) {
                 model = (AsdMdlObject *)slot->motion.model;
             } else {
                 model = (AsdMdlObject *)g_mapStateSlots->references.models[slot->motion.sourceIndex].model;
             }
-            u32 flags = model->flags;
             if (g_gameState.loading != 0) {
-                if ((flags & 2) == 0) {
-                    model->flags = flags | 2;
+                if ((model->flags & 2) == 0) {
+                    model->flags |= 2;
                     model->node->sceneNode->positionFollowed = 0;
                 }
             } else {
-                if ((flags & 2) != 0) {
-                    model->flags = flags & ~2;
+                if ((model->flags & 2) != 0) {
+                    model->flags &= ~2;
                     model->node->sceneNode->positionFollowed = 1;
                 }
                 if (slot->motion.mode != 0) {

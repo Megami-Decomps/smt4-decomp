@@ -22,4 +22,13 @@ struct MessageIdList {
 
 typedef char MessageIdListIdCountOffsetCheck[offsetof(MessageIdList, idCount) == 0x30 ? 1 : -1];
 
+/* Clears the selection: the body of recordResetIndex (smt4) and selectOwnerReset (smt4a), which retail inlines where a
+ * list is filled. */
+static __inline void messageIdListClearSelection(MessageIdList *list)
+{
+    list->unk11 = 0;
+    list->selected = 0xffff;
+    list->unk12 = 0;
+}
+
 #endif

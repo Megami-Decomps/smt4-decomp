@@ -1,19 +1,24 @@
-/* NON_MATCHING: retail reloads the data-blocks pointer for each of the two stores (two loads from the pool word, two address computations); built shares one. */
 #include "common.h"
 #include "game/GameGlobalsRef.h"
 
+/* The game object's own setter, inlined into the wrapper: retail loads the object again for the second store. */
+static __inline void gameObjectSetSelected(GameData *game, u8 value)
+{
+    if (value == 7) {
+        game->selectionWasSeven = 1;
+        value = 3;
+    } else {
+        game->selectionWasSeven = 0;
+    }
+    game->unk1E67 = value;
+}
+
 extern "C" {
 
-/* Stores value `value` (7 is stored as 3) and whether it was 7. */
-void gameGlobalsSetSelected(s32 value)
+/* Stores `value` (7 is stored as 3) and whether it was 7. */
+void gameGlobalsSetSelected(u8 value)
 {
-    u8 isSeven = value == 7;
-
-    if (isSeven) {
-        value = 3;
-    }
-    g_gameGlobals.data->selectionWasSeven = isSeven;
-    g_gameGlobals.data->unk1E67 = value;
+    gameObjectSetSelected(g_gameGlobals.data, value);
 }
 
 } /* extern "C" */

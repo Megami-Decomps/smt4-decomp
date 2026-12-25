@@ -25,20 +25,29 @@ struct AnimationVisualState {
     u32 state;                  // 0x2c
 };
 
+/* Shows or hides one part. */
+static __inline void animationPartSetEnabled(AnimationVisualPart *part, bool enabled)
+{
+    part->enabled = enabled;
+}
+
 /* Shows the part the visual state selects (state 4: the second, 5: the third, else the first) and hides
  * the other two: the body of FUN_0034d504, which the part selectors inline after setting the state. */
-static __inline void animationShowSelectedPart(AnimationVisualState *visual)
+static void animationShowSelectedPart(AnimationVisualState *visual)
 {
-    u32 selected = 0;
-    if (visual->state == 4) {
+    s32 selected = 0;
+    switch (visual->state) {
+    case 4:
         selected = 1;
-    } else if (visual->state == 5) {
+        break;
+    case 5:
         selected = 2;
+        break;
     }
     if (visual->binding != NULL) {
-        visual->binding->model->parts[0]->enabled = selected == 0;
-        visual->binding->model->parts[1]->enabled = selected == 1;
-        visual->binding->model->parts[2]->enabled = selected == 2;
+        for (s32 i = 0; i < 3; i++) {
+            animationPartSetEnabled(visual->binding->model->parts[i], selected == i);
+        }
     }
 }
 

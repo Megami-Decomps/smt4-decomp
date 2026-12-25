@@ -1,4 +1,3 @@
-/* NON_MATCHING: with FUN_0034d504's body inlined, retail loads each part pointer chain before materialising its value; the build materialises the zero first and keeps it in r1 (the same order FUN_0034d504 misses). */
 #include "shard/W6_W6Match2_AnimationVisualState.h"
 
 extern "C" void animationResetTracks(AnimationVisualState* state, s32 track, s32 mode);

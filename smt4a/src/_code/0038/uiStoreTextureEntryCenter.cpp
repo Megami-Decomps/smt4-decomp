@@ -1,9 +1,7 @@
-/* NON_MATCHING: same arithmetic; retail ends each arm with its own pop (the zero-size arm placed second, loading all four fields before the stores), armcc here joins the arms with a branch. */
 #include "common.h"
 #include "AsdSDK/Source/Gfx/AsdTexManager/AsdTMTexTable.h"
 
 extern "C" {
-
 
 /* The target object: a center point at 0x18. */
 struct CenterTarget {
@@ -12,23 +10,22 @@ struct CenterTarget {
     /* 0x1A */ s16 centerY;
 };
 
+/* Moves the target's center. */
+static void centerTargetSet(CenterTarget *target, s16 x, s16 y)
+{
+    target->centerX = x;
+    target->centerY = y;
+}
 
 /* Stores the center of the looked-up rectangle (its size override if present) in the target. */
 void uiStoreTextureEntryCenter(CenterTarget *target, u32 file, s32 id)
 {
     TextureTableEntryIV *rect = asdTMTexTableEntryAt(file, id);
-    TexturePlacementPrefixIV *size = rect->placement;
 
-    if (size != NULL) {
-        s32 centerX = rect->x + size->width / 2;
-        s32 centerY = rect->y + size->height / 2;
-        target->centerX = centerX;
-        target->centerY = centerY;
+    if (rect->placement != NULL) {
+        centerTargetSet(target, rect->x + rect->placement->width / 2, rect->y + rect->placement->height / 2);
     } else {
-        s32 centerX = rect->x + ((rect->width & 0x7FFF) >> 1);
-        s32 centerY = rect->y + ((rect->height & 0x7FFF) >> 1);
-        target->centerX = centerX;
-        target->centerY = centerY;
+        centerTargetSet(target, rect->x + (rect->width & 0x7FFF) / 2, rect->y + (rect->height & 0x7FFF) / 2);
     }
 }
 

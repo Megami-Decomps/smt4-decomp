@@ -1,8 +1,23 @@
-/* NON_MATCHING: control flow matches; remaining are register choices (the held-frame increment in r1, the 2/0x14A constants in sl/fp swapped). */
 #include "status/StatusCamera.h"
 #include "ui/UiControl.h"
 #include "shard/S1ListPanel.h"
 #include "AsdSDK/Source/Gfx/AsdTexManager/AsdTMTexTable.h"
+/* unit-local: the part of the status screen work the skill view uses. */
+struct InputView {
+    u32 job;
+    StatusCameraWork *camera;
+    u8 unk08[0x10];
+    u32 sprite;
+    u8 unk1C[4];
+    u32 frame;
+    u8 visible, unk25[0x53];
+    u8 transition[0x98];
+    u32 nextMode, unk114, heldFrames;
+    s8 unk11C[0xB], showControls;
+};
+typedef char InputViewOffsetCheck[offsetof(InputView, nextMode) == 0x110 &&
+    offsetof(InputView, showControls) == 0x127 ? 1 : -1];
+
 extern "C" {
 s32 uiPointerHitsRect(s32 x, s32 y, s32 width, s32 height, s32 mode);
 s32 padIsButtonPressed(u32 button);
@@ -13,23 +28,8 @@ s32 FUN_0026f024(void *sprite, u32 id, s32 first, s32 second, u32 frame, s32 ena
 void statusCameraHandleControls(StatusCameraWork *camera);
 void FUN_002ebfbc(void *transition);
 
-u32 FUN_00220d58(void *base)
+u32 FUN_00220d58(InputView *work)
 {
-    struct InputView {
-        u32 job;
-        StatusCameraWork *camera;
-        u8 unk08[0x10];
-        u32 sprite;
-        u8 unk1C[4];
-        u32 frame;
-        u8 visible, unk25[0x53];
-        u8 transition[0x98];
-        u32 nextMode, unk114, heldFrames;
-        s8 unk11C[0xB], showControls;
-    };
-    typedef char InputViewOffsetCheck[offsetof(InputView, nextMode) == 0x110 &&
-        offsetof(InputView, showControls) == 0x127 ? 1 : -1];
-    InputView *work = static_cast<InputView *>(base);
     u32 result = 0;
     bool shortTap = false;
     const TextureTableEntryIV *button = asdTMTexTableEntryAt(0x39, 0x97);

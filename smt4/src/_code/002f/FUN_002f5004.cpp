@@ -1,18 +1,18 @@
-/* NON_MATCHING: retail loads the save-block pointer twice, reading the counter at its direct offset and
- * writing through the body at +0x88; the compiler combines the accesses. */
 #include "gamedata/GameSaveBlocks.h"
 
-extern "C" {
-/* Adds to the saved count of received StreetPass records, capped at 9,999,999. */
-void FUN_002f5004(u32 amount)
+/* The save body's own step, inlined into the wrapper: retail loads the save block again for the store. */
+static __inline void gameSaveBodyAddMoney(GameSaveBody *body, u32 amount)
 {
-    enum { MAX_RECEIVED_RECORDS = 9999999 };
-    u32 total = g_gameDataBlocks.saveBlock->body.config.selection.state.money + amount;
-    if (total > MAX_RECEIVED_RECORDS) {
-        g_gameDataBlocks.saveBlock->body.config.selection.state.money = MAX_RECEIVED_RECORDS;
+    enum { MAX_MONEY = 9999999 };
+    if (body->config.selection.state.money + amount > MAX_MONEY) {
+        body->config.selection.state.money = MAX_MONEY;
     } else {
-        g_gameDataBlocks.saveBlock->body.config.selection.state.money = total;
+        body->config.selection.state.money += amount;
     }
 }
 
-} /* extern "C" */
+/* Adds to the money, capped at 9,999,999. */
+extern "C" void FUN_002f5004(u32 amount)
+{
+    gameSaveBodyAddMoney(&g_gameDataBlocks.saveBlock->body, amount);
+}

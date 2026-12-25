@@ -1,4 +1,5 @@
-/* NON_MATCHING: readable rewrite of the render context set-up (Apocalypse's twin is asdRenderContextInitialize); retail loads the eye vector constants before the camera address, and the slot-flag loop takes its zero from the other counter (30 lines). */
+/* NON_MATCHING: 18 lines: registers in the slot-flag loop (retail takes its zero from the other counter) and of one camera
+ * vector constant differ. */
 #include "common.h"
 #include "map/MapVector.h"
 #include "AsdSDK/FileLoadSync.h"
@@ -54,6 +55,14 @@ f32 (*mathCopyIdentityMatrix(f32 (*matrix)[4]))[4];
 void FUN_0011b468(RenderContextSlot *slot, s32 index);
 u32 FUN_0011a1a8(s32 index);
 
+/* Sets a vector's components. */
+static void mapVectorSet(MapVector *vector, f32 x, f32 y, f32 z)
+{
+    vector->x = x;
+    vector->y = y;
+    vector->z = z;
+}
+
 /* Sets up the render context: its flags, the default texture shader, the screen projections, the two
  * cameras and the twelve render slots. */
 void asdRenderContextInitialize(RenderContext *context)
@@ -94,15 +103,9 @@ void asdRenderContextInitialize(RenderContext *context)
         MapVector eye;
         MapVector up;
         MapVector target;
-        eye.x = 0.0f;
-        eye.y = 100.0f;
-        eye.z = 600.0f;
-        up.x = 0.0f;
-        up.y = 1.0f;
-        up.z = 0.0f;
-        target.x = 0.0f;
-        target.y = 0.0f;
-        target.z = 0.0f;
+        mapVectorSet(&eye, 0.0f, 100.0f, 600.0f);
+        mapVectorSet(&up, 0.0f, 1.0f, 0.0f);
+        mapVectorSet(&target, 0.0f, 0.0f, 0.0f);
         cameraMatrixCacheReset(camera, 1);
         cameraMatrixCacheSetLookAt(camera, &eye, &target, &up);
         stereoCameraSetPerspective(camera, 1, 30.0f, 20.0f, 25600.0f, 400.0f / 240.0f);
