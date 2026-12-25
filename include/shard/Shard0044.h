@@ -29,8 +29,8 @@ typedef struct RangeOwner {
 } RangeOwner;
 
 struct MaterialFlagRange {
-    /* 0x00 */ u32 *begin;
-    /* 0x04 */ u32 *end;
+    /* 0x00 */ void **begin;
+    /* 0x04 */ void **end;
 };
 
 struct MaterialFlagArrays {

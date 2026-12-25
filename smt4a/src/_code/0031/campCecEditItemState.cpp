@@ -1,8 +1,3 @@
-/* NON_MATCHING: every instruction, register and the frame are retail's; one block is placed differently
- * (72 raw / 48 shape, all of it the moved block and the offsets it shifts). Retail lays the cases out as
- * 1, 6, 3, 2, 4, then the code after the switch (the help panel's slide and the return), then 5 and 7; this
- * build puts that code right after case 1's tail, which cases 2, 5 and 7 share. The cases are in retail's
- * order here; no other order of them gives its layout. */
 #include "shard/Shard0032.h"
 #include "shard/W6_W6Match5_EntryCollection.h"
 #include "code/Code0031_Smt4a.h"
@@ -68,7 +63,11 @@ s32 campCecEditItemState(StateAtF4 *edit)
             edit->listTop = 0;
             sysPlaySe(gameFlagIsSet(0x49b) == 0 ? CEC_EDIT_SE_DENIED : CEC_EDIT_SE_OPEN_LIST);
             edit->table.state = -1;
-            edit->table.nextState = gameFlagIsSet(0x49b) ? 0x16 : 0x15;
+            if (gameFlagIsSet(0x49b)) {
+                edit->table.nextState = 0x16;
+            } else {
+                edit->table.nextState = 0x15;
+            }
             result = 3;
             edit->phase = 2;
             break;
@@ -116,14 +115,22 @@ s32 campCecEditItemState(StateAtF4 *edit)
             edit->listTop = 0;
             sysPlaySe(gameFlagIsSet(0x49c) == 0 ? CEC_EDIT_SE_DENIED : CEC_EDIT_SE_OPEN_LIST);
             edit->table.state = -1;
-            edit->table.nextState = gameFlagIsSet(0x49c) ? 0xc : 0xb;
+            if (gameFlagIsSet(0x49c)) {
+                edit->table.nextState = 0xc;
+            } else {
+                edit->table.nextState = 0xb;
+            }
             result = 3;
             edit->phase = 2;
             break;
         case 4:
             edit->profile = *(const CecProfile *)edit->unk08;
             edit->table.state = -1;
-            edit->table.nextState = gameFlagIsSet(0x49e) ? 0x10 : 0xf;
+            if (gameFlagIsSet(0x49e)) {
+                edit->table.nextState = 0x10;
+            } else {
+                edit->table.nextState = 0xf;
+            }
             edit->phase = 2;
             if (!gameFlagIsSet(0x49e)) {
                 sysPlaySe(CEC_EDIT_SE_DENIED);
@@ -138,7 +145,11 @@ s32 campCecEditItemState(StateAtF4 *edit)
             edit->listActive = 0;
             sysPlaySe(gameFlagIsSet(0x49f) == 0 ? CEC_EDIT_SE_DENIED : CEC_EDIT_SE_OPEN_LIST);
             edit->table.state = -1;
-            edit->table.nextState = gameFlagIsSet(0x49f) ? 0x13 : 0x12;
+            if (gameFlagIsSet(0x49f)) {
+                edit->table.nextState = 0x13;
+            } else {
+                edit->table.nextState = 0x12;
+            }
             result = 3;
             edit->phase = 2;
             break;
@@ -149,7 +160,11 @@ s32 campCecEditItemState(StateAtF4 *edit)
             edit->listActive = 0;
             sysPlaySe(gameFlagIsSet(0x4a1) == 0 ? CEC_EDIT_SE_DENIED : CEC_EDIT_SE_OPEN_LIST);
             edit->table.state = -1;
-            edit->table.nextState = gameFlagIsSet(0x4a1) ? 9 : 8;
+            if (gameFlagIsSet(0x4a1)) {
+                edit->table.nextState = 9;
+            } else {
+                edit->table.nextState = 8;
+            }
             result = 3;
             edit->phase = 2;
             break;

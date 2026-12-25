@@ -1,49 +1,44 @@
-/* NON_MATCHING: the clamp now compiles to retail's vmovle (ternary form); retail uses r0/r1 for the sound-state base and shares the active-flag store between both arms, the build uses ip and a separate store. */
-#include "common.h"
+/* NON_MATCHING: 25 lines: retail loads the duck address into r0 between the enable test and its branch and shares the active-flag
+ * store between both arms (the clear arm stores it last); the build loads the address in each arm. */
 #include "AsdSDK/Source/Snd/AsdSoundSystem.h"
-
-union DuckLevelBits {
-    f32 value;
-    s32 bits;
-};
 
 extern "C" {
 extern AsdSndDuck g_asdSoundDuck;
 extern AsdSndStatusApoc g_asdSoundStatus;
 
-void asdSoundDuckSetup(f32 level, s32 enable, u32 holdFrames,
-                       u32 mode, u32 fadeInFrames, u32 fadeOutFrames)
+/* Sets up (or, with enable == 0, clears) the ducking of slot A while something louder plays. */
+void asdSoundDuckSetup(f32 level, s32 enable, u32 holdFrames, u32 unk08, u32 fadeInFrames, u32 fadeOutFrames)
 {
     if (enable != 0) {
-        g_asdSoundDuck.flags |= 1;
-        g_asdSoundDuck.level = level;
-        level = level > 0.0f ? level : 0.0f;
-        g_asdSoundDuck.level = level;
-
-        DuckLevelBits clampedLevel;
-        clampedLevel.value = level;
-        if (clampedLevel.bits > 0x3F800000) {
-            level = 1.0f;
+        AsdSndDuck *duck = &g_asdSoundDuck;
+        duck->flags |= 1;
+        duck->level = level;
+        if (duck->level <= 0.0f) {
+            duck->level = 0.0f;
         }
-        g_asdSoundDuck.level = level;
-        g_asdSoundDuck.holdFrames = holdFrames;
-        g_asdSoundDuck.fadeInFrames = fadeInFrames;
-        g_asdSoundDuck.fadeOutFrames = fadeOutFrames;
-        g_asdSoundDuck.unk08 = mode;
-
-        if (g_asdSoundStatus.hasStream != 0) {
-            g_asdSoundDuck.active = 1;
+        if (duck->level > 1.0f) {
+            duck->level = 1.0f;
         }
+        duck->holdFrames = holdFrames;
+        duck->fadeInFrames = fadeInFrames;
+        duck->fadeOutFrames = fadeOutFrames;
+        duck->unk08 = unk08;
+        if (g_asdSoundStatus.hasStream == 0) {
+            return;
+        }
+        duck->active = 1;
     } else {
-        g_asdSoundDuck.holdFrames = 0;
-        g_asdSoundDuck.level = 0.0f;
-        g_asdSoundDuck.fadeInFrames = 0;
-        g_asdSoundDuck.fadeOutFrames = 0;
-        g_asdSoundDuck.unk08 = 0;
-        g_asdSoundDuck.timer = 0;
-        g_asdSoundDuck.fading = 0;
-        g_asdSoundDuck.flags = 0;
-        g_asdSoundDuck.active = 0;
+        AsdSndDuck *duck = &g_asdSoundDuck;
+        duck->active = 0;
+        duck->holdFrames = 0;
+        duck->level = 0.0f;
+        duck->fadeInFrames = 0;
+        duck->fadeOutFrames = 0;
+        duck->unk08 = 0;
+        duck->timer = 0;
+        duck->fading = 0;
+        duck->flags = 0;
     }
 }
-}
+
+} /* extern "C" */

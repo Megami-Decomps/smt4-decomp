@@ -8,10 +8,7 @@
 
 static __inline s32 selectedPartyPositionToSlot(s32 position)
 {
-    if (position == 0) {
-        return -1;
-    }
-    return gameGetSlotTable()->active[position - 1];
+    return position == 0 ? -1 : gameGetSlotTable()->active[position - 1];
 }
 
 /* Resolves the active party-panel selection to the persistent unit's id, or -1 when no unit is selected. */

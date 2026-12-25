@@ -1,4 +1,5 @@
-/* NON_MATCHING: register allocation of the mask AND/ORR chain differs; u64 mask loads pair differently (ldm versus two ldr) (the active-entry byte already folds with the s8 flag). */
+/* NON_MATCHING: 10 lines: retail loads the excluded mask's halves with two ldr and ands them in the other registers;
+ * this build uses add+ldm. */
 #include "battle/btlMain.h"
 #include "shard/W6_W6Match3_BtlCombatantEntryA.h"
 #include "shard/W6_W6Match7_BattleCandidateMasks.h"
@@ -15,14 +16,20 @@ u32 FUN_003bbf60(void)
     u32 id = scrGetArg(0);
     s32 kind = scrGetArg(1);
     s32 property = 0;
-    if (kind == 0)
+    switch (kind) {
+    case 0:
         property = 7;
-    else if (kind == 1)
+        break;
+    case 1:
         property = 8;
-    else if (kind == 2)
+        break;
+    case 2:
         property = 10;
-    else if (kind == 3)
+        break;
+    case 3:
         property = 11;
+        break;
+    }
     s32 first, count;
     btlGetEntryChoiceRange(btlResolveEntryChoice(scrGetArg(2)), &first, &count);
     for (s32 index = first; index < first + count; ++index) {

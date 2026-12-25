@@ -1,4 +1,5 @@
-/* NON_MATCHING: 59 lines. The flag-path last, the switch with one result, setScriptState (FUN_004eb838's helper) and the full-property flag now follow retail's blocks; what differs is how the two required-mask tests load the attacker's flags and the mask (retail: ldm/ldm in step 0, a pre-indexed ldr pair and ldrd in step 2), one instruction more here that shifts the pool. */
+/* NON_MATCHING: 10 lines, all in step 2's required-mask test: retail loads the mask with a pre-indexed ldr
+ * pair and the attacker's flags with ldrd, this build uses two ldm. */
 #include "common.h"
 #include "battle/btlAction.h"
 #include "battle/BtlGlobals.h"
@@ -39,7 +40,7 @@ static __inline void setScriptState(BtlMainStateA **owner, u8 command)
 /* Whether every defence property (7-10) of the action's target is at its maximum. */
 static __inline bool targetPropertiesAtMaximum(ReflectAction *action)
 {
-    bool full = true;
+    s32 full = true;
     if (btlFindEntryValue(*(s16 *)(action->target + 0x6A), 7) != btlGetPropertyMaximum(7))
         full = false;
     if (btlFindEntryValue(*(s16 *)(action->target + 0x6A), 8) != btlGetPropertyMaximum(8))
@@ -59,7 +60,7 @@ u32 FUN_004e7e08(BtlMainStateA **owner, ReflectAction *action)
     if (btlScriptUnitHasFlags(*owner) == 0) {
         switch (action->step) {
         case 0:
-            if (g_btlAction.interaction.requiredMask & action->attacker->flags)
+            if (action->attacker->flags & g_btlAction.interaction.requiredMask)
                 effectRequestByName(g_btlAux, "ef_e_rastcand_c");
             else
                 effectRequestByName(g_btlAux, "ef_d_rastcand");
@@ -70,7 +71,7 @@ u32 FUN_004e7e08(BtlMainStateA **owner, ReflectAction *action)
                 action->step = 2;
             break;
         case 2:
-            if (g_btlAction.interaction.requiredMask & action->attacker->flags)
+            if (action->attacker->flags & g_btlAction.interaction.requiredMask)
                 btlQueueMessageTableReflectAction(0, action, *(s16 *)(action->target + 0x6A), *(s16 *)(action->target + 0x6A), 7, 0, 0, 0);
             else
                 btlQueueMessageTableReflectAction(0, action, *(s16 *)(action->target + 0x6A), *(s16 *)(action->target + 0x6A), 7, 0, 2, 0);

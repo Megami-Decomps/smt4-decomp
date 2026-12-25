@@ -1,7 +1,3 @@
-/* NON_MATCHING: 62 lines: the switch and the shared `state = 99` tail now follow retail; retail keeps the zero in r0 and
- * the state in r1 (the build swaps them), so the mode-99 reset stores mode alone and then stm {state, previousMode},
- * and it schedules the found entry's state store (with writeback) after reloading nextEntry. The mode switch goes
- * through npcShopChangeDescriptionMode as in npcShopUpdateItemDescription (fewer lines open-coded). */
 #include "shop/ShopItemDescription.h"
 
 extern "C" {
@@ -13,13 +9,15 @@ extern const char DAT_005332dc[];
 // Run the shop description preamble followed by up to three item-specific scripts.
 void npcShopRunItemDescriptionScripts(ShopItemDescription *description)
 {
+    s32 entry;
+
     switch (description->selectionState.state) {
     case 0:
         description->progress.nextEntry = 0;
         description->selectionState.state = 1;
         // Fall through to start the preamble immediately.
     case 1: {
-        s32 entry = tableGroupFindEntryIndex(description->tableGroup, DAT_005332dc);
+        entry = tableGroupFindEntryIndex(description->tableGroup, DAT_005332dc);
         if (entry >= 0)
             scrScriptProcessStartEntry(description->script, entry);
         description->selectionState.state = 3;
@@ -28,9 +26,10 @@ void npcShopRunItemDescriptionScripts(ShopItemDescription *description)
     case 2:
         for (s32 i = description->progress.nextEntry; i < 3; ++i) {
             if (description->entries[i].scriptEntry != 0) {
-                scrScriptProcessStartEntry(description->script, description->entries[i].scriptEntry);
-                description->selectionState.state = 3;
+                u16 scriptEntry = description->entries[i].scriptEntry;
+                scrScriptProcessStartEntry(description->script, scriptEntry);
                 ++description->progress.nextEntry;
+                description->selectionState.state = 3;
                 return;
             }
         }
