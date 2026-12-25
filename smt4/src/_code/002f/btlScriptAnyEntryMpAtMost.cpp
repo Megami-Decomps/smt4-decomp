@@ -18,7 +18,7 @@ u32 btlScriptAnyEntryMpAtMost(void)
     btlSideGetEntryRange(btlScriptResolveGroupArg(scrGetArg(2)), &first, &count);
     for (s32 i = first; i < first + count; ++i) {
         BtlEntry *entry = &btlGetMainState()->entries[i];
-        if (!(entry->flags & BTL_ENTRY_FLAG_PRESENT) &&
+        if (!(entry->flags & BTL_ENTRY_FLAG_ENEMY) &&
             (entry->flags & BTL_ENTRY_FLAG_ACTIVE) &&
             !(entry->flags & BTL_ENTRY_FLAG_BLOCKED) &&
             entry->data.id == id) {

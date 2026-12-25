@@ -21,10 +21,10 @@ void FUN_004ecd7c(BtlMainStateA **owner, BtlUnit *unit)
     if ((state->stateFlags64.bits & g_btlAction.helpModeMask) != 0) {
         for (; index < 109; ++index) {
             BtlCombatantEntryA *entry = &state->entries[index];
-            if ((entry->flags & g_btlAction.targetableMask) != 0 &&
-                (entry->flags & g_btlAction.interaction.excludedMask) == 0 &&
+            if ((entry->flags & g_btlAction.entryActive) != 0 &&
+                (entry->flags & g_btlAction.entryBlocked) == 0 &&
                 entry->ids[0] >= 0 &&
-                (entry->flags & g_btlAction.interaction.requiredMask) != 0) {
+                (entry->flags & g_btlAction.entryEnemy) != 0) {
                 subject = entry->ids[0];
                 break;
             }

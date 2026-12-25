@@ -60,7 +60,7 @@ u32 FUN_004e7e08(BtlMainStateA **owner, ReflectAction *action)
     if (btlScriptUnitHasFlags(*owner) == 0) {
         switch (action->step) {
         case 0:
-            if (action->attacker->flags & g_btlAction.interaction.requiredMask)
+            if (action->attacker->flags & g_btlAction.entryEnemy)
                 effectRequestByName(g_btlAux, "ef_e_rastcand_c");
             else
                 effectRequestByName(g_btlAux, "ef_d_rastcand");
@@ -71,7 +71,7 @@ u32 FUN_004e7e08(BtlMainStateA **owner, ReflectAction *action)
                 action->step = 2;
             break;
         case 2:
-            if (action->attacker->flags & g_btlAction.interaction.requiredMask)
+            if (action->attacker->flags & g_btlAction.entryEnemy)
                 btlQueueMessageTableReflectAction(0, action, *(s16 *)(action->target + 0x6A), *(s16 *)(action->target + 0x6A), 7, 0, 0, 0);
             else
                 btlQueueMessageTableReflectAction(0, action, *(s16 *)(action->target + 0x6A), *(s16 *)(action->target + 0x6A), 7, 0, 2, 0);

@@ -25,7 +25,7 @@ void btlAiMarkLowestHpTarget(BattleAiContext *context)
     BtlMainStateA *battle = context->state;
 
     for (s32 i = 0; i < 109; ++i) {
-        if ((battle->entries[i].flags & g_btlAction.clearedFlags.mask) != 0 && battle->entries[i].data.hp <= lowestHp) {
+        if ((battle->entries[i].flags & g_btlAction.entryTargetable) != 0 && battle->entries[i].data.hp <= lowestHp) {
             candidates[count++] = battle->entries[i].selectionIndex;
             lowestHp = battle->entries[i].data.hp;
         }

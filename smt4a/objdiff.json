@@ -189781,13 +189781,13 @@
       "target_path": "orig/target/_code/0032/gfxSelectStatusIconPair.o"
     },
     {
-      "base_path": "build/obj/_code/0032/scrComm_Battle_ClearUnitParam01.o",
+      "base_path": "build/obj/_code/0032/scrComm_Battle_TargetHpRank.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_ClearUnitParam01",
+            "name": "scrComm_Battle_TargetHpRank",
             "size": 36,
             "vram": "0x320ed0"
           }
@@ -189795,19 +189795,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0032/scrComm_Battle_ClearUnitParam01.cpp"
+        "source_path": "src/_code/0032/scrComm_Battle_TargetHpRank.cpp"
       },
-      "name": "_code/0032/scrComm_Battle_ClearUnitParam01",
-      "target_path": "orig/target/_code/0032/scrComm_Battle_ClearUnitParam01.o"
+      "name": "_code/0032/scrComm_Battle_TargetHpRank",
+      "target_path": "orig/target/_code/0032/scrComm_Battle_TargetHpRank.o"
     },
     {
-      "base_path": "build/obj/_code/0032/scrComm_Battle_SetUnitParam0D.o",
+      "base_path": "build/obj/_code/0032/scrComm_Battle_TargetId.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam0D",
+            "name": "scrComm_Battle_TargetId",
             "size": 44,
             "vram": "0x320ef8"
           }
@@ -189815,10 +189815,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0032/scrComm_Battle_SetUnitParam0D.cpp"
+        "source_path": "src/_code/0032/scrComm_Battle_TargetId.cpp"
       },
-      "name": "_code/0032/scrComm_Battle_SetUnitParam0D",
-      "target_path": "orig/target/_code/0032/scrComm_Battle_SetUnitParam0D.o"
+      "name": "_code/0032/scrComm_Battle_TargetId",
+      "target_path": "orig/target/_code/0032/scrComm_Battle_TargetId.o"
     },
     {
       "base_path": "build/obj/_code/0032/battleRangeApplyConfiguredValues.o",
@@ -196150,13 +196150,13 @@
       "target_path": "orig/target/_code/0033/namedVariantTableGetEntries.o"
     },
     {
-      "base_path": "build/obj/_code/0033/scrComm_Battle_SetUnitParam07.o",
+      "base_path": "build/obj/_code/0033/scrComm_Battle_TargetStatus.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam07",
+            "name": "scrComm_Battle_TargetStatus",
             "size": 44,
             "vram": "0x335790"
           }
@@ -196164,19 +196164,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0033/scrComm_Battle_SetUnitParam07.cpp"
+        "source_path": "src/_code/0033/scrComm_Battle_TargetStatus.cpp"
       },
-      "name": "_code/0033/scrComm_Battle_SetUnitParam07",
-      "target_path": "orig/target/_code/0033/scrComm_Battle_SetUnitParam07.o"
+      "name": "_code/0033/scrComm_Battle_TargetStatus",
+      "target_path": "orig/target/_code/0033/scrComm_Battle_TargetStatus.o"
     },
     {
-      "base_path": "build/obj/_code/0033/FUN_003357c0.o",
+      "base_path": "build/obj/_code/0033/scrComm_Battle_TargetRandom.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003357c0",
+            "name": "scrComm_Battle_TargetRandom",
             "size": 36,
             "vram": "0x3357c0"
           }
@@ -196184,10 +196184,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0033/FUN_003357c0.cpp"
+        "source_path": "src/_code/0033/scrComm_Battle_TargetRandom.cpp"
       },
-      "name": "_code/0033/FUN_003357c0",
-      "target_path": "orig/target/_code/0033/FUN_003357c0.o"
+      "name": "_code/0033/scrComm_Battle_TargetRandom",
+      "target_path": "orig/target/_code/0033/scrComm_Battle_TargetRandom.o"
     },
     {
       "base_path": "build/obj/_code/0033/FUN_003357e8.o",
@@ -202185,13 +202185,13 @@
       "target_path": "orig/target/_code/0034/FUN_0034e51c.o"
     },
     {
-      "base_path": "build/obj/_code/0034/scrComm_Battle_SetUnitParam07A.o",
+      "base_path": "build/obj/_code/0034/scrComm_Battle_TargetStatusB.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam07A",
+            "name": "scrComm_Battle_TargetStatusB",
             "size": 44,
             "vram": "0x34e544"
           }
@@ -202199,19 +202199,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0034/scrComm_Battle_SetUnitParam07A.cpp"
+        "source_path": "src/_code/0034/scrComm_Battle_TargetStatusB.cpp"
       },
-      "name": "_code/0034/scrComm_Battle_SetUnitParam07A",
-      "target_path": "orig/target/_code/0034/scrComm_Battle_SetUnitParam07A.o"
+      "name": "_code/0034/scrComm_Battle_TargetStatusB",
+      "target_path": "orig/target/_code/0034/scrComm_Battle_TargetStatusB.o"
     },
     {
-      "base_path": "build/obj/_code/0034/FUN_0034e574.o",
+      "base_path": "build/obj/_code/0034/scrComm_Battle_TargetSelf.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0034e574",
+            "name": "scrComm_Battle_TargetSelf",
             "size": 36,
             "vram": "0x34e574"
           }
@@ -202219,19 +202219,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0034/FUN_0034e574.cpp"
+        "source_path": "src/_code/0034/scrComm_Battle_TargetSelf.cpp"
       },
-      "name": "_code/0034/FUN_0034e574",
-      "target_path": "orig/target/_code/0034/FUN_0034e574.o"
+      "name": "_code/0034/scrComm_Battle_TargetSelf",
+      "target_path": "orig/target/_code/0034/scrComm_Battle_TargetSelf.o"
     },
     {
-      "base_path": "build/obj/_code/0034/FUN_0034e59c.o",
+      "base_path": "build/obj/_code/0034/scrComm_Battle_TargetOther.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0034e59c",
+            "name": "scrComm_Battle_TargetOther",
             "size": 36,
             "vram": "0x34e59c"
           }
@@ -202239,19 +202239,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0034/FUN_0034e59c.cpp"
+        "source_path": "src/_code/0034/scrComm_Battle_TargetOther.cpp"
       },
-      "name": "_code/0034/FUN_0034e59c",
-      "target_path": "orig/target/_code/0034/FUN_0034e59c.o"
+      "name": "_code/0034/scrComm_Battle_TargetOther",
+      "target_path": "orig/target/_code/0034/scrComm_Battle_TargetOther.o"
     },
     {
-      "base_path": "build/obj/_code/0034/scrComm_Battle_SetUnitParam1B.o",
+      "base_path": "build/obj/_code/0034/scrComm_Battle_TargetCanHurt.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam1B",
+            "name": "scrComm_Battle_TargetCanHurt",
             "size": 44,
             "vram": "0x34e5c4"
           }
@@ -202259,19 +202259,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0034/scrComm_Battle_SetUnitParam1B.cpp"
+        "source_path": "src/_code/0034/scrComm_Battle_TargetCanHurt.cpp"
       },
-      "name": "_code/0034/scrComm_Battle_SetUnitParam1B",
-      "target_path": "orig/target/_code/0034/scrComm_Battle_SetUnitParam1B.o"
+      "name": "_code/0034/scrComm_Battle_TargetCanHurt",
+      "target_path": "orig/target/_code/0034/scrComm_Battle_TargetCanHurt.o"
     },
     {
-      "base_path": "build/obj/_code/0034/scrComm_Battle_SetUnitParam14.o",
+      "base_path": "build/obj/_code/0034/scrComm_Battle_TargetWeak.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam14",
+            "name": "scrComm_Battle_TargetWeak",
             "size": 44,
             "vram": "0x34e5f4"
           }
@@ -202279,10 +202279,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0034/scrComm_Battle_SetUnitParam14.cpp"
+        "source_path": "src/_code/0034/scrComm_Battle_TargetWeak.cpp"
       },
-      "name": "_code/0034/scrComm_Battle_SetUnitParam14",
-      "target_path": "orig/target/_code/0034/scrComm_Battle_SetUnitParam14.o"
+      "name": "_code/0034/scrComm_Battle_TargetWeak",
+      "target_path": "orig/target/_code/0034/scrComm_Battle_TargetWeak.o"
     },
     {
       "base_path": "build/obj/_code/0034/scrSetBattleStateValue.o",
@@ -208391,13 +208391,13 @@
       "target_path": "orig/target/_code/0035/scrCommUnitSlotSet.o"
     },
     {
-      "base_path": "build/obj/_code/0035/scrComm_Battle_SetUnitParam22.o",
+      "base_path": "build/obj/_code/0035/scrComm_Battle_TargetNormal.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam22",
+            "name": "scrComm_Battle_TargetNormal",
             "size": 44,
             "vram": "0x35f19c"
           }
@@ -208405,19 +208405,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0035/scrComm_Battle_SetUnitParam22.cpp"
+        "source_path": "src/_code/0035/scrComm_Battle_TargetNormal.cpp"
       },
-      "name": "_code/0035/scrComm_Battle_SetUnitParam22",
-      "target_path": "orig/target/_code/0035/scrComm_Battle_SetUnitParam22.o"
+      "name": "_code/0035/scrComm_Battle_TargetNormal",
+      "target_path": "orig/target/_code/0035/scrComm_Battle_TargetNormal.o"
     },
     {
-      "base_path": "build/obj/_code/0035/scrComm_Battle_ClearUnitParam0B.o",
+      "base_path": "build/obj/_code/0035/scrComm_Battle_TargetGuest.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_ClearUnitParam0B",
+            "name": "scrComm_Battle_TargetGuest",
             "size": 36,
             "vram": "0x35f1cc"
           }
@@ -208425,19 +208425,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0035/scrComm_Battle_ClearUnitParam0B.cpp"
+        "source_path": "src/_code/0035/scrComm_Battle_TargetGuest.cpp"
       },
-      "name": "_code/0035/scrComm_Battle_ClearUnitParam0B",
-      "target_path": "orig/target/_code/0035/scrComm_Battle_ClearUnitParam0B.o"
+      "name": "_code/0035/scrComm_Battle_TargetGuest",
+      "target_path": "orig/target/_code/0035/scrComm_Battle_TargetGuest.o"
     },
     {
-      "base_path": "build/obj/_code/0035/FUN_0035f1f4.o",
+      "base_path": "build/obj/_code/0035/scrComm_Battle_TargetHighestHp.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0035f1f4",
+            "name": "scrComm_Battle_TargetHighestHp",
             "size": 36,
             "vram": "0x35f1f4"
           }
@@ -208445,19 +208445,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0035/FUN_0035f1f4.cpp"
+        "source_path": "src/_code/0035/scrComm_Battle_TargetHighestHp.cpp"
       },
-      "name": "_code/0035/FUN_0035f1f4",
-      "target_path": "orig/target/_code/0035/FUN_0035f1f4.o"
+      "name": "_code/0035/scrComm_Battle_TargetHighestHp",
+      "target_path": "orig/target/_code/0035/scrComm_Battle_TargetHighestHp.o"
     },
     {
-      "base_path": "build/obj/_code/0035/FUN_0035f21c.o",
+      "base_path": "build/obj/_code/0035/scrComm_Battle_TargetLowestHp.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0035f21c",
+            "name": "scrComm_Battle_TargetLowestHp",
             "size": 36,
             "vram": "0x35f21c"
           }
@@ -208465,19 +208465,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0035/FUN_0035f21c.cpp"
+        "source_path": "src/_code/0035/scrComm_Battle_TargetLowestHp.cpp"
       },
-      "name": "_code/0035/FUN_0035f21c",
-      "target_path": "orig/target/_code/0035/FUN_0035f21c.o"
+      "name": "_code/0035/scrComm_Battle_TargetLowestHp",
+      "target_path": "orig/target/_code/0035/scrComm_Battle_TargetLowestHp.o"
     },
     {
-      "base_path": "build/obj/_code/0035/FUN_0035f244.o",
+      "base_path": "build/obj/_code/0035/scrComm_Battle_TargetHighestMp.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0035f244",
+            "name": "scrComm_Battle_TargetHighestMp",
             "size": 36,
             "vram": "0x35f244"
           }
@@ -208485,19 +208485,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0035/FUN_0035f244.cpp"
+        "source_path": "src/_code/0035/scrComm_Battle_TargetHighestMp.cpp"
       },
-      "name": "_code/0035/FUN_0035f244",
-      "target_path": "orig/target/_code/0035/FUN_0035f244.o"
+      "name": "_code/0035/scrComm_Battle_TargetHighestMp",
+      "target_path": "orig/target/_code/0035/scrComm_Battle_TargetHighestMp.o"
     },
     {
-      "base_path": "build/obj/_code/0035/FUN_0035f26c.o",
+      "base_path": "build/obj/_code/0035/scrComm_Battle_TargetLowestMp.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0035f26c",
+            "name": "scrComm_Battle_TargetLowestMp",
             "size": 36,
             "vram": "0x35f26c"
           }
@@ -208505,19 +208505,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0035/FUN_0035f26c.cpp"
+        "source_path": "src/_code/0035/scrComm_Battle_TargetLowestMp.cpp"
       },
-      "name": "_code/0035/FUN_0035f26c",
-      "target_path": "orig/target/_code/0035/FUN_0035f26c.o"
+      "name": "_code/0035/scrComm_Battle_TargetLowestMp",
+      "target_path": "orig/target/_code/0035/scrComm_Battle_TargetLowestMp.o"
     },
     {
-      "base_path": "build/obj/_code/0035/scrComm_Battle_SetUnitParam13.o",
+      "base_path": "build/obj/_code/0035/scrComm_Battle_TargetNulls.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam13",
+            "name": "scrComm_Battle_TargetNulls",
             "size": 44,
             "vram": "0x35f294"
           }
@@ -208525,19 +208525,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0035/scrComm_Battle_SetUnitParam13.cpp"
+        "source_path": "src/_code/0035/scrComm_Battle_TargetNulls.cpp"
       },
-      "name": "_code/0035/scrComm_Battle_SetUnitParam13",
-      "target_path": "orig/target/_code/0035/scrComm_Battle_SetUnitParam13.o"
+      "name": "_code/0035/scrComm_Battle_TargetNulls",
+      "target_path": "orig/target/_code/0035/scrComm_Battle_TargetNulls.o"
     },
     {
-      "base_path": "build/obj/_code/0035/scrComm_Battle_SetUnitParam0E.o",
+      "base_path": "build/obj/_code/0035/scrComm_Battle_TargetNotId.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam0E",
+            "name": "scrComm_Battle_TargetNotId",
             "size": 44,
             "vram": "0x35f2c4"
           }
@@ -208545,10 +208545,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0035/scrComm_Battle_SetUnitParam0E.cpp"
+        "source_path": "src/_code/0035/scrComm_Battle_TargetNotId.cpp"
       },
-      "name": "_code/0035/scrComm_Battle_SetUnitParam0E",
-      "target_path": "orig/target/_code/0035/scrComm_Battle_SetUnitParam0E.o"
+      "name": "_code/0035/scrComm_Battle_TargetNotId",
+      "target_path": "orig/target/_code/0035/scrComm_Battle_TargetNotId.o"
     },
     {
       "base_path": "build/obj/_code/0035/FUN_0035f2f4.o",
@@ -213985,13 +213985,13 @@
       "target_path": "orig/target/_code/0037/FUN_0037285c.o"
     },
     {
-      "base_path": "build/obj/_code/0037/scrComm_Battle_SetUnitStateB.o",
+      "base_path": "build/obj/_code/0037/scrComm_Battle_ActKindBOnSelf.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitStateB",
+            "name": "scrComm_Battle_ActKindBOnSelf",
             "size": 60,
             "vram": "0x3728c4"
           }
@@ -213999,10 +213999,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0037/scrComm_Battle_SetUnitStateB.cpp"
+        "source_path": "src/_code/0037/scrComm_Battle_ActKindBOnSelf.cpp"
       },
-      "name": "_code/0037/scrComm_Battle_SetUnitStateB",
-      "target_path": "orig/target/_code/0037/scrComm_Battle_SetUnitStateB.o"
+      "name": "_code/0037/scrComm_Battle_ActKindBOnSelf",
+      "target_path": "orig/target/_code/0037/scrComm_Battle_ActKindBOnSelf.o"
     },
     {
       "base_path": "build/obj/_code/0037/FUN_00372904.o",
@@ -214505,13 +214505,13 @@
       "target_path": "orig/target/_code/0037/scrCommSetBattleWord.o"
     },
     {
-      "base_path": "build/obj/_code/0037/scrComm_Battle_SetUnitParam1F.o",
+      "base_path": "build/obj/_code/0037/scrComm_Battle_TargetWeakOrNormal.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam1F",
+            "name": "scrComm_Battle_TargetWeakOrNormal",
             "size": 44,
             "vram": "0x373b34"
           }
@@ -214519,19 +214519,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0037/scrComm_Battle_SetUnitParam1F.cpp"
+        "source_path": "src/_code/0037/scrComm_Battle_TargetWeakOrNormal.cpp"
       },
-      "name": "_code/0037/scrComm_Battle_SetUnitParam1F",
-      "target_path": "orig/target/_code/0037/scrComm_Battle_SetUnitParam1F.o"
+      "name": "_code/0037/scrComm_Battle_TargetWeakOrNormal",
+      "target_path": "orig/target/_code/0037/scrComm_Battle_TargetWeakOrNormal.o"
     },
     {
-      "base_path": "build/obj/_code/0037/scrComm_Battle_SetUnitParam11.o",
+      "base_path": "build/obj/_code/0037/scrComm_Battle_TargetRepels.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam11",
+            "name": "scrComm_Battle_TargetRepels",
             "size": 44,
             "vram": "0x373b64"
           }
@@ -214539,19 +214539,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0037/scrComm_Battle_SetUnitParam11.cpp"
+        "source_path": "src/_code/0037/scrComm_Battle_TargetRepels.cpp"
       },
-      "name": "_code/0037/scrComm_Battle_SetUnitParam11",
-      "target_path": "orig/target/_code/0037/scrComm_Battle_SetUnitParam11.o"
+      "name": "_code/0037/scrComm_Battle_TargetRepels",
+      "target_path": "orig/target/_code/0037/scrComm_Battle_TargetRepels.o"
     },
     {
-      "base_path": "build/obj/_code/0037/scrComm_Battle_SetUnitParam1D.o",
+      "base_path": "build/obj/_code/0037/scrComm_Battle_TargetHpPercent.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam1D",
+            "name": "scrComm_Battle_TargetHpPercent",
             "size": 44,
             "vram": "0x373b94"
           }
@@ -214559,19 +214559,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0037/scrComm_Battle_SetUnitParam1D.cpp"
+        "source_path": "src/_code/0037/scrComm_Battle_TargetHpPercent.cpp"
       },
-      "name": "_code/0037/scrComm_Battle_SetUnitParam1D",
-      "target_path": "orig/target/_code/0037/scrComm_Battle_SetUnitParam1D.o"
+      "name": "_code/0037/scrComm_Battle_TargetHpPercent",
+      "target_path": "orig/target/_code/0037/scrComm_Battle_TargetHpPercent.o"
     },
     {
-      "base_path": "build/obj/_code/0037/scrComm_Battle_SetUnitParam12.o",
+      "base_path": "build/obj/_code/0037/scrComm_Battle_TargetDrains.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam12",
+            "name": "scrComm_Battle_TargetDrains",
             "size": 44,
             "vram": "0x373bc4"
           }
@@ -214579,19 +214579,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0037/scrComm_Battle_SetUnitParam12.cpp"
+        "source_path": "src/_code/0037/scrComm_Battle_TargetDrains.cpp"
       },
-      "name": "_code/0037/scrComm_Battle_SetUnitParam12",
-      "target_path": "orig/target/_code/0037/scrComm_Battle_SetUnitParam12.o"
+      "name": "_code/0037/scrComm_Battle_TargetDrains",
+      "target_path": "orig/target/_code/0037/scrComm_Battle_TargetDrains.o"
     },
     {
-      "base_path": "build/obj/_code/0037/scrComm_Battle_SetUnitParam24.o",
+      "base_path": "build/obj/_code/0037/scrComm_Battle_TargetMpPercent.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam24",
+            "name": "scrComm_Battle_TargetMpPercent",
             "size": 44,
             "vram": "0x373bf4"
           }
@@ -214599,19 +214599,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0037/scrComm_Battle_SetUnitParam24.cpp"
+        "source_path": "src/_code/0037/scrComm_Battle_TargetMpPercent.cpp"
       },
-      "name": "_code/0037/scrComm_Battle_SetUnitParam24",
-      "target_path": "orig/target/_code/0037/scrComm_Battle_SetUnitParam24.o"
+      "name": "_code/0037/scrComm_Battle_TargetMpPercent",
+      "target_path": "orig/target/_code/0037/scrComm_Battle_TargetMpPercent.o"
     },
     {
-      "base_path": "build/obj/_code/0037/scrComm_Battle_SetUnitParam08.o",
+      "base_path": "build/obj/_code/0037/scrComm_Battle_TargetNotStatus.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam08",
+            "name": "scrComm_Battle_TargetNotStatus",
             "size": 44,
             "vram": "0x373c24"
           }
@@ -214619,19 +214619,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0037/scrComm_Battle_SetUnitParam08.cpp"
+        "source_path": "src/_code/0037/scrComm_Battle_TargetNotStatus.cpp"
       },
-      "name": "_code/0037/scrComm_Battle_SetUnitParam08",
-      "target_path": "orig/target/_code/0037/scrComm_Battle_SetUnitParam08.o"
+      "name": "_code/0037/scrComm_Battle_TargetNotStatus",
+      "target_path": "orig/target/_code/0037/scrComm_Battle_TargetNotStatus.o"
     },
     {
-      "base_path": "build/obj/_code/0037/scrComm_Battle_SetUnitParam20.o",
+      "base_path": "build/obj/_code/0037/scrComm_Battle_TargetResists.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam20",
+            "name": "scrComm_Battle_TargetResists",
             "size": 44,
             "vram": "0x373c54"
           }
@@ -214639,10 +214639,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0037/scrComm_Battle_SetUnitParam20.cpp"
+        "source_path": "src/_code/0037/scrComm_Battle_TargetResists.cpp"
       },
-      "name": "_code/0037/scrComm_Battle_SetUnitParam20",
-      "target_path": "orig/target/_code/0037/scrComm_Battle_SetUnitParam20.o"
+      "name": "_code/0037/scrComm_Battle_TargetResists",
+      "target_path": "orig/target/_code/0037/scrComm_Battle_TargetResists.o"
     },
     {
       "base_path": "build/obj/_code/0037/FUN_00373c84.o",
@@ -220182,13 +220182,13 @@
       "target_path": "orig/target/_code/0038/FUN_003801f0.o"
     },
     {
-      "base_path": "build/obj/_code/0038/scrComm_Battle_SetUnitParam23.o",
+      "base_path": "build/obj/_code/0038/scrComm_Battle_TargetNotNormal.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam23",
+            "name": "scrComm_Battle_TargetNotNormal",
             "size": 44,
             "vram": "0x3801f8"
           }
@@ -220196,19 +220196,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0038/scrComm_Battle_SetUnitParam23.cpp"
+        "source_path": "src/_code/0038/scrComm_Battle_TargetNotNormal.cpp"
       },
-      "name": "_code/0038/scrComm_Battle_SetUnitParam23",
-      "target_path": "orig/target/_code/0038/scrComm_Battle_SetUnitParam23.o"
+      "name": "_code/0038/scrComm_Battle_TargetNotNormal",
+      "target_path": "orig/target/_code/0038/scrComm_Battle_TargetNotNormal.o"
     },
     {
-      "base_path": "build/obj/_code/0038/scrComm_Battle_SetUnitParam08A.o",
+      "base_path": "build/obj/_code/0038/scrComm_Battle_TargetNotStatusB.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam08A",
+            "name": "scrComm_Battle_TargetNotStatusB",
             "size": 44,
             "vram": "0x380228"
           }
@@ -220216,19 +220216,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0038/scrComm_Battle_SetUnitParam08A.cpp"
+        "source_path": "src/_code/0038/scrComm_Battle_TargetNotStatusB.cpp"
       },
-      "name": "_code/0038/scrComm_Battle_SetUnitParam08A",
-      "target_path": "orig/target/_code/0038/scrComm_Battle_SetUnitParam08A.o"
+      "name": "_code/0038/scrComm_Battle_TargetNotStatusB",
+      "target_path": "orig/target/_code/0038/scrComm_Battle_TargetNotStatusB.o"
     },
     {
-      "base_path": "build/obj/_code/0038/scrComm_Battle_SetUnitParam18.o",
+      "base_path": "build/obj/_code/0038/scrComm_Battle_TargetNotWeak.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam18",
+            "name": "scrComm_Battle_TargetNotWeak",
             "size": 44,
             "vram": "0x380258"
           }
@@ -220236,10 +220236,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0038/scrComm_Battle_SetUnitParam18.cpp"
+        "source_path": "src/_code/0038/scrComm_Battle_TargetNotWeak.cpp"
       },
-      "name": "_code/0038/scrComm_Battle_SetUnitParam18",
-      "target_path": "orig/target/_code/0038/scrComm_Battle_SetUnitParam18.o"
+      "name": "_code/0038/scrComm_Battle_TargetNotWeak",
+      "target_path": "orig/target/_code/0038/scrComm_Battle_TargetNotWeak.o"
     },
     {
       "base_path": "build/obj/_code/0038/FUN_00380288.o",
@@ -225103,13 +225103,13 @@
       "target_path": "orig/target/_code/0038/FUN_0038d370.o"
     },
     {
-      "base_path": "build/obj/_code/0038/scrComm_Battle_SetUnitParam1C.o",
+      "base_path": "build/obj/_code/0038/scrComm_Battle_TargetHpLost.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam1C",
+            "name": "scrComm_Battle_TargetHpLost",
             "size": 44,
             "vram": "0x38d388"
           }
@@ -225117,19 +225117,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0038/scrComm_Battle_SetUnitParam1C.cpp"
+        "source_path": "src/_code/0038/scrComm_Battle_TargetHpLost.cpp"
       },
-      "name": "_code/0038/scrComm_Battle_SetUnitParam1C",
-      "target_path": "orig/target/_code/0038/scrComm_Battle_SetUnitParam1C.o"
+      "name": "_code/0038/scrComm_Battle_TargetHpLost",
+      "target_path": "orig/target/_code/0038/scrComm_Battle_TargetHpLost.o"
     },
     {
-      "base_path": "build/obj/_code/0038/scrComm_Battle_SetUnitParam19FromSlot.o",
+      "base_path": "build/obj/_code/0038/scrComm_Battle_TargetStatRaised.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam19FromSlot",
+            "name": "scrComm_Battle_TargetStatRaised",
             "size": 88,
             "vram": "0x38d3b8"
           }
@@ -225137,19 +225137,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0038/scrComm_Battle_SetUnitParam19FromSlot.cpp"
+        "source_path": "src/_code/0038/scrComm_Battle_TargetStatRaised.cpp"
       },
-      "name": "_code/0038/scrComm_Battle_SetUnitParam19FromSlot",
-      "target_path": "orig/target/_code/0038/scrComm_Battle_SetUnitParam19FromSlot.o"
+      "name": "_code/0038/scrComm_Battle_TargetStatRaised",
+      "target_path": "orig/target/_code/0038/scrComm_Battle_TargetStatRaised.o"
     },
     {
-      "base_path": "build/obj/_code/0038/FUN_0038d414.o",
+      "base_path": "build/obj/_code/0038/scrComm_Battle_TargetLowestLevel.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0038d414",
+            "name": "scrComm_Battle_TargetLowestLevel",
             "size": 36,
             "vram": "0x38d414"
           }
@@ -225157,19 +225157,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0038/FUN_0038d414.cpp"
+        "source_path": "src/_code/0038/scrComm_Battle_TargetLowestLevel.cpp"
       },
-      "name": "_code/0038/FUN_0038d414",
-      "target_path": "orig/target/_code/0038/FUN_0038d414.o"
+      "name": "_code/0038/scrComm_Battle_TargetLowestLevel",
+      "target_path": "orig/target/_code/0038/scrComm_Battle_TargetLowestLevel.o"
     },
     {
-      "base_path": "build/obj/_code/0038/scrComm_Battle_SetUnitParam21.o",
+      "base_path": "build/obj/_code/0038/scrComm_Battle_TargetNotResists.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam21",
+            "name": "scrComm_Battle_TargetNotResists",
             "size": 44,
             "vram": "0x38d43c"
           }
@@ -225177,19 +225177,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0038/scrComm_Battle_SetUnitParam21.cpp"
+        "source_path": "src/_code/0038/scrComm_Battle_TargetNotResists.cpp"
       },
-      "name": "_code/0038/scrComm_Battle_SetUnitParam21",
-      "target_path": "orig/target/_code/0038/scrComm_Battle_SetUnitParam21.o"
+      "name": "_code/0038/scrComm_Battle_TargetNotResists",
+      "target_path": "orig/target/_code/0038/scrComm_Battle_TargetNotResists.o"
     },
     {
-      "base_path": "build/obj/_code/0038/FUN_0038d46c.o",
+      "base_path": "build/obj/_code/0038/scrComm_Battle_TargetNotGuest.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0038d46c",
+            "name": "scrComm_Battle_TargetNotGuest",
             "size": 36,
             "vram": "0x38d46c"
           }
@@ -225197,19 +225197,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0038/FUN_0038d46c.cpp"
+        "source_path": "src/_code/0038/scrComm_Battle_TargetNotGuest.cpp"
       },
-      "name": "_code/0038/FUN_0038d46c",
-      "target_path": "orig/target/_code/0038/FUN_0038d46c.o"
+      "name": "_code/0038/scrComm_Battle_TargetNotGuest",
+      "target_path": "orig/target/_code/0038/scrComm_Battle_TargetNotGuest.o"
     },
     {
-      "base_path": "build/obj/_code/0038/scrComm_Battle_SetUnitParam17.o",
+      "base_path": "build/obj/_code/0038/scrComm_Battle_TargetNotNulls.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam17",
+            "name": "scrComm_Battle_TargetNotNulls",
             "size": 44,
             "vram": "0x38d494"
           }
@@ -225217,10 +225217,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0038/scrComm_Battle_SetUnitParam17.cpp"
+        "source_path": "src/_code/0038/scrComm_Battle_TargetNotNulls.cpp"
       },
-      "name": "_code/0038/scrComm_Battle_SetUnitParam17",
-      "target_path": "orig/target/_code/0038/scrComm_Battle_SetUnitParam17.o"
+      "name": "_code/0038/scrComm_Battle_TargetNotNulls",
+      "target_path": "orig/target/_code/0038/scrComm_Battle_TargetNotNulls.o"
     },
     {
       "base_path": "build/obj/_code/0038/scrUnitSlotBindUntilEnabled.o",
@@ -229685,13 +229685,13 @@
       "target_path": "orig/target/_code/0039/FUN_0039db18.o"
     },
     {
-      "base_path": "build/obj/_code/0039/scrComm_Battle_SetUnitParam1AFromSlot.o",
+      "base_path": "build/obj/_code/0039/scrComm_Battle_TargetStatLowered.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam1AFromSlot",
+            "name": "scrComm_Battle_TargetStatLowered",
             "size": 88,
             "vram": "0x39db40"
           }
@@ -229699,19 +229699,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0039/scrComm_Battle_SetUnitParam1AFromSlot.cpp"
+        "source_path": "src/_code/0039/scrComm_Battle_TargetStatLowered.cpp"
       },
-      "name": "_code/0039/scrComm_Battle_SetUnitParam1AFromSlot",
-      "target_path": "orig/target/_code/0039/scrComm_Battle_SetUnitParam1AFromSlot.o"
+      "name": "_code/0039/scrComm_Battle_TargetStatLowered",
+      "target_path": "orig/target/_code/0039/scrComm_Battle_TargetStatLowered.o"
     },
     {
-      "base_path": "build/obj/_code/0039/scrComm_Battle_SetUnitParam15.o",
+      "base_path": "build/obj/_code/0039/scrComm_Battle_TargetNotRepels.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam15",
+            "name": "scrComm_Battle_TargetNotRepels",
             "size": 44,
             "vram": "0x39db9c"
           }
@@ -229719,19 +229719,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0039/scrComm_Battle_SetUnitParam15.cpp"
+        "source_path": "src/_code/0039/scrComm_Battle_TargetNotRepels.cpp"
       },
-      "name": "_code/0039/scrComm_Battle_SetUnitParam15",
-      "target_path": "orig/target/_code/0039/scrComm_Battle_SetUnitParam15.o"
+      "name": "_code/0039/scrComm_Battle_TargetNotRepels",
+      "target_path": "orig/target/_code/0039/scrComm_Battle_TargetNotRepels.o"
     },
     {
-      "base_path": "build/obj/_code/0039/scrComm_Battle_SetUnitParam16.o",
+      "base_path": "build/obj/_code/0039/scrComm_Battle_TargetNotDrains.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam16",
+            "name": "scrComm_Battle_TargetNotDrains",
             "size": 44,
             "vram": "0x39dbcc"
           }
@@ -229739,19 +229739,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0039/scrComm_Battle_SetUnitParam16.cpp"
+        "source_path": "src/_code/0039/scrComm_Battle_TargetNotDrains.cpp"
       },
-      "name": "_code/0039/scrComm_Battle_SetUnitParam16",
-      "target_path": "orig/target/_code/0039/scrComm_Battle_SetUnitParam16.o"
+      "name": "_code/0039/scrComm_Battle_TargetNotDrains",
+      "target_path": "orig/target/_code/0039/scrComm_Battle_TargetNotDrains.o"
     },
     {
-      "base_path": "build/obj/_code/0039/scrComm_Battle_SetUnitParam1E.o",
+      "base_path": "build/obj/_code/0039/scrComm_Battle_TargetSlotFlag.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "scrComm_Battle_SetUnitParam1E",
+            "name": "scrComm_Battle_TargetSlotFlag",
             "size": 44,
             "vram": "0x39dbfc"
           }
@@ -229759,10 +229759,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0039/scrComm_Battle_SetUnitParam1E.cpp"
+        "source_path": "src/_code/0039/scrComm_Battle_TargetSlotFlag.cpp"
       },
-      "name": "_code/0039/scrComm_Battle_SetUnitParam1E",
-      "target_path": "orig/target/_code/0039/scrComm_Battle_SetUnitParam1E.o"
+      "name": "_code/0039/scrComm_Battle_TargetSlotFlag",
+      "target_path": "orig/target/_code/0039/scrComm_Battle_TargetSlotFlag.o"
     },
     {
       "base_path": "build/obj/_code/0039/FUN_0039dc2c.o",
@@ -328709,13 +328709,13 @@
       "target_path": "orig/target/_code/004d/btlSelectTargetByScoreRank.o"
     },
     {
-      "base_path": "build/obj/_code/battle/btlAction/btlUnitSetParam.o",
+      "base_path": "build/obj/_code/battle/btlAction/btlSelectTargetByRule.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlUnitSetParam",
+            "name": "btlSelectTargetByRule",
             "size": 5932,
             "vram": "0x4de8b8"
           }
@@ -328724,10 +328724,10 @@
           "_code",
           "battle/btlAction"
         ],
-        "source_path": "src/_code/battle/btlAction/btlUnitSetParam.cpp"
+        "source_path": "src/_code/battle/btlAction/btlSelectTargetByRule.cpp"
       },
-      "name": "_code/battle/btlAction/btlUnitSetParam",
-      "target_path": "orig/target/_code/battle/btlAction/btlUnitSetParam.o"
+      "name": "_code/battle/btlAction/btlSelectTargetByRule",
+      "target_path": "orig/target/_code/battle/btlAction/btlSelectTargetByRule.o"
     },
     {
       "base_path": "build/obj/_code/004d/btlActionRollRandomTargets.o",
@@ -329216,13 +329216,13 @@
       "target_path": "orig/target/_code/battle/btlAction/FUN_004e6b64.o"
     },
     {
-      "base_path": "build/obj/_code/004e/FUN_004e6ed8.o",
+      "base_path": "build/obj/_code/004e/btlAiMarkHighestHpTarget.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004e6ed8",
+            "name": "btlAiMarkHighestHpTarget",
             "size": 212,
             "vram": "0x4e6ed8"
           }
@@ -329230,10 +329230,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004e/FUN_004e6ed8.cpp"
+        "source_path": "src/_code/004e/btlAiMarkHighestHpTarget.cpp"
       },
-      "name": "_code/004e/FUN_004e6ed8",
-      "target_path": "orig/target/_code/004e/FUN_004e6ed8.o"
+      "name": "_code/004e/btlAiMarkHighestHpTarget",
+      "target_path": "orig/target/_code/004e/btlAiMarkHighestHpTarget.o"
     },
     {
       "base_path": "build/obj/_code/004e/btlAiMarkLowestHpTarget.o",
@@ -329376,13 +329376,13 @@
       "target_path": "orig/target/_code/004e/btlSelectTargetAtScoreRank.o"
     },
     {
-      "base_path": "build/obj/_code/004e/FUN_004e7c04.o",
+      "base_path": "build/obj/_code/004e/btlMarkReachableEntries.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004e7c04",
+            "name": "btlMarkReachableEntries",
             "size": 280,
             "vram": "0x4e7c04"
           }
@@ -329390,19 +329390,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004e/FUN_004e7c04.cpp"
+        "source_path": "src/_code/004e/btlMarkReachableEntries.cpp"
       },
-      "name": "_code/004e/FUN_004e7c04",
-      "target_path": "orig/target/_code/004e/FUN_004e7c04.o"
+      "name": "_code/004e/btlMarkReachableEntries",
+      "target_path": "orig/target/_code/004e/btlMarkReachableEntries.o"
     },
     {
-      "base_path": "build/obj/_code/004e/FUN_004e7d20.o",
+      "base_path": "build/obj/_code/004e/btlMarkUnitByHpRank.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004e7d20",
+            "name": "btlMarkUnitByHpRank",
             "size": 224,
             "vram": "0x4e7d20"
           }
@@ -329410,10 +329410,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004e/FUN_004e7d20.cpp"
+        "source_path": "src/_code/004e/btlMarkUnitByHpRank.cpp"
       },
-      "name": "_code/004e/FUN_004e7d20",
-      "target_path": "orig/target/_code/004e/FUN_004e7d20.o"
+      "name": "_code/004e/btlMarkUnitByHpRank",
+      "target_path": "orig/target/_code/004e/btlMarkUnitByHpRank.o"
     },
     {
       "base_path": "build/obj/_code/004e/FUN_004e7e08.o",
@@ -329516,13 +329516,13 @@
       "target_path": "orig/target/_code/004e/FUN_004e8454.o"
     },
     {
-      "base_path": "build/obj/_code/004e/btlSelectMinimumPriorityTarget.o",
+      "base_path": "build/obj/_code/004e/btlAiMarkLowestLevelTarget.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlSelectMinimumPriorityTarget",
+            "name": "btlAiMarkLowestLevelTarget",
             "size": 356,
             "vram": "0x4e84fc"
           }
@@ -329530,10 +329530,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004e/btlSelectMinimumPriorityTarget.cpp"
+        "source_path": "src/_code/004e/btlAiMarkLowestLevelTarget.cpp"
       },
-      "name": "_code/004e/btlSelectMinimumPriorityTarget",
-      "target_path": "orig/target/_code/004e/btlSelectMinimumPriorityTarget.o"
+      "name": "_code/004e/btlAiMarkLowestLevelTarget",
+      "target_path": "orig/target/_code/004e/btlAiMarkLowestLevelTarget.o"
     },
     {
       "base_path": "build/obj/_code/battle/btlAction/FUN_004e8668.o",

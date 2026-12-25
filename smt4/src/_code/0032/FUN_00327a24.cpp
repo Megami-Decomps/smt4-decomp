@@ -15,7 +15,7 @@ u32 FUN_00327a24(void)
     btlSideGetEntryRange(btlScriptResolveGroupArg(scrGetArg(0)), &first, &count);
     for (s32 index = first; index < first + count; ++index) {
         BtlEntry *entry = &btlGetMainState()->entries[index];
-        if (!(entry->flags & BTL_ENTRY_FLAG_PRESENT) &&
+        if (!(entry->flags & BTL_ENTRY_FLAG_ENEMY) &&
             (entry->flags & BTL_ENTRY_FLAG_ACTIVE) &&
             !(entry->flags & BTL_ENTRY_FLAG_BLOCKED)) {
             s16 effect = entry->effects.primaryAlternate;

@@ -16,9 +16,9 @@ void battleApplyInteractionSelection(BtlMainGlobalsA *owner, BattleInteractionSe
                   s32 unit, u32 unused, s32 alternate)
 {
     BtlCombatantEntryA *combatant = btlMainFindEntryByListedId(owner->state, unit);
-    if (combatant && !(combatant->flags & g_btlAction.interaction.excludedMask)) {
+    if (combatant && !(combatant->flags & g_btlAction.entryBlocked)) {
         u32 value = selections->entries[unit].value;
-        if (combatant->flags & g_btlAction.interaction.requiredMask) {
+        if (combatant->flags & g_btlAction.entryEnemy) {
             BtlUnitDataA *slot = btlFindEntryBlockByMemberId(owner->state, unit);
             if (slot) {
                 battleAddEnemyRewards(combatant);

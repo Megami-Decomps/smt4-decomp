@@ -7,6 +7,7 @@
 #include "gamedata/SkillDataLookup.h"
 #include "battle/BtlGlobals.h"
 #include "battle/BtlUiGlobal.h"
+#include "battle/BtlSelectTarget.h"
 
 /* Battle state words the dispatcher reads beyond the shared prefix. */
 struct CommandPhaseView {
@@ -52,7 +53,6 @@ void FUN_00229754(BtlMainState **block, CommandState *work);
 u8 btlAiScriptIsFinished(u32 script);
 u32 jobIsValid(u32 handle);
 s32 btlSceneIsReady(BtlUi *ui);
-void btlUnitSetParam(BtlMainState **block, u32 param, u32 value);
 s32 nodeListCountActiveById(u32 id, void *arg);
 void btlUiClearRowStatuses(BtlUi *ui);
 void battleSetActionKind(BtlMainState **block);
@@ -99,7 +99,7 @@ u32 FUN_003d28d0(BtlMainState **block, u32 phase)
             return 0;
         work->selection->kind = 2;
         work->selection->value = reinterpret_cast<CommandPhaseView *>(*block)->word225c;
-        btlUnitSetParam(block, 1, 0);
+        btlSelectTargetByRule(block, BTL_TARGET_HP_RANK, 0);
         FUN_00229b10(block, work);
         return 1;
     case 4:

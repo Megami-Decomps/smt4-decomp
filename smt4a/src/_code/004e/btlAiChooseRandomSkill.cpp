@@ -4,6 +4,7 @@
 #include "util/Random.h"
 #include "battle/BtlUiGlobal.h"
 #include "battle/BtlGlobals.h"
+#include "battle/BtlSelectTarget.h"
 
 extern "C" {
 
@@ -20,7 +21,6 @@ void qsort(void *base, s32 count, s32 size, s32 (*compare)(const void *, const v
 s32 compareHalfwordsDescending(const u16 *left, const u16 *right);
 s32 uiCompareHalfwordValuesDescending(const u16 *left, const u16 *right);
 s32 FUN_004c9160(s32, BtlCombatantEntryA *, s32, s32);
-s32 btlUnitSetParam(BtlMainStateA **owner, s32 param, s32 value, s32 flag);
 s32 FUN_004eb838(BtlMainStateA **owner, BtlUnitA *unit);
 s32 FUN_004a9308(BtlUiA *block, u32 index, s32 flag, s32 arg);
 
@@ -62,16 +62,16 @@ u32 btlAiChooseRandomSkill(BtlMainStateA **owner, BtlUnitA *unit)
             unit->data->actionArg = skills[pick];
             unit->flags |= BTL_UNIT_AI_DONE;
             if (skillDataFindById(skills[pick])->effectProperties.targeting == SKILL_TARGET_ALLY) {
-                btlUnitSetParam(owner, 0xF, 0, 1);
+                btlSelectTargetByRule(owner, BTL_TARGET_SELF, 0, 1);
             } else {
-                btlUnitSetParam(owner, 2, 0, 1);
+                btlSelectTargetByRule(owner, BTL_TARGET_RANDOM, 0, 1);
             }
             FUN_004eb838(owner, unit);
             return 1;
         }
     }
     FUN_004c9160(9, unit->entry, 0, 1);
-    if (((g_btlAction.interaction.reachMask | g_btlAction.interaction.requiredMask) & unit->entry->flags) == 0) {
+    if (((g_btlAction.entryGuest | g_btlAction.entryEnemy) & unit->entry->flags) == 0) {
         FUN_004a9308(g_btlUiBlock, unit->id, 0, 0);
     }
     unit->data->actionKind = 0xF;

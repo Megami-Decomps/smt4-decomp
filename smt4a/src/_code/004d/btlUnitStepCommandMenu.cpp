@@ -66,7 +66,7 @@ u32 btlUnitStepCommandMenu(BtlMainStateA **owner, BtlUnitA *unit)
     if (btlUiPollWidgetResult(g_btlUiBlock)) {
         FUN_004a9c40(g_btlUiBlock, (u16 *)&unit->data->actionKind, (u16 *)&unit->data->actionArg);
         if (unit->flags & UNIT_MENU_CONFIRM_SHOWN) {
-            if ((unit->entry->flags & g_btlAction.buttons.confirm) && FUN_004ffcd8()) {
+            if ((unit->entry->flags & g_btlAction.entryPlayer) && FUN_004ffcd8()) {
                 unit->data->actionKind = 6;
                 unit->data->actionArg = 0;
             } else {
@@ -74,7 +74,7 @@ u32 btlUnitStepCommandMenu(BtlMainStateA **owner, BtlUnitA *unit)
                 unit->data->actionArg = 1;
             }
         } else if (unit->flags & UNIT_MENU_ALTERNATE_SHOWN) {
-            if ((unit->entry->flags & g_btlAction.buttons.confirm) && FUN_004ffcd8()) {
+            if ((unit->entry->flags & g_btlAction.entryPlayer) && FUN_004ffcd8()) {
                 unit->data->actionKind = 6;
                 unit->data->actionArg = 0;
             } else {
@@ -124,7 +124,7 @@ u32 btlUnitStepCommandMenu(BtlMainStateA **owner, BtlUnitA *unit)
         case 9:
         case 10:
         case 13:
-            if (((g_btlAction.buttons.confirm | g_btlAction.buttons.confirmAlt) & unit->entry->flags) &&
+            if (((g_btlAction.entryPlayer | g_btlAction.entryDemon) & unit->entry->flags) &&
                 FUN_003e7adc(*owner) == 0) {
                 setScriptState(owner, 11);
             } else {

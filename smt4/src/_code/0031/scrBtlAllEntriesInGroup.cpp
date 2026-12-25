@@ -17,7 +17,7 @@ u32 scrBtlAllEntriesInGroup(void)
     for (i = 0; i < BTL_ENTRY_COUNT; i++) {
         BtlEntry *entry = &btlGetMainState()->entries[i];
 
-        if ((entry->flags & BTL_ENTRY_FLAG_PRESENT) != 0 && (entry->flags & BTL_ENTRY_FLAG_ACTIVE) != 0 &&
+        if ((entry->flags & BTL_ENTRY_FLAG_ENEMY) != 0 && (entry->flags & BTL_ENTRY_FLAG_ACTIVE) != 0 &&
             (entry->flags & BTL_ENTRY_FLAG_BLOCKED) == 0 && (entry->data.statusFlags & (1 << (group & 0xFF))) == 0) {
             scrSetResult(0);
             return result;

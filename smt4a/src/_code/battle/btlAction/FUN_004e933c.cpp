@@ -16,7 +16,7 @@ int sysMemClear(int [109], int);
 int btlEntryBuildSummary(...);
 int btlGetAffinity(...);
 int FUN_004c9160(...);
-int FUN_004e7c04(...);
+int btlMarkReachableEntries(...);
 int btlUnitMarkTargetCandidates(...);
 int FUN_004eb838(...);
 
@@ -51,7 +51,7 @@ extern int gameGetPlayerData(void);
 /* Supplied declaration required: btlEntryBuildSummary. */
 /* Supplied declaration required: btlGetAffinity. */
 /* Supplied declaration required: FUN_004c9160. */
-/* Supplied declaration required: FUN_004e7c04. */
+/* Supplied declaration required: btlMarkReachableEntries. */
 /* Supplied declaration required: btlUnitMarkTargetCandidates. */
 /* Supplied declaration required: FUN_004eb838. */
 
@@ -168,7 +168,7 @@ LAB_004e960c:
       btlEntryBuildSummary(&temp_v8,*param_1,*(unsigned int *)(param_2 + 0x20));
       temp_v0 = (**(unsigned int **)(param_2 + 0x20) & DAT_00571168) == 0 &&
               ((*(unsigned int **)(param_2 + 0x20))[1] & DAT_0057116c) == 0;
-      FUN_004e7c04(param_1,temp_v0);
+      btlMarkReachableEntries(param_1,temp_v0);
       temp_v11 = temp_v11;
       if (temp_v11 != 0) {
         if (temp_v11 != 1) {

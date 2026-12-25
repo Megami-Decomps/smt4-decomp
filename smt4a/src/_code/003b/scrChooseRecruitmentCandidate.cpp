@@ -33,7 +33,7 @@ u32 scrChooseRecruitmentCandidate(void)
                 if ((flags & g_btlMessageFlagMasks.required) && !(flags & g_btlMessageFlagMasks.excluded) &&
                         (flags & g_btlMessageFlagMasks.recruitmentEligible) &&
                         entry->selectionIndex != actor->selectionIndex &&
-                        entry->data.unk116 <= actor->data.unk116) {
+                        entry->data.level <= actor->data.level) {
                     if (!gameStockContainsEntry(entry->data.id) && entry->data.candidate &&
                             (entry->data.candidate->flags & RECRUITMENT_CANDIDATE_FLAG) &&
                             actor->data.id != entry->data.id) {

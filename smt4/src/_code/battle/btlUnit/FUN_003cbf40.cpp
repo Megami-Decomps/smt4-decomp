@@ -52,7 +52,7 @@ s32 FUN_003ae608(BtlUi *ui, s32 button);
 u32 FUN_003af054(BtlUi *ui);
 void FUN_003af06c(BtlUi *ui, u64 mask);
 s32 btlAiSelectCommand(BtlMainState **block, CommandState *work);
-void FUN_003d0fcc(BtlMainState **block, s32 mode);
+void btlUnitMarkTargetCandidates(BtlMainState **block, s32 mode);
 void btlTargetCursorStep(BtlMainState **block, CommandState *work);
 void FUN_003dda20(s32 a, CommandState *work, s32 amount);
 
@@ -188,7 +188,7 @@ u32 FUN_003cbf40(BtlMainState **block, CommandState *work)
         FUN_00229098(block);
         markPickableUnits(block);
         if (scope != 0)
-            FUN_003d0fcc(block, 1);
+            btlUnitMarkTargetCandidates(block, 1);
         else
             btlMarkLowestHpUnit(block);
         clearActionMarks(block);

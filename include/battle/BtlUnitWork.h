@@ -123,7 +123,9 @@ typedef struct BtlUnitA {
     /* 0x598 */ u8 unk598[4];
     /* 0x59C */ u8 unk59C;          /* cleared when an action starts */
     /* 0x59D */ s8 uiMode;          /* the command menu variant (dispatchBattleCommandUiVariant) */
-    /* 0x59E */ u8 unk59E[0xA];
+    /* 0x59E */ u8 unk59E[2];
+    /* 0x5A0 */ u32 targetRule;     /* the rule and argument the AI script last chose the target by (enum BtlTargetRule) */
+    /* 0x5A4 */ u32 targetRuleArgument;
     /* 0x5A8 */ s32 menuArgument;   /* the argument of the command menu's kind-7 choice (btlUnitStepCommandMenu) */
     /* 0x5AC */ u8 unk5AC[0xC];
     /* 0x5B8 */ BtlUnitTargetPair pairs[BTL_UNIT_TARGET_PAIR_COUNT];
@@ -143,7 +145,7 @@ typedef char BtlUnitALayoutCheck[
     sizeof(BtlUnitA) == 0x1250 && sizeof(BtlActionSlotA) == 0x1254 && offsetof(BtlUnitA, entry) == 0x20 &&
     offsetof(BtlUnitA, ticks) == 0x06 && offsetof(BtlUnitA, elapsed) == 0x08 &&
     offsetof(BtlUnitA, data) == 0x28 && offsetof(BtlUnitA, targets) == 0x38 &&
-    offsetof(BtlUnitA, cameraMode) == 0x594 && offsetof(BtlUnitA, uiMode) == 0x59D && offsetof(BtlUnitA, pairs) == 0x5B8 &&
+    offsetof(BtlUnitA, cameraMode) == 0x594 && offsetof(BtlUnitA, uiMode) == 0x59D && offsetof(BtlUnitA, targetRule) == 0x5A0 && offsetof(BtlUnitA, pairs) == 0x5B8 &&
     offsetof(BtlUnitA, record) == 0x24 && offsetof(BtlUnitA, unk01C) == 0x1C && offsetof(BtlUnitA, unk56C) == 0x56C &&
     offsetof(BtlUnitA, unk584) == 0x584 && offsetof(BtlUnitA, unk59C) == 0x59C && offsetof(BtlUnitA, targetStates) == 0x9E0 && sizeof(BtlUnitTargetStateA) == 0x10 ? 1 : -1];
 

@@ -31,7 +31,7 @@ enum {
 extern "C" {
 void FUN_004e8454(BtlMainStateA **owner);
 u32 FUN_004e8b54(BtlMainStateA **owner, BtlUnitA *unit);
-void FUN_004e7c04(BtlMainStateA **owner, s32 marked);
+void btlMarkReachableEntries(BtlMainStateA **owner, s32 marked);
 BattleEntrySummaryA btlEntryBuildSummary(BtlMainStateA *battle, BtlCombatantEntryA *entry);
 void btlActionClassifyTargetSide(BtlMainStateA **owner, BtlCombatantEntryA *entry, u32 skillId, s32 *side, s32 *scope);
 void btlUnitMarkTargetCandidates(BtlMainStateA **owner, s32 marked, s32 set);
@@ -101,7 +101,7 @@ void btlAiChooseSkillOrAttack(BtlMainStateA **owner, BtlUnitA *unit)
                     side = 0;
                 else if (side == 0)
                     side = 1;
-                FUN_004e7c04(owner, side);
+                btlMarkReachableEntries(owner, side);
                 data = unit->data;
                 data->actionKind = 2;
                 data->actionArg = skillId;
@@ -155,9 +155,9 @@ void btlAiChooseSkillOrAttack(BtlMainStateA **owner, BtlUnitA *unit)
             BtlUnitDataA *data;
 
             FUN_004e8454(owner);
-            if (g_btlAction.interaction.requiredMask & unit->entry->flags)
+            if (g_btlAction.entryEnemy & unit->entry->flags)
                 marked = 1;
-            FUN_004e7c04(owner, marked);
+            btlMarkReachableEntries(owner, marked);
             data = unit->data;
             data->actionKind = 1;
             BattleEntrySummaryA summary = btlEntryBuildSummary(*owner, unit->entry);
@@ -184,7 +184,7 @@ void btlAiChooseSkillOrAttack(BtlMainStateA **owner, BtlUnitA *unit)
             FUN_004c9160(39, unit->entry, 0, 1);
         }
     }
-    if (((g_btlAction.interaction.requiredMask | g_btlAction.interaction.reachMask) & unit->entry->flags) == 0)
+    if (((g_btlAction.entryEnemy | g_btlAction.entryGuest) & unit->entry->flags) == 0)
         FUN_004a9308(g_btlUiBlock, unit->id, 0, 0);
 }
 

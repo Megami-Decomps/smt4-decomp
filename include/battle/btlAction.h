@@ -118,38 +118,24 @@ typedef struct BtlActionGlobals {
 typedef char BtlActionGlobalsLayoutCheck[
     offsetof(BtlActionGlobals, slots) == 4 && sizeof(BtlActionGlobals) == 0x18 ? 1 : -1];
 
-/* The same global in Apocalypse (g_btlAction at 0x571138): twelve unit slots and the entry-flag masks
- * the target selection tests. */
+/* The same global in Apocalypse (g_btlAction at 0x571138): twelve unit slots, then the 64-bit flag constants the
+ * action module tests: battle entry flags (BTL_ENTRY_FLAG_*) up to 0xD0, battle state flags from 0xD8 on. */
 typedef struct BtlActionGlobalsA {
     /* 0x00 */ u32 unk00;
     /* 0x04 */ BtlActionSlotA *slots;   /* heap block of twelve slots; also g_btlScriptUnit */
     /* 0x08 */ u8 unk08[8];
-    /* 0x10 */ u64 targetableMask; /* entry flags that make a combatant a target */
-    union {
-        /* 0x18 */ u8 unk18[0x60];
-        struct {
-            u8 prefix[0x18];
-            /* 0x30 */ u64 requiredMask;
-            /* 0x38 */ u64 reachMask;
-            /* 0x40 */ u64 excludedMask;
-        } interaction;
-        struct {
-            /* 0x18 */ u8 unk18[0x30];
-            /* 0x48 */ u64 excluded; /* combatants that do not use a roster record */
-        } roster;
-        struct {
-            u8 unk18[0x40];
-            /* 0x58 */ u64 mask;
-        } clearedFlags;
-        struct {
-            /* 0x18 */ u64 confirm;      /* the masks FUN_004ecee8 tests the held buttons with */
-            /* 0x20 */ u64 unk20;
-            /* 0x28 */ u64 confirmAlt;
-            /* 0x30 */ u64 cancel;
-            /* 0x38 */ u64 cancelAlt;
-        } buttons;
-    };
-    /* 0x78 */ u64 untargetableMask; /* entry flags that rule a combatant out */
+    /* 0x10 */ u64 entryActive;         /* 0x001 */
+    /* 0x18 */ u64 entryPlayer;         /* 0x002 */
+    /* 0x20 */ u64 entryFlag4;          /* 0x004 */
+    /* 0x28 */ u64 entryDemon;          /* 0x008 */
+    /* 0x30 */ u64 entryEnemy;          /* 0x010 */
+    /* 0x38 */ u64 entryGuest;          /* 0x020 */
+    /* 0x40 */ u64 entryBlocked;        /* 0x040 */
+    /* 0x48 */ u64 entryFlag80;         /* 0x080: does not use a roster record */
+    /* 0x50 */ u64 entryFlag100;        /* 0x100 */
+    /* 0x58 */ u64 entryTargetable;     /* 0x400; also g_btlTargetableMask */
+    /* 0x60 */ u8 unk60[0x18];
+    /* 0x78 */ u64 entryUntargetable;   /* 0x400000: ruled out as a target */
     /* 0x80 */ u8 unk80[0x58];
     /* 0xD8 */ u64 aiActMask;       /* battle state bits that let the AI script act (btlAiScriptDriveCommand) */
     /* 0xE0 */ u64 cameraExcludedMask;  /* battle state bits that suppress the action camera (FUN_004e69e8) */
@@ -167,19 +153,19 @@ typedef struct BtlActionGlobalsA {
     /* 0x198 */ u8 unk198[0x20];
 } BtlActionGlobalsA;
 
-typedef char BtlActionGlobalsALayoutCheck[offsetof(BtlActionGlobalsA, targetableMask) == 0x10 &&
-    offsetof(BtlActionGlobalsA, untargetableMask) == 0x78 &&
+typedef char BtlActionGlobalsALayoutCheck[offsetof(BtlActionGlobalsA, entryActive) == 0x10 &&
+    offsetof(BtlActionGlobalsA, entryUntargetable) == 0x78 &&
     offsetof(BtlActionGlobalsA, targetHpUpdateBlockedMask) == 0x190 && sizeof(BtlActionGlobalsA) == 0x1B8 ? 1 : -1];
-typedef char BtlActionClearedFlagsOffsetCheck[
-    offsetof(BtlActionGlobalsA, roster.excluded) == 0x48 &&
-    offsetof(BtlActionGlobalsA, clearedFlags.mask) == 0x58 &&
+typedef char BtlActionFlagOffsetCheck[
+    offsetof(BtlActionGlobalsA, entryFlag80) == 0x48 &&
+    offsetof(BtlActionGlobalsA, entryTargetable) == 0x58 &&
     offsetof(BtlActionGlobalsA, interruptMask) == 0x128 && offsetof(BtlActionGlobalsA, aiActMask) == 0xD8 &&
     offsetof(BtlActionGlobalsA, aiMenuMask) == 0x180 && offsetof(BtlActionGlobalsA, aiTargetMask) == 0x188 &&
     offsetof(BtlActionGlobalsA, cameraExcludedMask) == 0xE0 && offsetof(BtlActionGlobalsA, cameraExcludedMaskB) == 0xF0 && offsetof(BtlActionGlobalsA, helpModeMask) == 0xF8 ? 1 : -1];
-typedef char BtlActionInteractionMasksOffsetCheck[
-    offsetof(BtlActionGlobalsA, interaction.requiredMask) == 0x30 &&
-    offsetof(BtlActionGlobalsA, interaction.reachMask) == 0x38 &&
-    offsetof(BtlActionGlobalsA, interaction.excludedMask) == 0x40 ? 1 : -1];
+typedef char BtlActionSideFlagOffsetCheck[
+    offsetof(BtlActionGlobalsA, entryEnemy) == 0x30 &&
+    offsetof(BtlActionGlobalsA, entryGuest) == 0x38 &&
+    offsetof(BtlActionGlobalsA, entryBlocked) == 0x40 ? 1 : -1];
 
 struct BtlActionResourceEntry {
     /* 0x00 */ u16 id;

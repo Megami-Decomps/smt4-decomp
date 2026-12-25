@@ -66,9 +66,9 @@ s32 uiComparePriorityAndKey(const void *a, const void *b);
 void FUN_004e980c(PickOwner *owner, BtlUnitA *unit)
 {
     /* Read before the loop: retail loads all three masks once, ahead of the flag stores that could alias them. */
-    u64 targetMask = g_btlAction.buttons.confirm;
-    u64 reachMask = g_btlAction.interaction.reachMask;
-    u64 requiredMask = g_btlAction.interaction.requiredMask;
+    u64 targetMask = g_btlAction.entryPlayer;
+    u64 reachMask = g_btlAction.entryGuest;
+    u64 requiredMask = g_btlAction.entryEnemy;
     for (u32 i = 0; i < 4; i++) {
         u64 unitFlags = owner->state->entries[i].flags;
         if ((unitFlags & targetMask) == 0 && (unitFlags & reachMask) == 0 && (unitFlags & requiredMask) == 0) {

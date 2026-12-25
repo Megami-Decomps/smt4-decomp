@@ -18,7 +18,7 @@ u32 scrCommBattleHasActiveMatchingEntry(void)
     for (i = 0; i < BTL_ENTRY_COUNT; i++) {
         BtlEntry *entry = &btlGetMainState()->entries[i];
 
-        if ((entry->flags & BTL_ENTRY_FLAG_PRESENT) != 0 && (entry->flags & BTL_ENTRY_FLAG_ACTIVE) != 0 &&
+        if ((entry->flags & BTL_ENTRY_FLAG_ENEMY) != 0 && (entry->flags & BTL_ENTRY_FLAG_ACTIVE) != 0 &&
             (entry->flags & BTL_ENTRY_FLAG_BLOCKED) == 0 && btlCommandOwnerHasSlotId(entry, arg) != 0) {
             scrSetResult(1);
             return 1;

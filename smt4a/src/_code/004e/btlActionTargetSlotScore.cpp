@@ -14,8 +14,8 @@ u32 btlActionTargetSlotScore(BtlMainGlobalsA *owner, BtlUnitA *unit, s32 listedI
         index = target->selectionIndex;
     }
     if (unit->targetStates[index].hp == 0) {
-        if ((owner->state->entries[index].flags & g_btlAction.targetableMask) != 0 &&
-            (owner->state->entries[index].flags & g_btlAction.untargetableMask) == 0 &&
+        if ((owner->state->entries[index].flags & g_btlAction.entryActive) != 0 &&
+            (owner->state->entries[index].flags & g_btlAction.entryUntargetable) == 0 &&
             owner->state->entries[index].targetDelay <= 0) {
             return 1;
         }

@@ -83,7 +83,7 @@ u32 FUN_004e0314(BattleMenuOwner *owner, CommandMenu *menu)
         btlQueueActionMessage(0, menu, 0x1000296, 0, 1, 0, 0);
         for (s32 i = 0; i < 109; i++) {
             BtlCombatantEntryA *entry = &owner->state->entries[i];
-            if ((g_btlAction.targetableMask & entry->flags) != 0 && (entry->flags & g_btlAction.interaction.excludedMask) == 0 &&
+            if ((g_btlAction.entryActive & entry->flags) != 0 && (entry->flags & g_btlAction.entryBlocked) == 0 &&
                 (entry->data.statusFlags & 0x400) != 0) {
                 btlEntryRemove(entry->selectionIndex, 0, 0, 0);
             }

@@ -171,11 +171,10 @@ typedef struct BtlMainState {
     /* 0x1FC0 */ struct BtlEntry *entries;        /* BTL_ENTRY_COUNT entries */
     union {
         /* 0x1FC4 */ u8 unk1fc4[0xC];
-        /* 0x1FC4 */ s16 eventCount;
         struct {
-            u8 unk1FC4[2];
-            /* 0x1FC6 */ s16 gate;
-        } emergencyAction;
+            /* 0x1FC4 */ s16 party;    /* the party's active entries, the guest not counted */
+            /* 0x1FC6 */ s16 enemies;  /* the active enemy entries */
+        } activeCount;
         struct {
             u8 unk1FC4[4];
             /* 0x1FC8 */ s16 kind;     /* the entry whose turn it is (battleInitializeTurnOrder sets it) */
@@ -375,7 +374,7 @@ typedef char BtlMainStateHeadOffsetCheck[
     offsetof(BtlMainState, spriteSource.templateIndex) == 0xC0 && offsetof(BtlMainState, spriteSource.metadata) == 0x144 &&
     offsetof(BtlMainState, spriteSource.coordinates) == 0x158 ? 1 : -1];
 typedef char BtlMainStateBodyOffsetCheck[
-    offsetof(BtlMainState, eventCount) == 0x1FC4 && offsetof(BtlMainState, emergencyAction.gate) == 0x1FC6 &&
+    offsetof(BtlMainState, activeCount.party) == 0x1FC4 && offsetof(BtlMainState, activeCount.enemies) == 0x1FC6 &&
     offsetof(BtlMainState, resolution.kind) == 0x1FC8 && offsetof(BtlMainState, pendingAction) == 0x1FD0 &&
     offsetof(BtlMainState, secondaryPendingAction) == 0x1FD8 && offsetof(BtlMainState, actionCleanup.resources) == 0x2134 &&
     offsetof(BtlMainState, actionCleanup.retainedIds) == 0x21DC && offsetof(BtlMainState, dialog.messageHandle) == 0x2230 &&

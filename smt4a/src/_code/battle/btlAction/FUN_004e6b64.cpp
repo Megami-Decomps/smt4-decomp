@@ -93,7 +93,7 @@ void FUN_004e6b64(EnemyAiContext *context, EnemyTurnWork *work, TargetCandidate 
     for (s32 target = 0; target < 0x6D; target++) {
         if (work->allowed[target]) {
             BtlCombatantEntryA *unit = &context->battle->entries[target];
-            if ((unit->flags & g_btlAction.interaction.excludedMask) || btlActionTargetSlotScore(context, work, target))
+            if ((unit->flags & g_btlAction.entryBlocked) || btlActionTargetSlotScore(context, work, target))
                 work->allowed[target] = 0;
         }
     }

@@ -35,7 +35,7 @@ u32 FUN_00324d70()
     for (s32 index = 0; index < BTL_ENTRY_COUNT; ++index) {
         BtlEntry *entry = &btlGetMainState()->entries[index];
         u32 flags = entry->flags;
-        if ((flags & BTL_ENTRY_FLAG_PRESENT) != 0 && (flags & BTL_ENTRY_FLAG_ACTIVE) != 0 &&
+        if ((flags & BTL_ENTRY_FLAG_ENEMY) != 0 && (flags & BTL_ENTRY_FLAG_ACTIVE) != 0 &&
             (flags & BTL_ENTRY_FLAG_BLOCKED) == 0 && entry->data.id == id) {
             found = 1;
             if (entry->stat[stat] < 1) {

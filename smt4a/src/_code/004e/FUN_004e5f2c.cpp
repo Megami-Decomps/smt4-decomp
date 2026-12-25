@@ -20,7 +20,7 @@ u8 FUN_004e5f2c(BtlMainStateA **owner, BtlUnitA *unit, s32 index, s32 change)
             value = minimum;
     }
     if (gameFlagIsSet(0x591) && entry != NULL &&
-        (entry->flags & g_btlAction.interaction.requiredMask) == 0 && change < 0)
+        (entry->flags & g_btlAction.entryEnemy) == 0 && change < 0)
         return 0;
     if (value >= 0) {
         *hp = value;

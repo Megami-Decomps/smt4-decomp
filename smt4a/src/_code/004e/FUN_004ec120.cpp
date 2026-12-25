@@ -2,6 +2,7 @@
  * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
 #include "romwright_types.h"
 #include "battle/BtlUiObjCQuery.h"
+#include "battle/BtlSelectTarget.h"
 
 extern "C" {
 
@@ -10,7 +11,6 @@ int bufProcRelease(void);
 int btlUiClearEntryStates(unsigned int);
 int FUN_004ddd10(...);
 int btlUnitTargetPanelStep(int *, unsigned int *, int, unsigned int);
-int btlUnitSetParam(int *, int, int);
 int FUN_004e0314(...);
 int FUN_004e05d4(...);
 int FUN_004e1354(...);
@@ -33,7 +33,6 @@ typedef struct {
     unsigned int sp20; /* 0x20: local_20 */
 } param_4_stack;
 
-extern int g_btlScriptUnit; /* 0x57113c */
 extern unsigned int DAT_00571150; /* 0x571150 */
 extern unsigned int DAT_00571154; /* 0x571154 */
 extern unsigned int DAT_00571160; /* 0x571160 */
@@ -65,7 +64,7 @@ extern int isEntryUsable(unsigned int);
 extern int *btlUnitStepCommandMenu(int *, unsigned int *, int, unsigned int);
 /* Supplied declaration required: FUN_004ddd10. */
 /* Supplied declaration required: btlUnitTargetPanelStep. */
-/* Supplied declaration required: btlUnitSetParam. */
+/* Supplied declaration required: btlSelectTargetByRule. */
 extern int *battleActionSnapshotCommand(int *, unsigned int *, int, unsigned int);
 /* Supplied declaration required: FUN_004e0314. */
 /* Supplied declaration required: FUN_004e05d4. */
@@ -121,7 +120,7 @@ int * FUN_004ec120(int *param_1,unsigned int param_2,unsigned int param_3,unsign
     temp_v4 = *(int *)(temp_v4 + 0x2c);
     *(unsigned short *)(temp_v4 + 0x1be) = 2;
     *(short *)(temp_v4 + 0x1c0) = (short)*(unsigned int *)(*param_1 + 0x4cd4);
-    btlUnitSetParam(param_1,1,0);
+    btlSelectTargetByRule(reinterpret_cast<BtlMainStateA **>(param_1), BTL_TARGET_HP_RANK, 0, 1);
     FUN_004eb838(param_1,puVar9);
     break;
   case 4:

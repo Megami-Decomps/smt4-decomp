@@ -3,6 +3,7 @@
 #include "romwright_types.h"
 #include "shard/W6_W6Match3_BattleTiming.h"
 #include "event/2dEvent/EventEffect.h"
+#include "battle/BtlSelectTarget.h"
 
 extern "C" {
 
@@ -20,7 +21,6 @@ int FUN_004d7a70(...);
 int FUN_004d7fe4(...);
 int FUN_004dcc5c(...);
 int FUN_004dce1c(...);
-int btlUnitSetParam(...);
 int btlUnitClearRecordFields(...);
 int btlActionStepUnit(...);
 int FUN_004ecd7c(...);
@@ -105,7 +105,6 @@ typedef struct {
     unsigned int sp60; /* 0x60: local_60 */
 } param_2_stack;
 
-extern int g_btlScriptUnit; /* 0x57113c */
 extern int DAT_00571140; /* 0x571140 */
 extern unsigned int DAT_00571148; /* 0x571148 */
 extern unsigned int DAT_0057114c; /* 0x57114c */
@@ -217,7 +216,7 @@ extern int isEntryUsable(int);
 /* Supplied declaration required: FUN_004dce1c. */
 /* Supplied declaration required: FUN_004dd0c4. */
 /* Supplied declaration required: btlSelectTargetByScoreRank. */
-/* Supplied declaration required: btlUnitSetParam. */
+/* Supplied declaration required: btlSelectTargetByRule. */
 /* Supplied declaration required: FUN_004e20c0. */
 /* Supplied declaration required: FUN_004e5a40. */
 /* Supplied declaration required: FUN_004e5f2c. */
@@ -1353,7 +1352,7 @@ code_r0x004f054c:
     *(unsigned short *)(*(int *)(temp_v20 + 0x2c) + 0x1be) = 2;
     *(unsigned short *)(*(int *)(temp_v20 + 0x2c) + 0x1c0) =
          *(unsigned short *)(*(int *)(temp_v20 + 0x2c) + 0x1d0);
-    btlUnitSetParam(param_1,2,0,1);
+    btlSelectTargetByRule(reinterpret_cast<BtlMainStateA **>(param_1), BTL_TARGET_RANDOM, 0, 1);
     halfRecClear(*param_1,*(unsigned int *)(temp_v20 + 0x2c));
     temp_v3 = *param_1;
     FUN_003f20f0();

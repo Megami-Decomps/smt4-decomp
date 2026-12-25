@@ -12,8 +12,8 @@ struct BattleTargetSelectionView {
 
 extern "C" {
 void btlActionMarkRandomTargetableUnit(BattleTargetSelectionView *context);
-void FUN_004e6ed8(BattleTargetSelectionView *context, s32 mode);
-void FUN_004e7d20(BattleTargetSelectionView *context, s32 count);
+void btlAiMarkHighestHpTarget(BattleTargetSelectionView *context, s32 mode);
+void btlMarkUnitByHpRank(BattleTargetSelectionView *context, s32 count);
 
 /* Probabilistically filter eligible combatants, then choose a one-, two- or three-target action. */
 void btlActionRollRandomTargets(BattleTargetSelectionView *context)
@@ -22,10 +22,10 @@ void btlActionRollRandomTargets(BattleTargetSelectionView *context)
     s32 remaining = 0;
 
     for (s32 index = 0; index < 109; ++index) {
-        if ((g_btlAction.clearedFlags.mask & context->battle->entries[index].flags) != 0) {
+        if ((g_btlAction.entryTargetable & context->battle->entries[index].flags) != 0) {
             s32 chance = btlFindEntryNonzeroRecordValue(context->battle->entries[index].ids[0]);
             if (chance > 0 && (s32)lcgRandomRange(99) > chance) {
-                context->battle->entries[index].flags &= ~g_btlAction.clearedFlags.mask;
+                context->battle->entries[index].flags &= ~g_btlAction.entryTargetable;
             } else {
                 remaining++;
             }
@@ -33,11 +33,11 @@ void btlActionRollRandomTargets(BattleTargetSelectionView *context)
     }
     if (remaining >= 3) {
         if (roll < 30) {
-            FUN_004e7d20(context, 3);
+            btlMarkUnitByHpRank(context, 3);
             return;
         }
         if (roll < 65) {
-            FUN_004e7d20(context, 2);
+            btlMarkUnitByHpRank(context, 2);
             return;
         }
     } else {
@@ -46,10 +46,10 @@ void btlActionRollRandomTargets(BattleTargetSelectionView *context)
             return;
         }
         if (roll < 40) {
-            FUN_004e7d20(context, 2);
+            btlMarkUnitByHpRank(context, 2);
             return;
         }
     }
-    FUN_004e6ed8(context, 0);
+    btlAiMarkHighestHpTarget(context, 0);
 }
 } /* extern "C" */

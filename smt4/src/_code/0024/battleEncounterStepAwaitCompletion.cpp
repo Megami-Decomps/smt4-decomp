@@ -55,7 +55,7 @@ u32 battleEncounterStepAwaitCompletion(BattleEncounterQuery *query, BtlMainState
         s32 first = 4;
         for (s32 index = first; first + 50 > index; ++index) {
             BtlEntry *entry = &battle->entries[index];
-            if ((entry->flags & BTL_ENTRY_FLAG_ACTIVE) && !(entry->flags & BTL_ENTRY_FLAG_BLOCKED) && (entry->flags & BTL_ENTRY_FLAG_PRESENT))
+            if ((entry->flags & BTL_ENTRY_FLAG_ACTIVE) && !(entry->flags & BTL_ENTRY_FLAG_BLOCKED) && (entry->flags & BTL_ENTRY_FLAG_ENEMY))
                 entry->flagMask |= 0x00800000;
         }
         for (s32 index = first; first + 50 > index; ++index) {

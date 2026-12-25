@@ -31,7 +31,7 @@ u32 btlActionPickModeForTargets(BtlMainStateA **owner, BtlUnitA *unit, BtlCombat
 {
     s32 modes[2];
     s32 modeCount;
-    if ((g_btlAction.buttons.confirm & unit->entry->flags) != 0) {
+    if ((g_btlAction.entryPlayer & unit->entry->flags) != 0) {
         modeCount = 1;
         modes[0] = 1;
         if (itemTableGetEquipmentRecord(gameGetPlayerData()->equipment[1]) != NULL) {
@@ -106,7 +106,7 @@ u32 btlActionPickModeForTargets(BtlMainStateA **owner, BtlUnitA *unit, BtlCombat
             unit->data->actionKind = 1;
             unit->data->actionArg = modes[mode];
             for (s32 i = 0; i < count; i++) {
-                if ((targets[i]->flags & g_btlAction.clearedFlags.mask) != 0) {
+                if ((targets[i]->flags & g_btlAction.entryTargetable) != 0) {
                     unit->targets[targets[i]->selectionIndex] = 1;
                 }
             }

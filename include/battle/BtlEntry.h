@@ -7,12 +7,9 @@
 
 #include "common.h"
 #include <stddef.h>
+#include "battle/BtlEntryFlags.h"
 
 #define BTL_ENTRY_COUNT 0x6D
-
-#define BTL_ENTRY_FLAG_ACTIVE   0x01
-#define BTL_ENTRY_FLAG_PRESENT  0x10
-#define BTL_ENTRY_FLAG_BLOCKED  0x40
 
 struct StatBlock;
 

@@ -37,6 +37,7 @@ the other tools run from the repository root. Host problems are in
 | `tools/trial.py` | Which of these source variants (or flags) scores best? | `python -B tools/trial.py smt4 <function> variants.py --show 2` |
 | `tools/usercheck.py` | Did my header or declaration change move any unit's score? | `python -B tools/usercheck.py master` |
 | `tools/declcheck.py` | Does my change redeclare something a shared header declares? | `python -B tools/declcheck.py master` |
+| `tools/behave.py` | Does a function that is not exact yet still do the same thing? | `python -B tools/behave.py <game> <function>` (needs a scenario in `tests/behaviour/`, `pip install unicorn pyelftools`) |
 | `tools/names.py` | How do I name a function or global everywhere at once? | `python -B tools/names.py apply ROWS.tsv` (`check` validates only) |
 | `tools/relink.py` | Does the whole `.code` still relink byte-identical, and what is proven? | `cd smt4 && python -B ../tools/relink.py --matched` |
 | `tools/flag_audit.py` | Which unmatched units match under the flags their twin or neighbours were built with? | `python -B tools/flag_audit.py --game smt4 --apply none` |

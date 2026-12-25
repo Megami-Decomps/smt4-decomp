@@ -62,7 +62,7 @@ void FUN_004ecee8(BtlActorRef *ref, BtlCommand *command)
     s32 delay = (command->flags & 0x1080) == 0 ? 50 : 0;
 
     if (command->unit->repeatCount > 0) {
-        if ((command->unit->input & (g_btlAction.buttons.cancel | g_btlAction.buttons.cancelAlt)) == 0) {
+        if ((command->unit->input & (g_btlAction.entryEnemy | g_btlAction.entryGuest)) == 0) {
             FUN_004a9308(g_btlUiBlock, command->uiEntry, 0, 0);
         }
         FUN_004fd508(delay, command, 0, command->skill, 1);
@@ -70,7 +70,7 @@ void FUN_004ecee8(BtlActorRef *ref, BtlCommand *command)
         btlCommandExtendAnimationWindow((BtlActorRef *)ref, (BtlCommand *)command, command->skill->animation, 0, 5, 5);
         return;
     }
-    if ((command->unit->input & (g_btlAction.buttons.confirm | g_btlAction.buttons.confirmAlt)) != 0 && FUN_003e7adc(ref->unit) == 0 &&
+    if ((command->unit->input & (g_btlAction.entryPlayer | g_btlAction.entryDemon)) != 0 && FUN_003e7adc(ref->unit) == 0 &&
         (command->flags & 0x200000) != 0 &&
         (command->target->kind == 9 || command->target->kind == 10 || command->target->kind == 13)) {
         FUN_004fbeac(delay, command, 0, 0x47, 0);

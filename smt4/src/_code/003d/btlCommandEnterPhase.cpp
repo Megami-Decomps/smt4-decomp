@@ -241,7 +241,7 @@ void btlCommandEnterPhase(BtlMainState **block, s32 phase)
             if ((flags & 0x40) != 0)
                 return;
         } else {
-            if (state->eventCount <= 0)
+            if (state->activeCount.party <= 0)
                 return;
         }
         if (isEntryUsable(g_btlEvent) != 0)

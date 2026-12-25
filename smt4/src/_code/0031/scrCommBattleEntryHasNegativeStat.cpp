@@ -21,7 +21,7 @@ u32 scrCommBattleEntryHasNegativeStat()
     }
     for (s32 index = 0; index < BTL_ENTRY_COUNT; ++index) {
         const BtlEntry *entry = &btlGetMainState()->entries[index];
-        if ((entry->flags & BTL_ENTRY_FLAG_PRESENT) && (entry->flags & BTL_ENTRY_FLAG_ACTIVE) &&
+        if ((entry->flags & BTL_ENTRY_FLAG_ENEMY) && (entry->flags & BTL_ENTRY_FLAG_ACTIVE) &&
             !(entry->flags & BTL_ENTRY_FLAG_BLOCKED) && entry->data.id == id &&
             entry->stat[stat] <= -1) {
             scrSetResult(1);

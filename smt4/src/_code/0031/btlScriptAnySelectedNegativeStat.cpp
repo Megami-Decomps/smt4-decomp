@@ -24,7 +24,7 @@ u32 btlScriptAnySelectedNegativeStat(void)
     btlSideGetEntryRange(group, &first, &count);
     for (s32 index = first; index < first + count; ++index) {
         BtlEntry *entry = &btlGetMainState()->entries[index];
-        if (!(entry->flags & BTL_ENTRY_FLAG_PRESENT) &&
+        if (!(entry->flags & BTL_ENTRY_FLAG_ENEMY) &&
             (entry->flags & BTL_ENTRY_FLAG_ACTIVE) &&
             !(entry->flags & BTL_ENTRY_FLAG_BLOCKED) &&
             entry->stat[stat] <= -1) {

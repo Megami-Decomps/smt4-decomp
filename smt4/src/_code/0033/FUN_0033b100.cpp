@@ -31,11 +31,11 @@ extern "C" void FUN_0033b100(BtlMainState *state, s32 mode)
                 UnitActionView *unit = &((EntryUnitView *)&state->entries[index])->unit;
                 if (unit != NULL) {
                     if (mode == 0) {
-                        if ((flags & BTL_ENTRY_FLAG_PRESENT) == 0) {
+                        if ((flags & BTL_ENTRY_FLAG_ENEMY) == 0) {
                             clearPending(unit);
                         }
                     } else if (mode == 1) {
-                        if ((flags & BTL_ENTRY_FLAG_PRESENT) != 0) {
+                        if ((flags & BTL_ENTRY_FLAG_ENEMY) != 0) {
                             clearPending(unit);
                         }
                     } else {

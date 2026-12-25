@@ -17,8 +17,8 @@ void btlUnitMarkTargetCandidates(BtlMainStateA **reference, s32 group, s32 mode)
 {
     BattleTargetWork *work = reinterpret_cast<BattleTargetWork *>(btlUnitGet(reference));
     if (mode == 2) {
-        const u64 alternateRequired = g_btlAction.targetableMask;
-        const u64 alternateUnavailable = g_btlAction.interaction.excludedMask;
+        const u64 alternateRequired = g_btlAction.entryActive;
+        const u64 alternateUnavailable = g_btlAction.entryBlocked;
         BtlCombatantEntryA *entry = (*reference)->entries;
         for (s32 i = 0; i < 109; ++i, ++entry) {
             if ((entry->flags & alternateRequired) &&
@@ -28,7 +28,7 @@ void btlUnitMarkTargetCandidates(BtlMainStateA **reference, s32 group, s32 mode)
         return;
     }
     if (group == 1) {
-        const u64 required = g_btlAction.clearedFlags.mask;
+        const u64 required = g_btlAction.entryTargetable;
         BtlCombatantEntryA *entry = &(*reference)->entries[4];
         for (s32 i = 0; i < 50; ++i, ++entry) {
             if (entry->flags & required)
@@ -36,8 +36,8 @@ void btlUnitMarkTargetCandidates(BtlMainStateA **reference, s32 group, s32 mode)
         }
         return;
     }
-    const u64 required = g_btlAction.clearedFlags.mask;
-    const u64 unavailable = g_btlAction.interaction.reachMask;
+    const u64 required = g_btlAction.entryTargetable;
+    const u64 unavailable = g_btlAction.entryGuest;
     BtlCombatantEntryA *entry = (*reference)->entries;
     for (s32 i = 0; i < 109; ++i, ++entry) {
         if ((entry->flags & required) &&

@@ -31,8 +31,8 @@ u32 FUN_004ea0c0(BattleEventOwnerRef *owner, const BattleEventCandidate *candida
 {
     if (!(candidate->flags & 0x10000)) {
         BtlCombatantEntryA *entry = candidate->entry;
-        if (!(entry->flags & g_btlAction.targetableMask) ||
-            (g_btlAction.interaction.excludedMask & entry->flags))
+        if (!(entry->flags & g_btlAction.entryActive) ||
+            (g_btlAction.entryBlocked & entry->flags))
             return 0;
     } else {
         if (owner->state->available <= 0)
@@ -43,7 +43,7 @@ u32 FUN_004ea0c0(BattleEventOwnerRef *owner, const BattleEventCandidate *candida
     if (FUN_004d7a70(g_btlEvent, 4, candidate->entry->selectionIndex, 0))
         return 1;
     if (!btlStateHasSelectionGateFlag(owner->state) && owner->state->pending <= 0 &&
-        (candidate->entry->flags & g_btlAction.interaction.reachMask) &&
+        (candidate->entry->flags & g_btlAction.entryGuest) &&
         FUN_004d7a70(g_btlEvent, 10, candidate->entry->selectionIndex, 0))
         return 1;
     return 0;

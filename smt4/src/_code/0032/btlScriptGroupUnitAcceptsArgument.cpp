@@ -21,7 +21,7 @@ u32 btlScriptGroupUnitAcceptsArgument(void)
     for (s32 index = first; index < count + first; ++index) {
         BtlEntry *entry = &btlGetMainState()->entries[index];
         u32 flags = entry->flags;
-        if ((flags & BTL_ENTRY_FLAG_PRESENT) == 0 && (flags & BTL_ENTRY_FLAG_ACTIVE) != 0 &&
+        if ((flags & BTL_ENTRY_FLAG_ENEMY) == 0 && (flags & BTL_ENTRY_FLAG_ACTIVE) != 0 &&
             (flags & BTL_ENTRY_FLAG_BLOCKED) == 0 && entry->data.id == id &&
             btlEntryHasActionSkillCategory(entry, argument) != 0) {
             scrSetResult(1);

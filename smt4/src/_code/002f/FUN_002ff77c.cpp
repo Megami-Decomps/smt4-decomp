@@ -59,7 +59,7 @@ u32 FUN_002ff77c(void)
     for (s32 i = first; i < first + count; i++) {
         BtlEntry *entry = &btlGetMainState()->entries[i];
 
-        if ((entry->flags & BTL_ENTRY_FLAG_PRESENT) == 0 && (entry->flags & BTL_ENTRY_FLAG_ACTIVE) != 0 &&
+        if ((entry->flags & BTL_ENTRY_FLAG_ENEMY) == 0 && (entry->flags & BTL_ENTRY_FLAG_ACTIVE) != 0 &&
             (entry->flags & BTL_ENTRY_FLAG_BLOCKED) == 0 && entry->data.id == id && entryHasKindThreeItem(entry)) {
             scrSetResult(1);
             return 1;

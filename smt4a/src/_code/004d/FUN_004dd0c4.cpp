@@ -103,11 +103,11 @@ void FUN_004dd0c4(BtlMainStateA **block, CommandStateA *state)
     }
     state->targetIndex = -1;
     {
-        u64 aliveMask = g_btlAction.targetableMask;
+        u64 aliveMask = g_btlAction.entryActive;
         u64 sideAMask = actionMask(MASK_SIDE_A);
         u64 sideBMask = actionMask(MASK_SIDE_B);
-        u64 enemyMask = g_btlAction.interaction.requiredMask;
-        u64 hiddenMask = g_btlAction.interaction.excludedMask;
+        u64 enemyMask = g_btlAction.entryEnemy;
+        u64 hiddenMask = g_btlAction.entryBlocked;
         for (index = 0; index < 109; ++index) {
             s32 combatant = (*block)->roster[index].combatant.combatantIndex;
             if (combatant < 0)
@@ -148,7 +148,7 @@ void FUN_004dd0c4(BtlMainStateA **block, CommandStateA *state)
         if ((action->liveFlags.unk50 & 4) == 0 || (action->liveFlags.unk50 & 0x400) == 0)
             continue;
         BtlCombatantEntryA *entry = btlMainFindEntryByListedId(*block, action->combatant.parameterIndex);
-        if ((entry->flags & g_btlAction.interaction.requiredMask) == 0)
+        if ((entry->flags & g_btlAction.entryEnemy) == 0)
             continue;
         if ((entry->flags & actionMask(MASK_LEADER)) != 0 && entry->ids[0] != action->combatant.parameterIndex)
             continue;
@@ -173,9 +173,9 @@ void FUN_004dd0c4(BtlMainStateA **block, CommandStateA *state)
 
     // Order the targets by their position (insertion by bubbling the smallest up).
     {
-        u64 aliveMask = g_btlAction.targetableMask;
-        u64 hiddenMask = g_btlAction.interaction.excludedMask;
-        u64 enemyMask = g_btlAction.interaction.requiredMask;
+        u64 aliveMask = g_btlAction.entryActive;
+        u64 hiddenMask = g_btlAction.entryBlocked;
+        u64 enemyMask = g_btlAction.entryEnemy;
         u64 leaderMask = actionMask(MASK_LEADER);
         for (s32 pass = 0; pass < 108; ++pass) {
             for (s32 slot = 108; pass < slot; --slot) {

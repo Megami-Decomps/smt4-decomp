@@ -15,6 +15,7 @@
 #include "gamedata/GameFlags.h"
 #include "battle/BtlUiGlobal.h"
 #include "battle/BtlGlobals.h"
+#include "battle/BtlSelectTarget.h"
 
 /* unit-local: what btlEntryBuildSummary reports about the unit's pending command; Apocalypse's summary has
  * no shared layout yet (IV's is battle/BattleEntrySummary.h: element 0x02, scope 0x1C). */
@@ -67,11 +68,10 @@ s32 gameFlagIsSet(u32 id);
 
 void sysMemClear(void *buffer, s32 size);
 BtlAiCommandInfo btlEntryBuildSummary(BtlMainStateA *battle, u32 commandId);
-void FUN_004e7c04(BattleUnitRecordState *units, s32 a);
+void btlMarkReachableEntries(BattleUnitRecordState *units, s32 a);
 void btlActionMarkRandomTargetableUnit(BattleUnitRecordState *units);
 void FUN_004e8454(BattleUnitRecordState *units);
 void btlUnitMarkTargetCandidates(BattleUnitRecordState *units, s32 a, s32 set);
-void btlUnitSetParam(BattleUnitRecordState *units, s32 param, s32 a, s32 b);
 u16 FUN_003f0bd8(BtlMainStateA *battle, s32 a);
 u16 FUN_003f1a9c(BtlMainStateA *battle, s32 a);
 s32 FUN_003efb18(BtlMainStateA *battle);
@@ -103,7 +103,7 @@ u32 btlAiScriptDriveCommand(BattleUnitRecordState *units, BtlAiCommand *cmd)
                 } else {
                     record->param = 1;
                 }
-                FUN_004e7c04(units, 0);
+                btlMarkReachableEntries(units, 0);
                 switch (info.targetMode) {
                 case 0:
                     btlActionMarkRandomTargetableUnit(units);
@@ -121,7 +121,7 @@ u32 btlAiScriptDriveCommand(BattleUnitRecordState *units, BtlAiCommand *cmd)
                 cmd->record->param = 0x9b;
                 FUN_004e8454(units);
                 sysMemClear(cmd->scratch, 0x85);
-                btlUnitSetParam(units, 2, 0, 1);
+                btlSelectTargetByRule(reinterpret_cast<BtlMainStateA **>(units), BTL_TARGET_RANDOM, 0, 1);
                 gameFlagSetValue(0x596, 0, 1);
             }
             if (units->battle->completion.pending[0] == 0 && units->battle->completion.pending[1] == 0) {
@@ -134,18 +134,18 @@ u32 btlAiScriptDriveCommand(BattleUnitRecordState *units, BtlAiCommand *cmd)
             sysMemClear(cmd->scratch, 0x85);
             FUN_004e8454(units);
             beginCommand(cmd, FUN_003f0bd8(units->battle, 0));
-            btlUnitSetParam(units, 1, 0, 1);
+            btlSelectTargetByRule(reinterpret_cast<BtlMainStateA **>(units), BTL_TARGET_HP_RANK, 0, 1);
         }
         if ((units->battle->stateFlags64.bits & g_btlAction.aiTargetMask) != 0) {
             sysMemClear(cmd->scratch, 0x85);
             FUN_004e8454(units);
             beginCommand(cmd, FUN_003f1a9c(units->battle, 0));
-            btlUnitSetParam(units, 1, 0, 1);
+            btlSelectTargetByRule(reinterpret_cast<BtlMainStateA **>(units), BTL_TARGET_HP_RANK, 0, 1);
         }
         if (FUN_003efb18(units->battle) != 0) {
             cmd->record->state = 2;
             cmd->record->param = FUN_003f217c(units->battle);
-            btlUnitSetParam(units, 1, 0, 1);
+            btlSelectTargetByRule(reinterpret_cast<BtlMainStateA **>(units), BTL_TARGET_HP_RANK, 0, 1);
         }
         {
             s32 action = btlScriptGetSelectedSkillDemonId(units->battle);

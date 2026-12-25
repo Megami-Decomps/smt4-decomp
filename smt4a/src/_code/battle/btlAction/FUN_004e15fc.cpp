@@ -14,7 +14,7 @@ int btlUIClearWorkTables(...);
 int FUN_004aba84(unsigned int, unsigned int *, unsigned int, unsigned int);
 int FUN_004abde4(...);
 int btlAiMarkLowestHpTarget(int *);
-int FUN_004e7c04(int *, int);
+int btlMarkReachableEntries(int *, int);
 int FUN_004e8454(int *);
 int FUN_004e8668(int *, unsigned int *);
 int btlUnitMarkTargetCandidates(int *, int);
@@ -60,7 +60,7 @@ extern unsigned int FUN_004aba54(unsigned int);
 extern int btlUiIsMenuReady(unsigned int);
 /* Supplied declaration required: FUN_004abde4. */
 /* Supplied declaration required: btlAiMarkLowestHpTarget. */
-/* Supplied declaration required: FUN_004e7c04. */
+/* Supplied declaration required: btlMarkReachableEntries. */
 /* Supplied declaration required: FUN_004e8454. */
 /* Supplied declaration required: FUN_004e8668. */
 /* Supplied declaration required: btlUnitMarkTargetCandidates. */
@@ -257,7 +257,7 @@ int FUN_004e15fc(int *param_1,unsigned int *param_2)
   temp_v14 = 0;
   if ((*param_2 & 0x80) != 0) {
     FUN_004e8454(param_1);
-    FUN_004e7c04(param_1,1);
+    btlMarkReachableEntries(param_1,1);
     if (temp_v20 != 0) {
       btlUnitMarkTargetCandidates(param_1,1);
     }
@@ -282,7 +282,7 @@ int FUN_004e15fc(int *param_1,unsigned int *param_2)
   }
   else if ((*param_2 & 0x1000) != 0) {
     FUN_004e8454(param_1);
-    FUN_004e7c04(param_1,1);
+    btlMarkReachableEntries(param_1,1);
     FUN_004e8668(param_1,param_2);
     temp_v13 = 0;
     temp_v3 = 0x6d;

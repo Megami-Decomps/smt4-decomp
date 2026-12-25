@@ -21,7 +21,7 @@ u32 scrCheckCombatantCommandSlot(void)
     for (s32 index = first; index < count + first; ++index) {
         BtlEntry *entry = &btlGetMainState()->entries[index];
         u32 flags = entry->flags;
-        if ((flags & BTL_ENTRY_FLAG_PRESENT) == 0 &&
+        if ((flags & BTL_ENTRY_FLAG_ENEMY) == 0 &&
             (flags & BTL_ENTRY_FLAG_ACTIVE) != 0 &&
             (flags & BTL_ENTRY_FLAG_BLOCKED) == 0 &&
             entry->data.id == id && btlCommandOwnerHasSlotId(entry, slotId)) {

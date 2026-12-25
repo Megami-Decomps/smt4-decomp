@@ -8,7 +8,7 @@
 // Remove the action module's transient flag mask from every combatant.
 extern "C" void FUN_004e8454(BtlMainStateA **battle)
 {
-    const u64 mask = g_btlAction.clearedFlags.mask;
+    const u64 mask = g_btlAction.entryTargetable;
     for (s32 i = 0; i < 109; ++i)
         (*battle)->entries[i].flags &= ~mask;
 }

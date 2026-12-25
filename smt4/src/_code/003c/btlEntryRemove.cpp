@@ -8,11 +8,8 @@
 #include "AsdSDK/AsdMemUtil.h"
 #include "runtime/String.h"
 
-/* BtlEntry.flagMask bits the removal reads. */
+/* More BtlEntry.flagMask bits the removal reads (the others are in battle/BtlEntryFlags.h). */
 enum {
-    BTL_ENTRY_FLAG_DOWNED = 0x02,       /* kept through the removal, with bit 2 */
-    BTL_ENTRY_FLAG_PARTY = 0x08,        /* the entry is an active party position */
-    BTL_ENTRY_FLAG_GUEST = 0x20,
     BTL_ENTRY_FLAG_ACTIONS_CLEARED = 0x80,
     BTL_ENTRY_FLAG_REMOVING = 0x200000, /* the selected action's cleanup removes it instead */
     BTL_ENTRY_FLAG_RESERVED = 0x800000  /* kept as bits 0 and 4 */
@@ -32,7 +29,7 @@ void __aeabi_memset4(void *block, u32 size, s32 value);
 
 /* Removes entry `index` from the battle: clears the action records that name it, hands back or retires
  * the unit it stands for (`removeLinked`: the unit is lost; `keepLink`: an active party member keeps its
- * position) and resets the entry, keeping only its downed and reserved marks. */
+ * position) and resets the entry, keeping only its player and reserved marks. */
 void btlEntryRemove(s32 index, s32 unused, s32 removeLinked, s32 keepLink)
 {
     BtlMainState *state = btlGetMainState();
@@ -48,7 +45,7 @@ void btlEntryRemove(s32 index, s32 unused, s32 removeLinked, s32 keepLink)
 
     entry->flagMask &= ~(u64)BTL_ENTRY_FLAG_ACTIVE;
     bool reserved = (entry->flagMask & BTL_ENTRY_FLAG_RESERVED) != 0;
-    bool downed = (entry->flagMask & BTL_ENTRY_FLAG_DOWNED) != 0;
+    bool isPlayer = (entry->flagMask & BTL_ENTRY_FLAG_PLAYER) != 0;
     if (!((BTL_ENTRY_FLAG_RESERVED | BTL_ENTRY_FLAG_ACTIONS_CLEARED) & entry->flagMask)) {
         for (s32 i = 0; i < BTL_ENTRY_COUNT; i++) {
             if (state->actions[i].participant.combatantIndex == entry->selectionIndex) {
@@ -57,7 +54,7 @@ void btlEntryRemove(s32 index, s32 unused, s32 removeLinked, s32 keepLink)
                 action->flags = 0;
                 action->presentationFlags = 0;
                 action->task = 0;
-                if (!downed) {
+                if (!isPlayer) {
                     action->participant.combatantIndex = -1;
                 }
                 action->pendingValue = 0;
@@ -76,7 +73,7 @@ void btlEntryRemove(s32 index, s32 unused, s32 removeLinked, s32 keepLink)
         entry->flagMask |= BTL_ENTRY_FLAG_ACTIONS_CLEARED;
     }
 
-    if (entry->flagMask & BTL_ENTRY_FLAG_PRESENT) {
+    if (entry->flagMask & BTL_ENTRY_FLAG_ENEMY) {
         if (removeLinked != 0 && entry->data.devil != NULL) {
             /* The demon's totals go back to the battle's accumulators. */
             if (entry->data.total > 0) {
@@ -97,7 +94,7 @@ void btlEntryRemove(s32 index, s32 unused, s32 removeLinked, s32 keepLink)
             entry->data.total = 0;
             entry->data.cursor = 0;
         }
-        state->emergencyAction.gate--;
+        state->activeCount.enemies--;
     } else if (entry->flagMask & BTL_ENTRY_FLAG_GUEST) {
         if (entry->data.guest != NULL && removeLinked != 0) {
             entry->data.guest->state = 2;
@@ -105,7 +102,7 @@ void btlEntryRemove(s32 index, s32 unused, s32 removeLinked, s32 keepLink)
         }
         state->supportTurn = 0;
     } else {
-        if (entry->flagMask & BTL_ENTRY_FLAG_PARTY) {
+        if (entry->flagMask & BTL_ENTRY_FLAG_DEMON) {
             if (keepLink == 0) {
                 SaveSlotTableIV *table = gameGetSlotTable();
                 if (table->active[index - 1] >= 0) {
@@ -161,17 +158,17 @@ void btlEntryRemove(s32 index, s32 unused, s32 removeLinked, s32 keepLink)
                 recordClampCurrentCount(entry->data.link, entry->data.hp);
             }
         }
-        state->eventCount--;
+        state->activeCount.party--;
     }
 
     entry->flagMask = 0;
-    if (downed) {
-        entry->flagMask = BTL_ENTRY_FLAG_DOWNED | 4;
+    if (isPlayer) {
+        entry->flagMask = BTL_ENTRY_FLAG_PLAYER | 4;
     }
     if (reserved) {
-        entry->flagMask |= BTL_ENTRY_FLAG_PRESENT | BTL_ENTRY_FLAG_ACTIVE;
+        entry->flagMask |= BTL_ENTRY_FLAG_ENEMY | BTL_ENTRY_FLAG_ACTIVE;
     }
-    if (!reserved && !downed) {
+    if (!reserved && !isPlayer) {
         __aeabi_memset4(entry->ids, sizeof(entry->ids), -1);
         entry->ids[0] = 0;
         memClear(&entry->data, offsetof(BtlUnitData, history));

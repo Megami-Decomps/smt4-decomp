@@ -18,7 +18,7 @@ u32 scrCommBtlAverageLevelAtLeast()
             (entry->flags & g_btlCandidateMasks.required) &&
             !(entry->flags & g_btlCandidateMasks.excluded)) {
             ++count;
-            total += entry->data.unk116;
+            total += entry->data.level;
         }
     }
     if (threshold <= total / count) {

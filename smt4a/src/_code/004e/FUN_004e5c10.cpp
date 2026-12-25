@@ -13,7 +13,7 @@
 extern "C" {
 void FUN_004e8454(BtlMainStateA **owner);
 s32 FUN_004e933c(BtlMainStateA **owner, BtlUnitA *unit);
-void FUN_004e7c04(BtlMainStateA **owner, s32 marked);
+void btlMarkReachableEntries(BtlMainStateA **owner, s32 marked);
 void btlEntryBuildSummary(BattleEntrySummaryA *summary, BtlMainStateA *battle, BtlCombatantEntryA *entry);
 void btlUnitMarkTargetCandidates(BtlMainStateA **owner, s32 marked, s32 set);
 void btlActionMarkRandomTargetableUnit(BtlMainStateA **owner);
@@ -40,9 +40,9 @@ void FUN_004e5c10(BtlMainStateA **owner, BtlUnitA *unit)
     if (roll >= 10 || FUN_004e933c(owner, unit) == 0) {
         if (roll < 40) {
             s32 marked = 1;
-            if ((unit->entry->flags & g_btlAction.interaction.requiredMask) == 0)
+            if ((unit->entry->flags & g_btlAction.entryEnemy) == 0)
                 marked = 0;
-            FUN_004e7c04(owner, marked);
+            btlMarkReachableEntries(owner, marked);
             BtlUnitDataA *data = unit->data;
             data->actionKind = 1;
             BattleEntrySummaryA summary;
@@ -96,7 +96,7 @@ void FUN_004e5c10(BtlMainStateA **owner, BtlUnitA *unit)
             setScriptState(owner, 29);
         }
     }
-    if (((g_btlAction.interaction.requiredMask | g_btlAction.interaction.reachMask) & unit->entry->flags) == 0)
+    if (((g_btlAction.entryEnemy | g_btlAction.entryGuest) & unit->entry->flags) == 0)
         FUN_004a9308(g_btlUiBlock, unit->id, 0, 0);
 }
 

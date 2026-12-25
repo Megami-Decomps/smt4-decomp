@@ -119,7 +119,7 @@ u32 btlUnitTargetPanelStep(BtlMainStateA **context, BtlUnitA *unit)
             if (fromReserve) {
                 FUN_004e980c(context, unit);
                 unit->flags |= 0x4000;
-                if (unit->entry->flags & g_btlAction.buttons.confirmAlt) {
+                if (unit->entry->flags & g_btlAction.entryDemon) {
                     unit->flags |= 4;
                 }
             } else {

@@ -14,7 +14,7 @@ s32 scrComm_Battle_UnitDataAtLeast(void)
     s32 value = scrGetArg(0);
     BtlUnitA *unit = btlUnitGet(reinterpret_cast<BtlMainStateA *const *>(g_btlScriptUnit));
 
-    scrSetResult(value <= (s32)unit->data->unk116);
+    scrSetResult(value <= (s32)unit->data->level);
     return 1;
 }
 

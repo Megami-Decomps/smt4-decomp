@@ -23,7 +23,7 @@ u32 FUN_0038cab4()
         if (!(g_btlCandidateMasks.unavailable & entry->flags) &&
             (g_btlCandidateMasks.required & entry->flags) &&
             !(entry->flags & g_btlCandidateMasks.excluded) &&
-            entry->data.id == unitId && threshold <= entry->data.unk116) {
+            entry->data.id == unitId && threshold <= entry->data.level) {
             scrSetResult(1);
             return 1;
         }
@@ -31,7 +31,7 @@ u32 FUN_0038cab4()
     if (btlGetMainState()->unk4cd1) {
         BtlCombatantEntryA *entry = btlFindFirstEntryMatchingCategoryAndRequiredMask(btlGetMainState());
         if (entry != NULL && entry->data.id == unitId &&
-            threshold <= entry->data.unk116) {
+            threshold <= entry->data.level) {
             scrSetResult(1);
             return 1;
         }

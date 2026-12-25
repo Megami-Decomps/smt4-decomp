@@ -15,7 +15,7 @@ void btlActionBindCombatantSlot(BattleUnitRecordState* state, BtlMainStateA* bat
     BtlCombatantEntryA* combatant = &battle->entries[combatantIndex];
     slot->combatant = combatant;
     slot->roster = NULL;
-    if (!(slot->combatant->flags & g_btlAction.roster.excluded)) {
+    if (!(slot->combatant->flags & g_btlAction.entryFlag80)) {
         slot->roster = &battle->roster[combatant->ids[0]];
     }
     slot->parameters = &combatant->data;

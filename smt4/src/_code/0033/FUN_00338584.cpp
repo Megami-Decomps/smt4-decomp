@@ -14,9 +14,9 @@ s32 gameFlagIsSet(u32);
 u32 FUN_00338584(BtlMainState *state)
 {
     if (playerPadTestBit(1) || (state->battleFlags & 0x40000) ||
-        gameFlagIsSet(0x416) || state->emergencyAction.gate > 1)
+        gameFlagIsSet(0x416) || state->activeCount.enemies > 1)
         return 0;
-    if (state->emergencyAction.gate == 0)
+    if (state->activeCount.enemies == 0)
         return 0;
 
     BtlEntry *entry = NULL;

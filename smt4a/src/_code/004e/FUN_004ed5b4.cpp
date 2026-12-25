@@ -9,7 +9,7 @@ int sysMemClear(...);
 int btlEntryBuildSummary(...);
 int btlActionMarkRandomTargetableUnit(...);
 int btlClearActionMarksAndSelectTarget(...);
-int FUN_004e7c04(...);
+int btlMarkReachableEntries(...);
 int FUN_004e8454(...);
 int btlUnitMarkTargetCandidates(...);
 int FUN_004eb838(...);
@@ -115,7 +115,7 @@ extern unsigned int mapCategoryToDestinationGroup(unsigned int);
 /* Supplied declaration required: FUN_004c9160. */
 /* Supplied declaration required: btlActionMarkRandomTargetableUnit. */
 /* Supplied declaration required: btlClearActionMarksAndSelectTarget. */
-/* Supplied declaration required: FUN_004e7c04. */
+/* Supplied declaration required: btlMarkReachableEntries. */
 /* Supplied declaration required: FUN_004e8454. */
 /* Supplied declaration required: btlUnitMarkTargetCandidates. */
 /* Supplied declaration required: FUN_004eb838. */
@@ -528,7 +528,7 @@ unsigned int FUN_004ed5b4(int *param_1,unsigned int *param_2)
         FUN_004e8454(param_1);
         temp_v26 = (((unsigned int *)param_2[8])[1] & DAT_0057116c) == 0 &&
                  (DAT_00571168 & *(unsigned int *)param_2[8]) == 0;
-        FUN_004e7c04(param_1,temp_v26);
+        btlMarkReachableEntries(param_1,temp_v26);
         btlEntryBuildSummary(temp_v27,*param_1,param_2[8]);
         if (temp_v28 != '\0') {
           if (temp_v28 != '\x01') {

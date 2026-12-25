@@ -16,7 +16,7 @@ u32 btlScriptHasMatchingEffectCounter()
     btlSideGetEntryRange(btlScriptResolveGroupArg(scrGetArg(1)), &first, &count);
     for (s32 index = first; index < first + count; ++index) {
         BtlEntry *entry = &btlGetMainState()->entries[index];
-        if (!(entry->flags & BTL_ENTRY_FLAG_PRESENT) && (entry->flags & BTL_ENTRY_FLAG_ACTIVE) &&
+        if (!(entry->flags & BTL_ENTRY_FLAG_ENEMY) && (entry->flags & BTL_ENTRY_FLAG_ACTIVE) &&
             !(entry->flags & BTL_ENTRY_FLAG_BLOCKED) && entry->data.id == id) {
             if (entry->effects.primary > 0 || entry->effects.secondary > 0) {
                 scrSetResult(1);

@@ -7,6 +7,7 @@
 
 #include "common.h"
 #include <stddef.h>
+#include "battle/BtlEntryFlags.h"
 
 struct BtlUnitRecordA;
 
@@ -60,7 +61,7 @@ typedef struct BtlUnitDataA {
     /* 0x110 */ u16 statusFlags;    /* [0x274] status bits */
     /* 0x112 */ u16 primaryFlags;   /* [0x276] */
     /* 0x114 */ u16 alternateFlags; /* [0x278] */
-    /* 0x116 */ u16 unk116;         /* [0x27A] */
+    /* 0x116 */ u16 level;          /* [0x27A] */
     /* 0x118 */ u16 skillIds[8];     /* [0x27C] the unit's skill ids (FUN_0039d804) */
     /* 0x128 */ u16 innateValues[21]; /* [0x28C] a second per-slot table like `values` (kind in bits 10 and up) */
     /* 0x152 */ u16 values[21];     /* [0x2B6] bits 10 and up hold a kind (BTL_UNIT_SLOT_TABLE) */
@@ -99,7 +100,7 @@ typedef struct BtlUnitDataA {
 } BtlUnitDataA; /* 0x2A4 bytes */
 
 struct BtlCombatantEntryA {
-    /* 0x000 */ u64 flags;
+    /* 0x000 */ u64 flags;          /* BTL_ENTRY_FLAG_* */
     /* 0x008 */ s16 ids[50];        /* the member ids the entry is listed under; the first is the unit's index */
     /* 0x06C */ s16 listedSlot;     /* -1 once the entry is removed */
     /* 0x06E */ s16 selectionIndex;

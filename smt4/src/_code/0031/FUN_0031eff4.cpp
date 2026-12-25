@@ -18,7 +18,7 @@ u32 FUN_0031eff4(void)
     btlSideGetEntryRange(group, &first, &count);
     for (s32 index = first; index < first + count; ++index) {
         BtlEntry *entry = &btlGetMainState()->entries[index];
-        if (!(entry->flags & BTL_ENTRY_FLAG_PRESENT) &&
+        if (!(entry->flags & BTL_ENTRY_FLAG_ENEMY) &&
             (entry->flags & BTL_ENTRY_FLAG_ACTIVE) &&
             !(entry->flags & BTL_ENTRY_FLAG_BLOCKED)) {
             if (entry->effects.primary > 0 || entry->effects.secondary > 0) {

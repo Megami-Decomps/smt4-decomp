@@ -21,7 +21,7 @@ s32 btlScriptSideCanAct(void)
     btlSideGetEntryRange(btlScriptResolveGroupArg(scrGetArg(0)), &first, &count);
     for (i = first; i < count + first; i++) {
         BtlEntry *entry = &btlGetMainState()->entries[i];
-        if (!(entry->flags & BTL_ENTRY_FLAG_PRESENT) && (entry->flags & BTL_ENTRY_FLAG_ACTIVE) &&
+        if (!(entry->flags & BTL_ENTRY_FLAG_ENEMY) && (entry->flags & BTL_ENTRY_FLAG_ACTIVE) &&
             !(entry->flags & BTL_ENTRY_FLAG_BLOCKED) && entry->turn.unk098 > 0) {
             scrSetResult(1);
             return 1;

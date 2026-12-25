@@ -19,7 +19,7 @@ u32 FUN_002dbc94()
     btlSideGetEntryRange(group, &first, &count);
     for (s32 index = first; index < first + count; ++index) {
         BtlEntry *entry = &btlGetMainState()->entries[index];
-        if ((entry->flags & BTL_ENTRY_FLAG_PRESENT) == 0 &&
+        if ((entry->flags & BTL_ENTRY_FLAG_ENEMY) == 0 &&
             (entry->flags & BTL_ENTRY_FLAG_ACTIVE) != 0 &&
             (entry->flags & BTL_ENTRY_FLAG_BLOCKED) == 0) {
             BtlEntryStats *stats = btlEntryGetStats(entry);

@@ -18,7 +18,7 @@ void FUN_0033a670(BtlMainState *battle)
     for (s32 index = 0; index < BTL_ENTRY_COUNT; ++index) {
         BtlEntry *entry = &battle->entries[index];
         if (entry != NULL && (entry->flags & BTL_ENTRY_FLAG_ACTIVE) &&
-            !(entry->flags & BTL_ENTRY_FLAG_BLOCKED) && !(entry->flags & BTL_ENTRY_FLAG_PRESENT)) {
+            !(entry->flags & BTL_ENTRY_FLAG_BLOCKED) && !(entry->flags & BTL_ENTRY_FLAG_ENEMY)) {
             if (entry->data.equipA != NULL) {
                 unitStateClearEventBits(&reinterpret_cast<PlayerEventView *>(entry->data.equipA)->flags);
                 BtlEquip *unit = entry->data.equipA;

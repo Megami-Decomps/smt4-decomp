@@ -15,8 +15,8 @@ void FUN_004dcc5c(BtlMainStateA *const *owner, u32 group)
     for (s32 i = 0; i < 4; ++i) {
         BtlCombatantEntryA *entry = &(*owner)->entries[i];
         u64 flags = entry->flags;
-        if ((flags & g_btlAction.targetableMask) &&
-            !(flags & g_btlAction.interaction.excludedMask) && entry->ids[0] >= 0) {
+        if ((flags & g_btlAction.entryActive) &&
+            !(flags & g_btlAction.entryBlocked) && entry->ids[0] >= 0) {
             s32 hp = (entry->data.maxHp * 50) / 100;
             if (hp == 0)
                 hp = -1;

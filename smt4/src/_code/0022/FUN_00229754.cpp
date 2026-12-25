@@ -37,7 +37,7 @@ extern "C" void FUN_00229754(BattleActionOwnerView *owner, ActionKindSelection *
     }
     if (!(selection->flags & 0x10000) ? ((reinterpret_cast<BtlEntry *>(selection->entry)->flags & 1) &&
                                          !(reinterpret_cast<BtlEntry *>(selection->entry)->flags & 0x40)) :
-                                        battle->eventCount > 0) {
+                                        battle->activeCount.party > 0) {
         if (!isEntryUsable(g_btlEvent) && btlEventSelectTrigger(g_btlEvent, 4, selection->entry->unitIndex, 0)) {
             battleSetSelectedActionThreadKind(owner->battle->actionState.index, 0x21);
             return;

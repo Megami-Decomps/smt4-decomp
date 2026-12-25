@@ -14,7 +14,7 @@ u32 FUN_002fef38()
     u32 id = scrGetArg(0);
     for (s32 index = 0; index < BTL_ENTRY_COUNT; ++index) {
         BtlEntry *entry = &btlGetMainState()->entries[index];
-        if ((entry->flags & BTL_ENTRY_FLAG_PRESENT) != 0 &&
+        if ((entry->flags & BTL_ENTRY_FLAG_ENEMY) != 0 &&
             (entry->flags & BTL_ENTRY_FLAG_ACTIVE) != 0 &&
             (entry->flags & BTL_ENTRY_FLAG_BLOCKED) == 0 && entry->data.id == id) {
             if (entry->data.equipA != NULL) {

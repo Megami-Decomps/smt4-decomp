@@ -5,6 +5,7 @@
 #include "gamedata/SkillDataLookup.h"
 #include "battle/BtlGlobals.h"
 #include "battle/BtlUiGlobal.h"
+#include "battle/BtlSelectTarget.h"
 
 struct AlternateActionBattle {
     u8 unk0000[0x84];
@@ -39,7 +40,6 @@ void qsort(void *, s32, s32, s32 (*)(const void *, const void *));
 s32 FUN_00333670(const void *, const void *);
 s32 halfwordKeyDescendingCompare(const void *, const void *);
 u32 btlSubmitAction(s32, AlternateActionActor *, s32);
-void btlUnitSetParam(AlternateActionContext *, s32, s32);
 void FUN_00229b10(AlternateActionContext *, AlternateActionChoice *);
 void FUN_00227b14(BtlUi *ui, u16, s32, s32);
 
@@ -69,9 +69,9 @@ u32 btlChooseAlternateSkillOrFallback(AlternateActionContext *context, Alternate
             choice->flags |= 0x8000;
             const AlternateActionSkill *skill = reinterpret_cast<const AlternateActionSkill *>(skillDataFindById(skills[index]));
             if (skill->kind.bits.category == 4)
-                btlUnitSetParam(context, 15, 0);
+                btlSelectTargetByRule(reinterpret_cast<BtlMainState **>(context), BTL_TARGET_SELF, 0);
             else
-                btlUnitSetParam(context, 2, 0);
+                btlSelectTargetByRule(reinterpret_cast<BtlMainState **>(context), BTL_TARGET_RANDOM, 0);
             FUN_00229b10(context, choice);
             return 1;
         }

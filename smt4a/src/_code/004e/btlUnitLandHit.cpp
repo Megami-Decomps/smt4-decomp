@@ -42,14 +42,14 @@ u8 btlUnitLandHit(BtlMainGlobalsA *owner, BtlUnitA *unit, s32 damage)
     u8 defeated = 0;
     s32 followDelay = -1; /* its follow-up: only while the script unit lacks its flags */
 
-    if ((unit->entry->flags & g_btlAction.interaction.requiredMask) == 0) {
+    if ((unit->entry->flags & g_btlAction.entryEnemy) == 0) {
         extraDelay = 0;
         extraValue = 11;
     }
     if (btlScriptUnitHasFlags(owner->state) == 0) {
         followDelay = 0;
     }
-    if (gameFlagIsSet(0x591) && (unit->entry->flags & g_btlAction.interaction.requiredMask) == 0 && damage > 0) {
+    if (gameFlagIsSet(0x591) && (unit->entry->flags & g_btlAction.entryEnemy) == 0 && damage > 0) {
         btlAdjustPropertyAndQueueAction(10, (u32)unit, 0, (s32)unit->record, 0, damage, -1, -1, unitTargetHp(unit),
                                         unit->data->maxHp, 0, 0, 0, 0, 1, 0, 30, 0, extraDelay, followDelay,
                                         extraValue, -1, 1, 0, 1, 1);
@@ -81,7 +81,7 @@ u8 btlUnitLandHit(BtlMainGlobalsA *owner, BtlUnitA *unit, s32 damage)
     }
     if (recoveryPercent > 0) {
         defeated = 0;
-    } else if (defeated && (unit->entry->flags & g_btlAction.interaction.requiredMask) != 0) {
+    } else if (defeated && (unit->entry->flags & g_btlAction.entryEnemy) != 0) {
         BtlMainStateA *state = owner->state;
         if (state->commandFilter.unk00E4 == 1) {
             state->commandFilter.mode = 13;

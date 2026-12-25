@@ -15,7 +15,7 @@ u32 FUN_002f041c(void)
     for (s32 i = 0; i < BTL_ENTRY_COUNT; ++i) {
         BtlEntryStatsView *entry = &reinterpret_cast<BtlEntryStatsView *>(btlGetMainState()->entries)[i];
         u32 flags = entry->flags;
-        if ((flags & BTL_ENTRY_FLAG_PRESENT) && (flags & BTL_ENTRY_FLAG_ACTIVE) &&
+        if ((flags & BTL_ENTRY_FLAG_ENEMY) && (flags & BTL_ENTRY_FLAG_ACTIVE) &&
             !(flags & BTL_ENTRY_FLAG_BLOCKED) && entry->stats.id == id) {
             BtlEntryStats *stats = &entry->stats;
             s32 hp = stats->hp;

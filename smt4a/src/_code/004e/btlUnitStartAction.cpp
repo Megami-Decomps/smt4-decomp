@@ -59,7 +59,7 @@ void btlUnitStartAction(BtlMainGlobalsA *globals, BtlUnitA *unit)
     unit->unk01C = 0;
 
     /* An entry under this mask may act at random: half the time its command becomes skill 0x8F with no targets. */
-    if (battleMaskIntersects(unit->entry->flags, g_btlAction.buttons.confirmAlt) && FUN_003e7adc(globals->state) == 0 &&
+    if (battleMaskIntersects(unit->entry->flags, g_btlAction.entryDemon) && FUN_003e7adc(globals->state) == 0 &&
         (unit->flags & 0x200) == 0) {
         s16 kind = unit->data->actionKind;
         if ((kind == 1 || kind == 2 || kind == 6 || kind == 8) && (s32)randRange(99) < 50) {

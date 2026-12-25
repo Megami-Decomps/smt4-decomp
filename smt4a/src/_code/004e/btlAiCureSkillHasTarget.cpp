@@ -70,8 +70,8 @@ u32 btlAiCureSkillHasTarget(BtlMainStateA **owner, BtlUnitA *unit, SkillDataReco
     if (skill->effectList.effects[0] == SKILL_EFFECT_RAISE_STATS) {
         for (s32 i = first; i < first + count; i++) {
             BtlCombatantEntryA *entry = &(*owner)->entries[i];
-            if ((entry->flags & g_btlAction.targetableMask) != 0 &&
-                (entry->flags & g_btlAction.interaction.excludedMask) == 0) {
+            if ((entry->flags & g_btlAction.entryActive) != 0 &&
+                (entry->flags & g_btlAction.entryBlocked) == 0) {
                 if (btlFindEntryValue(entry->selectionIndex, 7) > 0 || btlFindEntryValue(entry->selectionIndex, 8) > 0 ||
                     btlFindEntryValue(entry->selectionIndex, 10) > 0 || btlFindEntryValue(entry->selectionIndex, 9) > 0) {
                     return 1;
@@ -81,8 +81,8 @@ u32 btlAiCureSkillHasTarget(BtlMainStateA **owner, BtlUnitA *unit, SkillDataReco
     } else if (skill->effectList.effects[0] == SKILL_EFFECT_LOWER_STATS) {
         for (s32 i = first; i < first + count; i++) {
             BtlCombatantEntryA *entry = &(*owner)->entries[i];
-            if ((entry->flags & g_btlAction.targetableMask) != 0 &&
-                (entry->flags & g_btlAction.interaction.excludedMask) == 0) {
+            if ((entry->flags & g_btlAction.entryActive) != 0 &&
+                (entry->flags & g_btlAction.entryBlocked) == 0) {
                 if (btlFindEntryValue(entry->selectionIndex, 7) < 0 || btlFindEntryValue(entry->selectionIndex, 8) < 0 ||
                     btlFindEntryValue(entry->selectionIndex, 10) < 0 || btlFindEntryValue(entry->selectionIndex, 9) < 0) {
                     return 1;
@@ -92,8 +92,8 @@ u32 btlAiCureSkillHasTarget(BtlMainStateA **owner, BtlUnitA *unit, SkillDataReco
     } else if ((skill->usability.flags & 8) != 0) {
         for (s32 i = first; i < first + count; i++) {
             BtlCombatantEntryA *entry = &(*owner)->entries[i];
-            if ((entry->flags & g_btlAction.targetableMask) != 0 &&
-                (entry->flags & g_btlAction.interaction.excludedMask) == 0 &&
+            if ((entry->flags & g_btlAction.entryActive) != 0 &&
+                (entry->flags & g_btlAction.entryBlocked) == 0 &&
                 btlFindEntryValue(entry->selectionIndex, 20) > 0) {
                 return 1;
             }
@@ -101,8 +101,8 @@ u32 btlAiCureSkillHasTarget(BtlMainStateA **owner, BtlUnitA *unit, SkillDataReco
     } else if ((skill->usability.flags & 0x10) != 0) {
         for (s32 i = first; i < first + count; i++) {
             BtlCombatantEntryA *entry = &(*owner)->entries[i];
-            if ((entry->flags & g_btlAction.targetableMask) != 0 &&
-                (entry->flags & g_btlAction.interaction.excludedMask) == 0 &&
+            if ((entry->flags & g_btlAction.entryActive) != 0 &&
+                (entry->flags & g_btlAction.entryBlocked) == 0 &&
                 btlFindEntryValue(entry->selectionIndex, 21) > 0) {
                 return 1;
             }
@@ -113,8 +113,8 @@ u32 btlAiCureSkillHasTarget(BtlMainStateA **owner, BtlUnitA *unit, SkillDataReco
         }
         for (s32 i = first; i < first + count; i++) {
             BtlCombatantEntryA *entry = &(*owner)->entries[i];
-            if ((entry->flags & g_btlAction.targetableMask) != 0 &&
-                (entry->flags & g_btlAction.interaction.excludedMask) == 0) {
+            if ((entry->flags & g_btlAction.entryActive) != 0 &&
+                (entry->flags & g_btlAction.entryBlocked) == 0) {
                 if ((skill->flags & 0x7f) != 4) {
                     return 0;
                 }
