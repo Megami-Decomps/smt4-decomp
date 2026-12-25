@@ -1,18 +1,16 @@
 #include "event/NpcTextureWork.h"
 #include "gamedata/NkmEnemyRecord.h"
 #include "AsdSDK/AsdDebug.h"
-#include "AsdSDK/Source/Sys/Kernel/AsdProcess.h"
 #include "AsdSDK/AsdMemAlloc.h"
 #include "AsdSDK/AsdMemUtil.h"
 #include "gamedata/NkmEnemyLookup.h"
+#include "event/2dEvent/Npc2dProcess.h"
 
 extern "C" {
 extern const char DAT_0040357c[];
-extern const char DAT_00403570[];
 u32 eventResourceCacheAcquire(s32 portraitId, u32 mode);
 s32 eventIsSkipping();
 s32 npc2dPortraitUpdate(u32 handle);
-void FUN_002db92c(u32 handle);
 // Start an NPC portrait animation in the region determined by its horizontal position.
 void FUN_00252190(u32 npcId, u32 mode, s32 x)
 {
@@ -48,8 +46,6 @@ void FUN_00252190(u32 npcId, u32 mode, s32 x)
     else
         work->screenRegion = 5;
     work->speed = 0.33f;
-    AsdProcUpdateFunc update = npc2dPortraitUpdate; /* the portrait's per-frame step */
-    AsdProcFunc end = FUN_002db92c;          /* releases the textures and frees the work */
-    asdProcessCreateSimple(reinterpret_cast<const s8 *>(DAT_00403570), 2, 0, 0, update, end, reinterpret_cast<u32>(work));
+    npc2dCreateProcess(work, npc2dPortraitUpdate);
 }
 }

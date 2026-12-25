@@ -1,19 +1,17 @@
-/* NON_MATCHING: literal pool order for speed (0.3f) vs callback pointers (update, end) differs (10 diff lines). */
 #include "event/NpcTextureWork.h"
 #include "AsdSDK/AsdDebug.h"
-#include "AsdSDK/Source/Sys/Kernel/AsdProcess.h"
 #include "bible/bibleAnalyze.h"
 #include "AsdSDK/Source/Gfx/AsdTexManager/AsdTMTexTable.h"
 #include "gamedata/DataTable25.h"
+#include "event/2dEvent/Npc2dProcess.h"
 
 extern "C" {
-extern const char DAT_0040357c[], DAT_00403570[];
+extern const char DAT_0040357c[];
 extern const u8 DAT_0040356c[3];
 void memClear(void *, u32);
 s32 eventIsSkipping();
 void asdTMTexTablePrepareNodeImage(s32, s32);
 s32 npc2dPortraitUpdate(u32);
-void FUN_002db92c(u32);
 
 /* Create an NPC texture process with its three image rectangles and optional first-image origin. */
 void npc2dCreatePortraitCenterJob(s32 npcId)
@@ -58,9 +56,7 @@ void npc2dCreatePortraitCenterJob(s32 npcId)
     } else {
         work->loadStep = 1;
     }
-    AsdProcUpdateFunc update = npc2dPortraitUpdate;
-    AsdProcFunc end = FUN_002db92c;
     work->speed = 0.3f;
-    asdProcessCreateSimple(reinterpret_cast<const s8 *>(DAT_00403570), 2, 0, 0, update, end, reinterpret_cast<u32>(work));
+    npc2dCreateProcess(work, npc2dPortraitUpdate);
 }
 }

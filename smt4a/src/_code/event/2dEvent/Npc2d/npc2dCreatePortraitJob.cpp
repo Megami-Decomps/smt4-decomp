@@ -1,18 +1,16 @@
 #include "AsdSDK/AsdDebug.h"
 #include "AsdSDK/AsdMemAlloc.h"
-#include "AsdSDK/Source/Sys/Kernel/AsdProcess.h"
 #include "AsdSDK/Source/Sys/Mem/AsdMemory.h"
 #include "code/Code0028_Smt4a.h"
 #include "gamedata/DataTable25Apocalypse.h"
 #include "shard/W6_W6Match8_NpcTextureEffect.h"
+#include "event/2dEvent/Npc2dProcess.h"
 
 extern "C" {
 void sysMemClear(void *, u32);
 s32 eventIsSkipping(void);
 NpcPortraitResource *resourceCacheGetOrLoadModel(s32, s32, s32);
 s32 npc2dPortraitUpdate(u32);
-void FUN_0034da3c(u32);
-extern const s8 DAT_0052f4f0[];
 
 /* Creates an NPC portrait process, choosing its draw region from its horizontal position. */
 u32 npc2dCreatePortraitJob(u32 npcId, u32 option, s32 x, s32 y, f32 alpha)
@@ -57,8 +55,6 @@ u32 npc2dCreatePortraitJob(u32 npcId, u32 option, s32 x, s32 y, f32 alpha)
     else
         work->screenRegion = 5;
     work->speed = 0.33f;
-    const AsdProcUpdateFunc updatePortrait = npc2dPortraitUpdate; /* advances the portrait each frame */
-    const AsdProcFunc releasePortrait = FUN_0034da3c; /* releases the portrait's textures and work */
-    return asdProcessCreateSimple(DAT_0052f4f0, 4, 0, 0, updatePortrait, releasePortrait, (u32)work);
+    return npc2dCreateProcess(work, npc2dPortraitUpdate);
 }
 } /* extern "C" */

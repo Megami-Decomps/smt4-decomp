@@ -1,4 +1,3 @@
-/* NON_MATCHING: retail divides the incoming s0 by the frame length (`vdiv s1, s0, s3`) after loading 0.5f into s2; this source divides the saved copy in s16. */
 #include "common.h"
 
 /* One key of a frame-indexed curve; its data follows the frame number. */
@@ -24,7 +23,11 @@ f32 __hardfp_floorf(f32 value);
  * the search at an estimated key. */
 CurveKey *frameCurveFindKeyAtTime(FrameCurve *curve, f32 time)
 {
-    u32 frame = (u32)__hardfp_floorf(time / curve->frameLength + 0.5f);
+    /* The exact time estimates the key index; the search compares the nearest whole frame. */
+    f32 sampleTime = time;
+    time /= curve->frameLength;
+    time += 0.5f;
+    u32 frame = (u32)__hardfp_floorf(time);
     CurveKey *key = &curve->keys[0];
 
     if (frame < key->frame) {
@@ -34,7 +37,7 @@ CurveKey *frameCurveFindKeyAtTime(FrameCurve *curve, f32 time)
     if (frame >= key->frame) {
         return key;
     }
-    key = &curve->keys[(u32)(curve->keysPerUnit * ((f32)(curve->keyCount - 1) * time))];
+    key = &curve->keys[(u32)(curve->keysPerUnit * ((f32)(curve->keyCount - 1) * sampleTime))];
     if (frame < key->frame) {
         do {
             key--;

@@ -4,19 +4,17 @@
 #include "addon/aocMain.h"
 #include "code/Code002a.h"
 #include "AsdSDK/AsdDebug.h"
-#include "AsdSDK/Source/Sys/Kernel/AsdProcess.h"
 #include "AsdSDK/AsdMemUtil.h"
 #include "AsdSDK/AsdMemAlloc.h"
 #include "addon/AocSystem.h"
 #include "AsdSDK/Source/Gfx/Model/AsdModel.h"
+#include "event/2dEvent/Npc2dProcess.h"
 extern "C" {
 extern const char DAT_0040357c[];
-extern const char DAT_00403570[];
 s32 eventIsSkipping(void);
 s32 aocRunByName(AocSystem *system, s32 table, s32 node, s32 enabled);
 void asdTMTexTablePrepareNodeImage(s32 table, s32 node);
 s32 npc2dPortraitUpdate(u32 handle);
-void FUN_002db92c(u32 handle);
 
 /* Create the 2D NPC texture process using its table-selected image. */
 void FUN_002fdff4(s32 npc)
@@ -44,6 +42,6 @@ void FUN_002fdff4(s32 npc)
             asdTMTexTablePrepareNodeImage(work->textureTable, work->textureNode);
     }
     work->speed = 0.33f;
-    asdProcessCreateSimple(reinterpret_cast<const s8 *>(DAT_00403570), 2, 0, 0, npc2dPortraitUpdate, FUN_002db92c, reinterpret_cast<u32>(work));
+    npc2dCreateProcess(work, npc2dPortraitUpdate);
 }
 }

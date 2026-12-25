@@ -1,26 +1,23 @@
-/* NON_MATCHING: literal pool order for speed (0.3f) vs callback pointers (update, end) differs (10 diff lines). */
 #include "event/NpcTextureWork.h"
 #include "event/2dEvent/2dEventTex.h"
 #include "addon/aocMain.h"
 #include "addon/AocSystem_Smt4.h"
 #include "gamedata/DataTable25.h"
 #include "code/Code002a.h"
-#include "AsdSDK/Source/Sys/Kernel/AsdProcess.h"
 #include "AsdSDK/AsdDebug.h"
 #include "AsdSDK/AsdMemUtil.h"
 #include "AsdSDK/AsdMemAlloc.h"
 #include "addon/AocSystem.h"
 #include "AsdSDK/Source/Gfx/Model/AsdModel.h"
+#include "event/2dEvent/Npc2dProcess.h"
 
 extern "C" {
 extern const char DAT_0040357c[];
-extern const s8 DAT_00403570[];
 s32 gameFlagIsSet(u32 flag);
 s32 eventIsSkipping(void);
 s32 aocRunByName(AocSystem *system, s32 table, s32 node, s32 mode);
 void asdTMTexTablePrepareNodeImage(s32 table, s32 node);
 s32 npc2dPortraitUpdate(u32 process);
-void FUN_002db92c(u32 process);
 
 /* Creates a portrait using the selected variant's texture and registers its process. */
 u32 npc2dCreatePortraitVariantJob(u32 npc, s32 position, u32 variant)
@@ -71,9 +68,7 @@ u32 npc2dCreatePortraitVariantJob(u32 npc, s32 position, u32 variant)
         else
             asdTMTexTablePrepareNodeImage(work->textureTable, work->textureNode);
     }
-    AsdProcUpdateFunc update = npc2dPortraitUpdate;
-    AsdProcFunc end = FUN_002db92c;
     work->speed = 0.3f;
-    return asdProcessCreateSimple(DAT_00403570, 2, 0, 0, update, end, (u32)work);
+    return npc2dCreateProcess(work, npc2dPortraitUpdate);
 }
 } /* extern "C" */

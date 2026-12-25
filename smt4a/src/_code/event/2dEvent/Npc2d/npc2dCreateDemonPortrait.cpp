@@ -1,20 +1,17 @@
-/* NON_MATCHING: retail packs the two callbacks and the work pointer into one stack store before starting the process;
- * this build splits the stores and schedules them around the speed and region initialization differently. */
 #include "AsdSDK/AsdDebug.h"
 #include "AsdSDK/Source/Sys/Mem/AsdMemory.h"
-#include "AsdSDK/Source/Sys/Kernel/AsdProcess.h"
 #include "shard/W6_W6Match8_NpcTextureEffect.h"
 #include "AsdSDK/AsdMemAlloc.h"
 #include "gamedata/NkmEnemyLookup.h"
+#include "event/2dEvent/Npc2dProcess.h"
 
 extern "C" {
 void sysMemClear(void *memory, u32 size);
 s32 eventIsSkipping();
 NpcPortraitResource *resourceCacheGetOrLoadModel(s32 portraitId, s32 mode, s32 enabled);
 s32 npc2dPortraitUpdate(u32 handle);
-void FUN_0034da3c(u32 handle);
-extern const s8 DAT_0052f4f0[]; // "EVE_2dTex"
 
+/* Creates a demon's portrait process, choosing its draw region from its horizontal position. */
 u32 npc2dCreateDemonPortrait(u32 id, u32 option, s32 x, s32 y, f32 alpha)
 {
     asdDebugTrace("c:\\SMT4F\\SMT4F\\sdds4\\program\\event\\2dEvent\\Npc2d.cpp", 0x2d5);
@@ -61,6 +58,6 @@ u32 npc2dCreateDemonPortrait(u32 id, u32 option, s32 x, s32 y, f32 alpha)
     }
     work->screenRegion = region;
     work->speed = 0.33f;
-    return asdProcessCreateSimple(DAT_0052f4f0, 4, 0, 0, npc2dPortraitUpdate, FUN_0034da3c, (u32)work);
+    return npc2dCreateProcess(work, npc2dPortraitUpdate);
 }
 }

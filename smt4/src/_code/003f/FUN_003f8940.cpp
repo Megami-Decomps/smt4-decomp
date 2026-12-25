@@ -1,4 +1,3 @@
-/* NON_MATCHING: initial half-frame constant load and VFP division/addition registers differ; key search matches retail. */
 #include "shard/W5_W5Match5_TwinRecords.h"
 
 extern "C" f32 __hardfp_floorf(f32 value);
@@ -22,12 +21,16 @@ extern "C" EncodedValue *FUN_003f8940(ValueDecoder *decoder, f32 time)
         CompactKey keys[1];           /* 0x14 */
     };
     CompactCurveView *curve = reinterpret_cast<CompactCurveView *>(decoder);
-    u32 frame = (u32)__hardfp_floorf(time / curve->frameDuration + 0.5f);
+    /* The exact time estimates the key index; the search compares the nearest whole frame. */
+    f32 sampleTime = time;
+    time /= curve->frameDuration;
+    time += 0.5f;
+    u32 frame = (u32)__hardfp_floorf(time);
     CompactKey *key = curve->keys;
     if (key->frame <= frame) {
         key = &curve->keys[curve->keyCount - 1];
         if (frame < key->frame) {
-            u32 estimate = (u32)(curve->keyRate * ((f32)(curve->keyCount - 1) * time));
+            u32 estimate = (u32)(curve->keyRate * ((f32)(curve->keyCount - 1) * sampleTime));
             key = &curve->keys[estimate];
             if (frame < key->frame) {
                 do {

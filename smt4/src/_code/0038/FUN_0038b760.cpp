@@ -1,4 +1,6 @@
-/* NON_MATCHING: retail tests the count before copying it into the saved register and leaves the allocator's unused owner argument unset. */
+/* NON_MATCHING: retail tests the count before copying it into the saved register and passes the allocator only the size. A native
+ * array allocation (class operator new[](size_t) throw() over a one-argument asdOperatorNewB) reproduces both, as in smt4a
+ * FUN_004740b4; only its constructor's symbol then differs, because entryStateClear still has a C name. */
 #include "addon/AocPackage.h"
 #include "gamedata/TableEntryCache.h"
 #include "gamedata/DataTable.h"

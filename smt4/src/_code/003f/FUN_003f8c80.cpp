@@ -1,4 +1,3 @@
-/* NON_MATCHING: only the rounding divide differs: retail divides the incoming s0 while the build divides the s16 copy. */
 #include "shard/AnimCurve.h"
 
 extern "C" f32 __hardfp_floorf(f32 value);
@@ -20,12 +19,16 @@ static __inline const PackedScalarAnimKey *findKey(const PackedScalarAnimCurve *
         offsetof(SampledCurveView, inverseDuration) == 4 &&
         offsetof(SampledCurveView, keys) == 0x14 ? 1 : -1];
     const SampledCurveView *source = (const SampledCurveView *)curve;
-    u32 roundedFrame = (u32)__hardfp_floorf(frame / source->timeScale + 0.5f);
+    /* The exact time estimates the key index; the search compares the nearest whole frame. */
+    f32 sampleTime = frame;
+    frame /= source->timeScale;
+    frame += 0.5f;
+    u32 roundedFrame = (u32)__hardfp_floorf(frame);
     const PackedScalarAnimKey *key = source->keys;
     if (key->frame <= roundedFrame) {
         key = source->keys + source->keyCount - 1;
         if (roundedFrame < key->frame) {
-            u32 estimate = (u32)(source->inverseDuration * ((f32)(source->keyCount - 1) * frame));
+            u32 estimate = (u32)(source->inverseDuration * ((f32)(source->keyCount - 1) * sampleTime));
             key = source->keys + estimate;
             if (roundedFrame < key->frame) {
                 do {

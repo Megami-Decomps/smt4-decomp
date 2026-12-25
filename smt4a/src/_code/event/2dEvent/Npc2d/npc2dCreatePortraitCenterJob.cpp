@@ -1,10 +1,9 @@
-/* NON_MATCHING: initial handle/table/state scheduling and callback literal pool order (update vs destroy) differ (16 diff lines). */
 #include "AsdSDK/AsdDebug.h"
 #include "AsdSDK/Source/Sys/Mem/AsdMemory.h"
-#include "AsdSDK/Source/Sys/Kernel/AsdProcess.h"
 #include "shard/W6_W6Match8_NpcTextureEffect.h"
 #include "event/bustupEvent/BustupTex.h"
 #include "AsdSDK/Source/Gfx/AsdTexManager/AsdTMTexTable.h"
+#include "event/2dEvent/Npc2dProcess.h"
 
 struct NpcTableRecord {
     u8 unk00[0x24];
@@ -18,10 +17,8 @@ NpcTableRecord *FUN_00283498(u32 id);
 
 s32 eventIsSkipping();
 s32 npc2dPortraitUpdate(u32 handle);
-void FUN_0034da3c(u32 handle);
 extern const char DAT_0052f4fc[];
 extern const u8 DAT_0052f4ec[3]; // texture slot index of each anchor
-extern const s8 DAT_0052f4f0[];  // "EVE_2dTex"
 
 // Creates the 2D texture effect job for NPC `id`: loads the anchors of its three texture slots and
 // starts the "EVE_2dTex" process.
@@ -34,10 +31,10 @@ u32 npc2dCreatePortraitCenterJob(u32 id)
     work->scaleX = 1.0f;
     work->fade = 1.0f;
     work->fadeStep = 0.0f;
-    work->handle = -1;
-    work->table = 0x1c;
     work->state = 0x41;
     work->unk00 = id;
+    work->handle = -1;
+    work->table = 0x1c;
     work->active = 1;
     work->shortCycleFrame = 0;
     work->longCycleFrame = 0;
@@ -73,8 +70,6 @@ u32 npc2dCreatePortraitCenterJob(u32 id)
         work->resourceState = 1;
     }
     work->speed = 0.26f;
-    AsdProcFunc end = FUN_0034da3c;
-    AsdProcUpdateFunc update = npc2dPortraitUpdate;
-    return asdProcessCreateSimple(DAT_0052f4f0, 4, 0, 0, update, end, (u32)work);
+    return npc2dCreateProcess(work, npc2dPortraitUpdate);
 }
 }

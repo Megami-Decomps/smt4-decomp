@@ -2,12 +2,12 @@
 #include <string.h>
 #include "AsdSDK/AsdDebug.h"
 #include "AsdSDK/Source/Sys/Mem/AsdMemory.h"
-#include "AsdSDK/Source/Sys/Kernel/AsdProcess.h"
 #include "gamedata/BgData.h"
 #include "shard/W6_W6Match8_NpcTextureEffect.h"
 #include "AsdSDK/AsdMemUtil.h"
 #include "AsdSDK/Source/Gfx/Model/AsdModel.h"
 #include "event/bustupEvent/BustupTex.h"
+#include "event/2dEvent/Npc2dProcess.h"
 
 struct TexNode;
 extern "C" {
@@ -15,9 +15,7 @@ void *asdMemoryAllocTracked(u32 heap, u32 alignmentClass, u32 flags, u32 size, s
 s32 eventIsSkipping();
 bool aocRunByName(u32 system, u32 table, u32 node, s32 checked);
 s32 npc2dPortraitUpdate(u32 handle);
-void FUN_0034da3c(u32 handle);
 extern u32 g_aocSystem;
-extern const s8 DAT_0052f4f0[]; // "EVE_2dTex"
 
 u32 npcCreateTextureEffectJob(u32 id, s32 x, s32 y)
 {
@@ -50,6 +48,6 @@ u32 npcCreateTextureEffectJob(u32 id, s32 x, s32 y)
         }
     }
     work->speed = 0.33f;
-    return asdProcessCreateSimple(DAT_0052f4f0, 4, 0, 0, npc2dPortraitUpdate, FUN_0034da3c, (u32)work);
+    return npc2dCreateProcess(work, npc2dPortraitUpdate);
 }
 }
