@@ -24456,7 +24456,18 @@
       "size": 252,
       "source": "src/_code/0013/FUN_0013b5c8.cpp",
       "target": "orig/target/_code/0013/FUN_0013b5c8.o",
-      "thumb": false
+      "thumb": false,
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x13b6e0",

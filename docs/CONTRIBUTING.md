@@ -206,7 +206,9 @@ review; the [matching guide](matching-guide.md) shows how to work inside them.
   file-scope `static` variables followed by the two constants of `nn/os/WaitTimeSpans.h`, all in the
   file's one `.data`. An initialiser alone in its unit cannot show that (its statics are unused, and
   armcc drops them): it scores 100% with the invented object, whose zero-filled `.bss` retail keeps in
-  `.data`, so relink refuses it. Such a unit needs its file's functions beside it (a TU).
+  `.data`, so relink refuses it. Such a unit needs its file's functions beside it (a TU). Worked
+  example: smt4 `nn/ac/AcModule.cpp`, whose initialiser and five functions share one source; build.py
+  leaves the initialiser and its data in the initialiser's object, and relink places and checks them.
   When taking an inline destructor's address emits its out-of-line COMDAT copy, its standalone
   unit may use the same real source file as the initializer; the carver selects that native
   destructor. An inline empty destructor can instead make armcc eliminate registration entirely,

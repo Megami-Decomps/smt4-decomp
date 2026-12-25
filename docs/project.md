@@ -193,6 +193,8 @@ A TU is a matching decision like a `multifile` entry: it needs evidence that the
 (`config/tus.json`, the asserts) and a reason in the diff. Still open: each unit compiles the whole file
 (twice when carving: N functions cost 2N compiles of the file), and a carved unit's file-local data is
 named, not placed and checked by relink (see *Data a unit owns or names* in the contribution guide).
+The file's static initialiser is the exception: its object keeps the data it constructs, and relink
+places and checks that.
 
 ## Where the source came from
 

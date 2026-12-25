@@ -492,6 +492,74 @@ def name_static_initialiser(obj, unit):
     return True
 
 
+def other_functions(obj, unit):
+    """Whether an object that holds the static initialiser `unit` holds other code too: the file's
+    functions, or the copy of an inline structor whose address the initialiser takes."""
+    sections, symbols = read_elf(Path(obj).read_bytes())
+    code = {i for i, s in enumerate(sections) if s["type"] == 1 and s["flags"] & 0x4 and s["size"]}
+    return len(code) > 1 or any(s["type"] == 2 and s["shndx"] in code and s["name"] != unit["function"] for s in symbols)
+
+
+def keep_initialiser(obj):
+    """Reduce an object compiled with --split_sections to the file's static initialiser, the data it
+    constructs and its `.init_array` word: its section becomes `.text`, the other functions become
+    undefined symbols, each of them its own unit's to prove. (`carve` keeps no data: a function names the
+    globals it uses, but the initialiser's object is the one that defines them.) Returns False (object
+    untouched) when there is not exactly one initialiser, or it reaches a dropped function that no name resolves."""
+    import struct
+    data = bytearray(Path(obj).read_bytes())
+    sections, symbols = read_elf(data)
+    initialisers = [s for s in symbols if s["name"].startswith("__sti__") and s["type"] == 2 and s["shndx"]]
+    if len(initialisers) != 1:
+        return False
+    own = initialisers[0]["shndx"]
+    dropped = {i for i, s in enumerate(sections) if s["type"] == 1 and s["flags"] & 0x4 and i != own}
+    relocations = {i: s["info"] for i, s in enumerate(sections) if s["type"] == 9}
+    targets = lambda i: {symbols[struct.unpack_from("<I", data, at + 4)[0] >> 8]["shndx"]
+                         for at in range(sections[i]["offset"], sections[i]["offset"] + sections[i]["size"], 8)}
+    for i, section in enumerate(sections):
+        # The unwind entry and the debug frame armcc writes for each function go with it.
+        if section["type"] == 0x70000001 and section["link"] in dropped:
+            dropped.add(i)
+        elif section["name"].startswith(".debug") and any(applies == i and targets(r) & dropped for r, applies in relocations.items()):
+            dropped.add(i)
+    dropped |= {i for i, applies in relocations.items() if applies in dropped}
+    dropped |= {i for i, s in enumerate(sections) if s["type"] == 17}  # COMDAT groups
+    used = set()
+    for i in relocations:
+        if i in dropped:
+            continue
+        for at in range(sections[i]["offset"], sections[i]["offset"] + sections[i]["size"], 8):
+            index = struct.unpack_from("<I", data, at + 4)[0] >> 8
+            symbol = symbols[index]
+            used.add(index)
+            if symbol["shndx"] in dropped and (symbol["bind"] == 0 or not symbol["name"]):
+                return False
+    table = next(s for s in sections if s["type"] == 2)
+    for i, symbol in enumerate(symbols):
+        if symbol["shndx"] in dropped:
+            at = table["offset"] + 16 * i
+            if symbol["bind"] == 0:
+                data[at:at + 16] = bytes(16)
+            else:  # undefined, under the name retail has (`structor`); weak when nothing here uses it
+                data[at + 4:at + 12] = bytes(8)
+                data[at + 14:at + 16] = bytes(2)
+                if i not in used:
+                    data[at + 12:at + 14] = bytes([0x20 | symbol["type"], 0])
+                name = sections[table["link"]]["offset"] + struct.unpack_from("<I", data, at)[0]
+                data[name:name + len(symbol["name"])] = structor(symbol["name"]).encode()
+    headers, = struct.unpack_from("<I", data, 0x20)
+    names = headers + 40 * struct.unpack_from("<H", data, 0x32)[0]
+    offset, size = struct.unpack_from("<II", data, names + 16)
+    struct.pack_into("<II", data, names + 16, len(data), size + 6)
+    struct.pack_into("<I", data, headers + 40 * own, size)
+    for i in dropped:
+        data[headers + 40 * i:headers + 40 * (i + 1)] = bytes(40)
+    data += data[offset:offset + size] + b".text\0"
+    Path(obj).write_bytes(data)
+    return True
+
+
 _ALIASES = None
 
 
@@ -555,15 +623,19 @@ def run_compiler(cmd):
 
 def finish_object(compiler, unit, source, obj):
     """What happens to a freshly compiled unit object: a destructor's or a file's extra functions and
-    vtable are cut away (recompiling with --split_sections), then armlink's NOPs are applied.
+    vtable are cut away (recompiling with --split_sections; a static initialiser keeps the data it
+    constructs), then armlink's NOPs are applied.
     Returns whether the object needed carving (which reads tools/split.py and the retail target)."""
-    carving = not name_static_initialiser(obj, unit) and needs_carving(obj, unit)
+    initialiser = name_static_initialiser(obj, unit)
+    carving = other_functions(obj, unit) if initialiser else needs_carving(obj, unit)
     if carving:
         split_command = command(compiler, unit, source, obj)
         split_command.insert(split_command.index("-o"), "--split_sections")
         done = run_compiler(split_command)
-        if done.returncode == 0:
+        if done.returncode == 0 and not initialiser:
             carve(obj, unit)
+        elif done.returncode == 0 and keep_initialiser(obj):
+            name_static_initialiser(obj, unit)
     link_aliases(obj)
     link_weak_calls(obj, unit)
     return carving

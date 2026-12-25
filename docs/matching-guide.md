@@ -1153,8 +1153,9 @@ register tie-breaks. Fix the source; don't change the compiler per unit.
   (the owned flag's `1` set after the pointer store), code-identical only with it in both games.
   Applied (wave 92): `--fpu=softvfp` for the GPU submission twins smt4 `gpuSubmitCommandBlock`/smt4a `FUN_001b4128` (no
   VFP instruction, IDENTICAL only with the flag in both games, the module's proven `FUN_0017cdcc`/`FUN_0017ce88` carry it).
-  Not applied: softvfp for the ac:u initializer twins smt4 `FUN_00106c28`/smt4a `FUN_0013b5c8` (18 -> 0 lines), with no
-  proven neighbour carrying the flag.
+  Applied: softvfp for the ac:u initializer twins smt4 `FUN_00106c28`/smt4a `FUN_0013b5c8` (18 -> 0 lines). IV's data
+  layout puts five functions and a static initialiser in one file (`nn/ac/AcModule.cpp`): with the flag the whole file
+  stays IDENTICAL and this function becomes so.
 
 ### `--multifile`
 

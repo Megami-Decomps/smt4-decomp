@@ -2019,9 +2019,21 @@
       "module": "_code",
       "object": "build/obj/_code/0010/FUN_00106c28.o",
       "size": 252,
-      "source": "src/_code/0010/FUN_00106c28.cpp",
+      "source": "src/_code/nn/ac/AcModule.cpp",
       "target": "orig/target/_code/0010/FUN_00106c28.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/ac",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x106d40",
@@ -36252,9 +36264,21 @@
       "module": "_code",
       "object": "build/obj/_code/0023/FUN_0023793c.o",
       "size": 88,
-      "source": "src/_code/0023/FUN_0023793c.cpp",
+      "source": "src/_code/nn/ac/AcModule.cpp",
       "target": "orig/target/_code/0023/FUN_0023793c.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/ac",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x23799c",
@@ -83809,9 +83833,21 @@
       "module": "_code",
       "object": "build/obj/_code/0035/FUN_00351c58.o",
       "size": 44,
-      "source": "src/_code/0035/FUN_00351c58.cpp",
+      "source": "src/_code/nn/ac/AcModule.cpp",
       "target": "orig/target/_code/0035/FUN_00351c58.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/ac",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x351c88",
@@ -83829,9 +83865,21 @@
       "module": "_code",
       "object": "build/obj/_code/0035/resetFlag5891A4And65f8.o",
       "size": 44,
-      "source": "src/_code/0035/resetFlag5891A4And65f8.cpp",
+      "source": "src/_code/nn/ac/AcModule.cpp",
       "target": "orig/target/_code/0035/resetFlag5891A4And65f8.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/ac",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x351cd0",
@@ -83849,9 +83897,21 @@
       "module": "_code",
       "object": "build/obj/_code/0035/FUN_00351ce8.o",
       "size": 196,
-      "source": "src/_code/0035/FUN_00351ce8.cpp",
+      "source": "src/_code/nn/ac/AcModule.cpp",
       "target": "orig/target/_code/0035/FUN_00351ce8.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/ac",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x351db0",
@@ -109272,9 +109332,21 @@
       "module": "_code",
       "object": "build/obj/_code/003e/FUN_003eb734.o",
       "size": 72,
-      "source": "src/_code/003e/FUN_003eb734.cpp",
+      "source": "src/_code/nn/ac/AcModule.cpp",
       "target": "orig/target/_code/003e/FUN_003eb734.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/ac",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x3eb814",

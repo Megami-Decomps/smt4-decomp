@@ -6,13 +6,13 @@ struct CriticalSection;
 
 extern "C" {
 
-extern CriticalSection g_archiveModuleCriticalSection;
+extern CriticalSection g_acCriticalSection;
 extern void *DAT_00465600;
 
 /* Reads the shared work-pointer status while holding its critical section. */
 bool FUN_0010f50c(void)
 {
-    ScopedCriticalLock lock(g_archiveModuleCriticalSection);
+    ScopedCriticalLock lock(g_acCriticalSection);
     return DAT_00465600 != NULL;
 }
 

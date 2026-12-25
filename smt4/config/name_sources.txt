@@ -6591,3 +6591,9 @@
 0011d2d0 appletSleepHookRemove inferred unlinks a hook from the sleep module's list (w97-r1)
 0014d8c8 asdGxCommandBufferSaveSnapshot inferred saves a command-buffer snapshot record (w97-r1)
 0014ce2c orientedBoundsUpdateAxes inferred recomputes an oriented box's axes (w97-r1)
+0044e348 DAT_0044e348 inferred renamed: nn::ac client module
+0044e358 DAT_0044e358 inferred not an object of the module: WAIT_TIME_ZERO of nn/os/WaitTimeSpans.h, the file's copy
+004c6410 DAT_004c6410 inferred renamed: nn::ac client module
+0044e348 g_acInitialized inferred size:0x1 nn::ac client module: set while the applet helpers hold the ac:u session (FUN_00351c58, FUN_00351ce8)
+0044e34c g_acReferences inferred size:0x4 nn::ac client module: number of open references to the ac:u session (FUN_00106c28)
+004c6410 g_acCriticalSection inferred size:0xc nn::ac client module: guards g_acReferences

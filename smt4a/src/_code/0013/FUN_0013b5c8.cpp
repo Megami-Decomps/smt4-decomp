@@ -1,4 +1,3 @@
-/* NON_MATCHING: register numbering only: retail keeps the reference-state pointer in r6 and the active flag in r7, the build swaps them (the same as smt4 FUN_00106c28). */
 #include "nn/Result.h"
 #include "common.h"
 #include "shard/W6_W6Match1_CriticalSection.h"
