@@ -1,18 +1,13 @@
 #include "common.h"
 #include "nn/Result.h"
+#include "nn/os/WaitTimeSpans.h"
 #include "addon/CecCard.h"
 #include "shard/W9_W9Match8_WorkRecords.h"
 #include "network/CecControl.h"
 
-/* The card's message-box context. The startup initializer at 0x3EBD60 sets words at +8 and +0xC
- * to -1 and clears +0x10 and +0x14. The program id follows this context in retail data. */
-struct CecCardBox {
-    u32 id;
-    u32 state[5];
-};
-
 extern "C" {
-CecCardBox g_cecCardBox = {0xab0004cd, {0, 0, 0, 0, 0}};
+/* The card message box's id. */
+u32 g_cecCardBox = 0xab0004cd;
 char s__SHIN_MEGAMITENSEI_4_0043ddd0[34] = "-SHIN-MEGAMITENSEI-4-23456789012";
 /* UTF-16 text of the card message and its title. */
 u16 g_cecCardMessage[37] = {'M', 'a', 's', 't', 'e', 'r', ',', ' ', 'I', ' ', 'g', 'o', 't', ' ', 'a', ' ', 'c', 'a', 'r', 'd', ' ', 'f', 'r', 'o', 'm', ' ', 'a', ' ', 'S', 'a', 'm', 'u', 'r', 'a', 'i', '.', 0};
@@ -32,7 +27,7 @@ u32 cecSendCardData(CecCardOwner *owner, u32 argument)
     cecSettingsSet(2, 3, 255, 0);
     u32 box = cecMakeResourceId(0xe5c);
     const char *title = reinterpret_cast<const char *>(g_cecCardTitle);
-    cecWriteMessageBoxNameAndData(box, g_cecCardBox.id, title, owner->data, 0x1200);
+    cecWriteMessageBoxNameAndData(box, g_cecCardBox, title, owner->data, 0x1200);
     s32 result = FUN_0021f57c(reinterpret_cast<const char *>(g_cecCardMessage), owner->metadata, 0xc80, argument, 0x4c);
     if (!nnResultIsSuccess(result)) {
         if (result == static_cast<s32>(0xe0a1086c)) {
@@ -52,15 +47,12 @@ u32 cecSendCardData(CecCardOwner *owner, u32 argument)
     return status;
 }
 
-/* NON_MATCHING: retail derives the application-name address from the title literal, not the saved card-box
- * base, and schedules the card-box and payload loads differently at both calls. Treating the tag as a
- * separate scalar fixes the schedule but loses the intervening 20 bytes of card-box state. */
 /* Initializes the card's StreetPass message box and translates errors into menu status bits. */
 u32 cecCardMessageBoxInit(CecMessageBoxRequestPrefixIV *request)
 {
     const u32 resource = cecMakeResourceId(0xe5c);
     const u32 result = FUN_003103e4(
-        resource, g_cecCardBox.id, s__SHIN_MEGAMITENSEI_4_0043ddd0,
+        resource, g_cecCardBox, s__SHIN_MEGAMITENSEI_4_0043ddd0,
         request->messageData, 0x1200, reinterpret_cast<const char *>(g_cecCardTitle), 12, 99);
 
     switch (result) {
@@ -84,7 +76,7 @@ u32 cecCardMessageBoxInit(CecMessageBoxRequestPrefixIV *request)
     const u32 writeResource = cecMakeResourceId(0xe5c);
     const char *title = reinterpret_cast<const char *>(g_cecCardTitle);
     const u32 writeResult = cecWriteMessageBoxNameAndData(
-        writeResource, g_cecCardBox.id, title,
+        writeResource, g_cecCardBox, title,
         reinterpret_cast<const void *>(request->messageData), 0x1200);
     return writeResult == 5 ? 0x11 : 0;
 }
