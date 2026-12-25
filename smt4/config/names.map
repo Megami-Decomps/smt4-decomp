@@ -2804,7 +2804,7 @@
 00254008 statsAreAllCapped
 002b81e4 gpuSubmitDefaultPacket
 00311cbc dataTable1fFindPairedKey
-003be8c8 btlEntryGetNormalizedPercent
+003be8c8 btlEntryGetHpDrainRate
 002073e4 devilCompareRaceLevelDescending
 002332f4 uiOwnerUpdateAnimationChannels
 002757c8 mapEnemyHasAvailableSecondaryState
@@ -2840,7 +2840,7 @@
 0023eb7c gameSlotFindByCategory
 002953b8 gameSavedFlagSet
 003818c8 slotGroupFindFree
-003beb58 btlEntryGetSummaryRatio
+003beb58 btlEntryGetMpDrainRate
 00356e38 asdGxAppendStateReset
 00385278 entryRequestSequence
 001082b0 memoryDebugRefresh
@@ -6713,3 +6713,11 @@
 002ffeac scrComm_Battle_TargetNotNulls
 0030b510 scrComm_Battle_TargetNotRepels
 0030b53c scrComm_Battle_TargetNotDrains
+003bdab0 btlCalcHpChange
+003be334 btlCalcMpChange
+003be918 btlCalcMagicDamage
+003beba8 btlCalcPhysicalDamage
+0022a690 btlGetStatStepRate
+003be670 btlGetPassiveTargetFlagRate
+003bd1d8 btlGetAffinityRate
+0023ea94 btlGetBalanceRow

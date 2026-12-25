@@ -1,4 +1,5 @@
 /* NON_MATCHING: u64 mask hoisting causes different spills; retail also keeps an unused byte load and uses signed VFP conversion/constant preservation. */
+#include "battle/BtlDamage.h"
 #include "battle/BtlMainAccess.h"
 #include "shard/W5_W5Match7_BattleMask.h"
 #include "shard/W6_W6Match3_BtlCombatantEntryA.h"
@@ -22,8 +23,6 @@ s32 scrGetArg(u32 index);
 void scrSetResult(s32 value);
 void btlEntryBuildSummary(BattleAttackPreview *out, BtlMainStateA *battle, BtlCombatantEntryA *attacker);
 void kindIdStore(u32 kind, u32 *out);
-s32 FUN_004c58e0(void *context, s32 variant, s32 attacker, s32 target,
-    s32 modifier, s32 preview, s32 flags, f32 multiplier, f32 affinity);
 
 u32 btlScriptPreviewAttackDamageAgainstId(void)
 {
@@ -49,9 +48,8 @@ u32 btlScriptPreviewAttackDamageAgainstId(void)
                     kindIdStore(attack.data.kind, &statKind);
                     s32 sign = attack.data.sign;
                     f32 affinity = static_cast<f32>(static_cast<s32>(entry->data.values[statKind] & 0x3ff)) * 0.01f;
-                    result = FUN_004c58e0(NULL, entries->data.actionArg,
-                        entries->ids[0], entry->ids[0], attack.data.modifier, 1, 0,
-                        1.0f, affinity) * sign;
+                    result = btlCalcPhysicalDamage(0, entries->data.actionArg, entries->ids[0], entry->ids[0], 1.0f,
+                        affinity, attack.data.modifier, 1, 0) * sign;
                     entries->data.actionKind = oldKind;
                     entries->data.actionArg = oldVariant;
                 }

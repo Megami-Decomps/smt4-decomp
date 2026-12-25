@@ -36,7 +36,7 @@ s32 FUN_003bf44c()
     f32 base = FUN_002b99b8(level, 2.5f) + level * 80.0f;
     f32 bonus = base * minutes * 0.008333334f;
     s32 amount = (s32)(base + bonus);
-    s32 scaled = (s32)(FUN_0023ea94()->amountMultiplier * (f32)amount);
+    s32 scaled = (s32)(btlGetBalanceRow()->amountMultiplier * (f32)amount);
     return scaled == 0 ? 1 : scaled;
 }
 }

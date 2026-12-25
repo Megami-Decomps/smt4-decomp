@@ -67,7 +67,7 @@ typedef struct {
 /* Supplied declaration required: btlGetPassiveAffinityOverride. */
 /* Supplied declaration required: selectionCopySupportedValue. */
 /* Supplied declaration required: btlEntryGetPassiveSkillIds. */
-extern int FUN_0023ea94(void);
+extern int btlGetBalanceRow(void); // declcheck: local (the raw calls below leave arguments out)
 /* Supplied declaration required: btlSkillHitFlags. */
 extern unsigned int FUN_002463e8(unsigned int);
 /* Supplied declaration required: btlEntryBuildSummary. */
@@ -372,7 +372,7 @@ unsigned int FUN_003bd2e0(unsigned int param_1,unsigned int param_2,int param_3,
             }
             temp_v14 = temp_v14 * (float)((unsigned long long)temp_v15 >> 0x20);
             if ((*puVar6 & 4) == 0) {
-              temp_v9 = FUN_0023ea94();
+              temp_v9 = btlGetBalanceRow();
               temp_v14 = *(float *)(temp_v9 + 0xc) * temp_v14;
             }
             temp_v9 = 0;

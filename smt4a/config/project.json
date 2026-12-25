@@ -59735,12 +59735,12 @@
     },
     {
       "address": "0x243d30",
-      "function": "FUN_00243d30",
+      "function": "btlGetAffinityPowerScale",
       "module": "_code",
-      "object": "build/obj/_code/0024/FUN_00243d30.o",
+      "object": "build/obj/_code/0024/btlGetAffinityPowerScale.o",
       "size": 76,
-      "source": "src/_code/0024/FUN_00243d30.cpp",
-      "target": "orig/target/_code/0024/FUN_00243d30.o",
+      "source": "src/_code/0024/btlGetAffinityPowerScale.cpp",
+      "target": "orig/target/_code/0024/btlGetAffinityPowerScale.o",
       "thumb": false
     },
     {
@@ -63941,12 +63941,12 @@
     },
     {
       "address": "0x28cb6c",
-      "function": "FUN_0028cb6c",
+      "function": "btlGetBalanceRow",
       "module": "_code",
-      "object": "build/obj/_code/0028/FUN_0028cb6c.o",
+      "object": "build/obj/_code/0028/btlGetBalanceRow.o",
       "size": 24,
-      "source": "src/_code/0028/FUN_0028cb6c.cpp",
-      "target": "orig/target/_code/0028/FUN_0028cb6c.o",
+      "source": "src/_code/0028/btlGetBalanceRow.cpp",
+      "target": "orig/target/_code/0028/btlGetBalanceRow.o",
       "thumb": false
     },
     {
@@ -164868,12 +164868,12 @@
     },
     {
       "address": "0x4bf6e0",
-      "function": "FUN_004bf6e0",
+      "function": "btlGetStatStepRate",
       "module": "_code",
-      "object": "build/obj/_code/004b/FUN_004bf6e0.o",
+      "object": "build/obj/_code/004b/btlGetStatStepRate.o",
       "size": 668,
-      "source": "src/_code/004b/FUN_004bf6e0.cpp",
-      "target": "orig/target/_code/004b/FUN_004bf6e0.o",
+      "source": "src/_code/004b/btlGetStatStepRate.cpp",
+      "target": "orig/target/_code/004b/btlGetStatStepRate.o",
       "thumb": false
     },
     {
@@ -164938,12 +164938,12 @@
     },
     {
       "address": "0x4c0f74",
-      "function": "FUN_004c0f74",
+      "function": "btlEntryPiercesElement",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c0f74.o",
+      "object": "build/obj/_code/004c/btlEntryPiercesElement.o",
       "size": 412,
-      "source": "src/_code/004c/FUN_004c0f74.cpp",
-      "target": "orig/target/_code/004c/FUN_004c0f74.o",
+      "source": "src/_code/004c/btlEntryPiercesElement.cpp",
+      "target": "orig/target/_code/004c/btlEntryPiercesElement.o",
       "thumb": false
     },
     {
@@ -164978,12 +164978,12 @@
     },
     {
       "address": "0x4c1598",
-      "function": "FUN_004c1598",
+      "function": "btlGetAffinityRate",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c1598.o",
+      "object": "build/obj/_code/004c/btlGetAffinityRate.o",
       "size": 296,
-      "source": "src/_code/004c/FUN_004c1598.cpp",
-      "target": "orig/target/_code/004c/FUN_004c1598.o",
+      "source": "src/_code/004c/btlGetAffinityRate.cpp",
+      "target": "orig/target/_code/004c/btlGetAffinityRate.o",
       "thumb": false
     },
     {
@@ -164998,42 +164998,42 @@
     },
     {
       "address": "0x4c28b4",
-      "function": "FUN_004c28b4",
+      "function": "battleGetPassiveAffinityMultiplier",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c28b4.o",
+      "object": "build/obj/_code/004c/battleGetPassiveAffinityMultiplier.o",
       "size": 544,
-      "source": "src/_code/004c/FUN_004c28b4.cpp",
-      "target": "orig/target/_code/004c/FUN_004c28b4.o",
+      "source": "src/_code/004c/battleGetPassiveAffinityMultiplier.cpp",
+      "target": "orig/target/_code/004c/battleGetPassiveAffinityMultiplier.o",
       "thumb": false
     },
     {
       "address": "0x4c2aec",
-      "function": "FUN_004c2aec",
+      "function": "btlCalcHealAmount",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c2aec.o",
+      "object": "build/obj/_code/004c/btlCalcHealAmount.o",
       "size": 416,
-      "source": "src/_code/004c/FUN_004c2aec.cpp",
-      "target": "orig/target/_code/004c/FUN_004c2aec.o",
+      "source": "src/_code/004c/btlCalcHealAmount.cpp",
+      "target": "orig/target/_code/004c/btlCalcHealAmount.o",
       "thumb": false
     },
     {
       "address": "0x4c2ca8",
-      "function": "FUN_004c2ca8",
+      "function": "btlCalcHpChange",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c2ca8.o",
+      "object": "build/obj/_code/004c/btlCalcHpChange.o",
       "size": 2104,
-      "source": "src/_code/004c/FUN_004c2ca8.cpp",
-      "target": "orig/target/_code/004c/FUN_004c2ca8.o",
+      "source": "src/_code/004c/btlCalcHpChange.cpp",
+      "target": "orig/target/_code/004c/btlCalcHpChange.o",
       "thumb": false
     },
     {
       "address": "0x4c34e0",
-      "function": "FUN_004c34e0",
+      "function": "btlCalcMpChange",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c34e0.o",
+      "object": "build/obj/_code/004c/btlCalcMpChange.o",
       "size": 1216,
-      "source": "src/_code/004c/FUN_004c34e0.cpp",
-      "target": "orig/target/_code/004c/FUN_004c34e0.o",
+      "source": "src/_code/004c/btlCalcMpChange.cpp",
+      "target": "orig/target/_code/004c/btlCalcMpChange.o",
       "thumb": false
     },
     {
@@ -165078,12 +165078,12 @@
     },
     {
       "address": "0x4c3bc0",
-      "function": "FUN_004c3bc0",
+      "function": "btlGetPassiveTargetFlagRate",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c3bc0.o",
+      "object": "build/obj/_code/004c/btlGetPassiveTargetFlagRate.o",
       "size": 188,
-      "source": "src/_code/004c/FUN_004c3bc0.cpp",
-      "target": "orig/target/_code/004c/FUN_004c3bc0.o",
+      "source": "src/_code/004c/btlGetPassiveTargetFlagRate.cpp",
+      "target": "orig/target/_code/004c/btlGetPassiveTargetFlagRate.o",
       "thumb": false
     },
     {
@@ -165138,32 +165138,32 @@
     },
     {
       "address": "0x4c4128",
-      "function": "btlEntryGetSummaryRatio",
+      "function": "btlEntryGetHpDrainRate",
       "module": "_code",
-      "object": "build/obj/_code/004c/btlEntryGetSummaryRatio.o",
+      "object": "build/obj/_code/004c/btlEntryGetHpDrainRate.o",
       "size": 76,
-      "source": "src/_code/004c/btlEntryGetSummaryRatio.cpp",
-      "target": "orig/target/_code/004c/btlEntryGetSummaryRatio.o",
+      "source": "src/_code/004c/btlEntryGetHpDrainRate.cpp",
+      "target": "orig/target/_code/004c/btlEntryGetHpDrainRate.o",
       "thumb": false
     },
     {
       "address": "0x4c4178",
-      "function": "FUN_004c4178",
+      "function": "btlCalcMagicDamage",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c4178.o",
+      "object": "build/obj/_code/004c/btlCalcMagicDamage.o",
       "size": 1084,
-      "source": "src/_code/004c/FUN_004c4178.cpp",
-      "target": "orig/target/_code/004c/FUN_004c4178.o",
+      "source": "src/_code/004c/btlCalcMagicDamage.cpp",
+      "target": "orig/target/_code/004c/btlCalcMagicDamage.o",
       "thumb": false
     },
     {
       "address": "0x4c45b4",
-      "function": "btlGetSummaryPercentFraction",
+      "function": "btlEntryGetMpDrainRate",
       "module": "_code",
-      "object": "build/obj/_code/004c/btlGetSummaryPercentFraction.o",
+      "object": "build/obj/_code/004c/btlEntryGetMpDrainRate.o",
       "size": 76,
-      "source": "src/_code/004c/btlGetSummaryPercentFraction.cpp",
-      "target": "orig/target/_code/004c/btlGetSummaryPercentFraction.o",
+      "source": "src/_code/004c/btlEntryGetMpDrainRate.cpp",
+      "target": "orig/target/_code/004c/btlEntryGetMpDrainRate.o",
       "thumb": false
     },
     {
@@ -165208,22 +165208,22 @@
     },
     {
       "address": "0x4c5448",
-      "function": "FUN_004c5448",
+      "function": "btlGetSkillPowerBonus",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c5448.o",
+      "object": "build/obj/_code/004c/btlGetSkillPowerBonus.o",
       "size": 408,
-      "source": "src/_code/004c/FUN_004c5448.cpp",
-      "target": "orig/target/_code/004c/FUN_004c5448.o",
+      "source": "src/_code/004c/btlGetSkillPowerBonus.cpp",
+      "target": "orig/target/_code/004c/btlGetSkillPowerBonus.o",
       "thumb": false
     },
     {
       "address": "0x4c55e4",
-      "function": "FUN_004c55e4",
+      "function": "btlGetSkillHealBonus",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c55e4.o",
+      "object": "build/obj/_code/004c/btlGetSkillHealBonus.o",
       "size": 304,
-      "source": "src/_code/004c/FUN_004c55e4.cpp",
-      "target": "orig/target/_code/004c/FUN_004c55e4.o",
+      "source": "src/_code/004c/btlGetSkillHealBonus.cpp",
+      "target": "orig/target/_code/004c/btlGetSkillHealBonus.o",
       "thumb": false
     },
     {
@@ -165262,12 +165262,12 @@
     },
     {
       "address": "0x4c58e0",
-      "function": "FUN_004c58e0",
+      "function": "btlCalcPhysicalDamage",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c58e0.o",
+      "object": "build/obj/_code/004c/btlCalcPhysicalDamage.o",
       "size": 1220,
-      "source": "src/_code/004c/FUN_004c58e0.cpp",
-      "target": "orig/target/_code/004c/FUN_004c58e0.o",
+      "source": "src/_code/004c/btlCalcPhysicalDamage.cpp",
+      "target": "orig/target/_code/004c/btlCalcPhysicalDamage.o",
       "thumb": false
     },
     {

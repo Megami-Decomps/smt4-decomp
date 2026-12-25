@@ -117612,13 +117612,13 @@
       "target_path": "orig/target/_code/0024/asdDebugLog.o"
     },
     {
-      "base_path": "build/obj/_code/0024/FUN_00243d30.o",
+      "base_path": "build/obj/_code/0024/btlGetAffinityPowerScale.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00243d30",
+            "name": "btlGetAffinityPowerScale",
             "size": 76,
             "vram": "0x243d30"
           }
@@ -117626,10 +117626,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0024/FUN_00243d30.cpp"
+        "source_path": "src/_code/0024/btlGetAffinityPowerScale.cpp"
       },
-      "name": "_code/0024/FUN_00243d30",
-      "target_path": "orig/target/_code/0024/FUN_00243d30.o"
+      "name": "_code/0024/btlGetAffinityPowerScale",
+      "target_path": "orig/target/_code/0024/btlGetAffinityPowerScale.o"
     },
     {
       "base_path": "build/obj/_code/kernel/jyoucyu/jyoucyuInitialize.o",
@@ -125838,13 +125838,13 @@
       "target_path": "orig/target/_code/0028/dataSet16LoadAndSort.o"
     },
     {
-      "base_path": "build/obj/_code/0028/FUN_0028cb6c.o",
+      "base_path": "build/obj/_code/0028/btlGetBalanceRow.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0028cb6c",
+            "name": "btlGetBalanceRow",
             "size": 24,
             "vram": "0x28cb6c"
           }
@@ -125852,10 +125852,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0028/FUN_0028cb6c.cpp"
+        "source_path": "src/_code/0028/btlGetBalanceRow.cpp"
       },
-      "name": "_code/0028/FUN_0028cb6c",
-      "target_path": "orig/target/_code/0028/FUN_0028cb6c.o"
+      "name": "_code/0028/btlGetBalanceRow",
+      "target_path": "orig/target/_code/0028/btlGetBalanceRow.o"
     },
     {
       "base_path": "build/obj/_code/0028/btlUiPartyDisplayDraw.o",
@@ -321362,13 +321362,13 @@
       "target_path": "orig/target/_code/004b/btlCalcDiscountedMoneyCost.o"
     },
     {
-      "base_path": "build/obj/_code/004b/FUN_004bf6e0.o",
+      "base_path": "build/obj/_code/004b/btlGetStatStepRate.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004bf6e0",
+            "name": "btlGetStatStepRate",
             "size": 668,
             "vram": "0x4bf6e0"
           }
@@ -321376,10 +321376,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004b/FUN_004bf6e0.cpp"
+        "source_path": "src/_code/004b/btlGetStatStepRate.cpp"
       },
-      "name": "_code/004b/FUN_004bf6e0",
-      "target_path": "orig/target/_code/004b/FUN_004bf6e0.o"
+      "name": "_code/004b/btlGetStatStepRate",
+      "target_path": "orig/target/_code/004b/btlGetStatStepRate.o"
     },
     {
       "base_path": "build/obj/_code/004b/FUN_004bf9a0.o",
@@ -321502,13 +321502,13 @@
       "target_path": "orig/target/_code/004c/FUN_004c0850.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c0f74.o",
+      "base_path": "build/obj/_code/004c/btlEntryPiercesElement.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c0f74",
+            "name": "btlEntryPiercesElement",
             "size": 412,
             "vram": "0x4c0f74"
           }
@@ -321516,10 +321516,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c0f74.cpp"
+        "source_path": "src/_code/004c/btlEntryPiercesElement.cpp"
       },
-      "name": "_code/004c/FUN_004c0f74",
-      "target_path": "orig/target/_code/004c/FUN_004c0f74.o"
+      "name": "_code/004c/btlEntryPiercesElement",
+      "target_path": "orig/target/_code/004c/btlEntryPiercesElement.o"
     },
     {
       "base_path": "build/obj/_code/004c/btlRollAilment.o",
@@ -321582,13 +321582,13 @@
       "target_path": "orig/target/_code/004c/FUN_004c14c8.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c1598.o",
+      "base_path": "build/obj/_code/004c/btlGetAffinityRate.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c1598",
+            "name": "btlGetAffinityRate",
             "size": 296,
             "vram": "0x4c1598"
           }
@@ -321596,10 +321596,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c1598.cpp"
+        "source_path": "src/_code/004c/btlGetAffinityRate.cpp"
       },
-      "name": "_code/004c/FUN_004c1598",
-      "target_path": "orig/target/_code/004c/FUN_004c1598.o"
+      "name": "_code/004c/btlGetAffinityRate",
+      "target_path": "orig/target/_code/004c/btlGetAffinityRate.o"
     },
     {
       "base_path": "build/obj/_code/004c/FUN_004c16c8.o",
@@ -321622,13 +321622,13 @@
       "target_path": "orig/target/_code/004c/FUN_004c16c8.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c28b4.o",
+      "base_path": "build/obj/_code/004c/battleGetPassiveAffinityMultiplier.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c28b4",
+            "name": "battleGetPassiveAffinityMultiplier",
             "size": 544,
             "vram": "0x4c28b4"
           }
@@ -321636,19 +321636,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c28b4.cpp"
+        "source_path": "src/_code/004c/battleGetPassiveAffinityMultiplier.cpp"
       },
-      "name": "_code/004c/FUN_004c28b4",
-      "target_path": "orig/target/_code/004c/FUN_004c28b4.o"
+      "name": "_code/004c/battleGetPassiveAffinityMultiplier",
+      "target_path": "orig/target/_code/004c/battleGetPassiveAffinityMultiplier.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c2aec.o",
+      "base_path": "build/obj/_code/004c/btlCalcHealAmount.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c2aec",
+            "name": "btlCalcHealAmount",
             "size": 416,
             "vram": "0x4c2aec"
           }
@@ -321656,19 +321656,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c2aec.cpp"
+        "source_path": "src/_code/004c/btlCalcHealAmount.cpp"
       },
-      "name": "_code/004c/FUN_004c2aec",
-      "target_path": "orig/target/_code/004c/FUN_004c2aec.o"
+      "name": "_code/004c/btlCalcHealAmount",
+      "target_path": "orig/target/_code/004c/btlCalcHealAmount.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c2ca8.o",
+      "base_path": "build/obj/_code/004c/btlCalcHpChange.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c2ca8",
+            "name": "btlCalcHpChange",
             "size": 2104,
             "vram": "0x4c2ca8"
           }
@@ -321676,19 +321676,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c2ca8.cpp"
+        "source_path": "src/_code/004c/btlCalcHpChange.cpp"
       },
-      "name": "_code/004c/FUN_004c2ca8",
-      "target_path": "orig/target/_code/004c/FUN_004c2ca8.o"
+      "name": "_code/004c/btlCalcHpChange",
+      "target_path": "orig/target/_code/004c/btlCalcHpChange.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c34e0.o",
+      "base_path": "build/obj/_code/004c/btlCalcMpChange.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c34e0",
+            "name": "btlCalcMpChange",
             "size": 1216,
             "vram": "0x4c34e0"
           }
@@ -321696,10 +321696,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c34e0.cpp"
+        "source_path": "src/_code/004c/btlCalcMpChange.cpp"
       },
-      "name": "_code/004c/FUN_004c34e0",
-      "target_path": "orig/target/_code/004c/FUN_004c34e0.o"
+      "name": "_code/004c/btlCalcMpChange",
+      "target_path": "orig/target/_code/004c/btlCalcMpChange.o"
     },
     {
       "base_path": "build/obj/_code/004c/source4CCopyHalves.o",
@@ -321782,13 +321782,13 @@
       "target_path": "orig/target/_code/004c/kindIdStore.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c3bc0.o",
+      "base_path": "build/obj/_code/004c/btlGetPassiveTargetFlagRate.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c3bc0",
+            "name": "btlGetPassiveTargetFlagRate",
             "size": 188,
             "vram": "0x4c3bc0"
           }
@@ -321796,10 +321796,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c3bc0.cpp"
+        "source_path": "src/_code/004c/btlGetPassiveTargetFlagRate.cpp"
       },
-      "name": "_code/004c/FUN_004c3bc0",
-      "target_path": "orig/target/_code/004c/FUN_004c3bc0.o"
+      "name": "_code/004c/btlGetPassiveTargetFlagRate",
+      "target_path": "orig/target/_code/004c/btlGetPassiveTargetFlagRate.o"
     },
     {
       "base_path": "build/obj/_code/004c/btlSlotSetStoreValue.o",
@@ -321902,13 +321902,13 @@
       "target_path": "orig/target/_code/004c/battleAddEnemyRewards.o"
     },
     {
-      "base_path": "build/obj/_code/004c/btlEntryGetSummaryRatio.o",
+      "base_path": "build/obj/_code/004c/btlEntryGetHpDrainRate.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlEntryGetSummaryRatio",
+            "name": "btlEntryGetHpDrainRate",
             "size": 76,
             "vram": "0x4c4128"
           }
@@ -321916,19 +321916,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/btlEntryGetSummaryRatio.cpp"
+        "source_path": "src/_code/004c/btlEntryGetHpDrainRate.cpp"
       },
-      "name": "_code/004c/btlEntryGetSummaryRatio",
-      "target_path": "orig/target/_code/004c/btlEntryGetSummaryRatio.o"
+      "name": "_code/004c/btlEntryGetHpDrainRate",
+      "target_path": "orig/target/_code/004c/btlEntryGetHpDrainRate.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c4178.o",
+      "base_path": "build/obj/_code/004c/btlCalcMagicDamage.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c4178",
+            "name": "btlCalcMagicDamage",
             "size": 1084,
             "vram": "0x4c4178"
           }
@@ -321936,19 +321936,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c4178.cpp"
+        "source_path": "src/_code/004c/btlCalcMagicDamage.cpp"
       },
-      "name": "_code/004c/FUN_004c4178",
-      "target_path": "orig/target/_code/004c/FUN_004c4178.o"
+      "name": "_code/004c/btlCalcMagicDamage",
+      "target_path": "orig/target/_code/004c/btlCalcMagicDamage.o"
     },
     {
-      "base_path": "build/obj/_code/004c/btlGetSummaryPercentFraction.o",
+      "base_path": "build/obj/_code/004c/btlEntryGetMpDrainRate.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlGetSummaryPercentFraction",
+            "name": "btlEntryGetMpDrainRate",
             "size": 76,
             "vram": "0x4c45b4"
           }
@@ -321956,10 +321956,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/btlGetSummaryPercentFraction.cpp"
+        "source_path": "src/_code/004c/btlEntryGetMpDrainRate.cpp"
       },
-      "name": "_code/004c/btlGetSummaryPercentFraction",
-      "target_path": "orig/target/_code/004c/btlGetSummaryPercentFraction.o"
+      "name": "_code/004c/btlEntryGetMpDrainRate",
+      "target_path": "orig/target/_code/004c/btlEntryGetMpDrainRate.o"
     },
     {
       "base_path": "build/obj/_code/004c/FUN_004c4604.o",
@@ -322042,13 +322042,13 @@
       "target_path": "orig/target/_code/004c/mapCategoryToDestinationGroup.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c5448.o",
+      "base_path": "build/obj/_code/004c/btlGetSkillPowerBonus.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c5448",
+            "name": "btlGetSkillPowerBonus",
             "size": 408,
             "vram": "0x4c5448"
           }
@@ -322056,19 +322056,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c5448.cpp"
+        "source_path": "src/_code/004c/btlGetSkillPowerBonus.cpp"
       },
-      "name": "_code/004c/FUN_004c5448",
-      "target_path": "orig/target/_code/004c/FUN_004c5448.o"
+      "name": "_code/004c/btlGetSkillPowerBonus",
+      "target_path": "orig/target/_code/004c/btlGetSkillPowerBonus.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c55e4.o",
+      "base_path": "build/obj/_code/004c/btlGetSkillHealBonus.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c55e4",
+            "name": "btlGetSkillHealBonus",
             "size": 304,
             "vram": "0x4c55e4"
           }
@@ -322076,10 +322076,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c55e4.cpp"
+        "source_path": "src/_code/004c/btlGetSkillHealBonus.cpp"
       },
-      "name": "_code/004c/FUN_004c55e4",
-      "target_path": "orig/target/_code/004c/FUN_004c55e4.o"
+      "name": "_code/004c/btlGetSkillHealBonus",
+      "target_path": "orig/target/_code/004c/btlGetSkillHealBonus.o"
     },
     {
       "base_path": "build/obj/_code/004c/btlAdjustPropertyClamped.o",
@@ -322142,13 +322142,13 @@
       "target_path": "orig/target/_code/004c/FUN_004c5848.o"
     },
     {
-      "base_path": "build/obj/_code/004c/FUN_004c58e0.o",
+      "base_path": "build/obj/_code/004c/btlCalcPhysicalDamage.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_004c58e0",
+            "name": "btlCalcPhysicalDamage",
             "size": 1220,
             "vram": "0x4c58e0"
           }
@@ -322156,10 +322156,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/004c/FUN_004c58e0.cpp"
+        "source_path": "src/_code/004c/btlCalcPhysicalDamage.cpp"
       },
-      "name": "_code/004c/FUN_004c58e0",
-      "target_path": "orig/target/_code/004c/FUN_004c58e0.o"
+      "name": "_code/004c/btlCalcPhysicalDamage",
+      "target_path": "orig/target/_code/004c/btlCalcPhysicalDamage.o"
     },
     {
       "base_path": "build/obj/_code/004c/FUN_004c5da4.o",

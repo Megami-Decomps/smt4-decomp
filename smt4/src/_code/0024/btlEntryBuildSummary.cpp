@@ -28,8 +28,8 @@ static __inline void summarySetSkill(BattleEntrySummary *summary, s32 skillId)
         summary->targeting = skill->attackProperties.targeting;
         summary->element = skill->attackProperties.element;
         summary->category = skill->sort.category;
-        summary->percent = skill->ratios.percent;
-        summary->percentage = skill->ratios.percentage;
+        summary->hpDrainPercent = skill->ratios.hpDrain;
+        summary->mpDrainPercent = skill->ratios.mpDrain;
         summary->minimumHits = skill->attackProperties.minimumHits;
         summary->maximumHits = skill->attackProperties.maximumHits;
         summary->unk06 = skill->attack.unk2E;
@@ -37,9 +37,9 @@ static __inline void summarySetSkill(BattleEntrySummary *summary, s32 skillId)
         summary->ailmentRate = skill->attack.ailmentRate;
         summary->ailmentGroup = skill->rankInfo.rankFlags & 0x7F;
         summary->unk0C = skill->attackProperties.unk19;
-        summary->unk0E = skill->unk40[0];
-        summary->unk10 = skill->unk40[2];
-        summary->unk0F = skill->unk40[1];
+        summary->targetTypePercent[0] = skill->unk40[0];
+        summary->targetTypePercent[2] = skill->unk40[2];
+        summary->targetTypePercent[1] = skill->unk40[1];
     } else if (skillId == 0xFFFF) {
         summary->minimumHits = 1;
         summary->maximumHits = 1;
@@ -51,7 +51,7 @@ static __inline void summarySetSkill(BattleEntrySummary *summary, s32 skillId)
 void btlEntryBuildSummary(BattleEntrySummary *result, BtlMainState *state, const BtlEntry *entry)
 {
     BattleEntrySummary summary;
-    summary.unk08 = 100;
+    summary.powerPercent = 100;
     summary.power = 0;
     summary.targeting = 0;
     summary.category = 0;
@@ -61,18 +61,18 @@ void btlEntryBuildSummary(BattleEntrySummary *result, BtlMainState *state, const
     summary.element = 0;
     summary.unk06 = 0;
     summary.ailmentRate = 0;
-    summary.percent = 0;
+    summary.hpDrainPercent = 0;
     summary.maximumHits = 0;
     summary.ailmentGroup = 0;
     summary.unk14 = 0;
     summary.equipmentId = 0;
-    summary.percentage = 0;
-    summary.unk0E = 0;
+    summary.mpDrainPercent = 0;
+    summary.targetTypePercent[0] = 0;
     summary.skillId = 0;
     summary.itemId = 0;
     summary.minimumHits = 0;
-    summary.unk10 = 0;
-    summary.unk0F = 0;
+    summary.targetTypePercent[2] = 0;
+    summary.targetTypePercent[1] = 0;
 
     const BtlUnitData *data = &entry->data;
     switch (data->actionKind) {
@@ -93,9 +93,9 @@ void btlEntryBuildSummary(BattleEntrySummary *result, BtlMainState *state, const
                 summary.ailmentRate = sword->unk5C;
                 summary.unk14 = sword->unkA4[0];
                 summary.unk0C = sword->unk6C[0];
-                summary.unk0E = sword->unk6C[1];
-                summary.unk10 = sword->unk6C[3];
-                summary.unk0F = sword->unk6C[2];
+                summary.targetTypePercent[0] = sword->unk6C[1];
+                summary.targetTypePercent[2] = sword->unk6C[3];
+                summary.targetTypePercent[1] = sword->unk6C[2];
                 break;
             }
             case 2: {
@@ -112,9 +112,9 @@ void btlEntryBuildSummary(BattleEntrySummary *result, BtlMainState *state, const
                     summary.ailment = bullet->element;
                     summary.ailmentRate = bullet->unk5C;
                     summary.unk0C = bullet->unk6C[0];
-                    summary.unk0E = gun->unk6C[1];
-                    summary.unk10 = gun->unk6C[3];
-                    summary.unk0F = gun->unk6C[2];
+                    summary.targetTypePercent[0] = gun->unk6C[1];
+                    summary.targetTypePercent[2] = gun->unk6C[3];
+                    summary.targetTypePercent[1] = gun->unk6C[2];
                     summary.power = (gun->traits & 0x3FF) + (bullet->traits & 0x3FF);
                 } else {
                     summary.element = gun->traits >> 20;
@@ -123,9 +123,9 @@ void btlEntryBuildSummary(BattleEntrySummary *result, BtlMainState *state, const
                     summary.ailmentRate = gun->unk5C;
                     summary.power = gun->traits & 0x3FF;
                     summary.unk0C = gun->unk6C[0];
-                    summary.unk0E = gun->unk6C[1];
-                    summary.unk10 = gun->unk6C[3];
-                    summary.unk0F = gun->unk6C[2];
+                    summary.targetTypePercent[0] = gun->unk6C[1];
+                    summary.targetTypePercent[2] = gun->unk6C[3];
+                    summary.targetTypePercent[1] = gun->unk6C[2];
                 }
                 break;
             }
@@ -217,16 +217,16 @@ void btlEntryBuildSummary(BattleEntrySummary *result, BtlMainState *state, const
     }
 
     if (entry->flags & 6) {
-        summary.unk08 = 100;
+        summary.powerPercent = 100;
     } else if (entry->flags & 8) {
-        summary.unk08 = nkmBaseGetRecord(data->id)->unk10;
+        summary.powerPercent = nkmBaseGetRecord(data->id)->unk10;
     } else if (entry->flags & 0x10) {
-        summary.unk08 = entry->data.detail->unk1E;
+        summary.powerPercent = entry->data.detail->unk1E;
     } else if (entry->flags & 0x20) {
         if (FUN_002b6ad0()) {
-            summary.unk08 = supportUnitGetEntry(data->slot, data->alternateSlot)->attack.unk10;
+            summary.powerPercent = supportUnitGetEntry(data->slot, data->alternateSlot)->attack.unk10;
         } else {
-            summary.unk08 = nkmBaseGetRecord(entry->data.guest->id)->unk10;
+            summary.powerPercent = nkmBaseGetRecord(entry->data.guest->id)->unk10;
         }
     }
     __aeabi_memcpy(result, &summary, sizeof(summary));

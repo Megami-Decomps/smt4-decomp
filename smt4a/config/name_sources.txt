@@ -9471,3 +9471,19 @@
 0039db9c scrComm_Battle_TargetNotRepels inferred script command: btlSelectTargetByRule with rule 0x15 (BTL_TARGET_NOT_REPELS)
 0039dbcc scrComm_Battle_TargetNotDrains inferred script command: btlSelectTargetByRule with rule 0x16 (BTL_TARGET_NOT_DRAINS)
 0039dbfc scrComm_Battle_TargetSlotFlag inferred script command: btlSelectTargetByRule with rule 0x1E (BTL_TARGET_SLOT_FLAG)
+004c2ca8 btlCalcHpChange inferred HP damage (or healing) of a skill, item or normal attack
+004c34e0 btlCalcMpChange inferred MP damage (or recovery) of a skill or item
+004c4178 btlCalcMagicDamage inferred base formula from level and magic
+004c58e0 btlCalcPhysicalDamage inferred base formula from level and strength or dexterity
+004c2aec btlCalcHealAmount inferred healing with rank and passive bonuses
+004bf6e0 btlGetStatStepRate inferred rate of a combatant's buff steps and charges
+004c3bc0 btlGetPassiveTargetFlagRate inferred counterpart of IV's; always 1.0 here
+004c1598 btlGetAffinityRate inferred target affinity and the attacker's passives as one multiplier
+004c28b4 battleGetPassiveAffinityMultiplier inferred counterpart of IV's function of this name
+004c0f74 btlEntryPiercesElement inferred whether an attack ignores the target's resistance to an element
+004c5448 btlGetSkillPowerBonus inferred percent added to a skill's damage by rank or demon affinity
+004c55e4 btlGetSkillHealBonus inferred percent added to a skill's healing by rank or demon affinity
+00243d30 btlGetAffinityPowerScale inferred power multiplier per affinity state
+0028cb6c btlGetBalanceRow inferred balance table row of the current difficulty
+004c4128 btlEntryGetHpDrainRate inferred counterpart of IV's: reads the summary byte of this drain
+004c45b4 btlEntryGetMpDrainRate inferred counterpart of IV's: reads the summary byte of this drain

@@ -11,7 +11,7 @@ int btlTargetSelectSetInfoPanel(...);
 int btlGetCombatantDrawPosition(...);
 int btlEntryBuildSummary(...);
 int btlMainFindEntryByListedId(...);
-int FUN_004c0f74(...);
+int btlEntryPiercesElement(...);
 int btlFindEntryValue(...);
 int kindIdStore(...);
 int btlCombatantGetSummaryValues(...);
@@ -45,7 +45,7 @@ extern unsigned int DAT_0057116c; /* 0x57116c */
 /* Supplied declaration required: btlGetCombatantDrawPosition. */
 /* Supplied declaration required: btlEntryBuildSummary. */
 /* Supplied declaration required: btlMainFindEntryByListedId. */
-/* Supplied declaration required: FUN_004c0f74. */
+/* Supplied declaration required: btlEntryPiercesElement. */
 /* Supplied declaration required: btlFindEntryValue. */
 /* Supplied declaration required: kindIdStore. */
 /* Supplied declaration required: btlCombatantGetSummaryValues. */
@@ -146,7 +146,7 @@ void FUN_004eae30(unsigned int *param_1,int param_2,int param_3,int param_4)
         btlCombatantGetSummaryValues((int)*(short *)(*(int *)(param_4 + 0x24) + 0x6a),&temp_v9,&temp_v10);
         kindIdStore(temp_v9,temp_v11);
         temp_v3 = *(unsigned int *)(param_4 + 0x20);
-        FUN_004c0f74(temp_v3,temp_v11[0] & 0xff);
+        btlEntryPiercesElement(temp_v3,temp_v11[0] & 0xff);
       }
     }
     else {
@@ -262,7 +262,7 @@ LAB_004eafdc:
           btlCombatantGetSummaryValues((int)*(short *)(*(int *)(param_4 + 0x24) + 0x6a),temp_v11,&temp_v16);
           kindIdStore(temp_v11[0],temp_v17);
           temp_v1 = *(unsigned int *)(param_4 + 0x20);
-          FUN_004c0f74(temp_v1,temp_v17[0] & 0xff);
+          btlEntryPiercesElement(temp_v1,temp_v17[0] & 0xff);
         }
       }
       else {

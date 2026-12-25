@@ -33,7 +33,7 @@ struct StatBlock {
     };
     /* 0x0E */ s16 maxHp;
     /* 0x10 */ s16 maxMp;
-    /* 0x12 */ s16 effectiveStats[5];  /* strength, magic, dexterity, agility, luck */
+    /* 0x12 */ s16 effectiveStats[5];  /* strength, dexterity, magic, agility, luck */
     /* 0x1C */ u16 cur[2];
     /* 0x20 */ u16 cur2;
     /* 0x22 */ u16 cur6;

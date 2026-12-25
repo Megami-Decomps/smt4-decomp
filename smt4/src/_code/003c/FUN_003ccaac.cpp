@@ -20,8 +20,8 @@ int FUN_002551ac(...);
 int btlQueueSkillReflectActions(...);
 int FUN_0027e3e8(...);
 int btlRollPassiveSkill(void);
-int btlEntryGetNormalizedPercent(...);
-int btlEntryGetSummaryRatio(...);
+int btlEntryGetHpDrainRate(...);
+int btlEntryGetMpDrainRate(...);
 int FUN_003d0ac8(...);
 int btlReflectQueueTargetWithFollowup(...);
 int VectorSignedToFloat(...);
@@ -41,10 +41,10 @@ int btlAdjustPropertyClamped(...);
 int passiveSkillLookupRecord(void);
 int skillDataFindById(void);
 int FUN_003bcda0(int);
-int FUN_003bd1d8(int, int);
+int btlGetAffinityRate(int, int);
 int FUN_003bd2e0(...);
-int FUN_003bdab0(...);
-int FUN_003be334(...);
+int btlCalcHpChange(...); // declcheck: local (the raw calls below leave arguments out)
+int btlCalcMpChange(...); // declcheck: local (the raw calls below leave arguments out)
 int VectorUnsignedToFloat(unsigned int, int);
 
 /* stack frame of param_12: 64 slot(s), 249 byte(s) */
@@ -168,12 +168,12 @@ extern int btlScriptUnitIsIncapacitated(int);
 extern int btlGetApplicableAilmentMask(unsigned int, unsigned int, int, int, unsigned int);
 /* Supplied declaration required: FUN_003bcda0. */
 /* Supplied declaration required: btlRollPassiveSkill. */
-/* Supplied declaration required: FUN_003bd1d8. */
+/* Supplied declaration required: btlGetAffinityRate. */
 /* Supplied declaration required: FUN_003bd2e0. */
-/* Supplied declaration required: FUN_003bdab0. */
-/* Supplied declaration required: FUN_003be334. */
-/* Supplied declaration required: btlEntryGetNormalizedPercent. */
-/* Supplied declaration required: btlEntryGetSummaryRatio. */
+/* Supplied declaration required: btlCalcHpChange. */
+/* Supplied declaration required: btlCalcMpChange. */
+/* Supplied declaration required: btlEntryGetHpDrainRate. */
+/* Supplied declaration required: btlEntryGetMpDrainRate. */
 extern int questGetCurrentRecordValue6(void);
 /* Supplied declaration required: FUN_003d0ac8. */
 extern int FUN_003dcad0(int);
@@ -287,7 +287,7 @@ void FUN_003ccaac(int *param_1,unsigned int *param_2,unsigned int param_3,unsign
   temp_v41 = param_7;
   temp_v46 = param_2[0x165];
   temp_v53 = param_4;
-  FUN_003bd1d8(param_7,param_8);
+  btlGetAffinityRate(param_7,param_8);
   temp_v20 = in_s0 * temp_v20;
   temp_v23 = 0.0f;
   temp_v4 = temp_v71;
@@ -453,16 +453,16 @@ LAB_003cd124:
     btlEntryBuildSummary(temp_v27,*param_1,param_2[8]);
     temp_v18 = (temp_v59 & 2) != 0;
     temp_v4 = 1;
-    FUN_003bdab0(1,temp_v71,param_5,param_6,param_7,param_8,param_9,temp_v33);
+    btlCalcHpChange(1,temp_v71,param_5,param_6,param_7,param_8,param_9,temp_v33);
     temp_v6 = 0;
-    FUN_003bdab0(0,temp_v71,param_5,param_6,param_7,param_8,param_9,temp_v33);
+    btlCalcHpChange(0,temp_v71,param_5,param_6,param_7,param_8,param_9,temp_v33);
     temp_v16 = 1;
     temp_v36 = temp_v6;
-    FUN_003be334(1,temp_v71,param_5,param_6,param_7,param_8,param_9);
+    btlCalcMpChange(1,temp_v71,param_5,param_6,param_7,param_8,param_9);
     temp_v6 = 0;
     temp_v20 = temp_v21;
     temp_v5 = param_7;
-    FUN_003be334(0,temp_v71,param_5,param_6,param_7,param_8,param_9);
+    btlCalcMpChange(0,temp_v71,param_5,param_6,param_7,param_8,param_9);
     temp_v7 = *param_1;
     temp_v31 = temp_v6;
     if ((*(unsigned int *)(temp_v7 + 0x44a0) & 0x80000) != 0) {
@@ -683,7 +683,7 @@ LAB_003cd944:
             }
             temp_v44 = temp_v6 + temp_v44;
           }
-          btlEntryGetNormalizedPercent(param_7,param_8);
+          btlEntryGetHpDrainRate(param_7,param_8);
           temp_v6 = (in_fpscr & 0xfffffff) | ((unsigned int)(temp_v21 < temp_v23) << 0x1f) |
                   ((unsigned int)(temp_v21 == temp_v23) << 0x1e);
           in_fpscr = temp_v6 | ((unsigned int)((temp_v21 != temp_v21) || (temp_v23 != temp_v23)) << 0x1c);
@@ -728,7 +728,7 @@ LAB_003cd944:
         if (temp_v54 != 0) {
           temp_v45 = temp_v45 + temp_v16;
         }
-        btlEntryGetSummaryRatio(param_7,param_8);
+        btlEntryGetMpDrainRate(param_7,param_8);
         temp_v6 = (in_fpscr & 0xfffffff) | ((unsigned int)(temp_v21 < temp_v23) << 0x1f) |
                 ((unsigned int)(temp_v21 == temp_v23) << 0x1e);
         in_fpscr = temp_v6 | ((unsigned int)((temp_v21 != temp_v21) || (temp_v23 != temp_v23)) << 0x1c);

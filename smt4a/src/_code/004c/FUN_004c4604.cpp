@@ -10,9 +10,9 @@ int itemTableGetItemRecord(void);
 int skillDataFindById(void);
 int sysMemClear(...);
 int btlEntryBuildSummary(unsigned char [2], unsigned int, unsigned int *);
-int FUN_004bf6e0(...);
+int btlGetStatStepRate(...); // declcheck: local (the raw calls below leave arguments out)
 int FUN_004bf9a0(...);
-int FUN_004c0f74(unsigned int *, unsigned int);
+int btlEntryPiercesElement(unsigned int *, unsigned int);
 int kindIdStore(unsigned int, unsigned int [7]);
 int FUN_004c60c0(...);
 int btlGetAffinity(...);
@@ -63,13 +63,13 @@ extern unsigned int DAT_00571504; /* 0x571504 */
 extern int lcgRandomRange(unsigned int);
 /* Supplied declaration required: itemTableGetItemRecord. */
 /* Supplied declaration required: skillDataFindById. */
-extern int FUN_0028cb6c(void);
+extern int btlGetBalanceRow(void); // declcheck: local (the raw calls below leave arguments out)
 /* Supplied declaration required: sysMemClear. */
 /* Supplied declaration required: btlEntryBuildSummary. */
 /* Supplied declaration required: btlMainFindEntryByListedId. */
-/* Supplied declaration required: FUN_004bf6e0. */
+/* Supplied declaration required: btlGetStatStepRate. */
 /* Supplied declaration required: FUN_004bf9a0. */
-/* Supplied declaration required: FUN_004c0f74. */
+/* Supplied declaration required: btlEntryPiercesElement. */
 /* Supplied declaration required: kindIdStore. */
 /* Supplied declaration required: FUN_004c60c0. */
 /* Supplied declaration required: btlGetAffinity. */
@@ -260,7 +260,7 @@ LAB_004c4810:
         btlGetAffinity(temp_v38,param_5,temp_v23[0],temp_v7,0xffffffff);
         kindIdStore(temp_v23[0],temp_v36);
         puVar8 = puVar4;
-        FUN_004c0f74(puVar4,temp_v36[0] & 0xff);
+        btlEntryPiercesElement(puVar4,temp_v36[0] & 0xff);
         if (puVar8 != (unsigned int *)0x0) {
           if ((temp_v2 & 0xf0000) != 0) {
             if (param_7 == 0) {
@@ -465,9 +465,9 @@ LAB_004c4810:
             }
           }
           temp_v12 = (float)VectorSignedToFloat(temp_v38,(unsigned char)(in_fpscr >> 0x16) & 3);
-          FUN_004bf6e0(0xb);
+          btlGetStatStepRate(0xb);
           temp_v13 = (float)VectorSignedToFloat(param_5,(unsigned char)(in_fpscr >> 0x16) & 3);
-          FUN_004bf6e0(9);
+          btlGetStatStepRate(9);
           temp_v14 = 0.0f;
           temp_v21 = 50.0f;
           temp_v20 = (float)VectorSignedToFloat((int)*(short *)((int)puVar4 + 0x26e) -
@@ -533,7 +533,7 @@ LAB_004c4810:
             temp_v21 = temp_v21 + temp_v15;
           }
           if ((puVar4[1] & DAT_00571414) == 0 && (*puVar4 & DAT_00571410) == 0) {
-            temp_v4 = FUN_0028cb6c();
+            temp_v4 = btlGetBalanceRow();
             temp_v21 = *(float *)(temp_v4 + 4) * temp_v21;
           }
           if (((puVar4[0x9d] & 0x10) != 0) && ((puVar5[0x9d] & 0x10) == 0)) {

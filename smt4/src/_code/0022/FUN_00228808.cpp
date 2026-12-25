@@ -29,9 +29,9 @@ u32 FUN_00228808(s32 listedId, u32 unused, s32 mode)
         if ((unit->flags & 0x10) && unit->data.hp * 100 / unit->data.maxHp <= 40 && chance < 70)
             chance = 70;
         if (unit->flags & 10)
-            chance = static_cast<s32>(FUN_0023ea94()->partyMultiplier * static_cast<f32>(chance));
+            chance = static_cast<s32>(btlGetBalanceRow()->partyMultiplier * static_cast<f32>(chance));
         if (unit->flags & 0x10)
-            chance = static_cast<s32>(FUN_0023ea94()->enemyMultiplier * static_cast<f32>(chance));
+            chance = static_cast<s32>(btlGetBalanceRow()->enemyMultiplier * static_cast<f32>(chance));
     }
     return (s32)randRange(99) < chance;
 }

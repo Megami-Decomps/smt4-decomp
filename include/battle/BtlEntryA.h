@@ -68,7 +68,9 @@ typedef struct BtlUnitDataA {
     /* 0x17C */ u8 slotFlags[21];   /* [0x2E0] per-slot flags the scripts query */
     /* 0x191 */ u8 slotNeutralized[21]; /* [0x2F5] nonzero: btlGetAffinity clears the affinity flags of an attack of the slot's kind */
     /* 0x1A6 */ u8 levels[21];      /* [0x30A] values >> 10 */
-    /* 0x1BB */ u8 unk1BB[3];
+    /* 0x1BB */ u8 battleRace;      /* [0x31F] */
+    /* 0x1BC */ u8 targetType;      /* [0x320] 0, 1 or 2 by the category of the demon's record (4, 1 or 5) */
+    /* 0x1BD */ u8 unk1BD;
     /* 0x1BE */ s16 actionKind;     /* [0x322] the action the unit takes next */
     /* 0x1C0 */ s16 actionArg;      /* [0x324] */
     /* 0x1C2 */ u8 unk1C2[2];
@@ -112,7 +114,7 @@ struct BtlCombatantEntryA {
     /* 0x154 */ s32 weakSlot;     /* a 1-based slot btlGetAffinity compares the attack's slot with, 0 for none */
     /* 0x158 */ s32 targetDelay;    /* positive: not selectable yet */
     /* 0x15C */ s32 minimumHpPercent; /* floor for the target HP recorded during an action */
-    /* 0x160 */ u8 unk160[4];
+    /* 0x160 */ s32 damageTakenBonus; /* percent added to the damage the entry takes */
     /* 0x164 */ BtlUnitDataA data;
 }; /* 0x408 bytes */
 

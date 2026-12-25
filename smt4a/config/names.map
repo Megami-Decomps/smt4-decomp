@@ -3805,7 +3805,7 @@
 004fb528 btlReflectCreateKind25
 004feef8 btlReflectCreateKind43
 00141614 asdTextRegisterSlot
-004c4128 btlEntryGetSummaryRatio
+004c4128 btlEntryGetHpDrainRate
 001a04e0 asdGxAppendStateReset
 00492088 stateHandlerCallExtended
 0046b9c0 entryRequestSequence
@@ -3878,7 +3878,7 @@
 004fbf44 btlReflectInitKind23
 00411bb4 btlStageGetModeIndex
 00323c54 effPartAppend
-004c45b4 btlGetSummaryPercentFraction
+004c45b4 btlEntryGetMpDrainRate
 004fe9c0 btlReflectInitKind3
 003fb994 btlEnemyDrawCalcVerticalOffset
 001bce30 asdFileEnqueueRead
@@ -8602,3 +8602,17 @@
 0035f26c scrComm_Battle_TargetLowestMp
 0038d414 scrComm_Battle_TargetLowestLevel
 0038d46c scrComm_Battle_TargetNotGuest
+004c2ca8 btlCalcHpChange
+004c34e0 btlCalcMpChange
+004c4178 btlCalcMagicDamage
+004c58e0 btlCalcPhysicalDamage
+004c2aec btlCalcHealAmount
+004bf6e0 btlGetStatStepRate
+004c3bc0 btlGetPassiveTargetFlagRate
+004c1598 btlGetAffinityRate
+004c28b4 battleGetPassiveAffinityMultiplier
+004c0f74 btlEntryPiercesElement
+004c5448 btlGetSkillPowerBonus
+004c55e4 btlGetSkillHealBonus
+00243d30 btlGetAffinityPowerScale
+0028cb6c btlGetBalanceRow

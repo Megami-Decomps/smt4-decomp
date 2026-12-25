@@ -2,7 +2,7 @@
  * first switch as a jump table, keeps the arguments in their pushed slots and reads the entries again in most rules. */
 #include "battle/btlMain.h"
 #include "battle/btlAction.h"
-#include "battle/BattleEntrySummary.h"
+#include "battle/BtlBuildSummary.h"
 #include "battle/BattleHelpers_Smt4a.h"
 #include "battle/BattleUnitSlot.h"
 #include "battle/BtlEntryA.h"
@@ -16,7 +16,6 @@
 
 extern "C" {
 
-void btlEntryBuildSummary(BattleEntrySummaryA *summary, BtlMainStateA *battle, BtlCombatantEntryA *entry);
 void btlActionClassifyTargetSide(BtlMainStateA **owner, const BtlCombatantEntryA *entry, u32 skillId, u32 *side, u32 *scope);
 void btlMarkReachableEntries(BtlMainStateA **owner, u32 side);
 void btlUnitMarkTargetCandidates(BtlMainStateA **owner, u32 side, u32 scope);

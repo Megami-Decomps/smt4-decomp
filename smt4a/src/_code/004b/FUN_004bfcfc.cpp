@@ -73,7 +73,7 @@ extern unsigned int DAT_0057149c; /* 0x57149c */
 extern int lcgRandomRange(unsigned int);
 /* Supplied declaration required: itemTableGetItemRecord. */
 /* Supplied declaration required: skillDataFindById. */
-extern int FUN_0028cb6c(void);
+extern int btlGetBalanceRow(void); // declcheck: local (the raw calls below leave arguments out)
 /* Supplied declaration required: sysMemClear. */
 /* Supplied declaration required: dataTable41FindById. */
 /* Supplied declaration required: btlEntryBuildSummary. */
@@ -492,7 +492,7 @@ FUN_004bfcfc(int param_1,unsigned int param_2,fn_004bfcfc_arg2 *param_3,unsigned
         temp_v13 = 100.0f;
         temp_v5 = (temp_v5 * (int)(temp_v12 * 100.0f)) / 100;
         if ((temp_v30[1] & DAT_00571414) == 0 && (*temp_v30 & DAT_00571410) == 0) {
-          temp_v6 = FUN_0028cb6c();
+          temp_v6 = btlGetBalanceRow();
           temp_v5 = (temp_v5 * (int)(*(float *)(temp_v6 + 0x1c) * temp_v13)) / 100;
         }
         if ((puVar7[0x44] & 0x10) != 0) {

@@ -114,7 +114,8 @@ typedef struct BtlUnitData {
     /* 0x102 */ u8 unk102[0x24];
     /* 0x126 */ u16 values[0x12];   /* [0x1F2] bits 10 and up hold a kind */
     /* 0x14A */ u8 unk14A;
-    /* 0x14B */ u8 affinityIndex;   /* [0x217] index into an attack summary's resistance percents */
+    /* 0x14B */ u8 targetType;     /* [0x217] 0, 1 or 2 by the category of the demon's record (4, 1 or 5): the
+                                     * index into an attack summary's targetTypePercent */
     /* 0x14C */ s16 actionKind;     /* [0x218] the action the unit takes next */
     /* 0x14E */ s16 actionArg;      /* [0x21A] */
     /* 0x150 */ u8 unk150[4];
@@ -189,7 +190,7 @@ typedef char BtlUnitDataLayoutCheck[
     offsetof(BtlUnitData, id) == 2 && offsetof(BtlUnitData, model) == 8 && offsetof(BtlUnitData, parts) == 0xC &&
     offsetof(BtlUnitData, hp) == 0xE8 && offsetof(BtlUnitData, magic) == 0xF4 &&
     offsetof(BtlUnitData, statusFlags) == 0xFA && offsetof(BtlUnitData, level) == 0x100 &&
-    offsetof(BtlUnitData, values) == 0x126 && offsetof(BtlUnitData, affinityIndex) == 0x14B &&
+    offsetof(BtlUnitData, values) == 0x126 && offsetof(BtlUnitData, targetType) == 0x14B &&
     offsetof(BtlUnitData, actionKind) == 0x14C && offsetof(BtlUnitData, actionList.available) == 0x15C &&
     offsetof(BtlUnitData, speedBonus) == 0x188 && offsetof(BtlUnitData, equipA) == 0x1AC &&
     offsetof(BtlUnitData, detail) == 0x1B8 && sizeof(BtlUnitData) == 0x1BC ? 1 : -1];

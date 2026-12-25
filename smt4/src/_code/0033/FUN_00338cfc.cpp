@@ -111,7 +111,7 @@ void FUN_00338cfc(BattleMain* battle, s32 sureEscape)
             }
         }
         s32 chance = (s32)((allyPower - enemyPower) * 0.2f) + 0x2d;
-        chance = (s32)(FUN_0023ea94()->escapeRate * (f32)chance);
+        chance = (s32)(btlGetBalanceRow()->escapeRate * (f32)chance);
         if (FUN_002973ec() != 0) {
             if (FUN_002973ec() == 1) chance = 0x50;
         } else if (chance < 0x1e) {

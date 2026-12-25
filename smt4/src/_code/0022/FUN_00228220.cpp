@@ -8,11 +8,11 @@
 
 extern "C" {
 
-int FUN_0022a690(int);
+int btlGetStatStepRate(int); // declcheck: local (the raw calls below leave arguments out)
 int btlGetPassiveAffinityOverride(unsigned int, unsigned int);
 int btlEntryHasSkillCategory(unsigned int *, unsigned int);
 int selectionCopySupportedValue(int, unsigned int [3]);
-int FUN_0023ea94(void);
+int btlGetBalanceRow(void); // declcheck: local (the raw calls below leave arguments out)
 int btlSkillHitFlags(...);
 int FUN_002463e8(...);
 int btlEntryBuildSummary(unsigned char [2], unsigned int, unsigned int *);
@@ -37,11 +37,11 @@ typedef struct {
 } param_8_stack;
 
 /* Unsupported intrinsic, declaration required: VectorSignedToFloat (CALLOTHER). */
-/* Supplied declaration required: FUN_0022a690. */
+/* Supplied declaration required: btlGetStatStepRate. */
 /* Supplied declaration required: btlGetPassiveAffinityOverride. */
 /* Supplied declaration required: btlEntryHasSkillCategory. */
 /* Supplied declaration required: selectionCopySupportedValue. */
-/* Supplied declaration required: FUN_0023ea94. */
+/* Supplied declaration required: btlGetBalanceRow. */
 /* Supplied declaration required: randRange. */
 /* Supplied declaration required: btlSkillHitFlags. */
 /* Supplied declaration required: FUN_002463e8. */
@@ -265,15 +265,15 @@ void FUN_00228220(int param_1,unsigned int param_2,int param_3,unsigned int para
         if ((*(unsigned int *)(temp_v2 + 0xe0) & 0x20000000) == 0) {
           if ((*(unsigned int *)(temp_v2 + 0x44a0) & 0x40000) == 0) {
             VectorSignedToFloat(temp_v20,(unsigned char)(in_fpscr >> 0x16) & 3);
-            FUN_0022a690(0xb);
+            btlGetStatStepRate(0xb);
             VectorSignedToFloat(param_5,(unsigned char)(in_fpscr >> 0x16) & 3);
-            FUN_0022a690(9);
+            btlGetStatStepRate(9);
             VectorSignedToFloat((int)*(short *)((int)puVar6 + 0x1c2) -
                                 (int)*(short *)((int)puVar7 + 0x1c2),(unsigned char)(in_fpscr >> 0x16) & 3);
             VectorSignedToFloat((int)(short)puVar6[0x71] - (int)(short)puVar7[0x71],
                                 (unsigned char)(in_fpscr >> 0x16) & 3);
             if ((*puVar6 & 0x10) == 0) {
-              FUN_0023ea94();
+              btlGetBalanceRow();
             }
             randRange(99);
             return;

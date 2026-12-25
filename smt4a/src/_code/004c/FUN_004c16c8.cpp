@@ -17,7 +17,7 @@ int FUN_0034a304(...);
 int btlEntryBuildSummary(...);
 int FUN_003f21ec(void);
 int FUN_004bd098(...);
-int FUN_004c0f74(...);
+int btlEntryPiercesElement(...);
 int source4CCopyHalves(void);
 int kindIdStore(...);
 int FUN_004c60c0(unsigned int, unsigned int);
@@ -117,7 +117,7 @@ extern int gameFlagIsSet(unsigned int);
 /* Supplied declaration required: itemTableGetItemRecord. */
 extern unsigned int padGetMappedValue(unsigned int);
 /* Supplied declaration required: skillDataFindById. */
-extern int FUN_0028cb6c(void);
+extern int btlGetBalanceRow(void); // declcheck: local (the raw calls below leave arguments out)
 /* Supplied declaration required: sysMemClear. */
 /* Supplied declaration required: FUN_002efc44. */
 /* Supplied declaration required: dataTable41FindById. */
@@ -128,7 +128,7 @@ extern unsigned int FUN_0034ef58(unsigned int, unsigned int);
 /* Supplied declaration required: FUN_003f21ec. */
 /* Supplied declaration required: FUN_004bd098. */
 extern unsigned int FUN_004bf9a0(unsigned int);
-/* Supplied declaration required: FUN_004c0f74. */
+/* Supplied declaration required: btlEntryPiercesElement. */
 /* Supplied declaration required: source4CCopyHalves. */
 /* Supplied declaration required: kindIdStore. */
 /* Supplied declaration required: FUN_004c60c0. */
@@ -472,7 +472,7 @@ unsigned int FUN_004c16c8(unsigned int param_1,int param_2,unsigned int param_3,
       temp_v44[temp_v11 + 0xe] = temp_v10 | temp_v44[temp_v11 + 0xe];
       kindIdStore(temp_v37[temp_v11],&temp_v35);
       puVar4 = temp_v43;
-      FUN_004c0f74(temp_v43,temp_v35 & 0xff);
+      btlEntryPiercesElement(temp_v43,temp_v35 & 0xff);
       temp_v5 = (unsigned int)temp_v27;
       temp_v24 = (float)((unsigned long long)temp_v23 >> 0x20);
       if ((puVar4 == (unsigned int *)0x0) && ((temp_v44[temp_v11 + 0xe] & 0x170000) != 0)) {
@@ -791,16 +791,16 @@ unsigned int FUN_004c16c8(unsigned int param_1,int param_2,unsigned int param_3,
           if ((*puVar5 & DAT_00571498) == 0 && (puVar4[0x1169] & DAT_0057149c) == 0) {
             if ((*temp_v47 & 4) != 0) {
               if (temp_v44[temp_v19] == 1) {
-                temp_v20 = FUN_0028cb6c();
+                temp_v20 = btlGetBalanceRow();
                 temp_v16 = *(float *)(temp_v20 + 0x24);
                 temp_v18 = temp_v16 * temp_v18;
               }
             }
             else {
-              temp_v20 = FUN_0028cb6c();
+              temp_v20 = btlGetBalanceRow();
               temp_v18 = *(float *)(temp_v20 + 0xc) * temp_v18;
               if (temp_v44[temp_v19] == 1) {
-                temp_v20 = FUN_0028cb6c();
+                temp_v20 = btlGetBalanceRow();
                 temp_v16 = *(float *)(temp_v20 + 0x20);
                 temp_v18 = temp_v16 * temp_v18;
               }

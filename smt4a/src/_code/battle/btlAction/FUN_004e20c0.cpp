@@ -39,11 +39,11 @@ int __aeabi_memcpy4(...);
 
 int btlEntryBuildSummary(...);
 int FUN_003f21ec(void);
-int FUN_004c2ca8(...);
-int FUN_004c34e0(...);
+int btlCalcHpChange(...); // declcheck: local (the raw calls below leave arguments out)
+int btlCalcMpChange(...); // declcheck: local (the raw calls below leave arguments out)
 int btlFindEntryValue(...);
-int btlEntryGetSummaryRatio(...);
-float btlGetSummaryPercentFraction(int index);
+int btlEntryGetHpDrainRate(...);
+float btlEntryGetMpDrainRate(int index);
 int btlAdjustPropertyClamped(...);
 int btlSelectActionTier(void);
 int FUN_004e5f2c(...);
@@ -67,7 +67,7 @@ int btlAiRollActionChance(...);
 int btlGetCurableAilmentMaskForTarget(unsigned int *, unsigned int, int, int, int);
 int FUN_004bfcfc(unsigned int *, unsigned int, unsigned int, int, int, int);
 int mathScaleByCategory(int);
-int FUN_004c1598(int, int);
+int btlGetAffinityRate(int, int);
 int FUN_004c16c8(...);
 int mathScaleByCategoryEnabled(...);
 int FUN_004c4604(...);
@@ -254,15 +254,15 @@ extern int btlMotionFindSelection(unsigned int, unsigned short); // declcheck: l
 /* Supplied declaration required: FUN_004bfcfc. */
 /* Supplied declaration required: mathScaleByCategory. */
 /* Supplied declaration required: FUN_004c14c8. */
-/* Supplied declaration required: FUN_004c1598. */
+/* Supplied declaration required: btlGetAffinityRate. */
 /* Supplied declaration required: FUN_004c16c8. */
-/* Supplied declaration required: FUN_004c2ca8. */
-/* Supplied declaration required: FUN_004c34e0. */
+/* Supplied declaration required: btlCalcHpChange. */
+/* Supplied declaration required: btlCalcMpChange. */
 /* Supplied declaration required: btlFindEntryValue. */
 /* Supplied declaration required: btlSlotSetStoreValue. */
 /* Supplied declaration required: btlCombatantGetSummaryValues. */
 /* Supplied declaration required: mathScaleByCategoryEnabled. */
-/* Supplied declaration required: btlEntryGetSummaryRatio. */
+/* Supplied declaration required: btlEntryGetHpDrainRate. */
 /* Supplied declaration required: FUN_004c4604. */
 /* Supplied declaration required: btlDowngradeRandomResistance. */
 extern int btlGetPropertyMaximum(void);
@@ -466,7 +466,7 @@ void FUN_004e20c0(unsigned int *param_1,unsigned int *param_2,int param_3,unsign
   temp_v55 = (unsigned int *)0x0;
   temp_v79 = (unsigned int *)0x0;
   temp_v56 = param_2[0x165];
-  FUN_004c1598(param_7,param_8);
+  btlGetAffinityRate(param_7,param_8);
   temp_v16 = in_s0 * temp_v16;
   temp_v18 = 0;
   puVar9 = temp_v108;
@@ -699,19 +699,19 @@ LAB_004e2ab0:
     temp_v22 = temp_v47;
     temp_v6 = (unsigned int)(((unsigned int)temp_v88 & 2) != 0);
     puVar9 = (unsigned int *)0x1;
-    FUN_004c2ca8(1,temp_v108,param_5,param_6,param_7,param_8);
+    btlCalcHpChange(1,temp_v108,param_5,param_6,param_7,param_8);
     temp_v21 = temp_v51;
     temp_v22 = temp_v47;
     puVar12 = (unsigned int *)0x0;
-    FUN_004c2ca8(0,temp_v108,param_5,param_6,param_7,param_8);
+    btlCalcHpChange(0,temp_v108,param_5,param_6,param_7,param_8);
     temp_v21 = temp_v51;
     puVar13 = (unsigned int *)0x1;
     temp_v53 = puVar12;
-    FUN_004c34e0(1,temp_v108,param_5,param_6,param_7,param_8);
+    btlCalcMpChange(1,temp_v108,param_5,param_6,param_7,param_8);
     temp_v21 = temp_v51;
     temp_v16 = (float)temp_v20;
     puVar12 = (unsigned int *)0x0;
-    FUN_004c34e0(0,temp_v108,param_5,param_6,param_7,param_8);
+    btlCalcMpChange(0,temp_v108,param_5,param_6,param_7,param_8);
     temp_v13 = *param_1;
     temp_v54 = puVar12;
     if (!((*(unsigned int *)(temp_v13 + 0x45a0) & uRam00571268) == 0 &&
@@ -926,7 +926,7 @@ LAB_004e32dc:
           }
           temp_v83 = temp_v83 + (int)puVar12;
         }
-        btlEntryGetSummaryRatio(param_7,param_8);
+        btlEntryGetHpDrainRate(param_7,param_8);
         temp_v17 = (float)((unsigned long long)temp_v19 >> 0x20);
         temp_v13 = (in_fpscr & 0xfffffff) | ((unsigned int)(temp_v16 < temp_v17) << 0x1f) |
                  ((unsigned int)(temp_v16 == temp_v17) << 0x1e);
@@ -967,7 +967,7 @@ LAB_004e32dc:
       if (temp_v93 != 0) {
         temp_v84 = temp_v84 + (int)puVar13;
       }
-      temp_v17 = btlGetSummaryPercentFraction(param_7);
+      temp_v17 = btlEntryGetMpDrainRate(param_7);
       temp_v13 = (in_fpscr & 0xfffffff) | ((unsigned int)(temp_v16 < temp_v17) << 0x1f) |
                ((unsigned int)(temp_v16 == temp_v17) << 0x1e);
       in_fpscr = temp_v13 | ((unsigned int)((temp_v16 != temp_v16) || (temp_v17 != temp_v17)) << 0x1c);

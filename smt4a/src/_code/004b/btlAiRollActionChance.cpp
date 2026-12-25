@@ -1,5 +1,6 @@
 /* NON_MATCHING: 8 lines; only the register choice of the forced-mask test after the roll differs (retail loads the
  * mask's low word into r1 before the state's pair; writing the test as state & mask moves an earlier test instead). Mode tests are a switch (retail's cmp #1; beq; cmp #2; bne). */
+#include "battle/BtlDamage.h"
 #include "battle/BtlMainAccess.h"
 #include "common.h"
 #include "battle/BattleSkillResponseMasks.h"
@@ -28,16 +29,9 @@ struct BtlAiState {
     /* 0x4E44 */ u8 forcedResult;
 };
 
-struct BtlAiScales {
-    /* 0x00 */ u8 unk00[0x10];
-    /* 0x10 */ f32 scaleA;
-    /* 0x14 */ f32 scaleC;
-};
-
 extern "C" {
 s32 gameFlagIsSet(u32 flag);
 BtlAiUnit *btlMainFindEntryByListedId(BtlAiState *state, void *actor);
-BtlAiScales *FUN_0028cb6c(void);
 
 /* Whether the actor's unit already has an action queued. */
 static __inline bool btlAiUnitHasQueuedAction(void *actor)
@@ -117,10 +111,10 @@ u32 btlAiRollActionChance(void *actor, s32 mode, s32 flag)
             chance = 80;
         }
         if ((unit->input & g_btlSkillResponseMasks.mappedKind) != 0 || (unit->input & g_btlSkillResponseMasks.sourceKind) != 0) {
-            chance = (s32)(FUN_0028cb6c()->scaleA * (f32)chance);
+            chance = (s32)(btlGetBalanceRow()->partyMultiplier * (f32)chance);
         }
         if ((unit->input & g_btlSkillResponseMasks.demonKind) != 0) {
-            chance = (s32)(FUN_0028cb6c()->scaleC * (f32)chance);
+            chance = (s32)(btlGetBalanceRow()->enemyMultiplier * (f32)chance);
         }
     }
     roll = lcgRandomRange(99);

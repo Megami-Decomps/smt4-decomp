@@ -6692,3 +6692,13 @@
 0030b4c4 scrComm_Battle_TargetStatLowered inferred script command: btlSelectTargetByRule with rule 0x1A (BTL_TARGET_STAT_LOWERED)
 0030b510 scrComm_Battle_TargetNotRepels inferred script command: btlSelectTargetByRule with rule 0x15 (BTL_TARGET_NOT_REPELS)
 0030b53c scrComm_Battle_TargetNotDrains inferred script command: btlSelectTargetByRule with rule 0x16 (BTL_TARGET_NOT_DRAINS)
+003bdab0 btlCalcHpChange inferred HP damage (or healing) of a skill, item or normal attack
+003be334 btlCalcMpChange inferred MP damage (or recovery) of a skill or item
+003be918 btlCalcMagicDamage inferred base formula from the magic stat
+003beba8 btlCalcPhysicalDamage inferred base formula from strength or dexterity
+0022a690 btlGetStatStepRate inferred rate of a combatant's buff steps and charges
+003be670 btlGetPassiveTargetFlagRate inferred passive percentages against targets with entry flag 0x100
+003bd1d8 btlGetAffinityRate inferred target affinity and the attacker's passives as one multiplier
+0023ea94 btlGetBalanceRow inferred balance table row of the current difficulty
+003be8c8 btlEntryGetHpDrainRate inferred share of the damage the action gives its user as HP (FUN_003ccaac)
+003beb58 btlEntryGetMpDrainRate inferred share of the MP damage the action gives its user

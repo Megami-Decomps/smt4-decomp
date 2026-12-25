@@ -16,6 +16,10 @@ What the function works on is described by a scenario, `tests/behaviour/<game>/<
     def setup(m, rng):            # fill memory (m.alloc, m.w8/w16/w32), return the arguments
     def call(m, name, args):      # what a called function returns (and writes); 0 if not defined
 
+Floats travel in their own registers: `setup` returns them as Python floats among the integers, a call that takes some
+is listed as (integers, floats) with the floats last in `args`, `call` returns a float for a function that does, and
+`RETURNS = 'float'` compares s0. Scenarios of one game can share code in a module beside them.
+
 `call` may return `m.STOP` to end the run there, for a state the game itself cannot survive (what happened up to then is
 still compared). A called function must only change r0, as the callees retail knows the register use of do. A pass means that no
 difference showed up in the states the scenario makes, so make it reach every branch: the tool prints how much of the
@@ -28,6 +32,7 @@ import argparse
 import importlib.util
 import json
 import random
+import struct
 import sys
 from pathlib import Path
 
@@ -130,7 +135,16 @@ class Machine:
         arm = self.arm
         regs = [arm.UC_ARM_REG_R0, arm.UC_ARM_REG_R1, arm.UC_ARM_REG_R2, arm.UC_ARM_REG_R3]
         stack = self.uc.reg_read(arm.UC_ARM_REG_SP)
+        if isinstance(count, tuple):    # (integer arguments, float arguments)
+            return self._args(count[0]) + [self.f32(i) for i in range(count[1])]
         return [self.uc.reg_read(regs[i]) if i < 4 else self.r32(stack + 4 * (i - 4)) for i in range(count)]
+
+    def f32(self, index):
+        """The value of the float register s<index>."""
+        return struct.unpack('<f', struct.pack('<I', self.uc.reg_read(self.arm.UC_ARM_REG_S0 + index)))[0]
+
+    def set_f32(self, index, value):
+        self.uc.reg_write(self.arm.UC_ARM_REG_S0 + index, struct.unpack('<I', struct.pack('<f', value))[0])
 
     def _divide(self, name):
         left, right = self._args(2)
@@ -158,7 +172,10 @@ class Machine:
             self.stopped = True
             uc.emu_stop()
             return
-        uc.reg_write(arm.UC_ARM_REG_R0, (result or 0) & 0xFFFFFFFF)
+        if isinstance(result, float):
+            self.set_f32(0, result)
+        else:
+            uc.reg_write(arm.UC_ARM_REG_R0, (result or 0) & 0xFFFFFFFF)
         uc.reg_write(arm.UC_ARM_REG_PC, uc.reg_read(arm.UC_ARM_REG_LR))
 
     def run(self, seed):
@@ -171,6 +188,9 @@ class Machine:
             if not isinstance(self.scenario.DATA[name], tuple):
                 self.write(at, rng.randbytes(self.scenario.DATA[name]))
         args = self.scenario.setup(self, rng)
+        for i, value in enumerate(a for a in args if isinstance(a, float)):
+            self.set_f32(i, value)
+        args = [a for a in args if not isinstance(a, float)]
         stack = STACK + STACK_SIZE - 0x100
         for i, value in enumerate(args):
             if i < 4:
@@ -189,7 +209,8 @@ class Machine:
             if isinstance(problem, KeyError):
                 raise SystemExit(problem.args[0])
             error = str(problem)
-        result = self.uc.reg_read(arm.UC_ARM_REG_R0) if getattr(self.scenario, 'RETURNS', False) else None
+        returns = getattr(self.scenario, 'RETURNS', False)
+        result = (self.f32(0) if returns == 'float' else self.uc.reg_read(arm.UC_ARM_REG_R0)) if returns else None
         return {'error': error, 'calls': self.log, 'result': result, 'memory': self.read(HEAP, HEAP_SIZE)}
 
     def missed(self):
@@ -220,6 +241,7 @@ def main():
     parser.add_argument('--seed', type=int, default=1)
     options = parser.parse_args()
     path = ROOT / 'tests' / 'behaviour' / options.game / f'{options.function}.py'
+    sys.path.insert(0, str(path.parent))    # what the scenarios of a game share
     spec = importlib.util.spec_from_file_location('scenario', path)
     scenario = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(scenario)

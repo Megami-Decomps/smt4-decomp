@@ -63,6 +63,9 @@ struct SkillDataRecord {
             /* 0x2C */ u16 sortKey;
         } listing;
         struct {
+            /* 0x2C */ u16 power;
+        } damage;
+        struct {
             u8 prefix[6];
             /* 0x32 */ s8 effects[4];
         } effectList;
@@ -109,7 +112,7 @@ struct SkillDataRecord {
             /* 0x35 */ u8 curesNothing : 1;      /* the cure event is not a need of its own */
             /* 0x35 */ u8 needsEffectOn : 2;     /* bit 0: effect 18 must be running, bit 1: effect 19 (one field:
                                                   * retail tests its high bit with a shift, `lsrs #7`) */
-            /* 0x36 */ u16 healAmount : 12;      /* the HP restored */
+            /* 0x36 */ u16 healAmount : 12;      /* the HP restored; 4000: all of it */
             /* 0x36 */ u16 needsEscape : 1;
             /* 0x36 */ u16 unk36Bit13 : 3;
             /* 0x38 */ u32 cureEvent : 7;        /* the cure event (statusCureEventAddMask), 0 when none */
@@ -131,15 +134,21 @@ struct SkillDataRecord {
         /* 0x3C */ u8 menuCategory; /* the category (1-based) battle code tests with btlEntryHasSkillCategory */
         struct {
             u8 prefix[2];
-            /* 0x3E */ u8 percent;
-            /* 0x3F */ u8 percentage;
+            /* 0x3E */ u8 hpDrain;   /* share of the damage the user gets back, in percent */
+            /* 0x3F */ u8 mpDrain;
         } ratios;
     };
     /* 0x40 */ u8 unk40[3];
-    /* 0x43 */ u8 percentCost; /* the percentage cost, used when `costs.fixedCost` is 0 */
-    /* 0x44 */ u8 unk44[7];
+    /* 0x43 */ u8 percentCost; /* the percentage cost, used when `costs.fixedCost` is 0; for a healing skill the percentage healed */
+    /* 0x44 */ u8 defeats;     /* a skill of category 8 that takes all HP but one (btlCalcHpChange) */
+    /* 0x45 */ u8 unk45[2];
+    /* 0x47 */ u8 hpPercent;   /* damage in percent of the target's HP */
+    /* 0x48 */ u8 unk48;
+    /* 0x49 */ u8 halvesHp;    /* damage of half the target's HP */
+    /* 0x4A */ u8 unk4A;
     /* 0x4B */ u8 slotCount; /* selected by the battle slot-count skill lookup */
-    /* 0x4C */ u8 unk4C[3];
+    /* 0x4C */ u16 fixedDamage; /* damage no stat changes, 0 for none */
+    /* 0x4E */ u8 timesResists; /* multiplies fixedDamage by the elements the target nulls, repels or drains */
     /* 0x4F */ u8 needsBaseMaxHp; /* usable only while the target's maximum HP is not above its record's (btlSkillCheckApplicable) */
     /* 0x50 */ u8 unk50[6];
     /* 0x56 */ u8 needsMenuRoom;  /* usable only while both menu cursor coordinates are below 8 (btlSkillCheckApplicable) */
@@ -153,7 +162,8 @@ typedef char Table04RecordSizeCheck[sizeof(SkillDataRecord) == 0x68 &&
     offsetof(SkillDataRecord, percentCost) == 0x43 && offsetof(SkillDataRecord, menuCategory) == 0x3C &&
     offsetof(SkillDataRecord, rankInfo.rankFlags) == 0x38 && offsetof(SkillDataRecord, rankBonuses) == 0x58 &&
     offsetof(SkillDataRecord, use.target) == 0x2F && offsetof(SkillDataRecord, use.statChanges) == 0x32 &&
-    offsetof(SkillDataRecord, needsBaseMaxHp) == 0x4F &&
+    offsetof(SkillDataRecord, needsBaseMaxHp) == 0x4F && offsetof(SkillDataRecord, hpPercent) == 0x47 &&
+    offsetof(SkillDataRecord, halvesHp) == 0x49 && offsetof(SkillDataRecord, fixedDamage) == 0x4C &&
     offsetof(SkillDataRecord, needsMenuRoom) == 0x56 ? 1 : -1];
 
 /* Apocalypse's skill record: one row of battle/SkillData.tbb table 0 (data table 4, section 0; 0x88 bytes): skills and items. skillDataFindById()
@@ -201,6 +211,12 @@ struct SkillDataRecordA {
             /* 0x2C */ u16 sortKey;
         } listing;
         struct {
+            /* 0x2C */ u16 power;
+            u8 unk2E[0xC];
+            /* 0x3A */ u16 unk3A : 15;
+            /* 0x3A */ u16 scalesWithSlot6 : 1; /* damage scaled by the target's affinity of value slot 6 (btlGetAffinityPowerScale) */
+        } damage;
+        struct {
             u8 prefix[6];
             /* 0x32 */ s8 effects[4];
         } effectList;
@@ -218,7 +234,7 @@ struct SkillDataRecordA {
             u8 unk30[8];
             /* 0x38 */ u8 flags;      /* bit 0: every stat change must apply; bits 1, 3, 4: property tests; bit 2: revives a reserve */
             /* 0x39 */ u8 unk39;
-            /* 0x3A */ u16 healing;   /* low 12 bits: the HP restored; bit 12: only in an ordinary battle */
+            /* 0x3A */ u16 healing;   /* low 12 bits: the HP restored (4000: all of it); bit 12: only in an ordinary battle */
         } usability;                  /* what the battle's usability check (FUN_003ff998) reads */
     };
     union {
@@ -243,6 +259,17 @@ struct SkillDataRecordA {
             /* 0x41 */ u8 unk41;
             /* 0x42 */ s16 amount42;
         } recovery;
+        struct {
+            u8 unk40[0xB];
+            /* 0x4B */ u8 healPercent;   /* healing in percent of the maximum HP */
+            /* 0x4C */ u8 defeats;       /* a skill of category 8 that takes all HP but one (btlCalcHpChange) */
+            u8 unk4D[2];
+            /* 0x4F */ u8 hpPercent;     /* damage in percent of the target's HP */
+            u8 unk50[5];
+            /* 0x55 */ u8 halvesHp;      /* damage of half the target's HP */
+            u8 unk56[2];
+            /* 0x58 */ u16 fixedDamage;  /* damage no stat changes, 0 for none */
+        } hpEffect;                      /* what btlCalcHpChange reads */
     };
     /* 0x62 */ u8 stages[9][2];
     /* 0x74 */ u8 unk74[0x12];
@@ -319,6 +346,9 @@ typedef char Table04EffectPropertiesOffsetCheck[
     offsetof(SkillDataRecordA, effectProperties) == 0x28 ? 1 : -1];
 typedef char Table04SpecialAvailabilityOffsetCheck[
     offsetof(SkillDataRecordA, specialAvailability.enabled) == 0x36 ? 1 : -1];
+typedef char SkillDataRecordAHpEffectOffsets[offsetof(SkillDataRecordA, hpEffect.healPercent) == 0x4B &&
+    offsetof(SkillDataRecordA, hpEffect.hpPercent) == 0x4F && offsetof(SkillDataRecordA, hpEffect.halvesHp) == 0x55 &&
+    offsetof(SkillDataRecordA, hpEffect.fixedDamage) == 0x58 ? 1 : -1];
 typedef char Table04ItemPropertiesOffsetCheck[offsetof(SkillDataRecordA, itemProperties) == 0x28 &&
     offsetof(SkillDataRecordA, listing.sortKey) == 0x2C &&
     offsetof(SkillDataRecordA, effectList.effects) == 0x32 &&

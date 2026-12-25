@@ -33955,12 +33955,12 @@
     },
     {
       "address": "0x22a690",
-      "function": "FUN_0022a690",
+      "function": "btlGetStatStepRate",
       "module": "_code",
-      "object": "build/obj/_code/0022/FUN_0022a690.o",
+      "object": "build/obj/_code/0022/btlGetStatStepRate.o",
       "size": 540,
-      "source": "src/_code/0022/FUN_0022a690.cpp",
-      "target": "orig/target/_code/0022/FUN_0022a690.o",
+      "source": "src/_code/0022/btlGetStatStepRate.cpp",
+      "target": "orig/target/_code/0022/btlGetStatStepRate.o",
       "thumb": false
     },
     {
@@ -38023,12 +38023,12 @@
     },
     {
       "address": "0x23ea94",
-      "function": "FUN_0023ea94",
+      "function": "btlGetBalanceRow",
       "module": "_code",
-      "object": "build/obj/_code/0023/FUN_0023ea94.o",
+      "object": "build/obj/_code/0023/btlGetBalanceRow.o",
       "size": 24,
-      "source": "src/_code/0023/FUN_0023ea94.cpp",
-      "target": "orig/target/_code/0023/FUN_0023ea94.o",
+      "source": "src/_code/0023/btlGetBalanceRow.cpp",
+      "target": "orig/target/_code/0023/btlGetBalanceRow.o",
       "thumb": false
     },
     {
@@ -103363,12 +103363,12 @@
     },
     {
       "address": "0x3bd1d8",
-      "function": "FUN_003bd1d8",
+      "function": "btlGetAffinityRate",
       "module": "_code",
-      "object": "build/obj/_code/003b/FUN_003bd1d8.o",
+      "object": "build/obj/_code/003b/btlGetAffinityRate.o",
       "size": 256,
-      "source": "src/_code/003b/FUN_003bd1d8.cpp",
-      "target": "orig/target/_code/003b/FUN_003bd1d8.o",
+      "source": "src/_code/003b/btlGetAffinityRate.cpp",
+      "target": "orig/target/_code/003b/btlGetAffinityRate.o",
       "thumb": false
     },
     {
@@ -103393,22 +103393,22 @@
     },
     {
       "address": "0x3bdab0",
-      "function": "FUN_003bdab0",
+      "function": "btlCalcHpChange",
       "module": "_code",
-      "object": "build/obj/_code/003b/FUN_003bdab0.o",
+      "object": "build/obj/_code/003b/btlCalcHpChange.o",
       "size": 2168,
-      "source": "src/_code/003b/FUN_003bdab0.cpp",
-      "target": "orig/target/_code/003b/FUN_003bdab0.o",
+      "source": "src/_code/003b/btlCalcHpChange.cpp",
+      "target": "orig/target/_code/003b/btlCalcHpChange.o",
       "thumb": false
     },
     {
       "address": "0x3be334",
-      "function": "FUN_003be334",
+      "function": "btlCalcMpChange",
       "module": "_code",
-      "object": "build/obj/_code/003b/FUN_003be334.o",
+      "object": "build/obj/_code/003b/btlCalcMpChange.o",
       "size": 768,
-      "source": "src/_code/003b/FUN_003be334.cpp",
-      "target": "orig/target/_code/003b/FUN_003be334.o",
+      "source": "src/_code/003b/btlCalcMpChange.cpp",
+      "target": "orig/target/_code/003b/btlCalcMpChange.o",
       "thumb": false
     },
     {
@@ -103423,12 +103423,12 @@
     },
     {
       "address": "0x3be670",
-      "function": "FUN_003be670",
+      "function": "btlGetPassiveTargetFlagRate",
       "module": "_code",
-      "object": "build/obj/_code/003b/FUN_003be670.o",
+      "object": "build/obj/_code/003b/btlGetPassiveTargetFlagRate.o",
       "size": 224,
-      "source": "src/_code/003b/FUN_003be670.cpp",
-      "target": "orig/target/_code/003b/FUN_003be670.o",
+      "source": "src/_code/003b/btlGetPassiveTargetFlagRate.cpp",
+      "target": "orig/target/_code/003b/btlGetPassiveTargetFlagRate.o",
       "thumb": false
     },
     {
@@ -103453,42 +103453,42 @@
     },
     {
       "address": "0x3be8c8",
-      "function": "btlEntryGetNormalizedPercent",
+      "function": "btlEntryGetHpDrainRate",
       "module": "_code",
-      "object": "build/obj/_code/003b/btlEntryGetNormalizedPercent.o",
+      "object": "build/obj/_code/003b/btlEntryGetHpDrainRate.o",
       "size": 76,
-      "source": "src/_code/003b/btlEntryGetNormalizedPercent.cpp",
-      "target": "orig/target/_code/003b/btlEntryGetNormalizedPercent.o",
+      "source": "src/_code/003b/btlEntryGetHpDrainRate.cpp",
+      "target": "orig/target/_code/003b/btlEntryGetHpDrainRate.o",
       "thumb": false
     },
     {
       "address": "0x3be918",
-      "function": "FUN_003be918",
+      "function": "btlCalcMagicDamage",
       "module": "_code",
-      "object": "build/obj/_code/003b/FUN_003be918.o",
+      "object": "build/obj/_code/003b/btlCalcMagicDamage.o",
       "size": 548,
-      "source": "src/_code/003b/FUN_003be918.cpp",
-      "target": "orig/target/_code/003b/FUN_003be918.o",
+      "source": "src/_code/003b/btlCalcMagicDamage.cpp",
+      "target": "orig/target/_code/003b/btlCalcMagicDamage.o",
       "thumb": false
     },
     {
       "address": "0x3beb58",
-      "function": "btlEntryGetSummaryRatio",
+      "function": "btlEntryGetMpDrainRate",
       "module": "_code",
-      "object": "build/obj/_code/003b/btlEntryGetSummaryRatio.o",
+      "object": "build/obj/_code/003b/btlEntryGetMpDrainRate.o",
       "size": 76,
-      "source": "src/_code/003b/btlEntryGetSummaryRatio.cpp",
-      "target": "orig/target/_code/003b/btlEntryGetSummaryRatio.o",
+      "source": "src/_code/003b/btlEntryGetMpDrainRate.cpp",
+      "target": "orig/target/_code/003b/btlEntryGetMpDrainRate.o",
       "thumb": false
     },
     {
       "address": "0x3beba8",
-      "function": "FUN_003beba8",
+      "function": "btlCalcPhysicalDamage",
       "module": "_code",
-      "object": "build/obj/_code/003b/FUN_003beba8.o",
+      "object": "build/obj/_code/003b/btlCalcPhysicalDamage.o",
       "size": 672,
-      "source": "src/_code/003b/FUN_003beba8.cpp",
-      "target": "orig/target/_code/003b/FUN_003beba8.o",
+      "source": "src/_code/003b/btlCalcPhysicalDamage.cpp",
+      "target": "orig/target/_code/003b/btlCalcPhysicalDamage.o",
       "thumb": false
     },
     {
