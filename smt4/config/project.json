@@ -1825,7 +1825,7 @@
       "module": "_code",
       "object": "build/obj/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/FUN_00105cac.o",
       "size": 276,
-      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/FUN_00105cac.cpp",
+      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp",
       "target": "orig/target/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/FUN_00105cac.o",
       "thumb": false
     },
@@ -3395,9 +3395,10 @@
       "module": "_code",
       "object": "build/obj/_code/0010/asdCameraTableRelease.o",
       "size": 68,
-      "source": "src/_code/0010/asdCameraTableRelease.cpp",
+      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp",
       "target": "orig/target/_code/0010/asdCameraTableRelease.o",
-      "thumb": false
+      "thumb": false,
+      "file": "AsdSDK/Source/Gfx/Camera/AsdCamera"
     },
     {
       "address": "0x10e574",
@@ -3528,9 +3529,10 @@
       "module": "_code",
       "object": "build/obj/_code/0010/asdCameraFreeWork.o",
       "size": 28,
-      "source": "src/_code/0010/asdCameraFreeWork.cpp",
+      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp",
       "target": "orig/target/_code/0010/asdCameraFreeWork.o",
-      "thumb": false
+      "thumb": false,
+      "file": "AsdSDK/Source/Gfx/Camera/AsdCamera"
     },
     {
       "address": "0x10ea10",
@@ -12658,9 +12660,10 @@
       "module": "_code",
       "object": "build/obj/_code/0014/FUN_00145e10.o",
       "size": 16,
-      "source": "src/_code/0014/FUN_00145e10.cpp",
+      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp",
       "target": "orig/target/_code/0014/FUN_00145e10.o",
-      "thumb": false
+      "thumb": false,
+      "file": "AsdSDK/Source/Gfx/Camera/AsdCamera"
     },
     {
       "address": "0x145e24",
@@ -21242,7 +21245,7 @@
       "module": "_code",
       "object": "build/obj/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/asdCameraInitializeStereoChannels.o",
       "size": 376,
-      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/asdCameraInitializeStereoChannels.cpp",
+      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp",
       "target": "orig/target/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/asdCameraInitializeStereoChannels.o",
       "thumb": false
     },
@@ -39780,9 +39783,10 @@
       "module": "_code",
       "object": "build/obj/_code/0024/asdCameraValueGet.o",
       "size": 24,
-      "source": "src/_code/0024/asdCameraValueGet.cpp",
+      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp",
       "target": "orig/target/_code/0024/asdCameraValueGet.o",
-      "thumb": false
+      "thumb": false,
+      "file": "AsdSDK/Source/Gfx/Camera/AsdCamera"
     },
     {
       "address": "0x24ac68",
@@ -43493,9 +43497,10 @@
       "module": "_code",
       "object": "build/obj/_code/0026/cameraRegistryRemove.o",
       "size": 52,
-      "source": "src/_code/0026/cameraRegistryRemove.cpp",
+      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp",
       "target": "orig/target/_code/0026/cameraRegistryRemove.o",
-      "thumb": false
+      "thumb": false,
+      "file": "AsdSDK/Source/Gfx/Camera/AsdCamera"
     },
     {
       "address": "0x263cb8",
@@ -46204,9 +46209,10 @@
       "module": "_code",
       "object": "build/obj/_code/0027/obj80Select.o",
       "size": 24,
-      "source": "src/_code/0027/obj80Select.cpp",
+      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp",
       "target": "orig/target/_code/0027/obj80Select.o",
-      "thumb": false
+      "thumb": false,
+      "file": "AsdSDK/Source/Gfx/Camera/AsdCamera"
     },
     {
       "address": "0x27db24",
@@ -50810,9 +50816,10 @@
       "module": "_code",
       "object": "build/obj/_code/0029/FUN_00298d50.o",
       "size": 16,
-      "source": "src/_code/0029/FUN_00298d50.cpp",
+      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp",
       "target": "orig/target/_code/0029/FUN_00298d50.o",
-      "thumb": false
+      "thumb": false,
+      "file": "AsdSDK/Source/Gfx/Camera/AsdCamera"
     },
     {
       "address": "0x298d64",
@@ -53422,9 +53429,10 @@
       "module": "_code",
       "object": "build/obj/_code/002a/asdWorkAreaReset.o",
       "size": 28,
-      "source": "src/_code/002a/asdWorkAreaReset.cpp",
+      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp",
       "target": "orig/target/_code/002a/asdWorkAreaReset.o",
-      "thumb": false
+      "thumb": false,
+      "file": "AsdSDK/Source/Gfx/Camera/AsdCamera"
     },
     {
       "address": "0x2a4d34",
@@ -59740,9 +59748,10 @@
       "module": "_code",
       "object": "build/obj/_code/002c/asdCameraRegister.o",
       "size": 48,
-      "source": "src/_code/002c/asdCameraRegister.cpp",
+      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp",
       "target": "orig/target/_code/002c/asdCameraRegister.o",
-      "thumb": false
+      "thumb": false,
+      "file": "AsdSDK/Source/Gfx/Camera/AsdCamera"
     },
     {
       "address": "0x2c159c",
@@ -60820,9 +60829,10 @@
       "module": "_code",
       "object": "build/obj/_code/002c/asdCameraGetSavedRenderPairs.o",
       "size": 16,
-      "source": "src/_code/002c/asdCameraGetSavedRenderPairs.cpp",
+      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp",
       "target": "orig/target/_code/002c/asdCameraGetSavedRenderPairs.o",
-      "thumb": false
+      "thumb": false,
+      "file": "AsdSDK/Source/Gfx/Camera/AsdCamera"
     },
     {
       "address": "0x2c5030",
@@ -109470,9 +109480,10 @@
       "module": "_code",
       "object": "build/obj/_code/003e/FUN_003ed6c0.o",
       "size": 128,
-      "source": "src/_code/003e/FUN_003ed6c0.cpp",
+      "source": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp",
       "target": "orig/target/_code/003e/FUN_003ed6c0.o",
-      "thumb": false
+      "thumb": false,
+      "file": "AsdSDK/Source/Gfx/Camera/AsdCamera"
     },
     {
       "address": "0x3edf24",

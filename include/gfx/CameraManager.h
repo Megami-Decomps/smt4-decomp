@@ -20,7 +20,7 @@ struct ManagedCameraIV {
     /* 0x000 */ u8 data[0x508];
 };
 struct CameraManagerWorkIV {
-    /* 0x000 */ u8 unk000[0x80];
+    /* 0x000 */ ManagedCameraIV *registered[32];
     /* 0x080 */ ManagedCameraIV *active[2];
     /* 0x088 */ ManagedCameraIV cameras[2];
 };

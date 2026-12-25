@@ -4026,7 +4026,7 @@
           "_code",
           "AsdSDK/Source/Gfx/Camera/AsdCamera"
         ],
-        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/FUN_00105cac.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp"
       },
       "name": "_code/AsdSDK/Source/Gfx/Camera/AsdCamera/FUN_00105cac",
       "target_path": "orig/target/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/FUN_00105cac.o"
@@ -7054,7 +7054,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0010/asdCameraTableRelease.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp"
       },
       "name": "_code/0010/asdCameraTableRelease",
       "target_path": "orig/target/_code/0010/asdCameraTableRelease.o"
@@ -7317,7 +7317,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0010/asdCameraFreeWork.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp"
       },
       "name": "_code/0010/asdCameraFreeWork",
       "target_path": "orig/target/_code/0010/asdCameraFreeWork.o"
@@ -25356,7 +25356,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0014/FUN_00145e10.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp"
       },
       "name": "_code/0014/FUN_00145e10",
       "target_path": "orig/target/_code/0014/FUN_00145e10.o"
@@ -42430,7 +42430,7 @@
           "_code",
           "AsdSDK/Source/Gfx/Camera/AsdCamera"
         ],
-        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/asdCameraInitializeStereoChannels.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp"
       },
       "name": "_code/AsdSDK/Source/Gfx/Camera/AsdCamera/asdCameraInitializeStereoChannels",
       "target_path": "orig/target/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/asdCameraInitializeStereoChannels.o"
@@ -78541,7 +78541,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0024/asdCameraValueGet.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp"
       },
       "name": "_code/0024/asdCameraValueGet",
       "target_path": "orig/target/_code/0024/asdCameraValueGet.o"
@@ -85787,7 +85787,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0026/cameraRegistryRemove.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp"
       },
       "name": "_code/0026/cameraRegistryRemove",
       "target_path": "orig/target/_code/0026/cameraRegistryRemove.o"
@@ -91158,7 +91158,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0027/obj80Select.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp"
       },
       "name": "_code/0027/obj80Select",
       "target_path": "orig/target/_code/0027/obj80Select.o"
@@ -100208,7 +100208,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0029/FUN_00298d50.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp"
       },
       "name": "_code/0029/FUN_00298d50",
       "target_path": "orig/target/_code/0029/FUN_00298d50.o"
@@ -105364,7 +105364,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/002a/asdWorkAreaReset.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp"
       },
       "name": "_code/002a/asdWorkAreaReset",
       "target_path": "orig/target/_code/002a/asdWorkAreaReset.o"
@@ -117766,7 +117766,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/002c/asdCameraRegister.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp"
       },
       "name": "_code/002c/asdCameraRegister",
       "target_path": "orig/target/_code/002c/asdCameraRegister.o"
@@ -119875,7 +119875,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/002c/asdCameraGetSavedRenderPairs.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp"
       },
       "name": "_code/002c/asdCameraGetSavedRenderPairs",
       "target_path": "orig/target/_code/002c/asdCameraGetSavedRenderPairs.o"
@@ -215346,7 +215346,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003e/FUN_003ed6c0.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Gfx/Camera/AsdCamera/AsdCamera.cpp"
       },
       "name": "_code/003e/FUN_003ed6c0",
       "target_path": "orig/target/_code/003e/FUN_003ed6c0.o"
