@@ -6597,3 +6597,7 @@
 0044e348 g_acInitialized inferred size:0x1 nn::ac client module: set while the applet helpers hold the ac:u session (FUN_00351c58, FUN_00351ce8)
 0044e34c g_acReferences inferred size:0x4 nn::ac client module: number of open references to the ac:u session (FUN_00106c28)
 004c6410 g_acCriticalSection inferred size:0xc nn::ac client module: guards g_acReferences
+00378e28 _ZN9Obj421a58D1Ev inferred the delay effect destructor: stores Obj421a58's vtable (0x421a60) and is registered for g_soundDelayEffect by the soundEffect.cpp initialiser
+00464fd8 DAT_00464fd8 inferred renamed: AsdNgc.cpp's work buffer pointer
+00464fe8 DAT_00464fe8 inferred not an object: WAIT_TIME_ZERO of nn/os/WaitTimeSpans.h, the file's copy
+00464fd8 g_asdNgcBuffer inferred size:0x4 the 64 KB work buffer asdNgcInit allocates for nn::ngc

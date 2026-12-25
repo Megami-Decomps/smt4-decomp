@@ -47019,7 +47019,7 @@
           "_code",
           "AsdSDK/Source/Net/Ngc/AsdNgc"
         ],
-        "source_path": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcInit.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/AsdNgc.cpp"
       },
       "name": "_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcInit",
       "target_path": "orig/target/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcInit.o"
@@ -118922,7 +118922,7 @@
           "_code",
           "AsdSDK/Source/Net/Ngc/AsdNgc"
         ],
-        "source_path": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcCheckWords.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/AsdNgc.cpp"
       },
       "name": "_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcCheckWords",
       "target_path": "orig/target/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcCheckWords.o"
@@ -342585,7 +342585,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0050/FUN_0050dfe0.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/AsdNgc.cpp"
       },
       "name": "_code/0050/FUN_0050dfe0",
       "target_path": "orig/target/_code/0050/FUN_0050dfe0.o"

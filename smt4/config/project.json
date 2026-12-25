@@ -1147,12 +1147,9 @@
       "module": "_code",
       "object": "build/obj/_code/sound/soundEffect/soundEffectInitializeDelay.o",
       "size": 160,
-      "source": "src/_code/sound/soundEffect/soundEffectInitializeDelay.cpp",
+      "source": "src/_code/sound/soundEffect/soundEffect.cpp",
       "target": "orig/target/_code/sound/soundEffect/soundEffectInitializeDelay.o",
-      "thumb": false,
-      "multifile": [
-        "jyoucyuGetTableEntry"
-      ]
+      "thumb": false
     },
     {
       "address": "0x1037b4",
@@ -1204,7 +1201,7 @@
       "module": "_code",
       "object": "build/obj/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcInit.o",
       "size": 128,
-      "source": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcInit.cpp",
+      "source": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/AsdNgc.cpp",
       "target": "orig/target/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcInit.o",
       "thumb": false
     },
@@ -2494,7 +2491,7 @@
       "module": "_code",
       "object": "build/obj/_code/sound/soundEffect/soundEffectInitializeReverb.o",
       "size": 212,
-      "source": "src/_code/sound/soundEffect/soundEffectInitializeReverb.cpp",
+      "source": "src/_code/sound/soundEffect/soundEffect.cpp",
       "target": "orig/target/_code/sound/soundEffect/soundEffectInitializeReverb.o",
       "thumb": false
     },
@@ -23070,7 +23067,7 @@
       "module": "_code",
       "object": "build/obj/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcCheckWords.o",
       "size": 460,
-      "source": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcCheckWords.cpp",
+      "source": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/AsdNgc.cpp",
       "target": "orig/target/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcCheckWords.o",
       "thumb": false
     },
@@ -29535,7 +29532,7 @@
       "module": "_code",
       "object": "build/obj/_code/sound/soundEffect/soundEffectFreeBuffers.o",
       "size": 56,
-      "source": "src/_code/sound/soundEffect/soundEffectFreeBuffers.cpp",
+      "source": "src/_code/sound/soundEffect/soundEffect.cpp",
       "target": "orig/target/_code/sound/soundEffect/soundEffectFreeBuffers.o",
       "thumb": false
     },
@@ -92069,12 +92066,12 @@
     },
     {
       "address": "0x378e28",
-      "function": "FUN_00378e28",
+      "function": "_ZN9Obj421a58D1Ev",
       "module": "_code",
-      "object": "build/obj/_code/0037/FUN_00378e28.o",
+      "object": "build/obj/_code/0037/Obj421a58__dtor_Obj421a58.o",
       "size": 108,
-      "source": "src/_code/0037/FUN_00378e28.cpp",
-      "target": "orig/target/_code/0037/FUN_00378e28.o",
+      "source": "src/_code/0037/Obj421a58__dtor_Obj421a58.cpp",
+      "target": "orig/target/_code/0037/Obj421a58__dtor_Obj421a58.o",
       "thumb": false
     },
     {
@@ -109322,9 +109319,10 @@
       "module": "_code",
       "object": "build/obj/_code/003e/FUN_003eb514.o",
       "size": 84,
-      "source": "src/_code/003e/FUN_003eb514.cpp",
+      "source": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/AsdNgc.cpp",
       "target": "orig/target/_code/003e/FUN_003eb514.o",
-      "thumb": false
+      "thumb": false,
+      "file": "AsdSDK/Source/Net/Ngc/AsdNgc"
     },
     {
       "address": "0x3eb734",
@@ -109599,7 +109597,7 @@
       "module": "_code",
       "object": "build/obj/_code/sound/soundEffect/FUN_003efc88.o",
       "size": 200,
-      "source": "src/_code/sound/soundEffect/FUN_003efc88.cpp",
+      "source": "src/_code/sound/soundEffect/soundEffect.cpp",
       "target": "orig/target/_code/sound/soundEffect/FUN_003efc88.o",
       "thumb": false
     },

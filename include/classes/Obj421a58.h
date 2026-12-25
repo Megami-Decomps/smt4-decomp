@@ -24,11 +24,35 @@ public:
     virtual void slot3();
     virtual void slot4();
 
+    /* Clears the first word of every channel. Its own inline under clearChannels, as in the reverb (Obj421a78). */
+    void clearChannelWords()
+    {
+        for (s32 i = 0; i < channelCount; i++) {
+            channelA[i] = 0;
+        }
+    }
+
+    /* When initialized, drops the flag, the settings and the channels' words. */
+    void clearChannels()
+    {
+        if (unk5e != 0) {
+            unk5e = 0;
+            unk0c = 0;
+            unk10 = 0.0f;
+            unk14 = 0.0f;
+            flags18 = 0;
+            clearChannelWords();
+        }
+    }
+
 protected:
     /* 0x00: vtable pointer */
     /* 0x10 */ f32 unk10;
     /* 0x14 */ f32 unk14;
-    /* 0x18 */ u8 unk18;
+    union {
+        /* 0x18 */ u8 unk18;
+        /* 0x18 */ u32 flags18; /* cleared as a whole */
+    };
     /* 0x1C */ u32 unk1c;
     /* 0x20 */ u32 unk20;
     /* 0x24 */ u32 channelA[4];

@@ -23600,7 +23600,7 @@
       "module": "_code",
       "object": "build/obj/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcInit.o",
       "size": 128,
-      "source": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcInit.cpp",
+      "source": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/AsdNgc.cpp",
       "target": "orig/target/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcInit.o",
       "thumb": false
     },
@@ -60085,7 +60085,7 @@
       "module": "_code",
       "object": "build/obj/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcCheckWords.o",
       "size": 460,
-      "source": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcCheckWords.cpp",
+      "source": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/AsdNgc.cpp",
       "target": "orig/target/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcCheckWords.o",
       "thumb": false
     },
@@ -174819,9 +174819,10 @@
       "module": "_code",
       "object": "build/obj/_code/0050/FUN_0050dfe0.o",
       "size": 52,
-      "source": "src/_code/0050/FUN_0050dfe0.cpp",
+      "source": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/AsdNgc.cpp",
       "target": "orig/target/_code/0050/FUN_0050dfe0.o",
-      "thumb": false
+      "thumb": false,
+      "file": "AsdSDK/Source/Net/Ngc/AsdNgc"
     },
     {
       "address": "0x50e078",

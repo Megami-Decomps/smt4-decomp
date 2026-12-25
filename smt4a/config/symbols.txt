@@ -18457,3 +18457,4 @@ g_entryCollectionComparators = ncch:.rodata:0x52b5d4; // type:object size:0x88
 g_quadBlendModes = ncch:.bss:0x63098c; // type:object
 g_scriptVoiceSlot = ncch:.data:0x588fcc; // type:object
 g_appletSleepModuleState = ncch:.data:0x5891f4; // type:object
+g_asdNgcBuffer = ncch:.data:0x5b3fb0; // type:object size:0x4

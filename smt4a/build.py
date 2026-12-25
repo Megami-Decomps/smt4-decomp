@@ -502,7 +502,7 @@ def other_functions(obj, unit):
 
 def keep_initialiser(obj):
     """Reduce an object compiled with --split_sections to the file's static initialiser, the data it
-    constructs and its `.init_array` word: its section becomes `.text`, the other functions become
+    reaches and its `.init_array` word: its section becomes `.text`, the other functions become
     undefined symbols, each of them its own unit's to prove. (`carve` keeps no data: a function names the
     globals it uses, but the initialiser's object is the one that defines them.) Returns False (object
     untouched) when there is not exactly one initialiser, or it reaches a dropped function that no name resolves."""
@@ -517,6 +517,13 @@ def keep_initialiser(obj):
     relocations = {i: s["info"] for i, s in enumerate(sections) if s["type"] == 9}
     targets = lambda i: {symbols[struct.unpack_from("<I", data, at + 4)[0] >> 8]["shndx"]
                          for at in range(sections[i]["offset"], sections[i]["offset"] + sections[i]["size"], 8)}
+    reached, queue = {own}, [own]  # data only the other functions use (a file-scope static) is theirs
+    while queue:
+        at = queue.pop()
+        new = {t for r, applies in relocations.items() if applies == at for t in targets(r)} - reached
+        reached |= new
+        queue += new
+    dropped |= {i for i, s in enumerate(sections) if s["type"] in (1, 8) and s["flags"] & 0x2 and i not in reached}
     for i, section in enumerate(sections):
         # The unwind entry and the debug frame armcc writes for each function go with it.
         if section["type"] == 0x70000001 and section["link"] in dropped:

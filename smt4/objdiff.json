@@ -2768,7 +2768,7 @@
           "_code",
           "sound/soundEffect"
         ],
-        "source_path": "src/_code/sound/soundEffect/soundEffectInitializeDelay.cpp"
+        "source_path": "src/_code/sound/soundEffect/soundEffect.cpp"
       },
       "name": "_code/sound/soundEffect/soundEffectInitializeDelay",
       "target_path": "orig/target/_code/sound/soundEffect/soundEffectInitializeDelay.o"
@@ -2872,7 +2872,7 @@
           "_code",
           "AsdSDK/Source/Net/Ngc/AsdNgc"
         ],
-        "source_path": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcInit.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/AsdNgc.cpp"
       },
       "name": "_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcInit",
       "target_path": "orig/target/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcInit.o"
@@ -5330,7 +5330,7 @@
           "_code",
           "sound/soundEffect"
         ],
-        "source_path": "src/_code/sound/soundEffect/soundEffectInitializeReverb.cpp"
+        "source_path": "src/_code/sound/soundEffect/soundEffect.cpp"
       },
       "name": "_code/sound/soundEffect/soundEffectInitializeReverb",
       "target_path": "orig/target/_code/sound/soundEffect/soundEffectInitializeReverb.o"
@@ -45965,7 +45965,7 @@
           "_code",
           "AsdSDK/Source/Net/Ngc/AsdNgc"
         ],
-        "source_path": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcCheckWords.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/AsdNgc.cpp"
       },
       "name": "_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcCheckWords",
       "target_path": "orig/target/_code/AsdSDK/Source/Net/Ngc/AsdNgc/asdNgcCheckWords.o"
@@ -58546,7 +58546,7 @@
           "_code",
           "sound/soundEffect"
         ],
-        "source_path": "src/_code/sound/soundEffect/soundEffectFreeBuffers.cpp"
+        "source_path": "src/_code/sound/soundEffect/soundEffect.cpp"
       },
       "name": "_code/sound/soundEffect/soundEffectFreeBuffers",
       "target_path": "orig/target/_code/sound/soundEffect/soundEffectFreeBuffers.o"
@@ -181160,13 +181160,13 @@
       "target_path": "orig/target/_code/0037/Obj421a58__Obj421a58.o"
     },
     {
-      "base_path": "build/obj/_code/0037/FUN_00378e28.o",
+      "base_path": "build/obj/_code/0037/Obj421a58__dtor_Obj421a58.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00378e28",
+            "name": "_ZN9Obj421a58D1Ev",
             "size": 108,
             "vram": "0x378e28"
           }
@@ -181174,10 +181174,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0037/FUN_00378e28.cpp"
+        "source_path": "src/_code/0037/Obj421a58__dtor_Obj421a58.cpp"
       },
-      "name": "_code/0037/FUN_00378e28",
-      "target_path": "orig/target/_code/0037/FUN_00378e28.o"
+      "name": "_code/0037/Obj421a58__dtor_Obj421a58",
+      "target_path": "orig/target/_code/0037/Obj421a58__dtor_Obj421a58.o"
     },
     {
       "base_path": "build/obj/_code/0037/nw_snd_FxReverb_Initialize.o",
@@ -215083,7 +215083,7 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003e/FUN_003eb514.cpp"
+        "source_path": "src/_code/AsdSDK/Source/Net/Ngc/AsdNgc/AsdNgc.cpp"
       },
       "name": "_code/003e/FUN_003eb514",
       "target_path": "orig/target/_code/003e/FUN_003eb514.o"
@@ -215608,7 +215608,7 @@
           "_code",
           "sound/soundEffect"
         ],
-        "source_path": "src/_code/sound/soundEffect/FUN_003efc88.cpp"
+        "source_path": "src/_code/sound/soundEffect/soundEffect.cpp"
       },
       "name": "_code/sound/soundEffect/FUN_003efc88",
       "target_path": "orig/target/_code/sound/soundEffect/FUN_003efc88.o"

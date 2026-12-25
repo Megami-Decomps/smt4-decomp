@@ -9380,3 +9380,4 @@
 0015a450 appletSleepHookRemove inferred twin of smt4 appletSleepHookRemove (w97-r1)
 001a9f08 asdGxCommandBufferSaveSnapshot inferred twin of smt4 asdGxCommandBufferSaveSnapshot (w97-r1)
 001a6fbc orientedBoundsUpdateAxes inferred twin of smt4 orientedBoundsUpdateAxes (w97-r1)
+005b3fb0 g_asdNgcBuffer inferred size:0x4 the 64 KB work buffer asdNgcInit allocates for nn::ngc

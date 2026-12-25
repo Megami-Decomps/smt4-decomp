@@ -6685,3 +6685,4 @@
 0011d2d0 appletSleepHookRemove
 0014d8c8 asdGxCommandBufferSaveSnapshot
 0014ce2c orientedBoundsUpdateAxes
+00378e28 _ZN9Obj421a58D1Ev

@@ -1,4 +1,4 @@
-#include "classes/ThreadedTextScanner.h"
+#include "AsdSDK/Source/Net/Ngc/AsdNgc.h"
 
 ThreadedTextScanner::~ThreadedTextScanner()
 {
