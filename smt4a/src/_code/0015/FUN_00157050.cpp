@@ -1,4 +1,5 @@
-/* NON_MATCHING: the output and depth pair are reached through the core block at state+0x10 and the parameter block at 0x17C, like retail; remaining: the parameter-block address (`add r4, r4, #380`) is formed before the transform argument here, after it in retail. */
+/* NON_MATCHING: the output and depth pair are reached through the core block at state+0x10 and the parameter block at 0x17C, like retail; remaining: the parameter-block address (`add r4, r4, #380`) is formed before the transform argument here, after it in retail. A local for the transform
+ * pointer, used once, reproduces it; nothing else supports one. */
 #include "shard/W9_W9Match8_WorkRecords.h"
 
 extern "C" {

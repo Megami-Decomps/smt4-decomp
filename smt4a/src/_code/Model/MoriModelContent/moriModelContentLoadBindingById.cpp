@@ -1,12 +1,10 @@
 #include "common.h"
 #include <new>
 #include "classes/Obj557b58.h"
-#include "Model/MoriModelContent.h"
+#include "Model/MoriModelBody.h"
 #include "Model/MoriModelResource.h"
 
 extern "C" {
-
-extern char g_moriModelContentSourcePath[];     /* "c:\\SMT4F\\SMT4F\\sdds4\\program\\Model\\MoriModelContent.cpp" */
 
 /* Content constructor: loads the model resource with the content's request options, then creates its binding object (MoriModelContent.cpp line 251). */
 void moriModelContentLoadBindingById(MoriModelContent *content, u32 id)

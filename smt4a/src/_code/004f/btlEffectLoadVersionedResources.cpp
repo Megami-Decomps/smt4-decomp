@@ -1,5 +1,5 @@
-/* NON_MATCHING: the frame is allocated before the request check, and armcc keeps the
- * path workspace's base instead of the formatted path's address in a saved register. */
+/* NON_MATCHING: 4 lines, scheduling only: the frame is allocated before the request load, and the formatted path's
+ * address is formed before the loop constants (retail forms it last). */
 #include "AsdSDK/AsdMemUtil.h"
 #include "battle/BtlEffectNameTests.h"
 #include "runtime/Stdio.h"
@@ -16,11 +16,11 @@ u32 FUN_003478dc(u32 id, const char *version);
 /* Registers versioned effects from the first four names of its request. */
 extern "C" void btlEffectLoadVersionedResources(BtlEffectWorkA *owner)
 {
-    /* unit-local: the workspace used to format and copy the path. */
-    struct EffectPaths { char path[128]; char formatted[128]; };
-
     if (owner->request == NULL)
         return;
+    char path[128];
+    char formatted[128];
+    char *formattedPath = formatted;
 
     enum { EFFECT_COUNT = 4 };
     s32 index = 0;
@@ -32,12 +32,11 @@ extern "C" void btlEffectLoadVersionedResources(BtlEffectWorkA *owner)
             btlEffectHasIgnoredPrefix(name) || btlEffectIsIgnoredNameB(name))
             continue;
 
-        EffectPaths paths;
-        sysMemClear(paths.path, sizeof(paths.path));
-        sysMemClear(paths.formatted, sizeof(paths.formatted));
-        __2sprintf(paths.formatted, DAT_005284c0, name);
-        libc_strcpy(paths.path, paths.formatted);
-        if (libc_strlen(paths.path) == 0)
+        sysMemClear(path, sizeof(path));
+        sysMemClear(formatted, sizeof(formatted));
+        __2sprintf(formatted, DAT_005284c0, name);
+        libc_strcpy(path, formattedPath);
+        if (libc_strlen(path) == 0)
             continue;
 
         BtlEffectFileSlot *slot = &owner->slots[index];

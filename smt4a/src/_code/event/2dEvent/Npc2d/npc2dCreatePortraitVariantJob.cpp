@@ -1,6 +1,7 @@
 /* NON_MATCHING: the initial job stores and placement dispatch use different saved registers and
  * cross-jump a different placement store. The speed literal and callback pointers pool in another order. */
 #include "event/2dEvent/2dEventTex.h"
+#include "event/2dEvent/Npc2dProcess.h"
 #include "shard/W6_W6Match8_NpcTextureEffect.h"
 #include "AsdSDK/AsdDebug.h"
 #include "AsdSDK/AsdMemAlloc.h"
@@ -15,12 +16,10 @@
 
 extern "C" {
 extern const char DAT_0052f4fc[];
-extern const s8 DAT_0052f4f0[];
 s32 gameFlagIsSet(u32 flag);
 s32 eventIsSkipping();
 s32 aocRunByName(AocSystemA *system, u32 table, u32 file, s32 mode);
 s32 npc2dPortraitUpdate(u32 job);
-void FUN_0034da3c(u32 job);
 
 /* Creates a portrait using the selected add-on record and registers its process. */
 u32 npc2dCreatePortraitVariantJob(u32 id, s32 placement, u32 variant)

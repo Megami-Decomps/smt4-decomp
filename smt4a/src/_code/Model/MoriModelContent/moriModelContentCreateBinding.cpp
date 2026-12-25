@@ -2,11 +2,9 @@
 #include "common.h"
 #include <new>
 #include "classes/Obj557b58.h"
-#include "Model/MoriModelContent.h"
+#include "Model/MoriModelBody.h"
 
 extern "C" {
-
-extern char g_moriModelContentSourcePath[];     /* "c:\SMT4F\SMT4F\sdds4\program\Model\MoriModelContent.cpp" */
 
 void moriModelContentCreateBinding(MoriModelContent *content)
 {

@@ -1,4 +1,3 @@
-/* NON_MATCHING: only the owner->writer load is scheduled before the program argument here (retail loads it after, through the copied owner register). */
 #include "gfx/ModelMatrixUpload.h"
 #include "AsdSDK/Source/Gfx/Text/AsdText.h"
 #include "Model/MoriModelEffect.h"
@@ -13,10 +12,11 @@ void gfxCommandVectorResetAt(ModelCommandWriter *writer, u32 *begin);
 void FUN_00157c3c(ModelMatrixUploadOwner *owner, ModelMatrixUploadSource *source,
                   u32, u32 *)
 {
+    u32 program = source->program;
     const f32 *projection = source->projection;
     const f32 *model = source->model;
     ModelCommandWriter *writer = owner->writer;
-    FUN_00177684(source->program, 1, 1);
+    FUN_00177684(program, 1, 1);
     gfxCommandVectorResetAt(writer, reinterpret_cast<u32 *>(asdGxGetCommandCursor()));
     u32 *commands = writer->cursor;
     gpuAppendVertexUniformMatrix4x4(&commands, owner->projectionRegister, projection);
