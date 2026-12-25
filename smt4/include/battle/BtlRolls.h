@@ -8,12 +8,12 @@
 #include "battle/BtlMainAccess.h"
 #include "battle/BtlAffinityFlags.h"
 #include "battle/BtlAilmentList.h"
+#include "battle/BtlBuildSummary.h"
 #include "battle/BtlDamage.h"
 #include "battle/BtlEntryLookup.h"
 #include "battle/BtlRollResults.h"
 #include "battle/BtlStatusFlags.h"
 #include "battle/BattleBalanceRow.h"
-#include "battle/BattleEntrySummary.h"
 #include "gamedata/ConsumableRecord.h"
 #include "gamedata/SkillDataLookup.h"
 #include "shard/PassiveSkill.h"
@@ -53,7 +53,6 @@
 
 extern "C" {
 
-void btlEntryBuildSummary(BattleEntrySummary *summary, BtlMainState *battle, const BtlEntry *entry);
 u32 btlSkillHitFlags(u32 targetId, u32 element, s32 category, s32 skillElement);
 u32 btlGetPassiveAffinityOverride(u32 listedId, u32 slot);
 void btlEntryGetPassiveSkillIds(const BtlEntry *entry, u16 *skillIds);

@@ -8,7 +8,7 @@
 #include "battle/BattleEntrySummary.h"
 
 extern "C" {
-BattleEntrySummary btlEntryBuildSummary(BtlMainState *state, BtlEntry *entry);
+BattleEntrySummary btlEntryBuildSummary(BtlMainState *state, BtlEntry *entry); // declcheck: local (returns the summary by value, as this unit compiles best)
 void selectionCopySupportedValue(u16 value, u32 *output); // declcheck: local (the shared declaration does not compile here or changes this unit)
 u32 playerGetSkillRank(u32 skillId);
 

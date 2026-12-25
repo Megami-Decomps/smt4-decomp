@@ -1,4 +1,5 @@
 /* NON_MATCHING: the logic is retail's (tools/behave.py: same calls and result in every run); the code is not yet. */
+#include "battle/BtlBuildSummary.h"
 #include "battle/BtlMainAccess.h"
 #include "battle/BtlDamage.h"
 #include "battle/BtlStatusFlags.h"
@@ -11,7 +12,6 @@
 #include "gamedata/UnitRecordAccess.h"
 
 extern "C" {
-void btlEntryBuildSummary(BattleEntrySummary *info, BtlMainState *battle, BtlEntry *entry);
 
 /* The MP a skill of `attacker` takes from `target` (`wantDamage`) or an item restores to it; -1 when that does not apply.
  * A target id of 109 and up is a unit in reserve. */

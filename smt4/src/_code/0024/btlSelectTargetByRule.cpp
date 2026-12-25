@@ -1,6 +1,7 @@
 /* NON_MATCHING: the logic is retail's (tools/behave.py: same calls and memory in every run); the code is not yet. Retail compiles the
  * side tests as tst/moveq and the first switch as a jump table, and shares one stack slot between the attack's summary and
  * the candidates; the build folds the tests into bic arithmetic and compares the action kinds one by one. */
+#include "battle/BtlBuildSummary.h"
 #include "battle/BtlMainAccess.h"
 #include "battle/BattleUnitSlot.h"
 #include "battle/BattleEntrySummary.h"
@@ -11,7 +12,6 @@
 
 extern "C" {
 
-void btlEntryBuildSummary(BattleEntrySummary *result, BtlMainState *state, const BtlEntry *entry);
 void btlMarkLowestHpUnit(BtlMainState **owner);
 void btlMarkHighestHpUnit(BtlMainState **owner);
 void btlMarkUnitByHpRank(BtlMainState **owner, s32 rank);

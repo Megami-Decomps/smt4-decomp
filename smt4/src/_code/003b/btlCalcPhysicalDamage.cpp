@@ -11,7 +11,7 @@
 
 extern "C" {
 
-BattleEntrySummary btlEntryBuildSummary(BtlMainState* main, BtlEntry* entry);
+BattleEntrySummary btlEntryBuildSummary(BtlMainState* main, BtlEntry* entry); // declcheck: local (returns the summary by value, as this unit compiles best)
 void selectionCopySupportedValue(u32 id, u32* out); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 playerGetSkillRank(s32 id);
 
