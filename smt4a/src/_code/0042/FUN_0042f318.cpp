@@ -4,7 +4,7 @@
 #include "nn/Result.h"
 
 extern "C" {
-extern u32 g_asdCecMessageBoxCriticalSection;
+extern u32 g_cecBoxCriticalSection;
 void nn_os_CriticalSection_Enter(void *section);
 void nn_os_CriticalSection_Leave(void *section);
 s32 nn_cec_CTR_MessageBox_ReadOutBoxIndex(AsdCecMessageBox *box);
@@ -21,9 +21,9 @@ s32 FUN_0042f318(AsdCecMessageBox *box, s32 kind)
         s32 (*refresh)(AsdCecMessageBox *, u32 id, u32 first, u32 second, u32 third);
     };
     CecMessageBoxOpenView *view = reinterpret_cast<CecMessageBoxOpenView *>(box);
-    nn_os_CriticalSection_Enter(&g_asdCecMessageBoxCriticalSection);
+    nn_os_CriticalSection_Enter(&g_cecBoxCriticalSection);
     if (view->id == 0) {
-        nn_os_CriticalSection_Leave(&g_asdCecMessageBoxCriticalSection);
+        nn_os_CriticalSection_Leave(&g_cecBoxCriticalSection);
         return static_cast<s32>(0xc8810bea);
     }
     u32 info[2];
@@ -45,7 +45,7 @@ s32 FUN_0042f318(AsdCecMessageBox *box, s32 kind)
             nn_cec_CTR_MessageBox_WriteBoxInfo(box, 0, &view->inbox.header, view->inbox.ids);
         }
     }
-    nn_os_CriticalSection_Leave(&g_asdCecMessageBoxCriticalSection);
+    nn_os_CriticalSection_Leave(&g_cecBoxCriticalSection);
     return result;
 }
 }

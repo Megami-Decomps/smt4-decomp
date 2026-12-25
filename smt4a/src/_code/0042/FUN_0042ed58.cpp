@@ -23,8 +23,8 @@ typedef struct {
     unsigned int sp60; /* 0x60: local_60 */
 } param_13_stack;
 
-extern unsigned char g_asdCecModuleFlags; /* 0x5b448b */
-extern signed char DAT_005b448c; /* 0x5b448c */
+extern unsigned char g_cecBoxOpen; /* 0x5b448b */
+extern signed char g_cecBoxServiceStarted; /* 0x5b448c */
 
 /* Supplied declaration required: asdSaveHeaderBuildCalendarTime. */
 /* Supplied declaration required: sysMemClear. */
@@ -75,7 +75,7 @@ unsigned int FUN_0042ed58(int *param_1,unsigned int param_2,int param_3,int para
   if (param_2 == 0) {
     temp_v0 = 0xc8810bea;
   }
-  DAT_005b448c = '\x01';
+  g_cecBoxServiceStarted = '\x01';
   param_1[1] = param_2;
   if (param_2 == 0) {
     return temp_v0;
@@ -108,7 +108,7 @@ unsigned int FUN_0042ed58(int *param_1,unsigned int param_2,int param_3,int para
             do {
               temp_v0 = nn_cec_CTR_Base64Str2CecTitleId((unsigned char *)(param_1 + (int)piVar3 * 4 + 7));
               if (temp_v0 >> 8 == param_2 >> 8) {
-                if (DAT_005b448c != '\0') {
+                if (g_cecBoxServiceStarted != '\0') {
                   FUN_0042d5b4(0);
                 }
                 param_1[1] = 0;
@@ -187,7 +187,7 @@ unsigned int FUN_0042ed58(int *param_1,unsigned int param_2,int param_3,int para
                 else {
                   temp_v0 = nn_cec_CTR_MessageBox_SetMessageBoxData((unsigned int)param_1,0x65,param_5,param_6);
                   if ((temp_v0 & 0x80000000) == 0) {
-                    g_asdCecModuleFlags = 1;
+                    g_cecBoxOpen = 1;
                     return 0;
                   }
                   temp_v3 = (unsigned char *)0x0;
@@ -198,13 +198,13 @@ unsigned int FUN_0042ed58(int *param_1,unsigned int param_2,int param_3,int para
                 }
               }
             }
-            if (DAT_005b448c != '\0') {
+            if (g_cecBoxServiceStarted != '\0') {
               FUN_0042d5b4(0);
             }
             param_1[1] = 0;
             return temp_v0;
           }
-          if (DAT_005b448c != '\0') {
+          if (g_cecBoxServiceStarted != '\0') {
             FUN_0042d5b4(0);
           }
           param_1[1] = 0;

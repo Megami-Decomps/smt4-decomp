@@ -6,7 +6,7 @@
 #include "shard/W6_W6Match1_CriticalSection.h"
 
 extern "C" {
-extern CriticalSection g_asdCecMessageBoxCriticalSection;
+extern CriticalSection g_cecBoxCriticalSection;
 s32 nn_cec_CTR_MessageBox_ReadOutBoxIndex(AsdCecMessageBox *box);
 s32 nn_cec_CTR_MessageBox_WriteBoxInfo(AsdCecMessageBox *box, s32 kind, CecMessageIndexHeader *header, AsdCecMessageIndexEntry *ids); // declcheck: local (protos__code.h has only the decompiler's untyped prototype)
 
@@ -21,7 +21,7 @@ nn::Result FUN_00358664(AsdCecMessageBox *box, s32 kind)
         s32 (*refresh)(AsdCecMessageBox *, u32 id, u32 first, u32 second, u32 third);
     };
     CecMessageBoxOpenView *view = reinterpret_cast<CecMessageBoxOpenView *>(box);
-    ScopedCriticalLock lock(&g_asdCecMessageBoxCriticalSection);
+    ScopedCriticalLock lock(&g_cecBoxCriticalSection);
     if (view->id == 0) {
         return static_cast<s32>(0xc8810bea);
     }

@@ -36615,9 +36615,21 @@
       "module": "_code",
       "object": "build/obj/_code/0023/FUN_00238f4c.o",
       "size": 488,
-      "source": "src/_code/0023/FUN_00238f4c.cpp",
+      "source": "src/_code/nn/cec/MessageBox.cpp",
       "target": "orig/target/_code/0023/FUN_00238f4c.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/cec",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x239148",
@@ -86139,9 +86151,21 @@
       "module": "_code",
       "object": "build/obj/_code/0035/FUN_00358014.o",
       "size": 136,
-      "source": "src/_code/0035/FUN_00358014.cpp",
+      "source": "src/_code/nn/cec/MessageBox.cpp",
       "target": "orig/target/_code/0035/FUN_00358014.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/cec",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x3580a4",
@@ -86199,9 +86223,21 @@
       "module": "_code",
       "object": "build/obj/_code/0035/FUN_003588fc.o",
       "size": 212,
-      "source": "src/_code/0035/FUN_003588fc.cpp",
+      "source": "src/_code/nn/cec/MessageBox.cpp",
       "target": "orig/target/_code/0035/FUN_003588fc.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/cec",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x3589dc",
@@ -86209,9 +86245,21 @@
       "module": "_code",
       "object": "build/obj/_code/0035/FUN_003589dc.o",
       "size": 136,
-      "source": "src/_code/0035/FUN_003589dc.cpp",
+      "source": "src/_code/nn/cec/MessageBox.cpp",
       "target": "orig/target/_code/0035/FUN_003589dc.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/cec",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x358a6c",
@@ -86219,9 +86267,21 @@
       "module": "_code",
       "object": "build/obj/_code/0035/FUN_00358a6c.o",
       "size": 124,
-      "source": "src/_code/0035/FUN_00358a6c.cpp",
+      "source": "src/_code/nn/cec/MessageBox.cpp",
       "target": "orig/target/_code/0035/FUN_00358a6c.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/cec",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x358af0",
@@ -86229,9 +86289,21 @@
       "module": "_code",
       "object": "build/obj/_code/0035/FUN_00358af0.o",
       "size": 112,
-      "source": "src/_code/0035/FUN_00358af0.cpp",
+      "source": "src/_code/nn/cec/MessageBox.cpp",
       "target": "orig/target/_code/0035/FUN_00358af0.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/cec",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x358b68",
@@ -86239,9 +86311,21 @@
       "module": "_code",
       "object": "build/obj/_code/0035/FUN_00358b68.o",
       "size": 180,
-      "source": "src/_code/0035/FUN_00358b68.cpp",
+      "source": "src/_code/nn/cec/MessageBox.cpp",
       "target": "orig/target/_code/0035/FUN_00358b68.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/cec",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x358c24",
@@ -106529,9 +106613,21 @@
       "module": "_code",
       "object": "build/obj/_code/003e/FUN_003e06ec.o",
       "size": 112,
-      "source": "src/_code/003e/FUN_003e06ec.cpp",
+      "source": "src/_code/nn/cec/MessageBox.cpp",
       "target": "orig/target/_code/003e/FUN_003e06ec.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/cec",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x3e0764",
@@ -106539,9 +106635,21 @@
       "module": "_code",
       "object": "build/obj/_code/003e/FUN_003e0764.o",
       "size": 116,
-      "source": "src/_code/003e/FUN_003e0764.cpp",
+      "source": "src/_code/nn/cec/MessageBox.cpp",
       "target": "orig/target/_code/003e/FUN_003e0764.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/cec",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x3e07e0",
@@ -106569,9 +106677,21 @@
       "module": "_code",
       "object": "build/obj/_code/003e/FUN_003e0944.o",
       "size": 120,
-      "source": "src/_code/003e/FUN_003e0944.cpp",
+      "source": "src/_code/nn/cec/MessageBox.cpp",
       "target": "orig/target/_code/003e/FUN_003e0944.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/cec",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x3e09c4",
@@ -106579,9 +106699,21 @@
       "module": "_code",
       "object": "build/obj/_code/003e/FUN_003e09c4.o",
       "size": 124,
-      "source": "src/_code/003e/FUN_003e09c4.cpp",
+      "source": "src/_code/nn/cec/MessageBox.cpp",
       "target": "orig/target/_code/003e/FUN_003e09c4.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/cec",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x3e0a48",
@@ -109854,9 +109986,21 @@
       "module": "_code",
       "object": "build/obj/_code/003f/FUN_003f2134.o",
       "size": 108,
-      "source": "src/_code/003f/FUN_003f2134.cpp",
+      "source": "src/_code/nn/cec/MessageBox.cpp",
       "target": "orig/target/_code/003f/FUN_003f2134.o",
-      "thumb": false
+      "thumb": false,
+      "file": "nn/cec",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ]
     },
     {
       "address": "0x3f2464",

@@ -4,7 +4,7 @@
 #include "nn/Result.h"
 
 extern "C" {
-extern CriticalSection g_asdCecMessageBoxCriticalSection;
+extern CriticalSection g_cecBoxCriticalSection;
 nn::Result FUN_00501928(AsdCecMessageBox *box, s32 kind, const u8 *messageId);
 CecMessageKeyHeader *nn_cec_CTR_MessageBox_GetMessHeader(AsdCecMessageBox *box, s32 kind, u32 index);
 u32 nn_cec_CTR_MessageBox_WriteBoxInfo(MessageBox *box, s32 kind, const void *header, const void *data);
@@ -28,7 +28,7 @@ static __inline u32 cecMessageBoxGetMessageBytes(MessageBox *box, s32 kind, cons
 extern "C" u32 FUN_0042e388(MessageBox *box, s32 kind, const CecMessageKey *key, s32 commit)
 {
     CecMessageBoxCacheView *work = reinterpret_cast<CecMessageBoxCacheView *>(box);
-    ScopedCriticalLock lock(g_asdCecMessageBoxCriticalSection);
+    ScopedCriticalLock lock(g_cecBoxCriticalSection);
     if (box->id == 0) {
         return 0xc8810bea;
     }

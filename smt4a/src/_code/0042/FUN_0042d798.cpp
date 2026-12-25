@@ -35,8 +35,8 @@ struct CecModuleView {
 };
 
 extern "C" {
-extern CecModuleFlags g_asdCecModuleFlags;
-extern CriticalSection g_asdCecMessageBoxCriticalSection, DAT_006426cc;
+extern CecModuleFlags g_cecBoxOpen;
+extern CriticalSection g_cecBoxCriticalSection, g_cecBoxDataCriticalSection;
 u32 handlerRefForward(u32 size, u32 alignment);
 void FUN_00430e58(u32 buffer);
 void __aeabi_memcpy(void *destination, const void *source, u32 bytes);
@@ -46,8 +46,8 @@ void __aeabi_memcpy(void *destination, const void *source, u32 bytes);
 s32 FUN_0042d798(MessageBox *box, CecMessageIndexHeader *header, const void **entries, u32 capacity, s32 kind)
 {
     CecBoxView *view = reinterpret_cast<CecBoxView *>(box);
-    CecModuleView *flags = reinterpret_cast<CecModuleView *>(&g_asdCecModuleFlags);
-    nn_os_CriticalSection_Enter(&g_asdCecMessageBoxCriticalSection);
+    CecModuleView *flags = reinterpret_cast<CecModuleView *>(&g_cecBoxOpen);
+    nn_os_CriticalSection_Enter(&g_cecBoxCriticalSection);
     s32 result;
     if (box->id == 0) {
         result = CEC_ERROR_BOX_CLOSED;
@@ -65,14 +65,14 @@ s32 FUN_0042d798(MessageBox *box, CecMessageIndexHeader *header, const void **en
             if (kind != 0) {
                 if (kind == 1 && flags->outboxOwned) {
                     header->count = 0;
-                    nn_os_CriticalSection_Enter(&DAT_006426cc);
+                    nn_os_CriticalSection_Enter(&g_cecBoxDataCriticalSection);
                     if (flags->outboxOwned) {
                         FUN_00430e58(view->outboxBuffer);
                         flags->outboxOwned = 0;
                     }
-                    nn_os_CriticalSection_Leave(&DAT_006426cc);
+                    nn_os_CriticalSection_Leave(&g_cecBoxDataCriticalSection);
                 }
-                nn_os_CriticalSection_Enter(&DAT_006426cc);
+                nn_os_CriticalSection_Enter(&g_cecBoxDataCriticalSection);
                 if (flags->outboxOwned) {
                     FUN_00430e58(view->outboxBuffer);
                     flags->outboxOwned = 0;
@@ -81,14 +81,14 @@ s32 FUN_0042d798(MessageBox *box, CecMessageIndexHeader *header, const void **en
                 if (view->outboxBuffer != 0) {
                     flags->outboxOwned = 1;
                     status = 0;
-                    nn_os_CriticalSection_Leave(&DAT_006426cc);
+                    nn_os_CriticalSection_Leave(&g_cecBoxDataCriticalSection);
                 } else {
                     flags->outboxOwned = 0;
-                    nn_os_CriticalSection_Leave(&DAT_006426cc);
+                    nn_os_CriticalSection_Leave(&g_cecBoxDataCriticalSection);
                 }
                 if (nnResultIsFailure(status)) {
                     header->count = 0;
-                    nn_os_CriticalSection_Leave(&g_asdCecMessageBoxCriticalSection);
+                    nn_os_CriticalSection_Leave(&g_cecBoxCriticalSection);
                     return CEC_ERROR_NO_MEMORY;
                 }
                 status = box->vtbl->writeListKeyed(box, reinterpret_cast<void *>(view->outboxBuffer), bufferSize,
@@ -97,14 +97,14 @@ s32 FUN_0042d798(MessageBox *box, CecMessageIndexHeader *header, const void **en
             } else {
                 if (flags->inboxOwned) {
                     header->count = 0;
-                    nn_os_CriticalSection_Enter(&DAT_006426cc);
+                    nn_os_CriticalSection_Enter(&g_cecBoxDataCriticalSection);
                     if (flags->inboxOwned) {
                         FUN_00430e58(view->inboxBuffer);
                         flags->inboxOwned = 0;
                     }
-                    nn_os_CriticalSection_Leave(&DAT_006426cc);
+                    nn_os_CriticalSection_Leave(&g_cecBoxDataCriticalSection);
                 }
-                nn_os_CriticalSection_Enter(&DAT_006426cc);
+                nn_os_CriticalSection_Enter(&g_cecBoxDataCriticalSection);
                 if (flags->inboxOwned) {
                     FUN_00430e58(view->inboxBuffer);
                     flags->inboxOwned = 0;
@@ -113,14 +113,14 @@ s32 FUN_0042d798(MessageBox *box, CecMessageIndexHeader *header, const void **en
                 if (view->inboxBuffer != 0) {
                     flags->inboxOwned = 1;
                     status = 0;
-                    nn_os_CriticalSection_Leave(&DAT_006426cc);
+                    nn_os_CriticalSection_Leave(&g_cecBoxDataCriticalSection);
                 } else {
                     flags->inboxOwned = 0;
-                    nn_os_CriticalSection_Leave(&DAT_006426cc);
+                    nn_os_CriticalSection_Leave(&g_cecBoxDataCriticalSection);
                 }
                 if (nnResultIsFailure(status)) {
                     header->count = 0;
-                    nn_os_CriticalSection_Leave(&g_asdCecMessageBoxCriticalSection);
+                    nn_os_CriticalSection_Leave(&g_cecBoxCriticalSection);
                     return CEC_ERROR_NO_MEMORY;
                 }
                 status = box->vtbl->writeListKeyed(box, reinterpret_cast<void *>(view->inboxBuffer), bufferSize,
@@ -130,7 +130,7 @@ s32 FUN_0042d798(MessageBox *box, CecMessageIndexHeader *header, const void **en
             if (nnResultIsSuccess(status) && indexSize != 0) {
                 if (indexSize < 32 || (__aeabi_memcpy(header, reinterpret_cast<void *>(buffer), 32), header->size != indexSize) ||
                     indexSize < header->count * 0x70 + 32U) {
-                    nn_os_CriticalSection_Leave(&g_asdCecMessageBoxCriticalSection);
+                    nn_os_CriticalSection_Leave(&g_cecBoxCriticalSection);
                     return CEC_ERROR_BAD_INDEX;
                 }
                 u32 record = buffer + 32;
@@ -138,7 +138,7 @@ s32 FUN_0042d798(MessageBox *box, CecMessageIndexHeader *header, const void **en
                     CecMessageRecord copy;
                     __aeabi_memcpy(&copy, reinterpret_cast<void *>(record), 0x70);
                     if (copy.signature != 0x6060 || copy.boxId != box->id) {
-                        nn_os_CriticalSection_Leave(&g_asdCecMessageBoxCriticalSection);
+                        nn_os_CriticalSection_Leave(&g_cecBoxCriticalSection);
                         return CEC_ERROR_BAD_INDEX;
                     }
                     entries[i] = reinterpret_cast<void *>(record);
@@ -146,30 +146,30 @@ s32 FUN_0042d798(MessageBox *box, CecMessageIndexHeader *header, const void **en
                 }
                 if (bufferSize != 0) {
                     result = 0;
-                    nn_os_CriticalSection_Leave(&g_asdCecMessageBoxCriticalSection);
+                    nn_os_CriticalSection_Leave(&g_cecBoxCriticalSection);
                     return result;
                 }
             } else {
                 header->count = 0;
                 if (kind != 0) {
-                    nn_os_CriticalSection_Enter(&DAT_006426cc);
+                    nn_os_CriticalSection_Enter(&g_cecBoxDataCriticalSection);
                     if (flags->outboxOwned) {
                         FUN_00430e58(view->outboxBuffer);
                         flags->outboxOwned = 0;
                     }
                 } else {
-                    nn_os_CriticalSection_Enter(&DAT_006426cc);
+                    nn_os_CriticalSection_Enter(&g_cecBoxDataCriticalSection);
                     if (flags->inboxOwned) {
                         FUN_00430e58(view->inboxBuffer);
                         flags->inboxOwned = 0;
                     }
                 }
-                nn_os_CriticalSection_Leave(&DAT_006426cc);
+                nn_os_CriticalSection_Leave(&g_cecBoxDataCriticalSection);
             }
         }
         result = CEC_ERROR_NO_DATA;
     }
-    nn_os_CriticalSection_Leave(&g_asdCecMessageBoxCriticalSection);
+    nn_os_CriticalSection_Leave(&g_cecBoxCriticalSection);
     return result;
 }
 

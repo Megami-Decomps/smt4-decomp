@@ -10,7 +10,7 @@ struct CecModuleView {
 };
 
 extern "C" {
-extern CecModuleView g_asdCecModuleFlags;
+extern CecModuleView g_cecBoxOpen;
 s32 FUN_003577ec(void);
 s32 FUN_00239a54(void);
 }
@@ -20,8 +20,8 @@ s32 FUN_00239a54(void);
 Obj420e4c::Obj420e4c(u32 deferred)
 {
     open = 0;
-    g_asdCecModuleFlags.inboxOwned = 0;
-    g_asdCecModuleFlags.outboxOwned = 0;
+    g_cecBoxOpen.inboxOwned = 0;
+    g_cecBoxOpen.outboxOwned = 0;
     unk0a = 0;
     unk0b = 0;
     for (s32 i = 0; i < 16; i++) {

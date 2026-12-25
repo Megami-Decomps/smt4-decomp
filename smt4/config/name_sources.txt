@@ -6649,3 +6649,13 @@
 0044e430 g_appletArgument13 inferred size:0x4 argument of the applet module's handler 13
 0044e434 g_appletArgument14 inferred size:0x4 argument of the applet module's handler 14
 0044e438 g_appletArgument15 inferred size:0x4 argument of the applet module's handler 15
+004656d0 DAT_004656d0 inferred renamed: separate variables of nn/cec/MessageBox.cpp
+004e62a8 DAT_004e62a8 inferred renamed: static of nn/cec/MessageBox.cpp
+004e62b4 DAT_004e62b4 inferred renamed: static of nn/cec/MessageBox.cpp
+004656d0 g_cecBoxOpen inferred size:0x1 static of nn/cec/MessageBox.cpp: the box is open
+004656d1 g_cecBoxServiceStarted inferred size:0x1 static of nn/cec/MessageBox.cpp: set after every start of the CEC service, cleared by its release
+004656d2 g_cecBoxAvailable inferred size:0x1 static of nn/cec/MessageBox.cpp: set once the availability request succeeds
+004656d3 g_cecBoxInboxOwned inferred size:0x1 static of nn/cec/MessageBox.cpp: guards the release of the inbox data
+004656d4 g_cecBoxOutboxOwned inferred size:0x1 static of nn/cec/MessageBox.cpp: guards the release of the outbox data
+004e62a8 g_cecBoxCriticalSection inferred size:0xc static of nn/cec/MessageBox.cpp: held while the box is opened and closed
+004e62b4 g_cecBoxDataCriticalSection inferred size:0xc static of nn/cec/MessageBox.cpp: guards the box data ownership flags

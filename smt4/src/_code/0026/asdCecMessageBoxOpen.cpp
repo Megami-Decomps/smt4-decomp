@@ -6,8 +6,8 @@
 #include "battle/btlMain.h"
 
 extern "C" {
-extern CecModuleFlags g_asdCecModuleFlags;
-extern CriticalSection g_asdCecMessageBoxCriticalSection;
+extern CecModuleFlags g_cecBoxOpen;
+extern CriticalSection g_cecBoxCriticalSection;
 void moduleStartOnce(void);
 s32 nn_cec_CTR_MessageBox_ReadMessageBoxInfo(AsdCecMessageBox* box, CecMessageBoxInfo* info, u32 id);
 void FUN_00238f4c(AsdCecMessageBox* box, s32 release);
@@ -22,9 +22,9 @@ void asdSaveHeaderBuildCalendarTime(CecCalendarDate* date, const u64* clock);
 s32 asdCecMessageBoxOpen(AsdCecMessageBox* box, u32 id, u32 expectedTag)
 {
     CecMessageBoxOpenView* state = (CecMessageBoxOpenView*)box;
-    ScopedCriticalLock lock(g_asdCecMessageBoxCriticalSection);
+    ScopedCriticalLock lock(g_cecBoxCriticalSection);
     moduleStartOnce();
-    g_asdCecModuleFlags.started = 1;
+    g_cecBoxOpen.started = 1;
     state->id = id;
 
     CecMessageBoxInfo info;
@@ -32,7 +32,7 @@ s32 asdCecMessageBoxOpen(AsdCecMessageBox* box, u32 id, u32 expectedTag)
     if ((s32)(infoResult & 0x80000000) < 0) {
         state->id = 0;
         FUN_00238f4c(box, 1);
-        if (g_asdCecModuleFlags.started != 0) {
+        if (g_cecBoxOpen.started != 0) {
             FUN_0024ee68(0);
         }
         return infoResult;
@@ -40,7 +40,7 @@ s32 asdCecMessageBoxOpen(AsdCecMessageBox* box, u32 id, u32 expectedTag)
     if (info.tag != expectedTag) {
         state->id = 0;
         FUN_00238f4c(box, 1);
-        if (g_asdCecModuleFlags.started != 0) {
+        if (g_cecBoxOpen.started != 0) {
             FUN_0024ee68(0);
         }
         return -0x377ef416;
@@ -54,7 +54,7 @@ s32 asdCecMessageBoxOpen(AsdCecMessageBox* box, u32 id, u32 expectedTag)
     if ((s32)(result & 0x80000000) < 0) {
         state->id = 0;
         FUN_00238f4c(box, 1);
-        if (g_asdCecModuleFlags.started != 0) {
+        if (g_cecBoxOpen.started != 0) {
             FUN_0024ee68(0);
         }
         return result;
@@ -64,7 +64,7 @@ s32 asdCecMessageBoxOpen(AsdCecMessageBox* box, u32 id, u32 expectedTag)
     if ((s32)(result & 0x80000000) < 0) {
         state->id = 0;
         FUN_00238f4c(box, 1);
-        if (g_asdCecModuleFlags.started != 0) {
+        if (g_cecBoxOpen.started != 0) {
             FUN_0024ee68(0);
         }
         return result;
@@ -82,7 +82,7 @@ s32 asdCecMessageBoxOpen(AsdCecMessageBox* box, u32 id, u32 expectedTag)
         asdSaveHeaderBuildCalendarTime(&date, &now);
         state->info.openedAt = date;
     }
-    g_asdCecModuleFlags.open = 1;
+    g_cecBoxOpen.open = 1;
     return 0;
 }
 }

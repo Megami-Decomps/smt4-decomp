@@ -1160,6 +1160,9 @@ register tie-breaks. Fix the source; don't change the compiler per unit.
   every function that matched without it still does, and `appletSleepHookRemove`, whose registers no spelling had
   reached, is IDENTICAL only with it. The SDK's own files (`nn::ac`, `nn::applet`, the IPC stubs) are the places to
   try it; as before, a whole file or run has to stay IDENTICAL.
+  Applied: softvfp for `nn/cec/MessageBox.cpp` (both games): eight CEC request wrappers per game. Their register
+  numbering also needed the SDK's own comparison: `result != nn::Result(0xc8a10bf0)` (a constant built as a Result) where
+  `result != 0xc8a10bf0` numbers the constant after the arguments; the loop's form (`for`, `do`, `while`) does not matter.
 
 ### `--multifile`
 
