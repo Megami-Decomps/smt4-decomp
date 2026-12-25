@@ -1,4 +1,3 @@
-/* NON_MATCHING: with the area accessors inlined as copies of their real bodies only the first (known) bit set differs: retail loads the byte into r1 and the shift into r2, the build the reverse. The accessors are the adjacent functions 0x3e41f8-0x3e4740 of the same original file. */
 #include "common.h"
 #include "gamedata/AppUnlockBits.h"
 #include "gamedata/DataTableAccess.h"
@@ -22,8 +21,7 @@ static bool areaKnownTest(u32 index)
     u8 *flags = gameDataBlockGetArea28350()->known;
 
     s32 byte = index / 8;
-    s32 bit = index % 8;
-    return (flags[byte] & (1 << bit)) != 0;
+    return (flags[byte] & (1 << (index % 8))) != 0;
 }
 
 static u8 areaMarkedTest(u32 bit)
@@ -39,13 +37,12 @@ static void areaKnownSet(u32 index, s32 enabled)
 {
     u8 *flags = gameDataBlockGetArea28350()->known;
     s32 byte = index / 8;
-    s32 bit = index % 8;
     u8 *flag = &flags[byte];
 
     if (enabled != 0) {
-        *flag |= 1 << bit;
+        *flag |= 1 << (index % 8);
     } else {
-        *flag &= ~(1 << bit);
+        *flag &= ~(1 << (index % 8));
     }
 }
 

@@ -1,4 +1,3 @@
-/* NON_MATCHING: 6 lines: written as smt4a's FUN_004cd960 (IDENTICAL) with the roll in a static helper; only the held count's decrement takes other registers (retail bic r0 / and r1, armcc bic r2 / and r0). */
 #include "common.h"
 #include "gamedata/CategoryVariantRecord.h"
 #include "shard/W6_W6Match5_StatisticsBanks.h"
@@ -27,6 +26,8 @@ static __inline void statisticsClearRoll(StatisticsCounter *state)
  * appears or disappears is stored with its hold count. */
 static void statisticsRoll(u8 kind, u8 category, u16 variant)
 {
+    s32 index;
+
     s32 phase = FUN_002c0a84();
     StatisticsCounter *state = statisticsGetCounter(kind, category, variant);
     if (phase == 0)
@@ -50,7 +51,7 @@ static void statisticsRoll(u8 kind, u8 category, u16 variant)
         u32 groupBit = 1u << (rollGroup - 1);
         if ((state->fields.rolledMask & groupBit) == 0) {
             u32 total = 0;
-            for (s32 index = 0; index < phase + 1; ++index) {
+            for (index = 0; index < phase + 1; ++index) {
                 s32 weight = table->slots[index].weight;
                 if (rollGroup * 1000 < weight && weight < (rollGroup + 1) * 1000)
                     total += weight - rollGroup * 1000;
@@ -74,9 +75,11 @@ static void statisticsRoll(u8 kind, u8 category, u16 variant)
 /* Rolls every statistic listed in data table 0x24: clears its roll state, then rolls it for the current phase. */
 void statisticsRollAll(void)
 {
+    s32 i;
+
     CategoryVariantRecord *requests = dataTable24Sub0GetEntries();
     s32 count = dataTable24Sub0Get();
-    for (s32 i = 0; i < count; i++) {
+    for (i = 0; i < count; i++) {
         u8 category = requests[i].category;
         u8 kind = requests[i].kind;
         u16 variant = requests[i].variant;

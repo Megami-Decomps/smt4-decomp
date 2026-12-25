@@ -1,4 +1,3 @@
-/* NON_MATCHING: only the address scheduling and scratch registers in the unrolled active-byte clear loop differ. */
 /* Releases all map-gimmick scene objects and their registered controller handles. */
 #include "map/MapGimicGlobal.h"
 #include "Model/MoriModelContent.h"
@@ -11,9 +10,8 @@ void mapGimicReleaseAll(void)
     s32 i;
 
     for (i = MAP_GIMIC_ENTRIES - 1; i >= 0; i--) {
-        MoriModelContent *object = g_mapGimic->entries[i].obj;
-        if (object != NULL) {
-            delete object;
+        if (g_mapGimic->entries[i].obj != NULL) {
+            delete g_mapGimic->entries[i].obj;
             g_mapGimic->entries[i].obj = NULL;
         }
     }

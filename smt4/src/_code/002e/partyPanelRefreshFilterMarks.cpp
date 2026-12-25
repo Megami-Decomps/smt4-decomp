@@ -1,4 +1,3 @@
-/* NON_MATCHING: the stock scan's loop index and trip count use r0/r1 instead of retail's r1/r0. */
 #include "ui/PartyPanelState.h"
 #include "gamedata/UnitStats.h"
 #include "gamedata/SaveSlotTableIV.h"
@@ -41,8 +40,7 @@ void partyPanelRefreshFilterMarks()
             continue;
         }
         for (s32 index = 0; index < 3; ++index) {
-            s32 slot = order->active[index];
-            if (slot >= 0 && gameGetUnitRecord(slot)->id == record->id) {
+            if (order->active[index] >= 0 && gameGetUnitRecord(order->active[index])->id == record->id) {
                 panel->activeSlots[index + 1] = 1;
                 partyWidgetSetTransitionKind(panel->characters[index + 1], 1);
             }

@@ -1,4 +1,3 @@
-/* NON_MATCHING: the cell accumulation uses ip rather than r1 for the product-plus-offset. */
 #include "gamedata/MapNaviCategories.h"
 
 extern "C" {
@@ -26,11 +25,10 @@ void mapNaviCategoryGridBuild(void)
         s32 spanX = record->endX - record->startX;
         s32 spanY = record->endY - record->startY;
         s16 width = (spanX + 1) / 2;
-        s16 height = (spanY + 1) / 2;
         DAT_006172e4[record->category].width = width;
         DAT_006172e4[record->category].pitch = width;
-        firstCell += width * height;
-        DAT_006172e4[record->category].height = height;
+        firstCell += width * ((spanY + 1) / 2);
+        DAT_006172e4[record->category].height = (spanY + 1) / 2;
     }
 }
 }

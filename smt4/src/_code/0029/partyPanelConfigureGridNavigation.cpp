@@ -1,4 +1,3 @@
-/* NON_MATCHING: branch layout now matches retail (fixed-capacity arm placed before the unlocked-slot arm); the second page's capacity reads now schedule like retail; remaining: the column results are held in swapped saved registers (r7/r8). */
 #include "camp/CampMenuEntry.h"
 #include "ui/PartyPanelState.h"
 #include "ui/GridNavigation.h"
@@ -19,12 +18,11 @@ void partyPanelConfigureGridNavigation(void)
     s32 firstColumn = listCursorGetRowIfUnblocked(&panel->stockGrid);
     s32 secondRow = objectPartRunUnlessLocked(&panel->fullGrid);
     s32 secondColumn = listCursorGetRowIfUnblocked(&panel->fullGrid);
-    u8 capacity = slots->stockCount;
-    u32 rows = capacity >> 2;
-    if (capacity & 3)
+    u32 rows = slots->stockCount >> 2;
+    if (slots->stockCount & 3)
         ++rows;
-    if (capacity < 12) {
-        gridNavigationConfigure(&panel->stockGrid, capacity, rows, 4, 1, 1);
+    if (slots->stockCount < 12) {
+        gridNavigationConfigure(&panel->stockGrid, slots->stockCount, rows, 4, 1, 1);
         gridNavigationConfigure(&panel->fullGrid, slots->stockCount + 4, rows + 1, 4, 1, 1);
     } else if (!panel->page) {
         gridNavigationConfigure(&panel->stockGrid, 12, 3, 4, 1, 1);

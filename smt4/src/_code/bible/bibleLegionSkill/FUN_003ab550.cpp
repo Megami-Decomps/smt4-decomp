@@ -1,4 +1,3 @@
-/* NON_MATCHING: only the rectangle-pointer register (retail reuses r1 after the vtable store; build picks r2) and the order of the two controller stores differ. */
 #include "classes/Obj422448.h"
 #include "classes/Obj42242c.h"
 #include "AsdSDK/AsdDebug.h"
@@ -52,21 +51,20 @@ void FUN_003ad0e0(void);
 
 /* Starts the legion skill screen: clears its list, spawns its calculation process and two draw tasks, and
  * opens the controller window on the rectangle before building the skill list. */
-extern "C" void FUN_003ab550(Obj422448 *screen)
+extern "C" void FUN_003ab550(BibleLegionSkillView *view)
 {
-    BibleLegionSkillView *view = reinterpret_cast<BibleLegionSkillView *>(screen);
     view->state = 0;
     view->stateArg = 0;
     view->flag94 = 0;
     view->selectedSlot = 0;
     entryTableClear(view->entries);
-    screen->openScreen();
+    reinterpret_cast<Obj422448 *>(view)->openScreen();
     spriteTable22Acquire();
 
     asdDebugTrace("c:\\SMT4\\XRD686\\sdds4\\Patch\\bible\\bibleLegionSkill.cpp", 173);
     u32 **work = static_cast<u32 **>(asdMemAlloc(0x100, 0x100, 0, 4, 1));
     g_uiCallbackContext = reinterpret_cast<u32 *>(work);
-    *work = reinterpret_cast<u32 *>(screen);
+    *work = reinterpret_cast<u32 *>(view);
     view->job = asdProcessCreateSimple(reinterpret_cast<const s8 *>("BIBLE LEGIONSKILL CALC"), 2, 0, 0, reinterpret_cast<AsdProcUpdateFunc>((void *)FUN_003ace14), reinterpret_cast<AsdProcFunc>((void *)uiFreeCallbackContext), reinterpret_cast<u32>(work));
     view->drawTask = taskCreateDraw("BIBLE LEGIONSKILL UP", 0x6F, 1, 0, (void *)FUN_003ad068, NULL, g_uiCallbackContext, view->job);
     view->fadeTask = taskCreateDraw("BIBLE LEGIONSKILL DOWN", 0xE6, 1, 0, (void *)uiCallbackFinishDraw, NULL, g_uiCallbackContext, view->job);
@@ -80,7 +78,7 @@ extern "C" void FUN_003ab550(Obj422448 *screen)
     Obj42242c *controller = new (allocationOwner) Obj42242c;
     view->controller = controller;
     controller->rectangle = view->rectangle;
-    screen->buildList();
+    reinterpret_cast<Obj422448 *>(view)->buildList();
     messageIdListInit(view->listView, 0x1D, 0x40E, 10);
     view->listReady = 1;
     buttonHelpSetText(0, 0x323232FF);

@@ -1,4 +1,3 @@
-/* NON_MATCHING: uses pure UniteWorkA fields; 121 vs 121 rows, only the packed pairSort.pairs[*selected].resultId load uses two ldrs instead of retail's ldm (because UniteWorkA is 8-byte aligned). */
 #include "code/Code002a_VariantA.h"
 #include "code/Code002a_Smt4a.h"
 #include "camp/Unite/UniteWork.h"
@@ -20,11 +19,15 @@ void eventQueueAddUniqueIfValid(u32 event);
 
 u32 FUN_003cca18(UniteWorkA *work, s8 blocked, u32 *selected)
 {
-    u32 result = 0;
+    u32 result;
+    s32 index;
+    u16 id;
+
+    result = 0;
     if (uiScrollHandleActionsOrTouch(&work->inheritanceA.slotList, NULL, work->touchA.slotRegions, -1, -1, -1,
             &blocked, 0, 1) != 0 || gridNavigationHandleConfirm(&work->inheritanceA.slotList, 1) != 0) {
-        const s32 index = resourceRunOperationIfUnblocked((Object *)&work->inheritanceA.slotList) + listCursorGetRowIfUnblocked((const Object *)&work->inheritanceA.slotList);
-        const u16 id = work->inheritanceA.slots[index];
+        index = resourceRunOperationIfUnblocked((Object *)&work->inheritanceA.slotList) + listCursorGetRowIfUnblocked((const Object *)&work->inheritanceA.slotList);
+        id = work->inheritanceA.slots[index];
         if (id != 0) {
             skillHelpUpdateAttributeAndTarget(id);
         } else {
@@ -35,7 +38,7 @@ u32 FUN_003cca18(UniteWorkA *work, s8 blocked, u32 *selected)
         if (work->history.previous == 30) {
             *selected = 0;
         } else {
-            const s32 index = resourceRunOperationIfUnblocked((Object *)&work->pairSort.pairList) + listCursorGetRowIfUnblocked((const Object *)&work->pairSort.pairList);
+            index = resourceRunOperationIfUnblocked((Object *)&work->pairSort.pairList) + listCursorGetRowIfUnblocked((const Object *)&work->pairSort.pairList);
             *selected = work->pairSort.sortedPairs[index];
         }
         UnitRecord record;
@@ -45,7 +48,7 @@ u32 FUN_003cca18(UniteWorkA *work, s8 blocked, u32 *selected)
     } else if (padQueryLogicalKey(1, 1) != 0) {
         eventQueueAddUniqueIfValid(0x100020F);
         work->inheritanceA.accepted = 1;
-        const s32 index = resourceRunOperationIfUnblocked((Object *)&work->inheritanceA.skillList) + listCursorGetRowIfUnblocked((const Object *)&work->inheritanceA.skillList);
+        index = resourceRunOperationIfUnblocked((Object *)&work->inheritanceA.skillList) + listCursorGetRowIfUnblocked((const Object *)&work->inheritanceA.skillList);
         skillHelpUpdateAttributeAndTarget(work->inheritanceA.skills[index]);
     }
     return result;

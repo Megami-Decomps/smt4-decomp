@@ -1,5 +1,3 @@
-/* NON_MATCHING: the first maximum-score scan exchanges the maximum and candidate-score registers. Declaring
- * `selected` before `highest` matches; not used, a declaration order chosen by its score. */
 #include "gamedata/RankedSelection.h"
 #include "util/Random.h"
 
@@ -15,9 +13,8 @@ static __inline s32 selectHighestScore(const SelectionScoreWork *work, Selection
     s32 index = 0;
     do {
         const SelectionScore *entry = &work->scores[index];
-        u32 score = entry->score;
-        if (score >= highest) {
-            highest = score;
+        if (entry->score >= highest) {
+            highest = entry->score;
             selected = index;
         }
     } while (++index < count);

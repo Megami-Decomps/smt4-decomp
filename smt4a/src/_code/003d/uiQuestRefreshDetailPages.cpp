@@ -1,4 +1,3 @@
-/* NON_MATCHING: block layout and the page search match retail; only the special-page increment swaps registers (count in r2/r0 and the detail-mode offset in r1, retail r1 and r0). */
 #include "quest_center/QuestRecordA.h"
 #include "shard/W5_W5Match7_UiQuest.h"
 #include "code/Code002f.h"
@@ -25,22 +24,12 @@ static inline const QuestPageMetadata *questPageMetadata(s32 id)
 extern "C" void uiQuestRefreshDetailPages(s32 id)
 {
     UiQuestApoc *quest = g_uiQuest;
-    struct DetailPageFlagsView {
-        u8 prefix[0x90c];
-        s8 fixedPages;
-        u8 unk90d[0x37];
-        s8 hasSpecialPage;
-    };
-    typedef char DetailPageFlagsOffsets[
-        offsetof(DetailPageFlagsView, fixedPages) == 0x90c &&
-        offsetof(DetailPageFlagsView, hasSpecialPage) == 0x944 ? 1 : -1];
-    DetailPageFlagsView *flags = reinterpret_cast<DetailPageFlagsView *>(quest);
     if (id == 0) {
         return;
     }
-    flags->hasSpecialPage = 0;
+    quest->pageOwnership.hasSpecialPage = 0;
     quest->listState.count = 1;
-    if (flags->fixedPages != 0) {
+    if (quest->unk90c != 0) {
         if ((questPageMetadata(id)->flags & 0x20) != 0) {
             ++quest->listState.count;
         }
@@ -48,7 +37,7 @@ extern "C" void uiQuestRefreshDetailPages(s32 id)
             ++quest->listState.count;
         }
     }
-    if (flags->fixedPages == 0) {
+    if (quest->unk90c == 0) {
         u32 unrestrictedDlc = 0;
         if (idIsAtLeast350(id) != 0 && questPageMetadata(id)->kind == 0) {
             unrestrictedDlc = 1;
@@ -63,13 +52,13 @@ extern "C" void uiQuestRefreshDetailPages(s32 id)
         }
         if (questHasSpecialDetailPage(id) != 0) {
             ++quest->listState.count;
-            flags->hasSpecialPage = 1;
+            quest->pageOwnership.hasSpecialPage = 1;
             if (quest->detailMode > 2) {
                 questMarkSelectedSpecialDetail();
             }
         }
     }
-    if (flags->hasSpecialPage != 0) {
+    if (quest->pageOwnership.hasSpecialPage != 0) {
         for (s32 page = 0; page < quest->listState.count; ++page) {
             if (questGetDisplayState(page, id) == 3) {
                 quest->listState.selection = page;

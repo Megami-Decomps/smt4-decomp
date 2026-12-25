@@ -1,11 +1,6 @@
 #include "nn/svc.h"
+#include "sys/KernelHandle.h"
 #include "sys/ProcessMemoryUsage.h"
-
-/* nn::Handle: a kernel handle, zero until it is assigned. */
-struct KernelHandle {
-    KernelHandle() : value(0) {}
-    u32 value;
-};
 
 extern "C" {
 extern const ProcessMemoryUsageQuery DAT_0040b820;

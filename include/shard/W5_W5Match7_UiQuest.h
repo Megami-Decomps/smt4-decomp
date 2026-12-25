@@ -81,6 +81,10 @@ struct UiQuestApoc {
             u8 unk942;
             /* 0x943 */ s8 addonOwned;
         } messageOwnership;
+        struct {
+            u8 unk942[2];
+            /* 0x944 */ s8 hasSpecialPage;  /* the last detail page is the quest's special one */
+        } pageOwnership;
     };
     /* 0x945 */ s8 filterMode;         /* the category choice the filtered list shows */
     /* 0x946 */ u8 unk946[0x66];

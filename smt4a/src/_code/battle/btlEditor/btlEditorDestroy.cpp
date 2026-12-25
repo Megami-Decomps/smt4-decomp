@@ -1,4 +1,3 @@
-/* NON_MATCHING: the first roster loop swaps the entry and flag-word registers; marker removal matches. */
 #include "battle/btlMain.h"
 #include "shard/W6_W6Match8_BattleRosterRecordA.h"
 #include "battle/BattleEditorState.h"
@@ -14,8 +13,10 @@ void jobStop(u32 job, s32 mode);
 
 static __inline void battleEditorRestoreRosterFlags(BtlMainStateA *work)
 {
+    s32 index;
+
     if (work != NULL && work->roster != NULL) {
-        for (s32 index = 4; index < 54; ++index) {
+        for (index = 4; index < 54; ++index) {
             BattleRosterRecordA *entry = &work->roster[index];
             if ((entry->liveFlags.unk50 & 1) && (entry->liveFlags.unk50 & 0x80)) {
                 entry->liveFlags.unk50 &= ~8u;
@@ -26,8 +27,10 @@ static __inline void battleEditorRestoreRosterFlags(BtlMainStateA *work)
 
 static __inline void battleEditorRestoreRosterColors(BtlMainStateA *work)
 {
+    s32 index;
+
     if (work != NULL && work->roster != NULL) {
-        for (s32 index = 0; index < 109; ++index) {
+        for (index = 0; index < 109; ++index) {
             EditorRosterColor *color = reinterpret_cast<EditorRosterColor *>(&work->roster[index]);
             color->current = color->saved;
         }

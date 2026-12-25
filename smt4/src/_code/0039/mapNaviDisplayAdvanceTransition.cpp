@@ -1,4 +1,3 @@
-/* NON_MATCHING: retail forms the redraw flag addresses before the indicator sprite pointer; this build does the sprite pointer first. */
 #include "ui/UiSpriteApi.h"
 #include "map/NaviDisplayMapLoad.h"
 
@@ -8,19 +7,17 @@ void naviMainSetCurrentMap(u16 *state, u32 map);
 void FUN_0039f860(u16 *state, s32 option);
 
 /* Animates the map switch, changing the map between the outgoing and incoming phases. */
-void mapNaviDisplayAdvanceTransition(MapNaviDisplay *display)
+void mapNaviDisplayAdvanceTransition(NaviDisplayTransitionView *work)
 {
-    NaviDisplayTransitionView *work = (NaviDisplayTransitionView *)display;
     if ((work->flags & 8) != 0) {
-        UiSpriteState *indicator = &work->indicator;
         if (work->phase == 0) {
-            uiSpriteAdvanceAnimation(indicator);
+            uiSpriteAdvanceAnimation(&work->indicator);
             UiSpriteState *incoming = &work->incoming;
             if (uiSpriteAdvanceAnimation(incoming) != 0) {
                 naviMainSetCurrentMap(&work->mapState, work->map);
                 FUN_0039f860(&work->mapState, 0);
-                naviDisplaySetMap(display, work->map);
-                uiSpriteSetImageKeyframe(indicator, 2, 0);
+                naviDisplaySetMap((MapNaviDisplay *)work, work->map);
+                uiSpriteSetImageKeyframe(&work->indicator, 2, 0);
                 work->phase = 1;
             }
             s32 y = vec2GetYInt(incoming);
@@ -29,7 +26,7 @@ void mapNaviDisplayAdvanceTransition(MapNaviDisplay *display)
             work->mapDirty = 1;
             work->overlayDirty = 1;
         } else if (work->phase == 1) {
-            uiSpriteAdvanceAnimation(indicator);
+            uiSpriteAdvanceAnimation(&work->indicator);
             uiSpriteAdvanceAnimation(&work->overlay);
             UiSpriteState *outgoing = &work->outgoing;
             uiSlidingSpriteAdvance(outgoing, 0);
