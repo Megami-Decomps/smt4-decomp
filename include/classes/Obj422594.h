@@ -47,6 +47,15 @@ public:
  * constructor, which runs after the object's vptr store: retail's Obj422594() stores the vptr first. */
 struct Obj422594State {
     Obj422594State() : flags(0) {}
+    /* Sets or clears state bits. */
+    void set(u32 mask, bool enabled)
+    {
+        if (enabled) {
+            flags |= mask;
+        } else {
+            flags &= ~mask;
+        }
+    }
     /* 0x00 */ u16 flags;
 };
 

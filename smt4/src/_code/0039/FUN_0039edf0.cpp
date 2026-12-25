@@ -1,4 +1,4 @@
-/* NON_MATCHING: Control flow now matches; the list/index/entry/global saved registers and one secondary-list index register differ. */
+/* NON_MATCHING: only the saved registers of the g_gameState address (retail sl) and the constant 1 (retail r9) are swapped. */
 #include "ui/TransientSpriteList.h"
 #include "map/mapDepart.h"
 #include "gamedata/FlagBitTests.h"
@@ -43,9 +43,8 @@ extern "C" void FUN_0039edf0(TransientSpriteList *list)
             entry->visible = 1;
         }
     }
-    SecondaryListView *secondary = (SecondaryListView *)list;
-    for (s32 index = 0; index < secondary->count; ++index) {
-        TransientSpriteEntry *entry = &secondary->entries[index];
+    for (s32 index = 0; index < ((SecondaryListView *)list)->count; ++index) {
+        TransientSpriteEntry *entry = &((SecondaryListView *)list)->entries[index];
         if (entry->condition.map != list->selection.map ||
             (g_gameState.showAllEntries == 0 && !transientSpriteIsUnlocked(entry, false))) {
             entry->visible = 0;
@@ -53,5 +52,5 @@ extern "C" void FUN_0039edf0(TransientSpriteList *list)
             entry->visible = 1;
         }
     }
-    secondary->dirty = 0;
+    ((SecondaryListView *)list)->dirty = 0;
 }

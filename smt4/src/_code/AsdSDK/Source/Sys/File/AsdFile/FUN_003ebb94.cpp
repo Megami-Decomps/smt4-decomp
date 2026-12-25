@@ -1,41 +1,17 @@
-/* NON_MATCHING: static initialization scheduling has not yet been matched. */
-#include "AsdSDK/Source/Sys/File/AsdFile.h"
-
-struct AsdFileInitializationGlobals : AsdFileGlobals {
-    u32 unk2c;
-    s64 timestamp; // 0x30
-};
-struct FileThreadState {
-    u32 handle;
-    u8 joined;
-    u8 padding[3];
-};
-struct FileEventState { u32 words[2]; };
+/* NON_MATCHING: the file's own words before the thread and event objects are not defined here, so the two waiting
+ * times start its .data (retail keeps them at +0x30, after the thread and the event); the handle destructor retail
+ * registers for g_asdFileMutex has another name here, and the event's empty destructor is FUN_003573a0 in the
+ * image's symbols. */
+#include "classes/Obj42cd08.h"
+#include "nn/os/Handle.h"
+#include "nn/os/Thread.h"
+#include "nn/os/WaitTimeSpans.h"
 
 extern "C" {
-extern AsdFileInitializationGlobals g_asdFile;
-extern u64 DAT_00465038;
-extern FileThreadState g_asdFileThread;
-extern u32 g_asdFileMutex;
-extern FileEventState g_asdFileEvent;
-void _ZN10NnOsThreadD1Ev(void *object);
-void _ZN10NnOsHandleD1Ev(void *object);
-void FUN_003573a0(void *object);
-void entry();
-s32 __aeabi_atexit(void *object, void (*destroy)(void *), void *module);
 
-// Initialize the file loader's thread, mutex and wake event, registering cleanup.
-void FUN_003ebb94()
-{
-    g_asdFile.timestamp = -1;
-    DAT_00465038 = 0;
-    g_asdFileThread.handle = 0;
-    g_asdFileThread.joined = 1;
-    __aeabi_atexit(&g_asdFileThread, _ZN10NnOsThreadD1Ev, reinterpret_cast<void *>(entry));
-    g_asdFileMutex = 0;
-    __aeabi_atexit(&g_asdFileMutex, _ZN10NnOsHandleD1Ev, reinterpret_cast<void *>(entry));
-    g_asdFileEvent.words[0] = 0;
-    g_asdFileEvent.words[1] = 0;
-    __aeabi_atexit(&g_asdFileEvent, FUN_003573a0, reinterpret_cast<void *>(entry));
-}
-}
+/* The file loader's worker thread, its list mutex and the event that wakes it. */
+NnOsThread g_asdFileThread;
+NnOsHandle g_asdFileMutex;
+Obj42cd08 g_asdFileEvent;
+
+} /* extern "C" */

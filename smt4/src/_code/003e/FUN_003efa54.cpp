@@ -1,56 +1,48 @@
-/* NON_MATCHING: retail statically initializes the transfer-memory owner at 0x004EFB30,
- * registers its destructor (FUN_003575a0, linker NOP at +0x30), and tail-calls the separate
- * CRC-table initializer FUN_003611e4. The draft still takes parameters and inlines the CRC loop. */
-#include "romwright_types.h"
+/* NON_MATCHING: 4 lines, two symbol names: the owner's destructor and the CRC table's constructor are FUN_003575a0
+ * and FUN_003611e4 in the image's symbols. */
+#include "common.h"
+
+/* nn::os::TransferMemoryBlock: the shared block, its handle and whether it was allocated here. */
+class TransferMemoryOwner {
+public:
+    TransferMemoryOwner() : unk00(0), unk04(0), unk08(0), unk0c(0), unk10(0), handle(0), unk18(0) {}
+    ~TransferMemoryOwner();
+
+    /* 0x00 */ u32 unk00;
+    /* 0x04 */ u32 unk04;
+    /* 0x08 */ u32 unk08;
+    /* 0x0C */ u32 unk0c;
+    /* 0x10 */ u8 unk10;
+    /* 0x14 */ u32 handle;
+    /* 0x18 */ u8 unk18;
+};
+
+/* The table of an 8-bit CRC (polynomial 7), filled by its constructor. */
+class Crc8Table {
+public:
+    Crc8Table();
+    /* 0x000 */ u8 unk00;
+    /* 0x001 */ u8 values[0x100];
+};
+
+/* The byte every packet starts with. */
+struct PacketMagic {
+    explicit PacketMagic(u8 value) : value(value) {}
+    u8 value;
+};
+
+struct PacketState {
+    PacketState() : magic(0xa5) {}
+    /* 0x00 */ u8 unk00[0x40];
+    /* 0x40 */ PacketMagic magic;
+    /* 0x41 */ u8 unk41[3];
+    /* 0x44 */ Crc8Table crc;
+};
 
 extern "C" {
 
-/* stack frame of param_2: 1 slot(s), 4 byte(s) */
-typedef struct {
-    unsigned int sp8; /* 0x8: local_8 */
-} param_2_stack;
-
-extern unsigned char DAT_004efb90; /* 0x4efb90 */
-
-
-void FUN_003efa54(unsigned int *param_1,unsigned int param_2)
-
-{
-  unsigned int temp_v0;
-  unsigned int temp_v1;
-  int temp_v2;
-  
-  *param_1 = param_2;
-  param_1[1] = param_2;
-  param_1[2] = param_2;
-  param_1[3] = param_2;
-  *(char *)(param_1 + 4) = (char)param_2;
-  param_1[5] = param_2;
-  *(char *)(param_1 + 6) = (char)param_2;
-  DAT_004efb90 = 0xa5;
-  temp_v1 = 0;
-  do {
-    temp_v2 = 4;
-    temp_v0 = temp_v1;
-    do {
-      if ((temp_v0 & 0x80) != 0) {
-        temp_v0 = (temp_v0 << 1) ^ 7;
-      }
-      else {
-        temp_v0 = temp_v0 << 1;
-      }
-      if ((temp_v0 & 0x80) != 0) {
-        temp_v0 = (temp_v0 << 1) ^ 7;
-      }
-      else {
-        temp_v0 = temp_v0 << 1;
-      }
-      temp_v2 = temp_v2 - 1;
-    } while (temp_v2 != 0);
-    *(char *)(temp_v1 + 0x4efb95) = (char)temp_v0;
-    temp_v1 = temp_v1 + 1;
-  } while (temp_v1 < 0x100);
-  return;
-}
+/* The file's static initialiser constructs these. */
+TransferMemoryOwner DAT_004efb30;
+PacketState DAT_004efb50;
 
 } /* extern "C" */

@@ -1,5 +1,3 @@
-/* NON_MATCHING: retail updates the callback flag with a writeback halfword load, stores the state/phase pair with strd,
- * and keeps r3 live across the linker-inlined shopListItemGetId. */
 #include "runtime/Stdio.h"
 #include "ui/UiSpriteApi.h"
 #include "shard/Shard004A.h"
@@ -22,6 +20,19 @@ struct AnalyzeEntryListView {
     u8 unk000[0x864];
     BibleAnalyzeListEntry entries[1280];
 };
+/* The handler index and its sub-state, always set together. */
+struct StatePair {
+    StatePair(u32 state, u32 step) : state(state), step(step) {}
+    u32 state;
+    u32 step;
+};
+/* The handler state and the cursor position it resets. */
+struct AnalyzeStateView {
+    u8 unk00[0x14];
+    StatePair state;
+    u8 unk1C[0xAC];
+    f32 position[2];
+};
 struct AnalyzeSuffixGlobals {
     void *active;
     u32 unk04;
@@ -31,8 +42,13 @@ typedef char AnalyzeConfirmationOffsets[
     sizeof(AnalyzePositionedButton) == 0x8C &&
     offsetof(AnalyzeEntryListView, entries) == 0x864 ? 1 : -1];
 }
+/* Hands out a list entry's item id. */
+static __inline u16 shopListItemGetId(const BibleAnalyzeListEntry *entry)
+{
+    return entry->id;
+}
+
 extern "C" {
-u32 shopListItemGetId(const BibleAnalyzeListEntry *entry);
 extern AnalyzeSuffixGlobals DAT_0057f0a0;
 extern const char DAT_0052b5bc[], DAT_0052b5c4[];
 s32 entryDispatchUpdate(void *buttons, s32 index);
@@ -47,13 +63,14 @@ void messageIdListSetRange(void *controls, s32 kind, u32 flags, s32 count);
 
 void Obj55c8d0::FUN_004a4658()
 {
-    Screen4A * screen = reinterpret_cast<Screen4A *>(this);
+    Screen4A *screen = reinterpret_cast<Screen4A *>(this);
+    AnalyzeStateView *view = reinterpret_cast<AnalyzeStateView *>(this);
     s32 activated = entryDispatchUpdate(screen->block0DC, screen->unkA872);
     AnalyzeButtonsView *buttons = reinterpret_cast<AnalyzeButtonsView *>(screen);
     f32 *position = buttons->buttons[screen->unkA872].position;
     s32 y = vec2GetYInt((UiSpriteState *)position);
     s32 x = vec2GetXInt((UiSpriteState *)position);
-    pointConvertToFloat(screen->cursor.position, x, y);
+    pointConvertToFloat(view->position, x, y);
     if (activated == 0)
         return;
     BibleAnalyzeListEntry *entries = reinterpret_cast<AnalyzeEntryListView *>(screen)->entries;
@@ -75,15 +92,14 @@ void Obj55c8d0::FUN_004a4658()
         buttonHelpSetText(message, 0x323232FF);
     } else {
         s32 index = flaggedValueHolderGetTotal(&screen->selection.holder);
-        u16 id = shopListItemGetId(&entries[index]);
+        s16 id = shopListItemGetId(&entries[index]);
         FUN_0032d0c8(0, 1, id, 0);
     }
     gameGlobalsSetMenuOpenFlag(0);
-    screen->state = 2;
-    screen->unk18 = 0;
-    pointConvertToFloat(screen->cursor.position, 0, 0);
+    view->state = StatePair(2, 0);
+    pointConvertToFloat(view->position, 0, 0);
     ((Obj422594 *)screen->confirmation.callback)->initialize(&screen->selection.holder);
-    ((Obj422594 *)screen->confirmation.callback)->state.flags |= 0x1000;
+    ((Obj422594 *)screen->confirmation.callback)->state.set(0x1000, true);
     s32 count = screen->listCount.count;
     if (screen->unk0860 != 0) {
         count = count < 10 ? count : 10;

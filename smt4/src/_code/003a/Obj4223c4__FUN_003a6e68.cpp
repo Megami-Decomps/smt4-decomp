@@ -1,4 +1,3 @@
-/* NON_MATCHING: only the window flag update differs: retail updates the halfword through a writeback load (`ldrh r1, [r0, #4]!; orr; strh r1, [r0]`), the build addresses it at +4 twice (the same form as FUN_003a8aa0, FUN_003a8fe0, Obj422448::buildList and Obj4223f8::confirmSelection). */
 #include "classes/Obj4223c4.h"
 #include "classes/Obj422594.h"
 #include "shard/MessageIdList.h"
@@ -70,7 +69,7 @@ void Obj4223c4::FUN_003a6e68()
     view->timer = 0;
     pointConvertToFloat(&view->position, 0, 0);
     view->window->initialize(&view->cursor);
-    view->window->state.flags |= 0x1000;
+    view->window->state.set(0x1000, true);
     s32 count = view->cursor.count < 10 ? view->cursor.count : 10;
     messageIdListInit(&view->messages, 0x1D, 0x40E, count);
     view->messages.unk10 = 1;

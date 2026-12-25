@@ -1,4 +1,3 @@
-/* NON_MATCHING: retail forms the histogram base after testing the scan bounds; this build keeps the base across sysMemClear. */
 #include "gamedata/GameData.h"
 #include "AsdSDK/AsdMemUtil.h"
 #include "gamedata/GameSaveDataA.h"
@@ -20,26 +19,24 @@ s32 histogramFindHighestSupportedValue(void)
         if (compendiumEntryIsRegistered((u16)index)) {
             GameSaveBodyA *save = (GameSaveBodyA *)gameDataBlocksGetSaveData();
             GameSavedItemA *entry = &save->items[index];
-            u32 level = entry->level;
-            if (level - MIN_LEVEL <= MAX_LEVEL - MIN_LEVEL && histogram[level] < FREQUENCY_CAP) {
-                ++histogram[level];
+            if (entry->level >= MIN_LEVEL && entry->level <= MAX_LEVEL && histogram[entry->level] < FREQUENCY_CAP) {
+                ++histogram[entry->level];
             }
         }
     }
     s32 result = 0;
     for (s32 level = MAX_LEVEL; level > 0; --level) {
-        s32 frequency = histogram[level];
-        if (frequency == 0) {
+        if (histogram[level] == 0) {
             continue;
         }
-        s32 support = frequency;
+        s32 support = histogram[level];
         if (support >= MIN_SUPPORT) {
             result = level;
             break;
         }
         for (s32 distance = 1; distance <= SUPPORT_RADIUS; ++distance) {
             if (level - distance > 0 && histogram[level - distance] != 0) {
-                support += frequency;
+                support += histogram[level];
                 if (support >= MIN_SUPPORT) {
                     result = level;
                     break;

@@ -1,4 +1,4 @@
-/* NON_MATCHING: only registers: the entry address (index product in r0, base in r1; retail swaps them) and the first and last mask ANDs. */
+/* NON_MATCHING: only registers: the entry address (index product in r0, base in r1; retail swaps them) and the first mask AND. */
 #include "battle/btlMain.h"
 #include "shard/W6_W6Match3_BtlCombatantEntryA.h"
 #include "gamedata/PlayerDataBlock.h"
@@ -33,10 +33,9 @@ void FUN_003f135c(BtlMainStateA *battle)
                 record->hp = 0;
             } else if (entry->data.secondaryRecord != NULL) {
                 flagsClearActionBits(&((BattleActionFlagRecordView *)entry->data.secondaryRecord)->slotFlags);
-                BattleActionFlagRecordView *record = (BattleActionFlagRecordView *)entry->data.secondaryRecord;
-                if (!(record->slotFlags & 2))
+                if (!(((BattleActionFlagRecordView *)entry->data.secondaryRecord)->slotFlags & 2))
                     continue;
-                record->hp = 0;
+                ((BattleActionFlagRecordView *)entry->data.secondaryRecord)->hp = 0;
             } else if (entry->data.specialRecord) {
                 flagsClearActionBits(&((BattleActionFlagRecordView *)entry->data.specialRecord)->slotFlags);
             }

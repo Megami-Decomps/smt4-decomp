@@ -1,12 +1,10 @@
-/* NON_MATCHING: 68 lines (28 shape). The first idMapLookup redundantly narrows the halfword; retail loads
- * preferredElement after saving the kind and compares the categories in the other register order. The append's
- * register allocation also differs. */
+/* NON_MATCHING: 22 lines: written as its sibling FUN_001d01f8; retail loads preferredElement after saving the kind,
+ * and the category compare and the append take other scratch registers. */
 #include "common.h"
 #include "gamedata/SkillFlags.h"
 #include "gamedata/SkillDataLookup.h"
 #include "shard/PassiveSkill.h"
 #include "gamedata/SkillPicker.h"
-
 
 extern "C" {
 
@@ -18,31 +16,34 @@ u32 FUN_001cffd0(SkillPicker *picker)
     s32 best = -1;
     f32 bestScore = 0.0f;
     for (s32 i = 0; i < picker->candidates.count; i++) {
-        u32 id = picker->candidates.ids[i];
-        if (id == 0 || idMapLookup(id) != 6)
+        if (picker->candidates.ids[i] == 0 || idMapLookup(picker->candidates.ids[i]) != 6) {
             continue;
+        }
         dataTable06Sub1GetRecord(picker->candidates.ids[i]);
-        u32 skill = picker->candidates.ids[i];
-        SkillFlagsRecord *record = dataTable06Sub1GetRecord(skill);
-        u32 power = record->flags & SKILL_PICKER_BASE_POINTS_MASK;
-        f32 score = skillPickerInitialScore(power);
-        s32 kind = idMapLookup(skill);
-        if (picker->preferredElement == kind)
+        u32 id = picker->candidates.ids[i];
+        SkillFlagsRecord *record = dataTable06Sub1GetRecord(id);
+        u32 cost = record->flags & SKILL_PICKER_BASE_POINTS_MASK;
+        f32 score = skillPickerInitialScore(cost);
+        s32 element = idMapLookup(id);
+        if (picker->preferredElement == element) {
             score += 1.0f;
-        const SkillDataRecord *skillData = skillDataFindById(skill);
-        if (skillData != NULL) {
+        }
+        const SkillDataRecord *match = skillDataFindById(id);
+        if (match != NULL) {
             for (s32 j = 0; j < picker->passives.count; j++) {
-                if (picker->passives.ids[j] != 0 && passiveAffinityAppliesToSkill(passiveSkillLookupRecord(picker->passives.ids[j]), skillData)) {
+                if (picker->passives.ids[j] != 0 && passiveAffinityAppliesToSkill(passiveSkillLookupRecord(picker->passives.ids[j]), match) != 0) {
                     score += 1.0f;
                     break;
                 }
             }
         }
         for (s32 j = 0; j < picker->chosen.count; j++) {
-            if (idMapLookup(picker->chosen.ids[j]) == kind)
+            if (idMapLookup(picker->chosen.ids[j]) == element) {
                 score -= 1.0f;
-            if (record->category == dataTable06Sub1GetRecord(picker->chosen.ids[j])->category)
+            }
+            if (dataTable06Sub1GetRecord(picker->chosen.ids[j])->category == record->category) {
                 score -= 1.0f;
+            }
         }
         if (best < 0) {
             bestScore = score;
@@ -55,9 +56,8 @@ u32 FUN_001cffd0(SkillPicker *picker)
         }
     }
     if (best >= 0) {
-        SkillIdList *chosen = &picker->chosen;
-        chosen->ids[chosen->count] = picker->candidates.ids[best];
-        chosen->count++;
+        picker->chosen.ids[picker->chosen.count] = picker->candidates.ids[best];
+        picker->chosen.count++;
         picker->candidates.ids[best] = 0;
         return 1;
     }

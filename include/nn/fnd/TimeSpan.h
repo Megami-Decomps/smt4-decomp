@@ -11,6 +11,7 @@ namespace fnd {
 
 class TimeSpan {
 public:
+    TimeSpan() : nanoseconds(0) {}
     explicit TimeSpan(s64 nanoseconds) : nanoseconds(nanoseconds) {}
     static TimeSpan FromNanoSeconds(s64 nanoseconds) { return TimeSpan(nanoseconds); }
     static TimeSpan FromMicroSeconds(s64 microseconds) { return TimeSpan(microseconds * 1000); }

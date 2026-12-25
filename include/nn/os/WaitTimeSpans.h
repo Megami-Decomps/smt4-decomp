@@ -7,7 +7,7 @@
 
 #include "nn/fnd/TimeSpan.h"
 
-static const nn::fnd::TimeSpan WAIT_TIME_INFINITE(-1);
-static const nn::fnd::TimeSpan WAIT_TIME_ZERO(0);
+static const nn::fnd::TimeSpan WAIT_TIME_INFINITE = nn::fnd::TimeSpan::FromNanoSeconds(-1);
+static const nn::fnd::TimeSpan WAIT_TIME_ZERO;
 
 #endif

@@ -1,10 +1,16 @@
-/* NON_MATCHING: the colour arithmetic and pack match. The health percentage, flag-mask loads,
- * and temporary registers for the initial colour reads still differ. */
+/* NON_MATCHING: retail loads the three palette bytes before the depth multiplies; this build interleaves them. Three
+ * single-use snapshots of the bytes match, but only steer the scheduling (as in the twin Obj4209d8::getCellColor). */
 #include "battle/btlMain.h"
 #include "shard/W6_W6Match3_BtlCombatantEntryA.h"
 #include "shard/W6_W6Match7_BattleEffects.h"
 #include "shard/W6_W6Match8_BattleRosterRecordA.h"
 #include "battle/BtlGlobals.h"
+
+/* unit-local: the current and maximum value of a stat, copied out together. */
+struct HealthPair {
+    s32 current;
+    s32 maximum;
+};
 
 struct BattleTintOwner {
     u32 unk00;
@@ -18,25 +24,21 @@ s32 mathTriangleWaveBlend(s32 first, s32 second, s32 period, s32 time, s32 inver
 /* Computes the pulsing low-health or status tint for the combatant in this cell. */
 u32 battleEffectGetTint(BattleTintOwner *owner, s32 index)
 {
-    BtlMainStateA *battle = owner->battle;
-    BattleEffectSetup *effect = &battle->roster[index].render;
-    BtlCombatantEntryA *combatant = btlMainFindEntryByListedId(battle, effect->group);
+    BattleEffectSetup *effect = &owner->battle->roster[index].render;
+    BtlCombatantEntryA *combatant = btlMainFindEntryByListedId(owner->battle, effect->group);
     if (effect->flags & 8) {
-        s32 healthPercent = (combatant->data.hp * 100) / combatant->data.maxHp;
-        if (healthPercent < 20) {
+        HealthPair health = *(const HealthPair *)&combatant->data.hp;
+        if (health.current * 100 / health.maximum < 20) {
             return (u32)mathTriangleWaveBlend(0, 255, 30, owner->battle->drawCounters.markerTimer, 0) << 24;
         }
         u32 intensity = mathTriangleWaveBlend(0, 128, 30, owner->battle->drawCounters.markerTimer, 0);
         return (intensity << 24) | (intensity << 16) | (intensity << 8);
     }
-    if (combatant != NULL && (combatant->flags & g_battleEffectSettings.flashMask) != 0 && (combatant->data.statusFlags & 0x10) != 0) {
-        const u8 paletteRed = g_battleEffectSettings.red;
-        const u8 paletteGreen = g_battleEffectSettings.green;
-        const u8 paletteBlue = g_battleEffectSettings.blue;
+    if (combatant != NULL && (g_battleEffectSettings.flashMask & combatant->flags) != 0 && (combatant->data.statusFlags & 0x10) != 0) {
         const f32 depth = g_battleEffectSettings.scale;
-        u8 scaledRed = (u8)((f32)paletteRed * depth);
-        u8 scaledGreen = (u8)((f32)paletteGreen * depth);
-        u8 scaledBlue = (u8)((f32)paletteBlue * depth);
+        u8 scaledRed = (u8)((f32)g_battleEffectSettings.red * depth);
+        u8 scaledGreen = (u8)((f32)g_battleEffectSettings.green * depth);
+        u8 scaledBlue = (u8)((f32)g_battleEffectSettings.blue * depth);
         u8 red = mathTriangleWaveBlend(scaledRed, g_battleEffectSettings.red, g_battleEffectSettings.pulsePeriod, effect->pulseTime, 0);
         u8 green = mathTriangleWaveBlend(scaledGreen, g_battleEffectSettings.green, g_battleEffectSettings.pulsePeriod, effect->pulseTime, 0);
         u8 blue = mathTriangleWaveBlend(scaledBlue, g_battleEffectSettings.blue, g_battleEffectSettings.pulsePeriod, effect->pulseTime, 0);

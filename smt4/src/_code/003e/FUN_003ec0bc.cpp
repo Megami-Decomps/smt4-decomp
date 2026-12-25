@@ -1,35 +1,35 @@
-/* NON_MATCHING: unresolved global-initializer boundary: original LDR R0 at 0x3ec0bc falls through into this unit, followed by compiler destructor-registration setup. */
-#include "romwright_types.h"
+/* NON_MATCHING: retail loads and stores the heap's vtable pointer last, after the lock's count (this build right
+ * after the third base word); both classes' vtables and destructors go by other names in the image's symbols
+ * (_ZTV9Obj420f28, expHeapDestroyB, _ZTV9Obj420eec+0x2c, FUN_0035ac34). */
+#include "nn/fnd/ExpHeapBase.h"
+#include "nn/os/CriticalSection.h"
+
+/* The expanding heap with a lock (vtable at 0x420f28): Obj420eec's layout, then the lock, initialised later. */
+class LockedExpHeap : public nn::fnd::ExpHeapBase {
+public:
+    LockedExpHeap() : unk54(0), lock(nn::os::CRITICAL_SECTION_DEFERRED) {}
+    virtual ~LockedExpHeap();
+
+    /* 0x54 */ u32 unk54;
+    /* 0x58 */ nn::os::CriticalSection lock;
+};
+typedef char LockedExpHeapSizeCheck[sizeof(LockedExpHeap) == 0x64 ? 1 : -1];
+
+/* The allocator interface on a heap that is set later (vtable at 0x420f18). */
+class HeapAllocator {
+public:
+    HeapAllocator() : heap(NULL) {}
+    virtual void *allocate(u32 bytes, s32 alignment);
+    virtual void release(void *block);
+    ~HeapAllocator();
+
+    /* 0x04 */ nn::fnd::ExpHeapBase *heap;
+};
 
 extern "C" {
 
-/* stack frame of param_1: 1 slot(s), 4 byte(s) */
-typedef struct {
-    unsigned int sp8; /* 0x8: local_8 */
-} param_1_stack;
-
-extern unsigned char DAT_00420f30; /* 0x420f30 */
-extern char *DAT_004eabc0; /* 0x4eabc0 */
-extern unsigned int DAT_004eabc4; /* 0x4eabc4 */
-
-
-void FUN_003ec0bc(unsigned int *param_1)
-
-{
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[0x15] = 0;
-  param_1[0x16] = 0;
-  param_1[0x18] = 0xffffffff;
-  *param_1 = (unsigned int)&DAT_00420f30;
-  param_1[0x17] = 0;
-  DAT_004eabc0 = "炜?灬?갴5";
-  DAT_004eabc4 = 0;
-  return;
-}
+/* The file's static initialiser constructs these. */
+LockedExpHeap DAT_004eab5c;
+HeapAllocator DAT_004eabc0;
 
 } /* extern "C" */

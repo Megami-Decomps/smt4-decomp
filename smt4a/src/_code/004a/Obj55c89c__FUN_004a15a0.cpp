@@ -1,23 +1,13 @@
-/* NON_MATCHING: only the target flag update differs: retail forms the flags address with a write-back load (ldrh r1, [r0, #4]!; strh r1, [r0]), the build addresses [r0, #4] twice. */
 #include "ui/UiSpriteApi.h"
 #include "classes/Obj55c8d0.h"
 #include "classes/Obj55c89c.h"
+#include "classes/Obj422594.h"
 #include "shard/S1ListMenu.h"
 #include "code/Code0033.h"
 
 struct BibleSelectionEntry {
     Vec2Int position;
     u8 data[0x84];
-};
-
-struct BibleSelectionTarget;
-struct BibleSelectionTargetVtbl {
-    void *destructors[2];
-    void (*apply)(BibleSelectionTarget *, const SelectionFlags *);
-};
-struct BibleSelectionTarget {
-    const BibleSelectionTargetVtbl *vtbl;
-    u16 flags;
 };
 
 extern "C" {
@@ -66,9 +56,10 @@ void Obj55c89c::FUN_004a15a0()
     gameGlobalsSetMenuOpenFlag(0);
     state->pair = StatePair(2, 0);
     pointConvertToFloat(&menu->rectangle, 0, 0);
-    BibleSelectionTarget *target = reinterpret_cast<BibleSelectionTarget *>(menu->touchSelection.unk34);
-    target->vtbl->apply(target, &menu->flags);
-    reinterpret_cast<BibleSelectionTarget *>(menu->touchSelection.unk34)->flags |= 0x1000;
+    Obj422594 *window = reinterpret_cast<Obj422594 *>(menu->touchSelection.unk34);
+    window->initialize(&menu->flags);
+    window = reinterpret_cast<Obj422594 *>(menu->touchSelection.unk34);
+    window->state.set(0x1000, true);
     s32 count = reinterpret_cast<const CountView *>(&menu->flags)->count;
     count = count < 10 ? count : 10;
     messageIdListSetRange(&menu->touchSelection, 0x14, 0x40E, count);

@@ -1,5 +1,4 @@
-/* NON_MATCHING: retail reads the two priorities into r1/r0 (here r0/r2) and tests the name order
- * with branches around a shared `return true` block; armcc turns `order < 0` into a shift here. */
+/* NON_MATCHING: only the two priority reads: retail reads the left one into r1 first and the right one into r0. */
 #include <string.h>
 #include "gfx/DrawSortEntry.h"
 
@@ -17,9 +16,15 @@ bool drawSortLessAscending(const AscendingCompare *compare, const SortEntry *lef
     }
     s32 order = strcmp(left->material->name, right->material->name);
     if (order == 0) {
-        return left->depth > right->depth;
+        if (left->depth > right->depth) {
+            return true;
+        }
+        return false;
     }
-    return order < 0;
+    if (order < 0) {
+        return true;
+    }
+    return false;
 }
 
 } /* extern "C" */

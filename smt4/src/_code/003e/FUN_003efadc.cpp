@@ -1,49 +1,42 @@
-/* NON_MATCHING: initializer fragment starts at 0x3efadc, before this unit; omitted LDR r2, MVN r0 and MOV r1 supply the first STRD's destination and -1 values. */
-#include "romwright_types.h"
+/* NON_MATCHING: 4 lines, two symbol names: the element constructors (empty functions) are FUN_00346af4 and
+ * FUN_00346af0 in the image's symbols. */
+#include "gfx/ModelGroups.h"
+
+/* The pointer to the live groups, and the -1 the SDK's waiting-time header stores after it in every file. */
+struct ModelGroupsState {
+    explicit ModelGroupsState(s64 waitForever) : waitForever(waitForever) {}
+    /* 0x00 */ ModelGroups *groups;
+    /* 0x08 */ s64 waitForever;
+};
+struct ModelGroupsCounters {
+    ModelGroupsCounters(u32 first, u32 second) : first(first), second(second) {}
+    /* 0x00 */ u32 first;
+    /* 0x04 */ u32 second;
+};
+
+/* The groups' storage as their file constructs it (gfx/ModelGroups.h names the fields): both element types have
+ * empty out-of-line constructors. */
+struct ModelGroupEntryStorage {
+    ModelGroupEntryStorage();
+    u8 unk00[0x44];
+};
+struct ModelGroupSlotStorage {
+    ModelGroupSlotStorage();
+    u8 unk00[0x2c];
+};
+struct ModelGroupsStorage {
+    /* 0x0000 */ u8 unk0000[0x14];
+    /* 0x0014 */ ModelGroupEntryStorage records[64];
+    /* 0x1114 */ ModelGroupSlotStorage primary[9];
+    /* 0x12A0 */ ModelGroupSlotStorage secondary[3];
+};
+typedef char ModelGroupsStorageSizeCheck[sizeof(ModelGroupsStorage) == sizeof(ModelGroups) ? 1 : -1];
 
 extern "C" {
 
-int __aeabi_vec_ctor_nocookie_nodtor(unsigned char *, unsigned char *, int, int);
-
-typedef int romwright_code(...);
-/* stack frame of param_3: 1 slot(s), 4 byte(s) */
-typedef struct {
-    unsigned int sp8; /* 0x8: local_8 */
-} param_3_stack;
-
-extern unsigned char FUN_00346af0; /* 0x346af0 */
-extern unsigned char FUN_00346af4; /* 0x346af4 */
-extern unsigned int DAT_00447e20; /* 0x447e20 */
-extern unsigned int DAT_00447e24; /* 0x447e24 */
-extern unsigned char DAT_004b765c; /* 0x4b765c */
-
-/* Supplied declaration required: __aeabi_vec_ctor_nocookie_nodtor. */
-
-
-unsigned char * FUN_003efadc(unsigned int param_1,unsigned int param_2,int param_3)
-
-{
-/* irregular: 1 native warning(s); review required */
-  unsigned char *puVar1;
-  int temp_v0;
-  unsigned char *puVar3;
-  unsigned char temp_v1;
-  
-  *(unsigned int *)(param_3 + 8) = param_1;
-  *(unsigned int *)(param_3 + 0xc) = param_2;
-  DAT_00447e20 = 0;
-  DAT_00447e24 = 0;
-  puVar1 = &DAT_004b765c;
-  __aeabi_vec_ctor_nocookie_nodtor(&DAT_004b765c,&FUN_00346af4,0x44,0x40);
-  puVar1 = puVar1 + 0x1100;
-  __aeabi_vec_ctor_nocookie_nodtor(puVar1,&FUN_00346af0,0x2c,9);
-  temp_v0 = 3;
-  puVar3 = puVar1 + 0x18c;
-  while (temp_v1 = temp_v0 != 0, temp_v0 = temp_v0 - 1, temp_v1) {
-    (*(romwright_code *)&FUN_00346af0)(puVar3);
-    puVar3 = puVar3 + 0x2c;
-  }
-  return puVar1 + 0x18c;
-}
+/* The file's static initialiser constructs these. */
+ModelGroupsState g_modelGroups(-1);
+ModelGroupsCounters DAT_00447e20(0, 0);
+ModelGroupsStorage DAT_004b7648;
 
 } /* extern "C" */

@@ -1,5 +1,3 @@
-/* NON_MATCHING: the entry-list and owner subblock bases use different saved registers;
- * the widget flag update uses a direct offset where retail uses a halfword load with writeback. */
 #include "AsdSDK/AsdDebugHooks.h"
 #include "shard/Shard004A.h"
 #include "shard/W6_W6Match8_DevilRecordA.h"
@@ -8,6 +6,7 @@
 #include "camp/CampStateQueries_UnitComparison.h"
 #include "ui/ItemListSelection.h"
 #include "gamedata/NkmEnemyLookup.h"
+#include "classes/Obj422594.h"
 
 namespace {
 struct InventoryCursorState {
@@ -17,14 +16,8 @@ struct InventoryCursorState {
     u8 enabled;
     u8 suffix[0x56];
 };
-struct InventoryListView { s16 count; u16 capacity; };
+struct InventoryListView { s16 count; u16 capacity; CampUnitComparison entries[0x500]; };
 struct InventoryHelpList { u8 prefix[0x10]; u8 active; u8 suffix[0x23]; };
-struct InventoryWidget;
-struct InventoryWidgetVtable {
-    u32 prefix[2];
-    void (*setCursor)(InventoryWidget *widget, InventoryCursorState *cursor);
-};
-struct InventoryWidget { InventoryWidgetVtable *vtable; u16 flags; };
 struct InventoryOwnerView {
     u8 prefix[0x20];
     InventoryCursorState cursor;
@@ -32,15 +25,17 @@ struct InventoryOwnerView {
     u8 percentage;
     u8 padding95[0x783];
     InventoryHelpList help;
-    InventoryWidget *widget;
+    Obj422594 *widget;
     u8 padding850[0x10];
     s8 alternate;
     u8 padding861[3];
     InventoryListView list;
+    u8 paddingA868[2];
+    s16 total;
 };
 }
 extern "C" {
-void releaseEntriesB(InventoryWidget *widget);
+void releaseEntriesB(Obj422594 *widget);
 void releaseEntriesA(InventoryHelpList *help);
 void slotPoolResetTrackedState(InventoryListView *list);
 s32 itemIsCollectedWithRelated(u16 id);
@@ -52,16 +47,12 @@ void compendiumListMapEncounterDemons(Screen4A *work);
 void messageIdListSetRange(InventoryHelpList *help, u32 group, u32 image, s32 count);
 
 /* Rebuilds the available demons, initializes the selection widget, and refreshes the help rows. */
-void FUN_004a4848(Screen4A *owner)
+void FUN_004a4848(InventoryOwnerView *owner)
 {
-    /* The prefix view preserves the owner's odd-start byte padding and existing alignment. */
-    struct InventoryTotalView { u8 prefix[0xA86A]; s16 total; };
-    InventoryOwnerView *work = (InventoryOwnerView *)owner;
-    releaseEntriesB(work->widget);
-    releaseEntriesA(&work->help);
-    InventoryListView *list = &work->list;
-    slotPoolResetTrackedState(list);
-    if (work->alternate == 0) {
+    releaseEntriesB(owner->widget);
+    releaseEntriesA(&owner->help);
+    slotPoolResetTrackedState(&owner->list);
+    if (owner->alternate == 0) {
         s32 total = 0;
         for (s32 id = 1; id < 0x500; ++id) {
             NkmBaseRecordA *candidate = nkmBaseGetRecord((u16)id);
@@ -72,31 +63,31 @@ void FUN_004a4848(Screen4A *owner)
                     CampUnitComparison entry;
                     campFillUnitComparison(&entry, candidate->id, 0);
                     entry.unk18[0] = 1;
-                    inventoryListAppend(list, &entry);
+                    inventoryListAppend(&owner->list, &entry);
                 }
             }
         }
-        ((InventoryTotalView *)owner)->total = total;
+        owner->total = total;
         itemListSelectVariant((ItemListSelectionOwner *)owner, 1, 1);
-        listScrollerInitialize(&work->cursor, 10, list->count, 0, 1, 1);
-        asdDebugHookPtrInt(&work->cursor, 1);
-        work->cursor.enabled = 1;
-        work->percentage = gaugePercent(list);
+        listScrollerInitialize(&owner->cursor, 10, owner->list.count, 0, 1, 1);
+        asdDebugHookPtrInt(&owner->cursor, 1);
+        owner->cursor.enabled = 1;
+        owner->percentage = gaugePercent(&owner->list);
         jyoucyuGetTableEntry(0);
         jyoucyuGetTableEntry(0);
     } else {
-        compendiumListMapEncounterDemons(owner);
+        compendiumListMapEncounterDemons((Screen4A *)owner);
     }
-    work->widget->vtable->setCursor(work->widget, &work->cursor);
-    work->widget->flags |= 0x1000;
-    s32 count = work->cursor.count;
-    if (work->alternate == 0) {
+    owner->widget->initialize(&owner->cursor);
+    owner->widget->state.set(0x1000, true);
+    s32 count = owner->cursor.count;
+    if (owner->alternate == 0) {
         count = count < 10 ? count : 10;
-        messageIdListSetRange(&work->help, 0x14, 0x40E, count);
+        messageIdListSetRange(&owner->help, 0x14, 0x40E, count);
     } else {
         count = count < 10 ? count : 10;
-        messageIdListSetRange(&work->help, 0x13, 0x1030, count);
+        messageIdListSetRange(&owner->help, 0x13, 0x1030, count);
     }
-    work->help.active = 1;
+    owner->help.active = 1;
 }
 } /* extern "C" */

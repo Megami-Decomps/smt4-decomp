@@ -1,5 +1,5 @@
-/* NON_MATCHING: retail keeps the tuning block's address in r9 and reloads g_titleScene for the pop; the build keeps
- * g_titleScene's address there instead. The Apocalypse twin (FUN_0048b514) matches with the same body. */
+/* NON_MATCHING: 24 lines: retail keeps the tuning block's address in r9 and loads g_titleScene's again for the pop; the
+ * build keeps g_titleScene's instead. The Apocalypse twin matches with the same body. */
 #include "camp/RenderCtx.h"
 #include <string.h>
 #include "title/TitleSceneTuning.h"
@@ -41,8 +41,7 @@ void loadingRingDraw(TitleLoadingScene *scene)
     renderStackPushIndexed(g_titleScene, 3, renderCtxPackPassFlags(1, 0));
     efctSetSpeed(1.0f);
     gxResetColorQuadToWhite();
-    s32 originX = vec2GetXInt(&scene->cursor);
-    texDrawCompositeSprite(2, 0x1C, 0x1D, originX, 0, 0xD3);
+    texDrawCompositeSprite(2, 0x1C, 0x1D, vec2GetXInt(&scene->cursor), 0, 0xD3);
 
     scene->step++;
     scene->step %= DAT_0044cdc8.framesPerStep;

@@ -1,4 +1,3 @@
-/* NON_MATCHING: retail zero-extends the entry ID after loading it, stores the state/phase with strd, and updates the detail flags with a writeback halfword load. */
 #include "runtime/Stdio.h"
 #include "ui/UiSpriteApi.h"
 #include "classes/Obj4223f8.h"
@@ -8,11 +7,16 @@
 #include "shard/W6_W6Match4_FlaggedValueHolder.h"
 #include "status/StatusCamera.h"
 
+/* The handler index and its sub-state, always set together. */
+struct StatePair {
+    StatePair(u32 state, u32 step) : state(state), step(step) {}
+    u32 state;
+    u32 step;
+};
 /* The view's layout past the shared base, as its state handlers see it (Shin Megami Tensei IV). */
 struct Obj4223f8HandlerView {
     /* 0x000 */ u8 unk000[0x14];
-    /* 0x014 */ u32 state;
-    /* 0x018 */ u32 substate;
+    /* 0x014 */ StatePair state;
     /* 0x01C */ u8 unk01C[4];
     /* 0x020 */ u8 holderArea[8];
     /* 0x028 */ s32 count;
@@ -28,6 +32,12 @@ struct BibleDetailEntry {
     /* 0x04 */ u16 itemId;
     /* 0x06 */ u8 unk06[0x1A];
 };
+
+/* Hands out a list entry's item id. */
+static __inline u16 shopListItemGetId(const BibleDetailEntry *entry)
+{
+    return entry->itemId;
+}
 
 extern "C" {
 extern const char DAT_0040226c[];   /* the "unknown" placeholder name */
@@ -65,14 +75,14 @@ void Obj4223f8::confirmSelection()
         buttonHelpSetText(text, 0x323232FF);
     } else {
         BibleDetailEntry *entries = reinterpret_cast<BibleDetailEntry *>(reinterpret_cast<u8 *>(this) + 0x5A8);
-        FUN_0029da34(0, 1, entries[flaggedValueHolderGetTotal(self->holderArea)].itemId, 0);
+        s16 id = shopListItemGetId(&entries[flaggedValueHolderGetTotal(self->holderArea)]);
+        FUN_0029da34(0, 1, id, 0);
     }
     gameGlobalsSetSubScreenActive(0);
-    self->state = 2;
-    self->substate = 0;
+    self->state = StatePair(2, 0);
     pointConvertToFloat(&self->cursor, 0, 0);
     ((Obj422594 *)touchSelection.unk34)->initialize(self->holderArea);
-    ((Obj422594 *)touchSelection.unk34)->state.flags |= 0x1000;
+    ((Obj422594 *)touchSelection.unk34)->state.set(0x1000, true);
     if (flag5A4 == 0) {
         messageIdListInit(&touchSelection, 0x1D, 0x40E, self->count >= 10 ? 10 : self->count);
     } else {

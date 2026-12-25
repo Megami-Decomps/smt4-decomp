@@ -1,4 +1,4 @@
-/* NON_MATCHING: retail keeps the battle pointer in r8 and the saved unit/immediate flag in r7 (swapped here); all other instructions agree. */
+/* NON_MATCHING: only r1/r2 are swapped while forming &battle->actions[target]; all other instructions agree. */
 #include "battle/BtlMainAccess.h"
 #include "battle/BtlEntry.h"
 #include "battle/btlUnit.h"
@@ -46,8 +46,8 @@ void FUN_003c1248(s32 kind, s32 source, s32 target, s32 animate)
             FUN_003ae2d0(g_btlUiBlock, entry->selectionIndex, party->stock[source], immediate);
         }
     } else {
-        const QueuedBattleUnitsView *queue = reinterpret_cast<const QueuedBattleUnitsView *>(battle);
-        const NkmEnemyRecord *definition = nkmEnemyFindById(static_cast<u16>(queue->entries[source]));
+        const NkmEnemyRecord *definition = nkmEnemyFindById(
+            static_cast<u16>(reinterpret_cast<const QueuedBattleUnitsView *>(battle)->entries[source]));
         if (!definition)
             return;
         FUN_0023ebc8(battle, &summary.data, definition);

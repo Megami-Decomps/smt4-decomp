@@ -1,51 +1,34 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `osSetHeapSize` (_code @ 0x10f898, 0x90 bytes) from smt4_v1.2.0.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
-#include "romwright_types.h"
+/* NON_MATCHING: retail keeps the two calls' stack words and zero source in registers it shares; the build loads them again. */
+#include "nn/Result.h"
+#include "shard/Sys471b48.h"
+
+extern "C" nn::Result svcControlMemory(u32 *outAddress, u32 address, u32 source, u32 size, u32 operation, u32 permission);
 
 extern "C" {
 
-int svcControlMemory(unsigned char *, unsigned int, int, unsigned int, int, int);
-
-/* stack frame of param_1: 2 slot(s), 8 byte(s) */
-typedef struct {
-    unsigned int sp14; /* 0x14: local_14 */
-    unsigned int sp18; /* 0x18: local_18 */
-} param_1_stack;
-
-extern unsigned char g_nnosHeapState; /* 0x471b48 */
-
-/* Supplied declaration required: svcControlMemory. */
-
-
-void osSetHeapSize(unsigned int param_1)
-
+/* Resizes the heap at 0x08000000 to `size` bytes (a multiple of 0x1000): commits the new pages or frees the last ones. */
+u32 osSetHeapSize(u32 size)
 {
-/* irregular: 1 native warning(s); review required */
-  unsigned int temp_v0;
-  unsigned char *puVar2;
-  unsigned char temp_v1 [4];
-  
-  temp_v0 = (*(unsigned int *)((unsigned char *)&g_nnosHeapState + 0x8));
-  if ((param_1 & 0xfff) == 0) {
-    if ((*(unsigned int *)((unsigned char *)&g_nnosHeapState + 0x8)) < param_1) {
-      puVar2 = temp_v1;
-      svcControlMemory(puVar2,(*(unsigned int *)((unsigned char *)&g_nnosHeapState + 0x8)) + 0x8000000,0,param_1 - (*(unsigned int *)((unsigned char *)&g_nnosHeapState + 0x8)),3,3);
-      temp_v0 = param_1;
-      if ((int)puVar2 < 0) {
-        return;
-      }
+    if ((size & 0xFFF) != 0) {
+        return 0xE0E01BF2;
     }
-    else {
-      puVar2 = temp_v1;
-      svcControlMemory(puVar2,param_1 + 0x8000000,0,(*(unsigned int *)((unsigned char *)&g_nnosHeapState + 0x8)) - param_1,1,0);
-      temp_v0 = param_1;
-      if ((int)puVar2 < 0) {
-        return;
-      }
+    u32 address;
+    u32 currentSize = g_nnosHeapState.unk08;
+    nn::Result result;
+    if (size > currentSize) {
+        result = svcControlMemory(&address, 0x08000000 + currentSize, 0, size - currentSize, 3, 3);
+        if ((s32)(result & 0x80000000) < 0) {
+            return result;
+        }
+        g_nnosHeapState.unk08 = size;
+    } else {
+        result = svcControlMemory(&address, 0x08000000 + size, 0, currentSize - size, 1, 0);
+        if ((s32)(result & 0x80000000) < 0) {
+            return result;
+        }
+        g_nnosHeapState.unk08 = size;
     }
-  }
-  (*(unsigned int *)((unsigned char *)&g_nnosHeapState + 0x8)) = temp_v0;
-  return;
+    return result;
 }
 
 } /* extern "C" */
