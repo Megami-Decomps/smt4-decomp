@@ -1,13 +1,13 @@
-/* NON_MATCHING: structure, unrolled search and hour/minute blocks match; only the record count lives in r2 where retail keeps it in r3 (and the loop temp swaps with it). */
 #include <stdio.h>
 #include "gamedata/CampComTable.h"
 
 static CampComRecord *findStatusDescriptionRecord(u32 id)
 {
+    s32 index;
     void *table = dataTableGet(0x15, 0);
     CampComRecord *records = campComRecords(table);
     u32 count = dataTableGetCount(table);
-    for (s32 index = 0; index < count; ++index) {
+    for (index = 0; index < count; ++index) {
         if (records[index].id == id) {
             return &records[index];
         }
@@ -28,17 +28,18 @@ char *dataTable15Sub0FindEntry(u32 id)
     }
     if (id != 53) {
         return match->text;
-    }
-    char time[128];
-    u32 seconds = gameDataBlocksGetSelectedValue() + 59;
-    u32 hours = seconds / 3600;
-    u32 minutes = (seconds - hours * 3600) / 60;
-    if (hours == 0) {
-        sprintf(time, "%02d\x82\x6c", minutes);
     } else {
-        sprintf(time, "%d\x82\x67\x81\x40%02d\x82\x6c", hours, minutes);
+        char time[128];
+        u32 seconds = gameDataBlocksGetSelectedValue() + 59;
+        u32 hours = seconds / 3600;
+        u32 minutes = (seconds - hours * 3600) / 60;
+        if (hours == 0) {
+            sprintf(time, "%02d\x82\x6c", minutes);
+        } else {
+            sprintf(time, "%d\x82\x67\x81\x40%02d\x82\x6c", hours, minutes);
+        }
+        sprintf(DAT_005e1ebc, "%s%s", match->text, time);
+        return DAT_005e1ebc;
     }
-    sprintf(DAT_005e1ebc, "%s%s", match->text, time);
-    return DAT_005e1ebc;
 }
 }

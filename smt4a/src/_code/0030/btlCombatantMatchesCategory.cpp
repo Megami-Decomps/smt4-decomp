@@ -1,4 +1,3 @@
-/* NON_MATCHING: the two action-mode mask tests use different scratch registers; the action scan matches. */
 #include "battle/BtlEntryA.h"
 #include "battle/BattleHelpers_Smt4a.h"
 #include "gamedata/ConsumableRecordA.h"
@@ -10,8 +9,7 @@
 /* Tests the selected (or any available) action for the requested skill category. */
 extern "C" u32 btlCombatantMatchesCategory(BtlCombatantEntryA *entry, u32 category)
 {
-    const BattleCandidateMasks *masks = &g_btlCandidateMasks;
-    if ((entry->flags & masks->unavailable) || (entry->flags & masks->singleAction)) {
+    if ((entry->flags & g_btlCandidateMasks.unavailable) || (entry->flags & g_btlCandidateMasks.singleAction)) {
         if (entry->data.actionList.single.kind == 2 || entry->data.actionList.single.kind == 3) {
             const SkillDataRecordA *skill = skillDataFindById(entry->data.actionList.single.id);
             if (skill && category == skill->skillProperties.category)
@@ -41,8 +39,7 @@ extern "C" u32 btlCombatantMatchesCategory(BtlCombatantEntryA *entry, u32 catego
                 }
             }
             if (entry->data.actionList.available[i].kind == 1 && entry->data.actionList.available[i].id == 2 && entry->data.record) {
-                const PlayerDataA *player = (const PlayerDataA *)entry->data.record;
-                const EquipmentRecordA *bullets = itemTableGetEquipmentRecord(player->equipped.bullets);
+                const EquipmentRecordA *bullets = itemTableGetEquipmentRecord(((const PlayerDataA *)entry->data.record)->equipped.bullets);
                 if (bullets && category == bullets->traits >> 20)
                     return 1;
             }

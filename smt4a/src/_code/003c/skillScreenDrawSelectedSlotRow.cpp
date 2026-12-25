@@ -1,8 +1,3 @@
-/* NON_MATCHING: the slot-list twin of skillScreenDrawCandidateRow, same calls, constants, registers and frame (27 raw / 11 shape
- * rows, from 190 / 162). One block differs: for the second frame draw (0x1a0) retail stores the depth 0x83 first and
- * the y sum second, one by one, where this build pairs them (strd) and loads the image id earlier. The unit is
- * IDENTICAL when the name colour is declared between the two frame draws; no reason for a declaration there is
- * known, so it stays where the colour is used. */
 #include <stdio.h>
 #include "camp/Unite/UniteWork.h"
 #include "camp/Unite/UniteDraw.h"
@@ -27,30 +22,37 @@ void statDrawClampedDelta(SlotRecordA *record, s16 id, s32 x, s32 y, u32 layer, 
 void skillScreenDrawSelectedSlotRow(UniteWorkA *work, SlotRecordA *record, s32 x, s32 y, f32 effect)
 {
     char text[64];
-    s32 row = listCursorGetRowIfUnblocked(&work->inheritanceA.slotList);
-    const TextureTableEntryIV *frame = asdTMTexTableEntryAt(0x1a, row + 0x23c);
-    s32 button = listCursorGetRowIfUnblocked(&work->inheritanceA.slotList) + 0x20;
+    s32 row;
+    const TextureTableEntryIV *frame;
+    s32 button;
+    u32 color;
+    s32 mode;
+    const TextureTableEntryIV *part;
+
+    row = listCursorGetRowIfUnblocked(&work->inheritanceA.slotList);
+    frame = asdTMTexTableEntryAt(0x1a, row + 0x23c);
+    button = listCursorGetRowIfUnblocked(&work->inheritanceA.slotList) + 0x20;
     largeGridDrawButtonStrip(work, frame->x + x, frame->y + y, effect, button);
     if (work->inheritanceA.slots[row] == 0) {
-        u32 color = SKILL_NAME_COLOR;
-        s32 mode = recordGetModeForId(work->buttonsA.regions[button]);
+        color = SKILL_NAME_COLOR;
+        mode = recordGetModeForId(work->buttonsA.regions[button]);
         if (mode == 1 || mode == 2 || mode == 6) {
             color = SKILL_NAME_COLOR_PRESSED;
         }
         sprintf(text, "\x81\x7c \x81\x7c \x81\x7c");
-        const TextureTableEntryIV *part = asdTMTexTableEntryAt(0x1a, 0x1a2);
+        part = asdTMTexTableEntryAt(0x1a, 0x1a2);
         textDrawString(frame->x + part->x + x, frame->y + part->y + y, 0.0f, 3, 0.0f, color, effect, text);
         return;
     }
     texDrawTableEntryAtStoredOrigin(2, 0x1a, 0x19f, frame->x + x, frame->y + y, 0x83);
     texDrawTableEntryAtStoredOrigin(2, 0x1a, 0x1a0, frame->x + x, frame->y + y, 0x83);
-    u32 color = SKILL_NAME_COLOR;
-    s32 mode = recordGetModeForId(work->buttonsA.regions[button]);
+    color = SKILL_NAME_COLOR;
+    mode = recordGetModeForId(work->buttonsA.regions[button]);
     if (mode == 1 || mode == 2 || mode == 6) {
         color = SKILL_NAME_COLOR_PRESSED;
     }
     sprintf(text, "%s", aocIndexValueOrDefault(work->inheritanceA.slots[row]));
-    const TextureTableEntryIV *part = asdTMTexTableEntryAt(0x1a, 0x1a2);
+    part = asdTMTexTableEntryAt(0x1a, 0x1a2);
     textDrawString(frame->x + part->x + x, frame->y + part->y + y, 0.0f, 2, 0.0f, color, effect, text);
     part = asdTMTexTableEntryAt(0x1a, 0x1a1);
     FUN_00185e84(work->inheritanceA.slots[row], frame->x + part->x + x, frame->y + part->y + y, 0x74, 0, 0);

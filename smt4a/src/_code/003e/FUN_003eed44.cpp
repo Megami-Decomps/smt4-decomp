@@ -1,4 +1,3 @@
-/* NON_MATCHING: the 64-bit voice-mask tests and attempted-bit update allocate different registers. */
 #include "battle/btlMain.h"
 #include "battle/BtlScriptUnitFlags.h"
 #include "shard/W6_W6Match3_BtlCombatantEntryA.h"
@@ -23,8 +22,7 @@ void FUN_003eed44(BtlMainStateA *battle)
                     BtlCombatantEntryA *entry = btlFindFirstEntryMatchingCategoryAndRequiredMask(battle);
                     battle->specialEffect = 0;
                     if (entry != NULL) {
-                        const ScriptEntryInfo *record = (const ScriptEntryInfo *)entry->data.specialRecord;
-                        u32 category = unitMapIdToCategory(record->id, 1);
+                        u32 category = unitMapIdToCategory(((const ScriptEntryInfo *)entry->data.specialRecord)->id, 1);
                         u32 selectedEntry;
                         u32 sound;
                         FUN_003f1b3c(battle, category, 1, &selectedEntry, &sound);

@@ -1,4 +1,3 @@
-/* NON_MATCHING: support-roster comparison layout and the saved zero returned on the all-healthy path differ. */
 #include "code/Code003e.h"
 #include "gamedata/SaveSlotRecord.h"
 #include "shard/Shard0031.h"
@@ -16,16 +15,26 @@ s32 gameSlotTableFindFree();
 /* Checks whether the player, stored party, or support roster needs HP, MP or ailment recovery. */
 u32 partyNeedsRecovery()
 {
+    s32 hp;
+    s32 maxHp;
+    s32 mp;
+    s32 maxMp;
+    s32 needs;
+    s32 count;
+    s32 index;
     const PlayerDataA *player = gameGetPlayerData();
-    s32 hp = FUN_003e0024();
-    s32 maxHp = FUN_003e0154();
-    s32 mp = FUN_003e0034();
-    s32 maxMp = playerGetMaxMp();
-    if (hp < maxHp || mp < maxMp || player->ailments != 0)
+
+    hp = FUN_003e0024();
+    maxHp = FUN_003e0154();
+    mp = FUN_003e0034();
+    maxMp = playerGetMaxMp();
+    needs = hp < maxHp || mp < maxMp || player->ailments != 0;
+    if (needs) {
         return 1;
-    s32 count = gameSlotTableFindFree();
+    }
+    count = gameSlotTableFindFree();
     const s8 *party = gameGetSlotTable()->party;
-    for (s32 index = 0; index < count; ++index) {
+    for (index = 0; index < count; ++index) {
         if (party[index] >= 0) {
             const SlotRecordA *unit = gameGetSlotRecord(party[index]);
             s32 hp = unit->hp;
@@ -38,17 +47,18 @@ u32 partyNeedsRecovery()
                 return 1;
         }
     }
-    for (s32 index = 0; index < 12; ++index) {
+    for (index = 0; index < 12; ++index) {
         PartySlotA *unit = partyGetSlot((u16)index);
-        if (partySlotIsOccupied(unit)) {
-            s32 hp = unit->record.hp;
-            s32 maxHp = recordGetScaledMaximum(&unit->record);
-            s32 mp = unit->record.mp;
-            s32 maxMp = unit->record.maxMp;
-            if (maxHp > hp || maxMp > mp || unit->record.ailments != 0)
-                return 1;
+        if (!partySlotIsOccupied(unit)) {
+            continue;
         }
+        s32 hp = unit->record.hp;
+        s32 maxHp = recordGetScaledMaximum(&unit->record);
+        s32 mp = unit->record.mp;
+        s32 maxMp = unit->record.maxMp;
+        if (maxHp > hp || maxMp > mp || unit->record.ailments != 0)
+            return 1;
     }
-    return 0;
+    return needs;
 }
 } /* extern "C" */

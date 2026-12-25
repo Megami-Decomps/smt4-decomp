@@ -1,19 +1,15 @@
-/* NON_MATCHING: retail computes the kind-2 marker position into s0-s2 and copies it to s16-s18 for the second call (the build adds straight into s16-s18), and loads the marker id unconditionally before the mask test (the build predicates it) */
+/* NON_MATCHING: 12 lines. Retail keeps the kind-2 marker position's x in s18 and y in s17 (swapped here), and loads the
+ * marker id before the mask test instead of predicating it; loading it as the default there swaps the id and x registers. */
 #include "common.h"
 #include "battle/BtlMainAccess.h"
 #include "battle/BtlUiGlobal.h"
-
-struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
+#include "map/MapVector.h"
 
 // A battle side as seen by the marker code: flags, id and world position.
 struct BtlSide {
     u64 flags;                  // 0x00
     u8 unk08[0x30 - 8];
-    Vec3 position;              // 0x30
+    MapVector position;         // 0x30
     u8 unk3c[0x6a - 0x3c];
     s16 index;                  // 0x6a
     u8 unk6c[2];
@@ -38,11 +34,11 @@ struct MarkerStep {
 extern "C" {
 
 extern u8 g_btlActionReflect[];
-extern const Vec3 DAT_005e1c2c;
+extern const MapVector DAT_005e1c2c;
 
 BtlSide* btlMainFindEntryByListedId(void* main, s32 index);
-Vec3 btlGetCombatantDrawPosition(void* main, s32 index, s32 arg);
-s16 btlUiPositionRequestAdd(BtlUiA *ui, s32 a, s32 b, f32 x, f32 y, f32 z);
+MapVector btlGetCombatantDrawPosition(void* main, s32 index, s32 arg);
+u32 btlUiPositionRequestAdd(BtlUiA *ui, u8 flags, u8 mode, f32 x, f32 y, f32 z);
 s16 btlUiAddPositionedMarker(BtlUiA *ui, s32 id, s32 a, s32 x, s32 y);
 s32 btlUiPositionMarkerIsBusy(BtlUiA *ui, s32 handle);
 
@@ -61,21 +57,15 @@ void btlMarkerStepShow(u32 unused, MarkerStep* step)
     switch (step->phase) {
     case 0:
         if ((side->flags & MASK64(0x28)) != 0) {
-            Vec3 position = btlGetCombatantDrawPosition(btlGetMainState(), step->actor->index, 0);
-            position.x += step->actor->position.x;
-            position.y += step->actor->position.y;
-            position.z += step->actor->position.z;
+            MapVector position = btlGetCombatantDrawPosition(btlGetMainState(), step->actor->index, 0);
+            mapVectorAdd(&position, &position, &step->actor->position);
             switch (step->kind) {
             case 1:
-                position.x += DAT_005e1c2c.x;
-                position.y += DAT_005e1c2c.y;
-                position.z += DAT_005e1c2c.z;
+                mapVectorAdd(&position, &position, &DAT_005e1c2c);
                 step->handle = btlUiPositionRequestAdd(g_btlUiBlock, 1, 1, position.x, position.y, position.z);
                 break;
             case 2:
-                position.x += DAT_005e1c2c.x;
-                position.y += DAT_005e1c2c.y;
-                position.z += DAT_005e1c2c.z;
+                mapVectorAdd(&position, &position, &DAT_005e1c2c);
                 if (step->doubled != 0) {
                     step->handle = btlUiPositionRequestAdd(g_btlUiBlock, 0, 1, position.x, position.y, position.z);
                     btlUiPositionRequestAdd(g_btlUiBlock, 1, 1, position.x - 3.0f, position.y + 1.2f, position.z);

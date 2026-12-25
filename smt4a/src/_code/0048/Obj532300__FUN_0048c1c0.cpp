@@ -1,4 +1,3 @@
-/* NON_MATCHING: the refresh/discovered byte offsets (0x7b91-0x7b93) are synthesized from the state constant 2 (orr with 2) where retail derives them from 0x7b91 (add 1, orr asr 13); registers shift around them. */
 #include "ui/UiSpriteApi.h"
 #include "util/BitsAndBytes.h"
 #include "ui/NaviCategorySelection.h"
@@ -40,6 +39,11 @@ void pointConvertToFloat(f32 *point, s32 x, s32 y);
 // Animate category confirmation, commit its selection/refresh requests, and release the temporary panel when closed.
 void _ZN9Obj53230012FUN_0048c1c0Ev(NaviCategorySelectionWork *work)
 {
+    s32 index;
+    UiSpriteState *cursor;
+    s32 x;
+    s32 y;
+
     switch (((NaviCategoryTransitionView *)work)->state) {
     case 0:
         uiSpriteBankApplyPreset(&((NaviCategoryTransitionView *)work)->bank, 1);
@@ -50,11 +54,11 @@ void _ZN9Obj53230012FUN_0048c1c0Ev(NaviCategorySelectionWork *work)
         ((NaviCategoryTransitionView *)work)->state = 1;
         return;
     case 1: {
-        for (s32 index = 0; index < 6; ++index)
+        for (index = 0; index < 6; ++index)
             uiSpriteAdvanceAnimation(&((NaviCategoryTransitionView *)work)->entries[index], 1.0f);
         uiSpriteAdvanceAnimation(&((NaviCategoryTransitionView *)work)->upper, 1.0f);
         uiSpriteAdvanceAnimation(&((NaviCategoryTransitionView *)work)->lower, 1.0f);
-        UiSpriteState *cursor = &((NaviCategoryTransitionView *)work)->cursor;
+        cursor = &((NaviCategoryTransitionView *)work)->cursor;
         if (uiSpriteAdvanceAnimation(cursor, 1.0f) && buttonHelpStateIsNot3()) {
             work->selection = work->selectedIcon;
             work->refresh[0] = 1;
@@ -69,8 +73,8 @@ void _ZN9Obj53230012FUN_0048c1c0Ev(NaviCategorySelectionWork *work)
             flagsSetBits(&((NaviCategoryTransitionView *)work)->flags, 2);
             msgWindowReset();
         }
-        s32 y = vec2GetYInt(cursor);
-        s32 x = vec2GetXInt(cursor);
+        y = vec2GetYInt(cursor);
+        x = vec2GetXInt(cursor);
         pointConvertToFloat(((NaviCategoryTransitionView *)work)->position, x, y);
         return;
     }

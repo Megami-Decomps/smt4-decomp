@@ -1,5 +1,5 @@
-/* NON_MATCHING: written as smt4's FUN_00337f98: the candidate loop keeps its index (u32 i) but retail compares it signed (blt, bcc
- * here; an s32 index is strength-reduced to a pointer), and the refill loop's two address temporaries use swapped scratch registers. */
+/* NON_MATCHING: 4 lines: retail zeroes the candidate loop's index first and copies it to the count; the build does the
+ * reverse. Declaring `s32 i = 0; u8 count = 0;` before a `for (; ...)` gives IDENTICAL, but no other spelling does. */
 #include "common.h"
 
 #define BTL_PICK_SLOTS 5
@@ -21,12 +21,20 @@ extern "C" {
 void FUN_003eba0c(BtlPickState *state, const BtlPickCandidates *candidates)
 {
     u8 count = 0;
-    for (u32 i = 0; i < BTL_PICK_CANDIDATES; i++) {
-        u32 id = candidates->ids[i];
-        if (id != 0 && state->picks[0] != id && state->picks[1] != id && state->picks[2] != id &&
-            state->picks[3] != id && state->picks[4] != id) {
-            state->picks[count] = id;
-            count++;
+    for (s32 i = 0; i < BTL_PICK_CANDIDATES; i++) {
+        if (candidates->ids[i] != 0) {
+            if (state->picks[0] != candidates->ids[i]) {
+                if (state->picks[1] != candidates->ids[i]) {
+                    if (state->picks[2] != candidates->ids[i]) {
+                        if (state->picks[3] != candidates->ids[i]) {
+                            if (state->picks[4] != candidates->ids[i]) {
+                                state->picks[count] = candidates->ids[i];
+                                count++;
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
     if (count != 0) {

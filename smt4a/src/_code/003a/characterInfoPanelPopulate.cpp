@@ -1,6 +1,4 @@
-/* NON_MATCHING: 14 lines. What differs: the preview test loads the demon's id before the panel's previewId
- * (retail the other way round), and the inlined portrait request holds the state slot's address and the stored
- * state in r0/r1 the other way round. */
+/* NON_MATCHING: 2 lines: the preview test loads the demon's id before the panel's previewId (retail the other way round). */
 #include <string.h>
 #include "common.h"
 #include <stdio.h>
@@ -63,13 +61,20 @@ extern "C" void characterInfoPanelPopulate(ResSet *panel, const CecProcessSlotA 
     if (panel == NULL || card == NULL) {
         return;
     }
-    const CecCardDemon *demon = &card->demon;
+    const CecCardDemon *demon;
     char buffer[128];
+    const char *title;
+    s32 i;
+    u16 demonId;
+    u16 itemId;
+    s32 loaded;
+
+    demon = &card->demon;
 
     textExpandGlyphsToBuffer(card->playerName, buffer, 0);
     asdTextFormatStream(panel->name, 3, -1u, 0, 0, buffer);
 
-    const char *title = dataTable4AGetEntry2C(card->title);
+    title = dataTable4AGetEntry2C(card->title);
     if (card->flags & 2) {
         strcpy(buffer, "\x82\x63\x82\x85\x82\x96\x82\x85\x82\x8c\x82\x8f\x82\x90\x82\x85\x82\x92"); /* "Developer" in wide letters */
     } else if (title == NULL) {
@@ -153,20 +158,20 @@ extern "C" void characterInfoPanelPopulate(ResSet *panel, const CecProcessSlotA 
     asdTextFormatStream(panel->race, 2, -1u, 0, 0, buffer);
     panel->raceWidth = (s32)fontMeasureTextWidth(buffer, 2, 0.0f);
 
-    for (s32 slot = 0; slot < 8; ++slot) {
-        if (demon->skills[slot] && card->selectedDemon) {
-            textExpandGlyphsToBuffer((const char *)aocIndexValueOrDefault(demon->skills[slot]), buffer, 0);
-            asdTextFormatStream(panel->skillLabels[slot], 1, -1u, 0, 0, buffer);
-            panel->skillWidths[slot] = (s32)fontMeasureTextWidth(buffer, 1, 0.0f);
+    for (i = 0; i < 8; ++i) {
+        if (demon->skills[i] && card->selectedDemon) {
+            textExpandGlyphsToBuffer((const char *)aocIndexValueOrDefault(demon->skills[i]), buffer, 0);
+            asdTextFormatStream(panel->skillLabels[i], 1, -1u, 0, 0, buffer);
+            panel->skillWidths[i] = (s32)fontMeasureTextWidth(buffer, 1, 0.0f);
         } else {
             sprintf(buffer, "\x81\x7c\x81\x7c\x81\x7c");
-            asdTextFormatStream(panel->skillLabels[slot], 2, -1u, 0, 0, buffer);
-            panel->skillWidths[slot] = (s32)fontMeasureTextWidth(buffer, 2, 0.0f);
+            asdTextFormatStream(panel->skillLabels[i], 2, -1u, 0, 0, buffer);
+            panel->skillWidths[i] = (s32)fontMeasureTextWidth(buffer, 2, 0.0f);
         }
     }
 
     /* The demon preview follows the card's demon. */
-    u16 demonId = demon->id;
+    demonId = demon->id;
     if (panel->previewId != demonId && demonId != 0) {
         if (card->selectedDemon) {
             if (panel->previewId && devilIsTextureLoaded(panel->previewId, 1)) {
@@ -183,8 +188,8 @@ extern "C" void characterInfoPanelPopulate(ResSet *panel, const CecProcessSlotA 
     }
 
     if (card->specialItem) {
-        u16 id = FUN_0036fcd0(unitMapIdToCategory(card->specialItem, 0), 0);
-        textExpandGlyphsToBuffer(dataTable01GetRecordWithAocOverride(dataTable10FindValue(id)), buffer, 0);
+        itemId = FUN_0036fcd0(unitMapIdToCategory(card->specialItem, 0), 0);
+        textExpandGlyphsToBuffer(dataTable01GetRecordWithAocOverride(dataTable10FindValue(itemId)), buffer, 0);
         asdTextFormatStream(panel->specialItemName, 2, -1u, 0, 0, buffer);
         panel->specialItemWidth = (s32)fontMeasureTextWidth(buffer, 2, 0.0f);
     } else {
@@ -194,10 +199,10 @@ extern "C" void characterInfoPanelPopulate(ResSet *panel, const CecProcessSlotA 
     }
 
     /* The card's portrait replaces the first one loaded. */
-    s32 loaded = 0;
-    for (s32 index = 0; index < RES_SET_TEXTURE_COUNT; ++index) {
-        if (requestTextureIsLoaded(index)) {
-            loaded = index;
+    loaded = 0;
+    for (i = 0; i < RES_SET_TEXTURE_COUNT; ++i) {
+        if (requestTextureIsLoaded(i)) {
+            loaded = i;
             break;
         }
     }

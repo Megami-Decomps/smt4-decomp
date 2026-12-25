@@ -1,4 +1,5 @@
-/* NON_MATCHING: the candidate loop keeps its index (u32 i) but retail compares it signed (blt, bcc here) and the refill loop's two address temporaries use swapped scratch registers. */
+/* NON_MATCHING: 4 lines: retail zeroes the candidate loop's index first and copies it to the count; the build does the
+ * reverse. Declaring `s32 i = 0; u8 count = 0;` before a `for (; ...)` gives IDENTICAL, but no other spelling does. */
 #include "common.h"
 
 /* The source of the ids: fifty candidates. */
@@ -19,12 +20,20 @@ extern "C" {
 void FUN_00337f98(IdPicks *picks, IdCandidates *candidates)
 {
     u8 count = 0;
-    for (u32 i = 0; i < 50; i++) {
-        u32 id = candidates->ids[i];
-        if (id != 0 && picks->ids[0] != id && picks->ids[1] != id && picks->ids[2] != id &&
-            picks->ids[3] != id && picks->ids[4] != id) {
-            picks->ids[count] = id;
-            count++;
+    for (s32 i = 0; i < 50; i++) {
+        if (candidates->ids[i] != 0) {
+            if (picks->ids[0] != candidates->ids[i]) {
+                if (picks->ids[1] != candidates->ids[i]) {
+                    if (picks->ids[2] != candidates->ids[i]) {
+                        if (picks->ids[3] != candidates->ids[i]) {
+                            if (picks->ids[4] != candidates->ids[i]) {
+                                picks->ids[count] = candidates->ids[i];
+                                count++;
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
     if (count != 0) {

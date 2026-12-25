@@ -1,4 +1,3 @@
-/* NON_MATCHING: the centring offset's halving folds into the add (retail keeps a separate asr and adds the left edge to it), the label's y is computed before x, and the 0.0f literal pools before the colour. */
 #include "gfx/UiControlDraw.h"
 #include "saveLoadUI/SaveSlotRow.h"
 #include "shard/TextureDrawCall.h"
@@ -22,8 +21,7 @@ void saveSlotRowDrawEmpty(SaveSlotRow *owner, const UiScaledDrawPosition *positi
         texDrawTableEntryAtStoredOrigin(2, 0x2B, index + 0x92, position->x, position->y, 17);
     }
     TextureTableEntryIV *metrics = asdTMTexTableEntryAt(0x2B, 0x8A);
-    s32 width = fontMeasureLineAdvance(text, 4);
-    s32 offset = (metrics->placement->width - width) / 2;
+    s32 offset = (metrics->placement->width - fontMeasureLineAdvance(text, 4)) / 2;
     textDrawString((f32)(offset + (position->x + metrics->x)), (f32)(metrics->y + position->y), 0.0f, 4, 0.0f, 0x646464FF, position->speed, text);
     texDrawTableEntryAtStoredOrigin(2, 0x2B, 0x96, position->x, position->y, 2);
     texDrawTableEntryAtStoredOrigin(2, 0x2B, owner->emptyFrame, position->x, position->y, 2);

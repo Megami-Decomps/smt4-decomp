@@ -1,4 +1,5 @@
-/* NON_MATCHING: 20 lines (120 vs 120 rows): only scratch register assignment in the command==1/8 mask tests and the load order of owner->battle vs context->entry before the second btlEntryBuildSummary call differ. */
+/* NON_MATCHING: 12 lines: scratch registers of the second 64-bit mask test, and the load order of owner->battle and
+ * context->entry before the second btlEntryBuildSummary call. */
 #include "battle/btlAction.h"
 #include "battle/BtlMainAccess.h"
 #include "shard/W6_W6Match3_BtlCombatantEntryA.h"
@@ -28,12 +29,20 @@ static __inline bool hasAnyMask(const BtlCombatantEntryA *entry, u64 mask)
 
 void dispatchBattleCommandUiVariant(BattleUiOwner *owner, BtlUnitA *context)
 {
-    s32 mode = context->uiMode;
-    s32 id = context->data->actionArg;
+    s32 mode;
+    s32 id;
+    s32 command;
+    bool allowed;
+    bool alternateAllowed;
+    u16 skill;
+    u32 category;
+
+    mode = context->uiMode;
+    id = context->data->actionArg;
     context->uiMode = 0;
-    s32 command = context->data->actionKind;
-    bool allowed = true;
-    bool alternateAllowed = true;
+    command = context->data->actionKind;
+    allowed = true;
+    alternateAllowed = true;
     if (command == 1) {
         if (hasAnyMask(context->entry, ((const BattleUiActionMasks *)&g_btlAction)->primaryA |
                                        ((const BattleUiActionMasks *)&g_btlAction)->primaryB |
@@ -56,7 +65,7 @@ void dispatchBattleCommandUiVariant(BattleUiOwner *owner, BtlUnitA *context)
         return;
     }
     if (command == 8) {
-        u16 skill = itemTableGetItemRecord(id)->skillId;
+        skill = itemTableGetItemRecord(id)->skillId;
         if (!skill) {
             if (hasAnyMask(context->entry, ((const BattleUiActionMasks *)&g_btlAction)->alternate)) {
                 allowed = false;
@@ -66,7 +75,7 @@ void dispatchBattleCommandUiVariant(BattleUiOwner *owner, BtlUnitA *context)
         }
         id = skill;
     }
-    u32 category = skillDataFindById(id)->itemProperties.category;
+    category = skillDataFindById(id)->itemProperties.category;
     if (category == 2 || category == 3 || category == 4) {
         alternateAllowed = false;
     }
