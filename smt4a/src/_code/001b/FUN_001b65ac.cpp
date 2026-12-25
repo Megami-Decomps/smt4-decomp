@@ -1,4 +1,3 @@
-/* NON_MATCHING: readable IPC stub; only register assignment of the output pointers differs (retail keeps the two stack arguments in r8/r9 via one ldrd, the build in r5/r6 via ldm). */
 #include "nn/Result.h"
 #include "nn/svc.h"
 #include "nn/os/IpcCommandBuffer.h"

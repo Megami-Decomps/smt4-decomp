@@ -1,16 +1,15 @@
 #include "common.h"
+#include "nn/fs/FileSystemRequests.h"
 
 extern "C" {
 
-int nn_fs_ipc_FileSystem_GetPriority(int *priority, u32 archive);
-extern int fsGetUserMountHandle(void);
+u32 fsGetUserMountHandle(void);
 
-/* Queries the file-system priority of `archive` through the fs IPC client. */
-void nn_fs_GetPriority(u32 archive)
+/* Reads the user file system session's priority. */
+void nn_fs_GetPriority(u32 *priority)
 {
-    int priority = fsGetUserMountHandle();
-
-    nn_fs_ipc_FileSystem_GetPriority(&priority, archive);
+    u32 session = fsGetUserMountHandle();
+    nn_fs_ipc_FileSystem_GetPriority(&session, priority);
 }
 
 } /* extern "C" */

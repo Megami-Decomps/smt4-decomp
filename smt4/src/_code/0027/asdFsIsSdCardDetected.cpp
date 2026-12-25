@@ -1,8 +1,8 @@
 #include "common.h"
+#include "nn/fs/FileSystemRequests.h"
 #include "util/PlatformResultCheck.h"
 extern "C" {
 u32 fsGetUserMountHandle(void);
-s32 nn_fs_ipc_FileSystem_IsSdmcDetected(u32 *session, s8 *detected);
 s32 asdFsIsSdCardDetected(void)
 {
     u32 session = fsGetUserMountHandle();

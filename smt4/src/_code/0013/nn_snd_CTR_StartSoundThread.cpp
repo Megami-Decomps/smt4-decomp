@@ -1,30 +1,14 @@
-#include "romwright_types.h"
+#include "common.h"
 
 extern "C" {
 
-int nn_snd_CTR_ThreadManager_StartSoundThread(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+void *FUN_002ad3a4(void); /* the thread manager's instance */
+void nn_snd_CTR_ThreadManager_StartSoundThread(void *manager, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 
-/* stack frame of param_7: 1 slot(s), 4 byte(s) */
-typedef struct {
-    unsigned int sp30; /* 0x30: local_30 */
-} param_7_stack;
-
-extern unsigned int FUN_002ad3a4(void);
-/* Supplied declaration required: nn_snd_CTR_ThreadManager_StartSoundThread. */
-
-
-void nn_snd_CTR_StartSoundThread
-               (unsigned int param_1,unsigned int param_2,unsigned int param_3,unsigned int param_4,
-               unsigned int param_5,unsigned int param_6,unsigned int param_7)
-
+/* Starts the sound thread: forwards every argument to the thread manager. */
+void nn_snd_CTR_StartSoundThread(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g)
 {
-/* irregular: 1 native warning(s); review required */
-  unsigned int temp_v0;
-  
-  temp_v0 = FUN_002ad3a4();
-  nn_snd_CTR_ThreadManager_StartSoundThread
-            (temp_v0,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
-  return;
+    nn_snd_CTR_ThreadManager_StartSoundThread(FUN_002ad3a4(), a, b, c, d, e, f, g);
 }
 
 } /* extern "C" */

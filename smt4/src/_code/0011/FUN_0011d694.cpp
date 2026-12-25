@@ -1,4 +1,3 @@
-/* NON_MATCHING: readable IPC stub; only the callee-saved register assignment of the three output pointers differs. */
 #include "nn/Result.h"
 #include "nn/svc.h"
 #include "nn/os/IpcCommandBuffer.h"

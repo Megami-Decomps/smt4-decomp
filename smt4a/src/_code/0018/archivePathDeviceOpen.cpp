@@ -1,5 +1,3 @@
-/* NON_MATCHING: only registers differ: retail keeps the output in r6, the flags in r7 and the path in r8 (built: r7,
- * r8, r6). */
 #include "nn/fs/ArchivePath.h"
 #include "nn/Result.h"
 extern "C" {

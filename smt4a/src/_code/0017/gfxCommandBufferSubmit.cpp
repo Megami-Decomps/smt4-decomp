@@ -1,4 +1,3 @@
-/* NON_MATCHING: the VFP-enabled build interleaves the final command-pair stores. With --fpu=softvfp the unit is IDENTICAL. */
 #include "AsdSDK/Source/Gfx/Model/AsdModel.h"
 #include "shard/W6_W6Match5_DisplayMode.h"
 

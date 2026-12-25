@@ -1,4 +1,5 @@
 #include "common.h"
+#include "nn/fs/FileSystemRequests.h"
 
 struct TitleContentFileSystem {
     u8 unk00[0x10];
@@ -7,7 +8,6 @@ struct TitleContentFileSystem {
 
 extern "C" {
 extern TitleContentFileSystem g_titleContentFileSystem;
-void nn_fs_ipc_FileSystem_InitializeWithSdkVersion(u32 *handle, u32 sdkVersion);
 
 s32 FUN_0011bb34(u32 handle)
 {

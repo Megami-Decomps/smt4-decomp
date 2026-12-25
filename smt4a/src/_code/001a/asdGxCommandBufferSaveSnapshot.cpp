@@ -1,5 +1,3 @@
-/* NON_MATCHING: register allocation (retail keeps the second first-list flag in sl and the offset in r7) and the
- * rebased pair is stored with stm instead of strd. */
 #include "common.h"
 #include "AsdSDK/Source/Gfx/AsdGfxContext.h"
 #include <string.h>

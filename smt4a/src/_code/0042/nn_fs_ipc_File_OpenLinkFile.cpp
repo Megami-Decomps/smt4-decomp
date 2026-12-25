@@ -1,32 +1,20 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `nn_fs_ipc_File_OpenLinkFile` (_code @ 0x42c0a0, 0x34 bytes) from smt4a.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
-#include "romwright_types.h"
+#include "nn/Result.h"
+#include "nn/svc.h"
+#include "nn/os/IpcCommandBuffer.h"
 
 extern "C" {
 
-int coproc_movefrom_User_R_Thread_and_Process_ID(void);
-int software_interrupt(int);
-
-/* Unsupported intrinsic, declaration required: coproc_movefrom_User_R_Thread_and_Process_ID (CALLOTHER). */
-/* Unsupported intrinsic, declaration required: software_interrupt (CALLOTHER). */
-
-
-int nn_fs_ipc_File_OpenLinkFile(int *param_1,unsigned int *param_2)
-
+/* Opens a second session of the file and stores its handle. */
+u32 nn_fs_ipc_File_OpenLinkFile(u32 *session, u32 *file)
 {
-/* irregular: 2 native warning(s); review required */
-  int temp_v0;
-  int temp_v1;
-  
-  temp_v1 = coproc_movefrom_User_R_Thread_and_Process_ID();
-  *(unsigned int *)(temp_v1 + 0x80) = 0x80c0000;
-  temp_v0 = *param_1;
-  software_interrupt(0x32);
-  if (-1 < temp_v0) {
-    *param_2 = *(unsigned int *)(temp_v1 + 0x8c);
-    temp_v0 = *(int *)(temp_v1 + 0x84);
-  }
-  return temp_v0;
+    nn::os::IpcCommandBuffer *command = nn::os::GetIpcCommandBuffer();
+    command->header = 0x080c0000;
+    s32 result = nn::svc::SendSyncRequest(*session);
+    if ((s32)(result & 0x80000000) >= 0) {
+        *file = command->words[2];
+        result = command->words[0];
+    }
+    return result;
 }
 
 } /* extern "C" */

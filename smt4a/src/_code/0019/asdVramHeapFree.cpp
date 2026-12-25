@@ -1,5 +1,3 @@
-/* NON_MATCHING: the search and null setup now match (IV's while-loop search); retail keeps the heap in r5 and the block in r4
- * (swapped here) and loads the second merge's links into r2/r1 (r1/r2 here). The unit is IDENTICAL built with --fpu=softvfp. */
 #include "AsdSDK/asdVramBlockListInsert.h"
 
 extern "C" {

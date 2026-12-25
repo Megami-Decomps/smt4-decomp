@@ -1,7 +1,7 @@
 #include "common.h"
+#include "nn/fs/FileSystemRequests.h"
 extern "C" {
 u32 fsGetUserMountHandle(void);
-s32 nn_fs_ipc_FileSystem_IsSdmcDetected(u32 *session, s8 *detected);
 void sysReportCheckFailure(s32 result, u32 location, u32 failed);
 s32 asdFsIsSdCardDetected(void)
 {

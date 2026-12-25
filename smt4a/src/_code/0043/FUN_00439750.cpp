@@ -1,4 +1,3 @@
-/* NON_MATCHING: The default profile spills forwarded arguments through VFP; retail retains them in general registers. */
 #include "common.h"
 extern "C" {
 s32 FUN_00426204(void);

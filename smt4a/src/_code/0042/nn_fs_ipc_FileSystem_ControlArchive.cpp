@@ -1,43 +1,28 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `nn_fs_ipc_FileSystem_ControlArchive` (_code @ 0x42bdc4, 0x68 bytes) from smt4a.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
-#include "romwright_types.h"
+#include "nn/Result.h"
+#include "nn/svc.h"
+#include "nn/os/IpcCommandBuffer.h"
+#include "nn/os/IpcStaticBuffer.h"
 
 extern "C" {
 
-int coproc_movefrom_User_R_Thread_and_Process_ID(void);
-int software_interrupt(int);
-
-/* Unsupported intrinsic, declaration required: coproc_movefrom_User_R_Thread_and_Process_ID (CALLOTHER). */
-/* Unsupported intrinsic, declaration required: software_interrupt (CALLOTHER). */
-
-
-unsigned int nn_fs_ipc_FileSystem_ControlArchive
-               (unsigned int *param_1,unsigned long long param_2,unsigned int param_3,unsigned int param_4,unsigned int param_5,
-               int param_6,unsigned int param_7)
-
+/* Runs a control action (such as committing save data) on the archive. */
+u32 nn_fs_ipc_FileSystem_ControlArchive(u32 *session, u64 archive, u32 action, const void *input, u32 inputSize, void *output, u32 outputSize)
 {
-/* irregular: irregular input(s): in_stack_00000010; 3 native warning(s); review required */
-  unsigned int temp_v0;
-  int temp_v1;
-  int in_stack_00000010;
-  
-  temp_v1 = coproc_movefrom_User_R_Thread_and_Process_ID();
-  *(unsigned int *)(temp_v1 + 0x80) = 0x80d0144;
-  *(unsigned int *)(temp_v1 + 0x84) = param_4;
-  *(unsigned int *)(temp_v1 + 0x88) = param_5;
-  *(unsigned int *)(temp_v1 + 0x8c) = (unsigned int)param_2;
-  *(int *)(temp_v1 + 0x90) = param_6;
-  *(int *)(temp_v1 + 0x94) = in_stack_00000010;
-  *(unsigned int *)(temp_v1 + 0x98) = (param_6 << 4) | 10;
-  *(unsigned int *)(temp_v1 + 0x9c) = (*(unsigned int *)((unsigned char *)&param_2 + 4));
-  *(unsigned int *)(temp_v1 + 0xa0) = (in_stack_00000010 << 4) | 0xc;
-  *(unsigned int *)(temp_v1 + 0xa4) = param_7;
-  temp_v0 = *param_1;
-  software_interrupt(0x32);
-  if ((temp_v0 & 0x80000000) == 0) {
-    temp_v0 = *(unsigned int *)(temp_v1 + 0x84);
-  }
-  return temp_v0;
+    nn::os::IpcCommandBuffer *command = nn::os::GetIpcCommandBuffer();
+    command->header = 0x080d0144;
+    *reinterpret_cast<u64 *>(&command->words[0]) = archive;
+    command->words[2] = action;
+    command->words[3] = inputSize;
+    command->words[4] = outputSize;
+    command->words[5] = ipcMappedBufferDescriptor(inputSize, 0xa);
+    command->words[6] = reinterpret_cast<u32>(input);
+    command->words[7] = ipcMappedBufferDescriptor(outputSize, 0xc);
+    command->words[8] = reinterpret_cast<u32>(output);
+    s32 result = nn::svc::SendSyncRequest(*session);
+    if ((s32)(result & 0x80000000) >= 0) {
+        result = command->words[0];
+    }
+    return result;
 }
 
 } /* extern "C" */

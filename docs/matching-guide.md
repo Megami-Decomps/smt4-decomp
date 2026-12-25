@@ -746,7 +746,7 @@ asks for.
   `btlViewUpdateNavigationPoint`, as its sibling `mapTargetUpdateNearest`, which changes them, has them): IDENTICAL with
   them, 34 lines with `btlIsBelow`. A one-site lookup `soundCueAt` made smt4 `scrCommVoicePlayPanEntry` IDENTICAL; on the
   shared queue type (`sound/VoiceLoadQueue.h`, the same object in both games) it is 10 lines and stays `NON_MATCHING`.
-  `--fpu=softvfp` for smt4a `FUN_00161a14`/smt4 `FUN_00123938` (registers only, no neighbour with the flag).
+  (`--fpu=softvfp` for smt4a `FUN_00161a14`/smt4 `FUN_00123938` stood here; the flag's own section now has the evidence.)
 - Not evidence (wave 91 review): a plain `static` helper whose only support is that it beats `static __inline` and
   in-place code, without an out-of-line function with its body in retail. Apocalypse's `topicCreateProcess(name)`
   (`asdProcessCreateSimple(name, 4, 0, 0, FUN_0035d080, NULL, 0)`) gives `partnerTopicCreate` IDENTICAL and
@@ -1163,6 +1163,16 @@ register tie-breaks. Fix the source; don't change the compiler per unit.
   Applied: softvfp for `nn/cec/MessageBox.cpp` (both games): eight CEC request wrappers per game. Their register
   numbering also needed the SDK's own comparison: `result != nn::Result(0xc8a10bf0)` (a constant built as a Result) where
   `result != 0xc8a10bf0` numbers the constant after the arguments; the loop's form (`for`, `do`, `while`) does not matter.
+  How to judge a register-only match with softvfp: build the proven functions around it with the flag. In game code the
+  flag breaks 30-40% of them; in the SDK's stretches (smt4 0x10b-0x111, 0x113-0x11d, 0x122-0x12a, 0x138-0x14f, 0x151-0x15e,
+  0x2ba-0x2bb) next to none. Applied on that evidence, each also IDENTICAL only with it in both games where the twin exists:
+  the applet and ac:u request stubs, `archivePathDeviceOpen`, the blocking queue's `TryDequeue`,
+  `nn_snd_CTR_StartSoundThread`, `Dspsnd_SetChannelAdpcmParam`, the graphics context's `FUN_00123938`/`FUN_00107598`,
+  `asdGxCommandBufferSaveSnapshot`, and Apocalypse's `asdVramHeapFree` and `gfxCommandBufferSubmit`; nn::fs's request
+  stubs and FileServerArchive (retail has no VFP copy where the default build makes one).
+  Not applied, coincidences in game code whose neighbours break: `asdListBoxAddItem`, `idSetFindSubjectIndex`,
+  `rangeSetAddPresetGroup`, `Obj420f70`'s destructor, `FUN_002254e8`, `FUN_003a1504`, `FUN_0037b480`; Apocalypse's
+  `partyPanelRefreshSkillPreview`, `btlEncountInitialize`, `FUN_003f0c78`, `FUN_003f24e0`, `FUN_004a5d5c`.
 
 ### `--multifile`
 

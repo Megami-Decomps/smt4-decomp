@@ -3,16 +3,18 @@
 #include "nn/os/IpcCommandBuffer.h"
 
 extern "C" {
-u32 nn_fs_ipc_FileSystem_CloseArchive(u32 *session, u32 unused, u32 first, u32 second)
+
+/* Closes the archive. */
+u32 nn_fs_ipc_FileSystem_CloseArchive(u32 *session, u64 archive)
 {
     nn::os::IpcCommandBuffer *command = nn::os::GetIpcCommandBuffer();
-    command->header = 0x080E0080;
-    command->words[0] = first;
-    command->words[1] = second;
+    command->header = 0x080e0080;
+    *reinterpret_cast<u64 *>(&command->words[0]) = archive;
     s32 result = nn::svc::SendSyncRequest(*session);
     if ((s32)(result & 0x80000000) >= 0) {
         result = command->words[0];
     }
     return result;
 }
-}
+
+} /* extern "C" */

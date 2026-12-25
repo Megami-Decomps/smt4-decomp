@@ -1,24 +1,14 @@
-/* NON_MATCHING: the two pass-through arguments are kept in r4/r5 the other way round. */
-#include "common.h"
+#include "nn/fs/ArchiveFile.h"
 
 extern "C" {
 
-/* A file handle as the nn::fs IPC layer takes it. */
-typedef struct FsFile {
-    u32 handle; /* 0x00 */
-} FsFile;
+u32 FUN_00356bbc(u32 *session, u64 size);
 
-extern u64 fileGetHandleChecked(void);
-extern void FUN_00356bbc(FsFile *file, u32 aux, u32 arg0, u32 arg1);
-
-/* Gets a handle (low word) and its companion value (high word) and passes both on with the arguments. */
-void FUN_0035616c(u32 unused0, u32 unused1, u32 arg0, u32 arg1)
+/* Sets the file's size through its session. */
+u32 FUN_0035616c(FsArchiveFile *file, u64 size)
 {
-    u64 opened = fileGetHandleChecked();
-    FsFile file;
-
-    file.handle = (u32)opened;
-    FUN_00356bbc(&file, (u32)(opened >> 32), arg0, arg1);
+    u32 session = fileGetHandleChecked(file);
+    return FUN_00356bbc(&session, size);
 }
 
 } /* extern "C" */

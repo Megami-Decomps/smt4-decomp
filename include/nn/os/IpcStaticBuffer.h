@@ -18,4 +18,12 @@ static u32 ipcMappedBufferDescriptor(u32 size, u32 bits)
     return (size << 4) | bits;
 }
 
+/* Descriptor word asking the kernel for the calling process's id. Retail stores the constant on its own
+ * (`mov rX, #32` after the previous word's store) instead of pairing the two stores. */
+static u32 ipcProcessIdDescriptor(void)
+{
+    u32 descriptor = 0x20;
+    return descriptor;
+}
+
 #endif

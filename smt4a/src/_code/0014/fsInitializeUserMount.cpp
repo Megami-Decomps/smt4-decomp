@@ -1,5 +1,6 @@
 /* NON_MATCHING: retail uses shared service-state bases and conditional error tail calls; this source hoists the saved session pointer and merges the failure blocks. */
 #include "common.h"
+#include "nn/fs/FileSystemRequests.h"
 
 extern "C" {
 extern u8 DAT_0058938d;
@@ -12,7 +13,6 @@ u32 libc_strlen(const char *text);
 void FUN_00158818(u32 handle);
 void FUN_001588f0(u8 **state);
 u32 fsGetUserMountHandle();
-s32 nn_fs_ipc_FileSystem_SetPriority(u32 *priority, u32 options);
 
 // Connect to fs:USER once, install the session state and initialize its worker priority.
 void fsInitializeUserMount()
@@ -29,8 +29,8 @@ void fsInitializeUserMount()
     FUN_00158818(g_moduleValue);
     g_moduleFlags = &DAT_0058938d;
     FUN_001588f0(&g_moduleFlags);
-    u32 priority = fsGetUserMountHandle();
-    result = nn_fs_ipc_FileSystem_SetPriority(&priority, 0);
+    u32 session = fsGetUserMountHandle();
+    result = nn_fs_ipc_FileSystem_SetPriority(&session, 0);
     if (result < 0)
         sysReportCheckFailure(result, __current_pc());
 }

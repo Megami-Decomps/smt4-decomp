@@ -1,16 +1,13 @@
-#include "common.h"
+#include "nn/fs/ArchiveFile.h"
+#include "nn/fs/FileSystemRequests.h"
 
 extern "C" {
 
-int nn_fs_ipc_File_OpenLinkFile(int *handle, u32 arg);
-extern int fileGetHandleChecked(void);
-
-/* Calls fileGetHandleChecked for a value and passes it to nn_fs_ipc_File_OpenLinkFile by address. */
-void nn_fs_OpenLinkFile(u32 unused, u32 arg)
+/* Opens a second session to the same file. */
+void nn_fs_OpenLinkFile(FsArchiveFile *file, u32 *linkedFile)
 {
-    int handle = fileGetHandleChecked();
-
-    nn_fs_ipc_File_OpenLinkFile(&handle, arg);
+    u32 session = fileGetHandleChecked(file);
+    nn_fs_ipc_File_OpenLinkFile(&session, linkedFile);
 }
 
 } /* extern "C" */

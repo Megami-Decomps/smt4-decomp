@@ -24625,6 +24625,17 @@
     },
     {
       "address": "0x13be20",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "FUN_0013be20",
       "module": "_code",
       "object": "build/obj/_code/0013/FUN_0013be20.o",
@@ -29027,6 +29038,17 @@
     },
     {
       "address": "0x1588c0",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_SetPriority",
       "module": "_code",
       "object": "build/obj/_code/0015/nn_fs_ipc_FileSystem_SetPriority.o",
@@ -29911,6 +29933,17 @@
     },
     {
       "address": "0x15aa80",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "FUN_0015aa80",
       "module": "_code",
       "object": "build/obj/_code/0015/FUN_0015aa80.o",
@@ -29931,6 +29964,17 @@
     },
     {
       "address": "0x15ab30",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "FUN_0015ab30",
       "module": "_code",
       "object": "build/obj/_code/0015/FUN_0015ab30.o",
@@ -30984,6 +31028,17 @@
     },
     {
       "address": "0x161a14",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "FUN_00161a14",
       "module": "_code",
       "object": "build/obj/_code/0016/FUN_00161a14.o",
@@ -33256,6 +33311,17 @@
     },
     {
       "address": "0x16d144",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_InitializeWithSdkVersion",
       "module": "_code",
       "object": "build/obj/_code/0016/nn_fs_ipc_FileSystem_InitializeWithSdkVersion.o",
@@ -35976,6 +36042,17 @@
     },
     {
       "address": "0x17d7c4",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "gfxCommandBufferSubmit",
       "module": "_code",
       "object": "build/obj/_code/0017/gfxCommandBufferSubmit.o",
@@ -37678,6 +37755,17 @@
     },
     {
       "address": "0x1883b0",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "archivePathDeviceOpen",
       "module": "_code",
       "object": "build/obj/_code/0018/archivePathDeviceOpen.o",
@@ -37718,6 +37806,17 @@
     },
     {
       "address": "0x188558",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_OpenArchive",
       "module": "_code",
       "object": "build/obj/_code/0018/nn_fs_ipc_FileSystem_OpenArchive.o",
@@ -37728,6 +37827,17 @@
     },
     {
       "address": "0x1885b8",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_CloseArchive",
       "module": "_code",
       "object": "build/obj/_code/0018/nn_fs_ipc_FileSystem_CloseArchive.o",
@@ -37738,6 +37848,17 @@
     },
     {
       "address": "0x1885e8",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_OpenFileDirectly",
       "module": "_code",
       "object": "build/obj/_code/0018/nn_fs_ipc_FileSystem_OpenFileDirectly.o",
@@ -38248,6 +38369,17 @@
     },
     {
       "address": "0x18a040",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_snd_CTR_StartSoundThread",
       "module": "_code",
       "object": "build/obj/_code/0018/nn_snd_CTR_StartSoundThread.o",
@@ -41614,6 +41746,17 @@
     },
     {
       "address": "0x19aac8",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "asdVramHeapFree",
       "module": "_code",
       "object": "build/obj/_code/0019/asdVramHeapFree.o",
@@ -45024,6 +45167,17 @@
     },
     {
       "address": "0x1a9f08",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "asdGxCommandBufferSaveSnapshot",
       "module": "_code",
       "object": "build/obj/_code/001a/asdGxCommandBufferSaveSnapshot.o",
@@ -45044,6 +45198,17 @@
     },
     {
       "address": "0x1aa0c0",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_os_detail_BlockingQueueBase_nn_os_CriticalSection_TryDequeue",
       "module": "_code",
       "object": "build/obj/_code/001a/nn_os_detail_BlockingQueueBase_nn_os_CriticalSection_TryDequeue.o",
@@ -45839,6 +46004,17 @@
     },
     {
       "address": "0x1af058",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_GetPriority",
       "module": "_code",
       "object": "build/obj/_code/001a/nn_fs_ipc_FileSystem_GetPriority.o",
@@ -47844,6 +48020,17 @@
     },
     {
       "address": "0x1b65ac",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "FUN_001b65ac",
       "module": "_code",
       "object": "build/obj/_code/001b/FUN_001b65ac.o",
@@ -50677,6 +50864,17 @@
     },
     {
       "address": "0x1c785c",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_snd_CTR_Dspsnd_SetChannelAdpcmParam",
       "module": "_code",
       "object": "build/obj/_code/001c/nn_snd_CTR_Dspsnd_SetChannelAdpcmParam.o",
@@ -140340,6 +140538,17 @@
     },
     {
       "address": "0x42b70c",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "FUN_0042b70c",
       "module": "_code",
       "object": "build/obj/_code/0042/FUN_0042b70c.o",
@@ -140370,6 +140579,17 @@
     },
     {
       "address": "0x42b774",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "FUN_0042b774",
       "module": "_code",
       "object": "build/obj/_code/0042/FUN_0042b774.o",
@@ -140380,6 +140600,17 @@
     },
     {
       "address": "0x42b7e4",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_CTR_MPCore_detail_FileServerArchive_File_TryRead",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_CTR_MPCore_detail_FileServerArchive_File_TryRead.o",
@@ -140420,6 +140651,17 @@
     },
     {
       "address": "0x42b99c",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "FUN_0042b99c",
       "module": "_code",
       "object": "build/obj/_code/0042/FUN_0042b99c.o",
@@ -140500,6 +140742,17 @@
     },
     {
       "address": "0x42bcb4",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_CreateFile",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_FileSystem_CreateFile.o",
@@ -140510,6 +140763,17 @@
     },
     {
       "address": "0x42bd10",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_DeleteFile",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_FileSystem_DeleteFile.o",
@@ -140520,6 +140784,17 @@
     },
     {
       "address": "0x42bd60",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_OpenDirectory",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_FileSystem_OpenDirectory.o",
@@ -140530,6 +140805,17 @@
     },
     {
       "address": "0x42bdc4",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_ControlArchive",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_FileSystem_ControlArchive.o",
@@ -140540,6 +140826,17 @@
     },
     {
       "address": "0x42be30",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_FormatSaveData",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_FileSystem_FormatSaveData.o",
@@ -140550,6 +140847,17 @@
     },
     {
       "address": "0x42be88",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_IsSdmcDetected",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_FileSystem_IsSdmcDetected.o",
@@ -140580,6 +140888,17 @@
     },
     {
       "address": "0x42bf64",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_CreateExtSaveData",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_FileSystem_CreateExtSaveData.o",
@@ -140590,6 +140909,17 @@
     },
     {
       "address": "0x42bfc0",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_DeleteExtSaveData",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_FileSystem_DeleteExtSaveData.o",
@@ -140600,6 +140930,17 @@
     },
     {
       "address": "0x42bffc",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_FileSystem_OpenFile",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_FileSystem_OpenFile.o",
@@ -140610,6 +140951,17 @@
     },
     {
       "address": "0x42c070",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_File_SetPriority",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_File_SetPriority.o",
@@ -140620,6 +140972,17 @@
     },
     {
       "address": "0x42c0a0",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_File_OpenLinkFile",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_File_OpenLinkFile.o",
@@ -140630,6 +140993,17 @@
     },
     {
       "address": "0x42c0d8",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_File_Read",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_File_Read.o",
@@ -140640,6 +141014,17 @@
     },
     {
       "address": "0x42c130",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_File_Close",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_File_Close.o",
@@ -140650,6 +141035,17 @@
     },
     {
       "address": "0x42c15c",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_File_Write",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_File_Write.o",
@@ -140660,6 +141056,17 @@
     },
     {
       "address": "0x42c1bc",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_File_GetSize",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_File_GetSize.o",
@@ -140680,6 +141087,17 @@
     },
     {
       "address": "0x42c224",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_Directory_Read",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_Directory_Read.o",
@@ -140690,6 +141108,17 @@
     },
     {
       "address": "0x42c278",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "nn_fs_ipc_Directory_Close",
       "module": "_code",
       "object": "build/obj/_code/0042/nn_fs_ipc_Directory_Close.o",
@@ -143992,6 +144421,17 @@
     },
     {
       "address": "0x4395fc",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "FUN_004395fc",
       "module": "_code",
       "object": "build/obj/_code/0043/FUN_004395fc.o",
@@ -144022,6 +144462,17 @@
     },
     {
       "address": "0x4396bc",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "FUN_004396bc",
       "module": "_code",
       "object": "build/obj/_code/0043/FUN_004396bc.o",
@@ -144032,6 +144483,17 @@
     },
     {
       "address": "0x439750",
+      "cflags": [
+        "--cpu=MPCore",
+        "--fpmode=fast",
+        "--apcs=/interwork",
+        "--cpp",
+        "--no_rtti",
+        "--no_rtti_data",
+        "-O3",
+        "-Otime",
+        "--fpu=softvfp"
+      ],
       "function": "FUN_00439750",
       "module": "_code",
       "object": "build/obj/_code/0043/FUN_00439750.o",

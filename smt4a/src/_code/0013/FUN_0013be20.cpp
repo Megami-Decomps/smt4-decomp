@@ -1,4 +1,3 @@
-/* NON_MATCHING: readable rewrite of a raw draft; identical instructions, only the callee-saved register numbering differs (retail: hooks r6, first bucket counter r7, second r5; build: hooks r7, counter r6). */
 #include "AsdSDK/Source/Gfx/AsdGfxContext.h"
 #include "shard/W6_W6Match7_DefaultTextureWork.h"
 

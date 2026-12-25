@@ -1,16 +1,13 @@
-/* Sets the priority of the file the handle refers to. */
-#include "common.h"
+#include "nn/fs/ArchiveFile.h"
+#include "nn/fs/FileSystemRequests.h"
 
 extern "C" {
 
-u32 fileGetHandleChecked(u32 arg);
-void nn_fs_ipc_File_SetPriority(u32 *file, u32 priority);
-
-void FUN_003561b4(u32 arg, u32 priority)
+/* Sets the file's priority through its session. */
+void FUN_003561b4(FsArchiveFile *file, u32 priority)
 {
-    u32 file = fileGetHandleChecked(arg);
-
-    nn_fs_ipc_File_SetPriority(&file, priority);
+    u32 session = fileGetHandleChecked(file);
+    nn_fs_ipc_File_SetPriority(&session, priority);
 }
 
-}
+} /* extern "C" */

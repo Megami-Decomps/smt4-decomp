@@ -1,4 +1,3 @@
-/* NON_MATCHING: forwarding the buffer arguments uses VFP block copies instead of the retail core-register copies. */
 #include "common.h"
 
 extern "C" {

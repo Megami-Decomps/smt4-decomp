@@ -1,5 +1,3 @@
-/* NON_MATCHING: registers only: retail keeps the context base in r4 and the start tick in r5:r6 (armcc: r6, r4:r5).
- * The same source is identical under -O3 -Otime --fpu=softvfp, which the unit's config does not set. */
 #include "common.h"
 #include "AsdSDK/Source/Gfx/AsdGfxContext.h"
 
