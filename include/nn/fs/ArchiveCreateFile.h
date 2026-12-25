@@ -7,7 +7,7 @@
 /* The archive interface's create-file operation is its seventh virtual slot. */
 class ArchiveCreationDevice : public ArchivePathDevice {
 public:
-    virtual void operation04();
+    virtual u32 openDirectory(u32 *result, const ArchivePathDescriptor &path);
     virtual void operation08();
     virtual void operation0c();
     virtual void operation10();

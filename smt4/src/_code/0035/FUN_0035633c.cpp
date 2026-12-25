@@ -1,66 +1,50 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `FUN_0035633c` (_code @ 0x35633c, 0xc0 bytes) from smt4_v1.2.0.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
-#include "romwright_types.h"
+/* NON_MATCHING: retail keeps the zero shared by the session, the transaction and the attributes in r5 and passes the path's words
+ * in other registers; the open directory twin, written the same way, is identical. */
+#include "nn/fs/FileServerArchive.h"
+#include "nn/fs/FileSystemRequests.h"
+#include "nn/Result.h"
+#include "nn/svc.h"
 
 extern "C" {
 
-int software_interrupt(int);
+extern FsServerObjectHeap g_titleContentAdapterHeap;
+extern const FsServerObjectMethod _ZTV9Obj420d48[];
+void *nn_fnd_UnitHeapTemplate_nn_os_LockPolicy_Object_nn_os_CriticalSection_Allocate(FsServerObjectHeap *heap);
 
-/* stack frame of param_4: 6 slot(s), 24 byte(s) */
-typedef struct {
-    unsigned int sp20; /* 0x20: local_20 */
-    unsigned int sp24; /* 0x24: local_24 */
-    unsigned int sp28; /* 0x28: local_28 */
-    unsigned int sp34; /* 0x34: local_34 */
-    unsigned int sp38; /* 0x38: local_38 */
-    unsigned int sp40; /* 0x40: local_40 */
-} param_4_stack;
-
-extern unsigned int g_titleContentAdapterHeap; /* 0x4d4358 */
-
-/* Unsupported intrinsic, declaration required: software_interrupt (CALLOTHER). */
-extern unsigned int fsArchiveFileRequireHandle(int);
-extern unsigned int *nn_fnd_UnitHeapTemplate_nn_os_LockPolicy_Object_nn_os_CriticalSection_Allocate(unsigned int *);
-extern int nn_fs_ipc_FileSystem_OpenFile(unsigned int *, unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-
-
-int FUN_0035633c(int param_1,unsigned int *param_2,unsigned int *param_3,unsigned int param_4)
-
-{
-/* irregular: 1 native warning(s); review required */
-  int temp_v0;
-  unsigned int *puVar2;
-  int temp_v1;
-  unsigned int temp_v2 [2];
-  
-  if ((unsigned int)param_3[2] >= 0x201) {
-    temp_v0 = -0x1f1fb941;
-  }
-  else {
-    temp_v1 = 0;
-    temp_v2[0] = fsArchiveFileRequireHandle(param_1);
-    temp_v0 = nn_fs_ipc_FileSystem_OpenFile
-                      (temp_v2,(unsigned int *)&temp_v1,0,*param_3,*(unsigned int *)(param_1 + 8),
-                       *(unsigned int *)(param_1 + 0xc),*param_3,param_3[1],param_3[2],param_4,0);
-    if (-1 < temp_v0) {
-      puVar2 = (unsigned int *)
-               nn_fnd_UnitHeapTemplate_nn_os_LockPolicy_Object_nn_os_CriticalSection_Allocate
-                         (&g_titleContentAdapterHeap);
-      if (puVar2 != (unsigned int *)0x0) {
-        puVar2[1] = temp_v1;
-        *puVar2 = (unsigned int)"扄5抄5兀=慬5";
-      }
-      *param_2 = (unsigned int)puVar2;
-      if (puVar2 != (unsigned int *)0x0) {
-        temp_v0 = 0;
-      }
-      else {
-        software_interrupt(0x23);
-        temp_v0 = -0x279fb9a7;
-      }
+struct FsServerFile {
+    __inline FsServerFile(u32 session) : session(session)
+    {
+        vtable = _ZTV9Obj420d48 + 2;
     }
-  }
-  return temp_v0;
+    static __inline void *operator new(size_t, FsServerObjectHeap *heap) throw()
+    {
+        return nn_fnd_UnitHeapTemplate_nn_os_LockPolicy_Object_nn_os_CriticalSection_Allocate(heap);
+    }
+
+    /* 0x00 */ const FsServerObjectMethod *vtable;
+    /* 0x04 */ u32 session;
+};
+
+/* Opens a file on the archive and wraps its session in a file object. */
+u32 FUN_0035633c(FsServerArchive *object, FsServerFile **file, const FsPath *path, u32 flags)
+{
+    if (path->size > FS_PATH_MAX_SIZE) {
+        return FS_RESULT_PATH_TOO_LONG;
+    }
+    u32 fileSession = 0;
+    u32 session = fsServerArchiveSession(object);
+    const u64 &archive = object->archive;
+    u32 result = nn_fs_ipc_FileSystem_OpenFile(&session, &fileSession, 0, archive,
+        path->type, path->data, path->size, flags, 0);
+    if (nnResultIsFailure(result)) {
+        return result;
+    }
+    *file = new (&g_titleContentAdapterHeap) FsServerFile(fileSession);
+    if (*file != NULL) {
+        return 0;
+    }
+    nn::svc::CloseHandle(fileSession);
+    return 0xD8604659;
 }
 
 } /* extern "C" */

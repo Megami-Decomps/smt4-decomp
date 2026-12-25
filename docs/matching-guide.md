@@ -1170,6 +1170,10 @@ register tie-breaks. Fix the source; don't change the compiler per unit.
   `nn_snd_CTR_StartSoundThread`, `Dspsnd_SetChannelAdpcmParam`, the graphics context's `FUN_00123938`/`FUN_00107598`,
   `asdGxCommandBufferSaveSnapshot`, and Apocalypse's `asdVramHeapFree` and `gfxCommandBufferSubmit`; nn::fs's request
   stubs and FileServerArchive (retail has no VFP copy where the default build makes one).
+  In nn::fs's archive object the request arguments that default to zero are class values: `FsRequestDefault()` evaluated as an
+  argument puts the zero in its own register before the session call, a literal 0 does not. One inline request helper
+  taking (path by value, transaction, archive) gives four different operations. An object whose allocation can fail needs
+  `operator new(...) throw()`, or armcc drops the null check around the constructor.
   Not applied, coincidences in game code whose neighbours break: `asdListBoxAddItem`, `idSetFindSubjectIndex`,
   `rangeSetAddPresetGroup`, `Obj420f70`'s destructor, `FUN_002254e8`, `FUN_003a1504`, `FUN_0037b480`; Apocalypse's
   `partyPanelRefreshSkillPreview`, `btlEncountInitialize`, `FUN_003f0c78`, `FUN_003f24e0`, `FUN_004a5d5c`.

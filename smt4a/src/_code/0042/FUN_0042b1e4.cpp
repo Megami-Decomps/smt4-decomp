@@ -1,53 +1,23 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `FUN_0042b1e4` (_code @ 0x42b1e4, 0x88 bytes) from smt4a.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
-#include "romwright_types.h"
+#include "nn/fs/ArchiveCreateFile.h"
+#include "nn/Result.h"
 
 extern "C" {
 
-int FUN_00197c78(void);
+ArchiveCreationDevice *FUN_00197c78(const u16 *path);
 
-typedef int romwright_code(...);
-/* stack frame of param_2: 4 slot(s), 16 byte(s) */
-typedef struct {
-    unsigned int sp1C; /* 0x1c: local_1c */
-    unsigned int sp20; /* 0x20: local_20 */
-    unsigned int sp24; /* 0x24: local_24 */
-    unsigned int sp28; /* 0x28: local_28 */
-} param_2_stack;
-
-/* Supplied declaration required: FUN_00197c78. */
-extern int wstrlenU16(void);
-
-
-void FUN_0042b1e4(unsigned int *param_1,int *param_2)
-
+/* Opens an archive-qualified directory path on its archive's device and stores the directory handle on success. */
+u32 FUN_0042b1e4(u32 *directory, const u16 *path)
 {
-/* irregular: 1 native warning(s); review required */
-  int *piVar1;
-  int temp_v0;
-  unsigned int temp_v1;
-  int temp_v2;
-  int temp_v3;
-  int *temp_v4;
-  int temp_v5;
-  
-  piVar1 = param_2;
-  FUN_00197c78();
-  if (piVar1 != (int *)0x0) {
-    do {
-      temp_v4 = (int *)((int)param_2 + 2);
-      temp_v0 = *param_2;
-      param_2 = temp_v4;
-    } while ((short)temp_v0 != 0x3a);
-    temp_v3 = 4;
-    temp_v0 = wstrlenU16();
-    temp_v5 = (temp_v0 + 1) * 2;
-    temp_v1 = (**(romwright_code **)(*piVar1 + 4))(piVar1,&temp_v2,&temp_v3);
-    if ((temp_v1 & 0x80000000) == 0) {
-      *param_1 = temp_v2;
+    ArchiveCreationDevice *device = FUN_00197c78(path);
+    if (device == NULL) {
+        return 0xC8804465;
     }
-  }
-  return;
+    u32 handle;
+    u32 result = device->openDirectory(&handle, ArchivePathDescriptor(path));
+    if (nnResultIsSuccess(result)) {
+        *directory = handle;
+    }
+    return result;
 }
 
 } /* extern "C" */

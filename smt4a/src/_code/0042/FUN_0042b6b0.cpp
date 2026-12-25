@@ -1,43 +1,22 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `FUN_0042b6b0` (_code @ 0x42b6b0, 0x58 bytes) from smt4a.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
-#include "romwright_types.h"
+#include "nn/fs/FileServerArchive.h"
 
 extern "C" {
 
-int FUN_0042bf14(unsigned int [2], int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+u32 FUN_0042bf14(u32 *session, u32 transaction, u64 archive, u32 pathType, const void *path, u32 pathSize);
 
-/* stack frame of param_2: 3 slot(s), 12 byte(s) */
-typedef struct {
-    unsigned int sp24; /* 0x24: local_24 */
-    unsigned int sp28; /* 0x28: local_28 */
-    unsigned int sp30; /* 0x30: local_30 */
-} param_2_stack;
-
-/* Supplied declaration required: FUN_0042bf14. */
-extern unsigned int fsArchiveFileRequireHandle(void);
-
-
-void FUN_0042b6b0(int param_1,unsigned int *param_2)
-
+static __inline u32 request(FsServerArchive *object, FsPath path, FsRequestDefault transaction, u64 archive)
 {
-/* irregular: 1 native warning(s); review required */
-  unsigned int temp_v0;
-  unsigned int temp_v1;
-  unsigned int temp_v2;
-  unsigned int temp_v3;
-  unsigned int temp_v4;
-  unsigned int temp_v5 [2];
-  
-  temp_v2 = param_2[2];
-  if (temp_v2 < 0x201) {
-    temp_v3 = *param_2;
-    temp_v4 = param_2[1];
-    temp_v0 = *(unsigned int *)(param_1 + 8);
-    temp_v1 = *(unsigned int *)(param_1 + 0xc);
-    temp_v5[0] = fsArchiveFileRequireHandle();
-    FUN_0042bf14(temp_v5,0,temp_v0,temp_v1,temp_v3,temp_v4,temp_v2);
-  }
-  return;
+    u32 session = fsServerArchiveSession(object);
+    return FUN_0042bf14(&session, transaction.value, archive, path.type, path.data, path.size);
+}
+
+/* Deletes a directory on the archive. */
+u32 FUN_0042b6b0(FsServerArchive *object, const FsPath *path)
+{
+    if (path->size > FS_PATH_MAX_SIZE) {
+        return FS_RESULT_PATH_TOO_LONG;
+    }
+    return request(object, *path, FsRequestDefault(), object->archive);
 }
 
 } /* extern "C" */

@@ -1,32 +1,18 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `FUN_0042a9cc` (_code @ 0x42a9cc, 0x50 bytes) from smt4a.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
-#include "romwright_types.h"
+#include "nn/fs/FileServerObject.h"
 
 extern "C" {
 
-typedef int romwright_code(...);
-/* stack frame of param_1: 1 slot(s), 4 byte(s) */
-typedef struct {
-    unsigned int sp10; /* 0x10: local_10 */
-} param_1_stack;
+/* A file of a RomFs archive: it belongs to the archive, whose file heap it is allocated from. */
+struct RomFsObject {
+    /* 0x00 */ const FsServerObjectMethod *vtable;
+    /* 0x04 */ u8 *archive;
+};
 
-extern void nn_os_CriticalSection_Enter(unsigned int);
-extern void nn_os_CriticalSection_Leave(unsigned int);
-
-
-void FUN_0042a9cc(int *param_1)
-
+/* Destroys the file object and returns it to its archive's file heap. */
+void FUN_0042a9cc(RomFsObject *file)
 {
-  int temp_v0;
-  
-  (**(romwright_code **)(*param_1 + 0x34))(param_1);
-  temp_v0 = param_1[1];
-  nn_os_CriticalSection_Enter(temp_v0 + 0xe8);
-  *param_1 = *(int *)(temp_v0 + 0xdc);
-  *(int **)(temp_v0 + 0xdc) = param_1;
-  *(int *)(temp_v0 + 0xe4) = *(int *)(temp_v0 + 0xe4) - 1;
-  nn_os_CriticalSection_Leave(temp_v0 + 0xe8);
-  return;
+    file->vtable[13](reinterpret_cast<FsServerObject *>(file));
+    fsServerObjectFree(reinterpret_cast<FsServerObjectHeap *>(file->archive + 0xB8), reinterpret_cast<FsServerObject *>(file));
 }
 
 } /* extern "C" */

@@ -1,4 +1,4 @@
-#include "common.h"
+#include "nn/fs/FileBase.h"
 
 struct FileWrapper {
     /* 0x00 */ u8 unk00[8];
@@ -6,8 +6,6 @@ struct FileWrapper {
 };
 
 extern "C" {
-
-u32 nn_fs_detail_FileBase_TrySeek(void *file, s64 offset, s32 origin);
 
 /* Virtual slot: seeks the wrapped file base. */
 u32 FUN_00354b40(FileWrapper *self, s64 offset, s32 origin)
