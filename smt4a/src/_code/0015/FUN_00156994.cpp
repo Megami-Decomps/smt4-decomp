@@ -1,25 +1,15 @@
 /* NON_MATCHING: the material and UV blocks are written in both arms of the unk1B0 test as retail cross-jumps them; retail still keeps the constants 1 and 0 in r6/r7 for the whole function (r4-r9 saved), copies outMatrix into r5 before the inverse, and tail-calls FUN_001881c8 where the build uses blne. */
 #include "shard/W6_W6Match7_MaterialAnimationFlags.h"
+#include "gfx/AnimBinding.h"
 
 struct MatrixSlot {
     /* 0x00 */ u8 unk00[0x30];
-};
-
-struct AnimTrackInfo {
-    /* 0x00 */ u8 unk00[6];
-    /* 0x06 */ s16 kind;
 };
 
 struct AnimTrackState {
     /* 0x00 */ u32 unk00;
     /* 0x04 */ f32 time;
     /* 0x08 */ u32 unk08;
-};
-
-struct AnimBinding {
-    /* 0x00 */ u8 unk00[0xC];
-    /* 0x0C */ AnimTrackInfo **tracks;
-    /* 0x10 */ u32 trackCount;
 };
 
 /* The material animation of a model: its track, animation and the per-material bindings. */
@@ -69,7 +59,6 @@ extern "C" {
 void FUN_0016a130(void *object);
 void FUN_0016a220(ModelInstance *model, f32 dt);
 void FUN_0017352c(void *flags, void *outMatrix, void *scratch);
-void FUN_001782c8(AnimBinding *anim, void *states, void *bindings, f32 time);
 void skeletonUpdateWorldMatrices(void *flags, void *out, s32 mode);
 void FUN_0017f87c(AnimBinding *anim, void *states, void *bindings, void *trackKind, f32 time);
 void trackAdvance(AnimTrackState *track, f32 dt);
@@ -117,14 +106,16 @@ void FUN_00156994(ModelInstance *model, void *outMatrix, f32 dt)
         updateMaterialAnimation(model, dt);
         UvSlot *uv = &model->uv;
         if (uv->anim != NULL) {
-            FUN_001782c8(uv->anim, model->uvStates, uv->bindings, uv->track.time);
+            uvAnimApplyVisibility(uv->anim, reinterpret_cast<UvAnimStates *>(model->uvStates),
+                reinterpret_cast<const UvAnimBindings *>(uv->bindings), uv->track.time);
             trackAdvance(&uv->track, dt);
         }
     } else {
         updateMaterialAnimation(model, dt);
         UvSlot *uv = &model->uv;
         if (uv->anim != NULL) {
-            FUN_001782c8(uv->anim, model->uvStates, uv->bindings, uv->track.time);
+            uvAnimApplyVisibility(uv->anim, reinterpret_cast<UvAnimStates *>(model->uvStates),
+                reinterpret_cast<const UvAnimBindings *>(uv->bindings), uv->track.time);
             trackAdvance(&uv->track, dt);
         }
     }

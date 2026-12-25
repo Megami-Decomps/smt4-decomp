@@ -6586,3 +6586,8 @@
 003c40ac btlDebugApplyFlagMenuItem inferred applies the selected item of the "btl Flag Menu" list (w96-s4)
 0026b9bc partyPanelRefreshSlotGrids inferred reconfigures the party panel's stock and full grids for the party's capacity, keeping their cursors (w96-s4)
 0039bd04 loadingRingDraw inferred twin of smt4a loadingRingDraw (w96-s3)
+0011d20c appletTransitionInitialize inferred registers the applet transition callback and clears the sleep module's handlers (w97-r1)
+002b659c renderCtxSetMirroredScissorRect inferred twin of smt4a renderCtxSetMirroredScissorRect (w97-r2)
+0011d2d0 appletSleepHookRemove inferred unlinks a hook from the sleep module's list (w97-r1)
+0014d8c8 asdGxCommandBufferSaveSnapshot inferred saves a command-buffer snapshot record (w97-r1)
+0014ce2c orientedBoundsUpdateAxes inferred recomputes an oriented box's axes (w97-r1)

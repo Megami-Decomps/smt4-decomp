@@ -8,7 +8,7 @@ extern "C" {
 DispatchResource *resourceGetRelativeElement(ResourceBoundsOwner *owner, u32 index, u32 kind);
 void nn_math_ARMv6_VEC3TransformAsm_2A87B4(VEC3 *output, const MTX33 *matrix, const VEC3 *input);
 void FUN_001aa350(MTX33 *output, const MTX33 *first, const MTX33 *second);
-void FUN_001a6fbc(OrientedBounds *bounds);
+void orientedBoundsUpdateAxes(OrientedBounds *bounds);
 
 /* Resolve a resource box, transform its center and orientation, and build its normalized axes. */
 u8 FUN_00186adc(OrientedBounds *output, ResourceBoundsOwner *owner, u32 index, u32 kind)
@@ -39,7 +39,7 @@ u8 FUN_00186adc(OrientedBounds *output, ResourceBoundsOwner *owner, u32 index, u
     output->halfExtents.x = size.x * 0.5f;
     output->halfExtents.y = size.y * 0.5f;
     output->halfExtents.z = size.z * 0.5f;
-    FUN_001a6fbc(output);
+    orientedBoundsUpdateAxes(output);
     return 1;
 }
 }

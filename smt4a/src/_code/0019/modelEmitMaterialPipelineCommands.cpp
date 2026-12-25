@@ -1,6 +1,7 @@
 /* NON_MATCHING: block-address folding, command-packet load scheduling and final append tail-call differ; an optimization flag may explain them. */
 #include "common.h"
 #include "shard/W6_W6Match6_MaterialPipeline.h"
+#include "gfx/MaterialLightState.h"
 
 struct MaterialPipelineCommands {
     const u32 *data;
@@ -33,16 +34,6 @@ struct MaterialPipelinePiece {
     u8 unk22[0x11e];
     MaterialPipelineCommands commands[3];
 };
-struct MaterialPipelineState {
-    u8 unk000[0x184];
-    u8 mode;
-    u8 valueA5;
-    u8 unk186;
-    u8 valueA6;
-    u8 valueA7;
-    u8 unk189[4];
-    u8 enabled[5];
-};
 struct MaterialPipelineBlock {
     u32 unk00;
     MaterialPipelineState state;
@@ -63,8 +54,6 @@ struct MaterialPipelineContext {
 extern "C" {
 void FUN_001a7e84(MaterialPipelineInstance *, MaterialPipelineWriter *, MaterialPipelineState *);
 void FUN_001a7af4(MaterialPipelineInstance *, MaterialPipelineContext *, MaterialPipelinePiece *);
-u32 *FUN_001a748c(MaterialPipelineState *, u32 *, s32);
-u32 *FUN_001a76fc(MaterialPipelineState *, u32 *);
 u32 *FUN_001a78ec(MaterialPipelineDepth *, u32 *, f32);
 u32 *asdGxAppendStateReset(u32 *, s32);
 void FUN_001a063c(MaterialPipelineWriter *, const void *, u32);
@@ -76,16 +65,16 @@ void modelEmitMaterialPipelineCommands(MaterialPipelineInstance *material, Mater
         MaterialPipelineState *state = &context->blocks[piece->materialIndex].state;
         FUN_001a7e84(material, writer, state);
         FUN_001a7af4(material, context, piece);
-        state->enabled[0] = material->resource->flags & 1;
-        state->enabled[1] = (material->resource->flags & 2) >> 1;
-        state->enabled[2] = (material->resource->flags & 4) >> 2;
-        state->enabled[3] = (material->resource->flags & 8) >> 3;
-        state->enabled[4] = (material->resource->flags & 0x10) >> 4;
+        state->bumpNotRenormalized = material->resource->flags & 1;
+        state->clampHighlights = (material->resource->flags & 2) >> 1;
+        state->useDistribution0 = (material->resource->flags & 4) >> 2;
+        state->useDistribution1 = (material->resource->flags & 8) >> 3;
+        state->useReflection = (material->resource->flags & 0x10) >> 4;
         state->mode = material->resource->mode & 0xf;
         state->valueA5 = material->resource->valueA5;
         state->valueA6 = material->resource->valueA6;
         state->valueA7 = material->resource->valueA7;
-        u32 *commands = FUN_001a748c(state, writer->position, 1);
+        u32 *commands = materialLightEmitCommands(state, writer->position, 1);
         commands = FUN_001a76fc(state, commands);
         if (piece->flags & 0x20) {
             commands = FUN_001a78ec(&context->depth, commands, material->resource->depthOffset);

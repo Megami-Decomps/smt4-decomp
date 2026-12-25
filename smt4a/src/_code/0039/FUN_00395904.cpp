@@ -14,7 +14,7 @@ int lmapViewUpdateCloseUpSequence(void);
 int mathAngleDeltaDegrees(void);
 int lmapViewUpdateOrbitSequence(void);
 int vectorPairTransitionStart(float *);
-int FUN_0030250c(void);
+int lmapCameraUpdateRaisedHeight(void);
 int FUN_003026d8(void);
 int lmapResolveContextValue(void);
 int FUN_0033982c(void);
@@ -641,7 +641,7 @@ void FUN_00395904(void)
     }
     break;
   case 0xf:
-    FUN_0030250c();
+    lmapCameraUpdateRaisedHeight();
     break;
   case 0x10:
     FUN_00352568();

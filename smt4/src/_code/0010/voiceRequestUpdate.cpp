@@ -37,7 +37,7 @@ struct SoundVoiceTable {
 };
 
 extern "C" {
-extern SoundVoiceTable g_soundObjectTable;
+extern SoundVoiceTable g_soundObjectTable; // declcheck: local (needs the stop flag signed: 192 lines on the shared VoiceLoadQueue, 159 here)
 
 s32 jyoucyuGetTableEntry(s32 index);
 s32 objectGetFlagBit1(u32 handle);

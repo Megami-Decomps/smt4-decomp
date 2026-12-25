@@ -20,7 +20,7 @@ typedef struct {
 } void_stack;
 
 extern unsigned int DAT_005891bc; /* 0x5891bc */
-extern signed char DAT_005891f4; /* 0x5891f4 */
+extern signed char g_appletSleepModuleState; /* 0x5891f4 */
 extern romwright_code *DAT_0058922c; /* 0x58922c */
 
 /* Supplied declaration required: FUN_00147384. */
@@ -43,9 +43,9 @@ void FUN_0013b7e0(void)
   char temp_v0;
   int temp_v1;
   
-  temp_v0 = DAT_005891f4;
-  if (DAT_005891f4 != '\0') {
-    DAT_005891f4 = '\0';
+  temp_v0 = g_appletSleepModuleState;
+  if (g_appletSleepModuleState != '\0') {
+    g_appletSleepModuleState = '\0';
     appletSetSleepQueryState(3);
     nn_applet_CTR_detail_ReplySleepQueryToManager(0);
   }
@@ -66,7 +66,7 @@ void FUN_0013b7e0(void)
   if (temp_v0 == '\0') {
     return;
   }
-  DAT_005891f4 = 1;
+  g_appletSleepModuleState = 1;
   nn_applet_CTR_detail_SleepIfShellClosed();
   return;
 }

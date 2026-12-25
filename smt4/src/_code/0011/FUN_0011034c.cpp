@@ -7,7 +7,7 @@ extern "C" {
 
 int FUN_0011d0ec(void);
 int FUN_0011d1b4(int);
-int FUN_0011d20c(void);
+int appletTransitionInitialize(void);
 int FUN_0011d350(unsigned int);
 int appletCloseServiceSession(void);
 int FUN_0011d3ac(int);
@@ -30,7 +30,7 @@ extern unsigned char DAT_0044e360; /* 0x44e360 */
 /* Supplied declaration required: FUN_0011d0ec. */
 extern int FUN_0011d194(void);
 /* Supplied declaration required: FUN_0011d1b4. */
-/* Supplied declaration required: FUN_0011d20c. */
+/* Supplied declaration required: appletTransitionInitialize. */
 /* Supplied declaration required: FUN_0011d350. */
 /* Supplied declaration required: appletCloseServiceSession. */
 /* Supplied declaration required: FUN_0011d3ac. */
@@ -87,7 +87,7 @@ int FUN_0011034c(unsigned int param_1,unsigned int param_2,unsigned int param_3)
         if (temp_v0 < 0) {
           errThrowFatal(temp_v0,0x11045c);
         }
-        FUN_0011d20c();
+        appletTransitionInitialize();
         FUN_0011d3fc(param_3,temp_v3,temp_v4);
         nn_applet_CTR_detail_CloseSession();
         temp_v0 = FUN_002bb2c8();

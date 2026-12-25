@@ -8,7 +8,7 @@ extern "C" {
 
 int CONCAT44(...);
 int nn_math_ARMv6_MTX44MultAsm(float *, int, int);
-int FUN_001a6fbc(float *);
+int orientedBoundsUpdateAxes(float *);
 int lmapSetMarkerVisible(unsigned int, int);
 int lmapSetModelVisible(unsigned int, int);
 int nn_math_ARMv6_MTX33CopyAsm(int *, float *);
@@ -106,7 +106,7 @@ static float romwright_sqrt_4(float value)
 #endif
 /* Unsupported intrinsic, declaration required: CONCAT44 (PIECE). */
 /* Supplied declaration required: nn_math_ARMv6_MTX44MultAsm. */
-/* Supplied declaration required: FUN_001a6fbc. */
+/* Supplied declaration required: orientedBoundsUpdateAxes. */
 extern int __cxa_guard_acquire(unsigned int *);
 /* Supplied declaration required: lmapSetMarkerVisible. */
 /* Supplied declaration required: lmapSetModelVisible. */
@@ -423,7 +423,7 @@ void FUN_003699e4(int param_1)
       temp_v81 = temp_v66;
       temp_v82 = temp_v69;
       temp_v85 = temp_v71;
-      FUN_001a6fbc(temp_v80);
+      orientedBoundsUpdateAxes(temp_v80);
       temp_v19 = temp_v73;
       if (temp_v73 < temp_v72) {
         temp_v19 = temp_v72;

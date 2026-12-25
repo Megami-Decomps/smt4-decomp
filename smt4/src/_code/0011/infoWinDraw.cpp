@@ -8,7 +8,7 @@
 extern "C" {
 
 f32 renderCtxCalculateStereoParallax(RenderCtx *context, f32 scale);
-void FUN_002b659c(s32 x, s32 y, s32 width, s32 height);
+void renderCtxSetMirroredScissorRect(s32 x, s32 y, s32 width, s32 height);
 void textDrawRangeFaded(void *text, s32 x, s32 y, s32 layer, f32 scale, s32 mode, s32 index);
 void FUN_002b64b8(void);
 
@@ -30,7 +30,7 @@ s32 infoWinDraw(u32 job)
     texDrawTableEntryAtStoredOrigin(2, 14, 136, x, y, 21);
     if (window->hasText != 0) {
         TextureTableEntryIV *frame = asdTMTexTableEntryAt(14, 135);
-        FUN_002b659c(frame->x + x, frame->y + y, frame->placement->width, frame->placement->height);
+        renderCtxSetMirroredScissorRect(frame->x + x, frame->y + y, frame->placement->width, frame->placement->height);
         TextureTableEntryIV *textBox = asdTMTexTableEntryAt(14, 137);
         if (window->style != 0) {
             textDrawRangeFaded(window->text, textBox->x + x, textBox->y + y, 201, 1.0f, 6, 0);

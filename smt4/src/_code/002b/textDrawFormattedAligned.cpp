@@ -1,112 +1,149 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `textDrawFormattedAligned` (_code @ 0x2bdf94, 0x348 bytes) from smt4_v1.2.0.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
-#include "romwright_types.h"
+#include "ui/NumberFont.h"
+#include "shard/TextureDrawCall.h"
+#include <stdarg.h>
 
 extern "C" {
 
-int libc_vsnprintf(...);
-int texDrawTableEntryAtStoredOrigin(int, int);
-
-/* stack frame of param_1: 3 slot(s), 9 byte(s) */
-typedef struct {
-    unsigned char sp70; /* 0x70: local_70 */
-    unsigned int sp74; /* 0x74: local_74 */
-    unsigned int sp78; /* 0x78: local_78 */
-} param_1_stack;
-
-/* Supplied declaration required: libc_vsnprintf. */
-/* Supplied declaration required: texDrawTableEntryAtStoredOrigin. */
-
-
-void textDrawFormattedAligned(unsigned int param_1)
-
-{
-/* irregular: 1 goto(s); irregular input(s): in_stack_00000004, in_stack_00000008; 4 native warning(s); review required */
-  char temp_v0;
-  char *pcVar2;
-  unsigned long long temp_v1;
-  unsigned int in_stack_00000004;
-  unsigned int in_stack_00000008;
-  unsigned char uStack0000000c;
-  int temp_v2;
-  char temp_v3 [32];
-  unsigned char temp_v4 [44];
-  
-  temp_v1 = (unsigned long long)in_stack_00000004;
-  libc_vsnprintf(temp_v3,0x20,in_stack_00000008,&uStack0000000c);
-  libc_vsnprintf(temp_v4,0x20,temp_v3,&temp_v2,temp_v3);
-  switch(param_1) {
-  case 0:
-    break;
-  case 1:
-  case 2:
-  case 3:
-    break;
-  case 4:
-  case 5:
-    break;
-  case 6:
-  }
-  switch(param_1) {
-  case 0:
-    break;
-  case 1:
-  case 2:
-  case 3:
-    break;
-  case 4:
-  case 5:
-    break;
-  case 6:
-  }
-  pcVar2 = temp_v3;
-  switch(param_1) {
-  case 0:
-    break;
-  case 1:
-  case 2:
-  case 3:
-    break;
-  case 4:
-  case 5:
-    break;
-  case 6:
-  }
-  do {
-    if (temp_v3[0] == '\0') {
-      return;
-    }
-    temp_v0 = *pcVar2;
-    if (temp_v0 != ' ') {
-      if (temp_v0 != '-') {
-        if (temp_v0 < '-') {
-          if (((temp_v0 != '%') && (temp_v0 != '*')) && ((temp_v0 != '+' && (temp_v0 != ',')))) {
-LAB_002be16c:
-            switch(param_1) {
-            default:
-              break;
-            case 1:
-              break;
-            case 2:
-              break;
-            case 3:
-              break;
-            case 4:
-              break;
-            case 5:
-              break;
-            case 6:
-            }
-          }
-        }
-        else if (((temp_v0 != '/') && (temp_v0 != ':')) && (temp_v0 != '?')) goto LAB_002be16c;
-      }
-      temp_v2 = (unsigned int)temp_v1;
-      texDrawTableEntryAtStoredOrigin(2,0xd);
-    }
-    pcVar2 = pcVar2 + 1;
-    temp_v3[0] = *pcVar2;
-  } while( 1 );
-}
+s32 libc_vsnprintf(char *buffer, u32 capacity, const char *format, va_list arguments);
 
 } /* extern "C" */
+
+/* The texture of one character in the number font `kind`: the signs and punctuation each font has,
+ * else the digit counted from the font's '0' (0 where a font lacks the character). */
+static __inline s32 numberGlyph(u32 kind, s8 c)
+{
+    s32 base;
+
+    switch (c) {
+    case '+':
+        if (kind == 0) {
+            return 10;
+        } else if (kind == 1) {
+            return 1047;
+        } else if (kind == 2) {
+            return 1059;
+        } else if (kind == 3) {
+            return 1071;
+        }
+        break;
+    case '-':
+        if (kind == 0) {
+            return 11;
+        } else if (kind == 2) {
+            return 1073;
+        }
+        break;
+    case ',':
+        if (kind == 0) {
+            return 12;
+        }
+        break;
+    case '?':
+        if (kind == 0) {
+            return 14;
+        }
+        break;
+    case '/':
+        if (kind == 0) {
+            return 15;
+        }
+        break;
+    case '%':
+        if (kind == 0) {
+            return 16;
+        }
+        break;
+    case '*':
+        if (kind == 0) {
+            return 13;
+        } else if (kind == 1) {
+            return 1046;
+        } else if (kind == 2) {
+            return 1058;
+        } else if (kind == 3) {
+            return 1070;
+        }
+        break;
+    case ':':
+        if (kind == 0) {
+            return 17;
+        }
+        break;
+    default:
+        switch (kind) {
+        case 1:
+            base = 1036;
+            break;
+        case 2:
+            base = 1048;
+            break;
+        case 3:
+            base = 1060;
+            break;
+        case 4:
+            base = 2000;
+            break;
+        case 5:
+            base = 2010;
+            break;
+        case 6:
+            base = 3000;
+            break;
+        default:
+            base = 0;
+            break;
+        }
+        return c + base - '0';
+    }
+    return 0;
+}
+
+/* Formats the variadic text and scales its length by the glyph width of the number font `kind`
+ * (Apocalypse's numberFontMeasureFormatted). */
+static s32 numberFontMeasureFormatted(u32 kind, const char *format, ...)
+{
+    char buffer[32];
+    va_list arguments;
+    va_start(arguments, format);
+    s32 length = libc_vsnprintf(buffer, sizeof(buffer), format, arguments);
+    va_end(arguments);
+
+    return numberGlyphWidth(kind) * length;
+}
+
+/* Draws the formatted text at (x, y) with the glyphs of the number font `kind`, aligned in a field
+ * `digits` glyphs wide (align 0: left, 1: right, 2: centred). Spaces advance without drawing. */
+extern "C" void textDrawFormattedAligned(s32 kind, s32 x, s32 y, s32 align, s32 digits, u32 slot,
+    const char *format, ...)
+{
+    char text[32];
+    va_list arguments;
+    va_start(arguments, format);
+    libc_vsnprintf(text, sizeof(text), format, arguments);
+    va_end(arguments);
+
+    s32 textWidth = numberFontMeasureFormatted(kind, text);
+    s32 fieldWidth = numberGlyphWidth(kind) * digits;
+    switch (align) {
+    case 0:
+        break;
+    case 1:
+        x += fieldWidth - textWidth;
+        break;
+    case 2:
+        x += (fieldWidth - textWidth) / 2;
+        break;
+    }
+
+    const char *cursor = text;
+    s32 advance = numberGlyphWidth(kind);
+    while (*cursor != '\0') {
+        s8 c = *cursor;
+
+        if (c != ' ') {
+            texDrawTableEntryAtStoredOrigin(2, 13, numberGlyph(kind, c), x, y, slot);
+        }
+        cursor++;
+        x += advance;
+    }
+}

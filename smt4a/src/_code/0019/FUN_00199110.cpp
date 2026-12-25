@@ -4,7 +4,7 @@
 
 extern "C" {
 
-int FUN_001a7388(...);
+int drawSortLessAscending(...); // declcheck: local (raw draft: its calls pass the decompiler's untyped words)
 int FUN_001ab4e8(unsigned int *, int, int, unsigned int, unsigned int);
 
 /* stack frame of param_4: 6 slot(s), 24 byte(s) */
@@ -18,7 +18,7 @@ typedef struct {
 } param_4_stack;
 
 /* Supplied declaration required: FUN_00199110. */
-/* Supplied declaration required: FUN_001a7388. */
+/* Supplied declaration required: drawSortLessAscending. */
 /* Supplied declaration required: FUN_001ab4e8. */
 
 
@@ -155,13 +155,13 @@ void FUN_00199110(unsigned int *param_1,unsigned int *param_2,int param_3,unsign
       return;
     }
     puVar3 = param_1 + (((int)param_2 - (int)param_1) / 0x60) * 0xc;
-    temp_v1 = FUN_001a7388(temp_v25,param_1);
+    temp_v1 = drawSortLessAscending(temp_v25,param_1);
     puVar6 = param_2;
     puVar7 = param_1;
     if (temp_v1 != 0) {
-      temp_v1 = FUN_001a7388(temp_v25,puVar3,param_2 + -0xc);
+      temp_v1 = drawSortLessAscending(temp_v25,puVar3,param_2 + -0xc);
       if (temp_v1 == 0) {
-        temp_v1 = FUN_001a7388(temp_v25,param_1,param_2 + -0xc);
+        temp_v1 = drawSortLessAscending(temp_v25,param_1,param_2 + -0xc);
         if (temp_v1 == 0) goto LAB_00199338;
 LAB_00199370:
         temp_v21 = param_2[-0xc];
@@ -195,9 +195,9 @@ LAB_00199390:
       }
     }
     else {
-      temp_v1 = FUN_001a7388(temp_v25,param_1,param_2 + -0xc);
+      temp_v1 = drawSortLessAscending(temp_v25,param_1,param_2 + -0xc);
       if (temp_v1 == 0) {
-        temp_v1 = FUN_001a7388(temp_v25,puVar3,param_2 + -0xc);
+        temp_v1 = drawSortLessAscending(temp_v25,puVar3,param_2 + -0xc);
         if (temp_v1 != 0) goto LAB_00199370;
         goto LAB_00199390;
       }
@@ -217,13 +217,13 @@ LAB_00199338:
       uStack_50 = puVar3[1];
     }
     while( 1 ) {
-      while (temp_v1 = FUN_001a7388(&uStack_b4,puVar7,&temp_v21), temp_v1 != 0) {
+      while (temp_v1 = drawSortLessAscending(&uStack_b4,puVar7,&temp_v21), temp_v1 != 0) {
         puVar7 = puVar7 + 0xc;
       }
       do {
         puVar3 = puVar6;
         puVar6 = puVar3 + -0xc;
-        temp_v1 = FUN_001a7388(&uStack_b4,&temp_v21,puVar6);
+        temp_v1 = drawSortLessAscending(&uStack_b4,&temp_v21,puVar6);
       } while (temp_v1 != 0);
       if (puVar6 <= puVar7) break;
       temp_v15 = puVar3[-0xb];

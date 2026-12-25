@@ -6,7 +6,7 @@ extern "C" {
 void FUN_0050594c(SkeletonObj *skeleton, Mtx44Data *out, SkeletonTrack *track, f32 *node, s32 flags, f32 frame);
 void FUN_00505f04(SkeletonObj *skeleton, Mtx44Data *out, SkeletonTrack *track, f32 *node, s32 flags, f32 frame);
 void animCalcBakedMatrixCurve(Mtx44Data *out, void *data, f32 frame);
-void FUN_0044baf4(Mtx44Data *out, f32 *rotation, f32 *scale);
+void transformSetEulerXyz(Mtx44Data *out, f32 *rotation, f32 *scale);
 void FUN_0044b864(SkeletonObj *skeleton, Mtx44Data *out);
 
 /* Compute the matrix of a bone: copy it from the palette when one is bound, otherwise build it from
@@ -46,7 +46,7 @@ Mtx44Data *FUN_005057bc(SkeletonObj *skeleton, Mtx44Data *out, s32 bone, s32 fla
         out->m[12] = node[0];
         out->m[13] = node[1];
         out->m[14] = node[2];
-        FUN_0044baf4(out, node + 3, node + 6);
+        transformSetEulerXyz(out, node + 3, node + 6);
         FUN_0044b864(skeleton, out);
     }
     return out;

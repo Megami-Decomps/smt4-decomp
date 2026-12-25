@@ -29568,12 +29568,12 @@
     },
     {
       "address": "0x15a32c",
-      "function": "FUN_0015a32c",
+      "function": "appletTransitionInitialize",
       "module": "_code",
-      "object": "build/obj/_code/0015/FUN_0015a32c.o",
+      "object": "build/obj/_code/0015/appletTransitionInitialize.o",
       "size": 140,
-      "source": "src/_code/0015/FUN_0015a32c.cpp",
-      "target": "orig/target/_code/0015/FUN_0015a32c.o",
+      "source": "src/_code/0015/appletTransitionInitialize.cpp",
+      "target": "orig/target/_code/0015/appletTransitionInitialize.o",
       "thumb": false
     },
     {
@@ -29648,12 +29648,12 @@
     },
     {
       "address": "0x15a450",
-      "function": "FUN_0015a450",
+      "function": "appletSleepHookRemove",
       "module": "_code",
-      "object": "build/obj/_code/0015/FUN_0015a450.o",
+      "object": "build/obj/_code/0015/appletSleepHookRemove.o",
       "size": 120,
-      "source": "src/_code/0015/FUN_0015a450.cpp",
-      "target": "orig/target/_code/0015/FUN_0015a450.o",
+      "source": "src/_code/0015/appletSleepHookRemove.cpp",
+      "target": "orig/target/_code/0015/appletSleepHookRemove.o",
       "thumb": false
     },
     {
@@ -35443,12 +35443,12 @@
     },
     {
       "address": "0x1782c8",
-      "function": "FUN_001782c8",
+      "function": "uvAnimApplyVisibility",
       "module": "_code",
-      "object": "build/obj/_code/0017/FUN_001782c8.o",
+      "object": "build/obj/_code/0017/uvAnimApplyVisibility.o",
       "size": 308,
-      "source": "src/_code/0017/FUN_001782c8.cpp",
-      "target": "orig/target/_code/0017/FUN_001782c8.o",
+      "source": "src/_code/0017/uvAnimApplyVisibility.cpp",
+      "target": "orig/target/_code/0017/uvAnimApplyVisibility.o",
       "thumb": false
     },
     {
@@ -44131,32 +44131,32 @@
     },
     {
       "address": "0x1a6738",
-      "function": "FUN_001a6738",
+      "function": "aocPackageFindWordForRecord",
       "module": "_code",
-      "object": "build/obj/_code/001a/FUN_001a6738.o",
+      "object": "build/obj/_code/001a/aocPackageFindWordForRecord.o",
       "size": 288,
-      "source": "src/_code/001a/FUN_001a6738.cpp",
-      "target": "orig/target/_code/001a/FUN_001a6738.o",
+      "source": "src/_code/001a/aocPackageFindWordForRecord.cpp",
+      "target": "orig/target/_code/001a/aocPackageFindWordForRecord.o",
       "thumb": false
     },
     {
       "address": "0x1a6858",
-      "function": "FUN_001a6858",
+      "function": "aocContentFindItemRecord",
       "module": "_code",
-      "object": "build/obj/_code/001a/FUN_001a6858.o",
+      "object": "build/obj/_code/001a/aocContentFindItemRecord.o",
       "size": 208,
-      "source": "src/_code/001a/FUN_001a6858.cpp",
-      "target": "orig/target/_code/001a/FUN_001a6858.o",
+      "source": "src/_code/001a/aocContentFindItemRecord.cpp",
+      "target": "orig/target/_code/001a/aocContentFindItemRecord.o",
       "thumb": false
     },
     {
       "address": "0x1a6928",
-      "function": "FUN_001a6928",
+      "function": "aocPackageReleaseResources",
       "module": "_code",
-      "object": "build/obj/_code/001a/FUN_001a6928.o",
+      "object": "build/obj/_code/001a/aocPackageReleaseResources.o",
       "size": 792,
-      "source": "src/_code/001a/FUN_001a6928.cpp",
-      "target": "orig/target/_code/001a/FUN_001a6928.o",
+      "source": "src/_code/001a/aocPackageReleaseResources.cpp",
+      "target": "orig/target/_code/001a/aocPackageReleaseResources.o",
       "thumb": false
     },
     {
@@ -44201,12 +44201,12 @@
     },
     {
       "address": "0x1a6fbc",
-      "function": "FUN_001a6fbc",
+      "function": "orientedBoundsUpdateAxes",
       "module": "_code",
-      "object": "build/obj/_code/001a/FUN_001a6fbc.o",
+      "object": "build/obj/_code/001a/orientedBoundsUpdateAxes.o",
       "size": 280,
-      "source": "src/_code/001a/FUN_001a6fbc.cpp",
-      "target": "orig/target/_code/001a/FUN_001a6fbc.o",
+      "source": "src/_code/001a/orientedBoundsUpdateAxes.cpp",
+      "target": "orig/target/_code/001a/orientedBoundsUpdateAxes.o",
       "thumb": false
     },
     {
@@ -44231,22 +44231,22 @@
     },
     {
       "address": "0x1a7388",
-      "function": "FUN_001a7388",
+      "function": "drawSortLessAscending",
       "module": "_code",
-      "object": "build/obj/_code/001a/FUN_001a7388.o",
+      "object": "build/obj/_code/001a/drawSortLessAscending.o",
       "size": 116,
-      "source": "src/_code/001a/FUN_001a7388.cpp",
-      "target": "orig/target/_code/001a/FUN_001a7388.o",
+      "source": "src/_code/001a/drawSortLessAscending.cpp",
+      "target": "orig/target/_code/001a/drawSortLessAscending.o",
       "thumb": false
     },
     {
       "address": "0x1a73fc",
-      "function": "FUN_001a73fc",
+      "function": "drawSortLessDescending",
       "module": "_code",
-      "object": "build/obj/_code/001a/FUN_001a73fc.o",
+      "object": "build/obj/_code/001a/drawSortLessDescending.o",
       "size": 116,
-      "source": "src/_code/001a/FUN_001a73fc.cpp",
-      "target": "orig/target/_code/001a/FUN_001a73fc.o",
+      "source": "src/_code/001a/drawSortLessDescending.cpp",
+      "target": "orig/target/_code/001a/drawSortLessDescending.o",
       "thumb": false
     },
     {
@@ -44271,12 +44271,12 @@
     },
     {
       "address": "0x1a748c",
-      "function": "FUN_001a748c",
+      "function": "materialLightEmitCommands",
       "module": "_code",
-      "object": "build/obj/_code/001a/FUN_001a748c.o",
+      "object": "build/obj/_code/001a/materialLightEmitCommands.o",
       "size": 600,
-      "source": "src/_code/001a/FUN_001a748c.cpp",
-      "target": "orig/target/_code/001a/FUN_001a748c.o",
+      "source": "src/_code/001a/materialLightEmitCommands.cpp",
+      "target": "orig/target/_code/001a/materialLightEmitCommands.o",
       "thumb": false
     },
     {
@@ -44881,12 +44881,12 @@
     },
     {
       "address": "0x1a9f08",
-      "function": "FUN_001a9f08",
+      "function": "asdGxCommandBufferSaveSnapshot",
       "module": "_code",
-      "object": "build/obj/_code/001a/FUN_001a9f08.o",
+      "object": "build/obj/_code/001a/asdGxCommandBufferSaveSnapshot.o",
       "size": 292,
-      "source": "src/_code/001a/FUN_001a9f08.cpp",
-      "target": "orig/target/_code/001a/FUN_001a9f08.o",
+      "source": "src/_code/001a/asdGxCommandBufferSaveSnapshot.cpp",
+      "target": "orig/target/_code/001a/asdGxCommandBufferSaveSnapshot.o",
       "thumb": false
     },
     {
@@ -50324,12 +50324,12 @@
     },
     {
       "address": "0x1c5da0",
-      "function": "FUN_001c5da0",
+      "function": "combinationStateLayOutTables",
       "module": "_code",
-      "object": "build/obj/_code/001c/FUN_001c5da0.o",
+      "object": "build/obj/_code/001c/combinationStateLayOutTables.o",
       "size": 520,
-      "source": "src/_code/001c/FUN_001c5da0.cpp",
-      "target": "orig/target/_code/001c/FUN_001c5da0.o",
+      "source": "src/_code/001c/combinationStateLayOutTables.cpp",
+      "target": "orig/target/_code/001c/combinationStateLayOutTables.o",
       "thumb": false
     },
     {
@@ -50344,12 +50344,12 @@
     },
     {
       "address": "0x1c6988",
-      "function": "FUN_001c6988",
+      "function": "combinationStateBuildOffsets",
       "module": "_code",
-      "object": "build/obj/_code/001c/FUN_001c6988.o",
+      "object": "build/obj/_code/001c/combinationStateBuildOffsets.o",
       "size": 428,
-      "source": "src/_code/001c/FUN_001c6988.cpp",
-      "target": "orig/target/_code/001c/FUN_001c6988.o",
+      "source": "src/_code/001c/combinationStateBuildOffsets.cpp",
+      "target": "orig/target/_code/001c/combinationStateBuildOffsets.o",
       "thumb": false
     },
     {
@@ -85769,12 +85769,12 @@
     },
     {
       "address": "0x30250c",
-      "function": "FUN_0030250c",
+      "function": "lmapCameraUpdateRaisedHeight",
       "module": "_code",
-      "object": "build/obj/_code/0030/FUN_0030250c.o",
+      "object": "build/obj/_code/0030/lmapCameraUpdateRaisedHeight.o",
       "size": 272,
-      "source": "src/_code/0030/FUN_0030250c.cpp",
-      "target": "orig/target/_code/0030/FUN_0030250c.o",
+      "source": "src/_code/0030/lmapCameraUpdateRaisedHeight.cpp",
+      "target": "orig/target/_code/0030/lmapCameraUpdateRaisedHeight.o",
       "thumb": false
     },
     {
@@ -147487,12 +147487,12 @@
     },
     {
       "address": "0x44baf4",
-      "function": "FUN_0044baf4",
+      "function": "transformSetEulerXyz",
       "module": "_code",
-      "object": "build/obj/_code/0044/FUN_0044baf4.o",
+      "object": "build/obj/_code/0044/transformSetEulerXyz.o",
       "size": 532,
-      "source": "src/_code/0044/FUN_0044baf4.cpp",
-      "target": "orig/target/_code/0044/FUN_0044baf4.o",
+      "source": "src/_code/0044/transformSetEulerXyz.cpp",
+      "target": "orig/target/_code/0044/transformSetEulerXyz.o",
       "thumb": false
     },
     {

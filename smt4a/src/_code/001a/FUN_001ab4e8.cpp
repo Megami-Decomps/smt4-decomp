@@ -4,7 +4,7 @@
 
 extern "C" {
 
-int FUN_001a7388(...);
+int drawSortLessAscending(...); // declcheck: local (raw draft: its calls pass the decompiler's untyped words)
 
 /* stack frame of param_11: 5 slot(s), 20 byte(s) */
 typedef struct {
@@ -15,7 +15,7 @@ typedef struct {
     unsigned int sp84; /* 0x84: local_84 */
 } param_11_stack;
 
-/* Supplied declaration required: FUN_001a7388. */
+/* Supplied declaration required: drawSortLessAscending. */
 
 
 void FUN_001ab4e8(int param_1,int param_2,int param_3,unsigned int param_4,unsigned long long param_5,
@@ -61,7 +61,7 @@ void FUN_001ab4e8(int param_1,int param_2,int param_3,unsigned int param_4,unsig
     temp_v2 = temp_v0 + 2;
     if (param_3 <= temp_v2) break;
     temp_v1 = param_1 + temp_v2 * 0x30;
-    temp_v1 = FUN_001a7388(&uStack0000002c,temp_v1,temp_v1 - 0x30);
+    temp_v1 = drawSortLessAscending(&uStack0000002c,temp_v1,temp_v1 - 0x30);
     temp_v16 = (unsigned int)temp_v11;
     if (temp_v1 != 0) {
       temp_v2 = temp_v0 + 1;
@@ -133,7 +133,7 @@ void FUN_001ab4e8(int param_1,int param_2,int param_3,unsigned int param_4,unsig
   temp_v17 = param_10;
   while (temp_v2 = temp_v0 >> 1, param_2 < temp_v3) {
     puVar1 = (unsigned int *)(param_1 + temp_v2 * 0x30);
-    temp_v0 = FUN_001a7388(temp_v12,puVar1,&temp_v13);
+    temp_v0 = drawSortLessAscending(temp_v12,puVar1,&temp_v13);
     if (temp_v0 == 0) break;
     temp_v4 = puVar1[1];
     temp_v5 = puVar1[2];

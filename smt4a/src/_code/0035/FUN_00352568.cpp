@@ -6,7 +6,7 @@
 
 extern "C" {
 
-int FUN_0030250c(void);
+int lmapCameraUpdateRaisedHeight(void);
 float FUN_0033abb4(float, float);
 int SBORROW4(int, int);
 int VectorSignedToFloat(unsigned int, int);
@@ -30,7 +30,7 @@ extern signed char DAT_005f1c70; /* 0x5f1c70 */
 extern int slotIsActive(unsigned int);
 extern int padButtonIsPressed(unsigned int);
 extern unsigned int FUN_0029202c(void);
-/* Supplied declaration required: FUN_0030250c. */
+/* Supplied declaration required: lmapCameraUpdateRaisedHeight. */
 extern int sub68OwnerCall1(void);
 /* Supplied declaration required: FUN_0033abb4. */
 extern int inputIsQuestMenuPressed(void);
@@ -172,7 +172,7 @@ void FUN_00352568(void)
       if (DAT_005f1c48 != '\0') {
         return;
       }
-      FUN_0030250c();
+      lmapCameraUpdateRaisedHeight();
       return;
     }
   }
@@ -251,7 +251,7 @@ void FUN_00352568(void)
   if (DAT_005f1c48 != '\0') {
     return;
   }
-  FUN_0030250c();
+  lmapCameraUpdateRaisedHeight();
   return;
 }
 

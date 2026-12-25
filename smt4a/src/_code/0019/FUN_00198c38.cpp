@@ -4,9 +4,9 @@
 
 extern "C" {
 
-int FUN_001a7388(...);
+int drawSortLessAscending(...); // declcheck: local (raw draft: its calls pass the decompiler's untyped words)
 
-/* Supplied declaration required: FUN_001a7388. */
+/* Supplied declaration required: drawSortLessAscending. */
 
 
 void FUN_00198c38(unsigned int *param_1,unsigned int *param_2)
@@ -67,7 +67,7 @@ void FUN_00198c38(unsigned int *param_1,unsigned int *param_2)
       uStack_2c = puVar2[9];
       uStack_28 = puVar2[10];
       uStack_24 = puVar2[0xb];
-      temp_v1 = FUN_001a7388(temp_v9,&uStack_50,param_1);
+      temp_v1 = drawSortLessAscending(temp_v9,&uStack_50,param_1);
       if (temp_v1 != 0) {
         if ((int)puVar2 - (int)param_1 >= 0x30) {
           temp_v0 = ((int)puVar2 - (int)param_1) / 0x30;
@@ -164,7 +164,7 @@ void FUN_00198c38(unsigned int *param_1,unsigned int *param_2)
         uStack_60 = uStack_2c;
         uStack_5c = uStack_28;
         uStack_58 = uStack_24;
-        temp_v1 = FUN_001a7388(temp_v10,&uStack_84);
+        temp_v1 = drawSortLessAscending(temp_v10,&uStack_84);
         puVar4 = puVar2;
         while (temp_v1 != 0) {
           *puVar4 = puVar4[-0xc];
@@ -179,7 +179,7 @@ void FUN_00198c38(unsigned int *param_1,unsigned int *param_2)
           puVar4[9] = puVar4[-3];
           puVar4[10] = puVar4[-2];
           puVar4[0xb] = puVar4[-1];
-          temp_v1 = FUN_001a7388(temp_v10,&uStack_84);
+          temp_v1 = drawSortLessAscending(temp_v10,&uStack_84);
           puVar4 = puVar4 + -0xc;
         }
         *puVar4 = uStack_84;

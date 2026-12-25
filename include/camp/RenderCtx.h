@@ -225,6 +225,18 @@ static __inline void renderCtxPopCounted(RenderCtxA *context, s32 kind)
     renderStackPopCounted(&context->stacks[kind]);
 }
 
+/* Pushes `state` on the context's stack `kind` (RenderStackKind): the push counterpart of renderCtxPopCounted.
+ * The context is loaded into a scratch register and the stack's address formed from it (smt4 renderCtxSetMirroredScissorRect). */
+static __inline void renderCtxPush(RenderCtx *context, s32 kind, s32 state)
+{
+    renderStackPush(&context->stacks[kind], state);
+}
+
+static __inline void renderCtxPush(RenderCtxA *context, s32 kind, s32 state)
+{
+    renderStackPush(&context->stacks[kind], state);
+}
+
 /* Pushes `state` on the context's first stack; the stack is located after `state` is evaluated. */
 static __inline void renderCtxPushA(RenderCtx *context, int state)
 {

@@ -3,7 +3,7 @@
 
 extern "C" {
 
-int FUN_0030250c(...);
+int lmapCameraUpdateRaisedHeight(...);
 int lmapResolveContextValue(...);
 int mathVec3Dot(...);
 int FUN_00330108(...);
@@ -350,7 +350,7 @@ extern int pairedAvailabilityBothReady(void);
 /* Supplied declaration required: FUN_002e364c. */
 extern int saveSlotSelectedIsId175(void);
 /* Supplied declaration required: FUN_003024a0. */
-/* Supplied declaration required: FUN_0030250c. */
+/* Supplied declaration required: lmapCameraUpdateRaisedHeight. */
 /* Supplied declaration required: FUN_003026d8. */
 /* Supplied declaration required: lmapResolveContextValue. */
 /* Supplied declaration required: lmapCameraSetMode. */
@@ -6917,7 +6917,7 @@ code_r0x00303460:
       }
       break;
     case 0xf:
-      FUN_0030250c();
+      lmapCameraUpdateRaisedHeight();
       break;
     case 0x10:
       FUN_00352568();

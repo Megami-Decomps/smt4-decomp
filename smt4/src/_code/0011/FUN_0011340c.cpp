@@ -1,171 +1,84 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `FUN_0011340c` (_code @ 0x11340c, 0x3d0 bytes) from smt4_v1.2.0.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
+/* NON_MATCHING: register allocation only: retail keeps the colour in fp and reads the captured-right flag through a
+ * work+0xF00 base, and it orders the float constant loads and the right edge's addition differently. */
+#include "common.h"
+#include "frame_tex/FrameTex.h"
+#include "camp/RenderCtx.h"
+#include "camp/RenderCtxTitle.h"
+#include "AsdSDK/Source/Gfx/Tex/AsdTexture.h"
+#include "AsdSDK/Source/Sys/Mem/AsdMemory.h"
+#include "gfx/StereoParallax.h"
+#include "gfx/SpritePartDraw.h"
+#include "shard/TextureDrawCall.h"
 #include "ui/UiSpriteApi.h"
-#include "romwright_types.h"
+#include "util/BitsAndBytes.h"
 
 extern "C" {
+f32 FUN_002b99b8(f32 base, f32 exponent); /* powf */
+void FUN_002ba1e0(u32 color0, u32 color1, u32 color2, u32 color3,
+    f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1,
+    f32 x2, f32 y2, f32 z2, f32 x3, f32 y3, f32 z3,
+    f32 u0, f32 v0, f32 u1, f32 v1, f32 u2, f32 v2, f32 u3, f32 v3);
+void effectRenderTransformedInstance(UiSpriteState *sprite, f32 horizontalOffset);
 
-int effectRenderTransformedInstance(int);
-int FUN_002b99b8(void);
-int renderCtxCalculateStereoParallax(int);
-int FUN_002ba1e0(unsigned int);
-int texDrawTableEntryAtStoredOrigin(int, int, int, int, int, int, int, double);
-int texDrawCompositeSprite(int, int, int, int, unsigned int, int);
-int efctSetSpeed(void);
-int renderCtxSelectTexture(int);
-int renderCtxSelectStereoLayout(int);
-int VectorSignedToFloat(...);
-
-typedef int romwright_code(...);
-/* stack frame of param_1: 4 slot(s), 16 byte(s) */
-typedef struct {
-    unsigned int sp4C; /* 0x4c: local_4c */
-    unsigned int sp50; /* 0x50: local_50 */
-    unsigned int sp54; /* 0x54: local_54 */
-    unsigned int sp58; /* 0x58: local_58 */
-} param_1_stack;
-
-extern int g_frameTex; /* 0x43e278 */
-extern int g_titleScene; /* 0x44ea00 */
-
-/* Unsupported intrinsic, declaration required: VectorSignedToFloat (CALLOTHER). */
-/* Supplied declaration required: effectRenderTransformedInstance. */
-/* Supplied declaration required: FUN_002b99b8. */
-/* Supplied declaration required: renderCtxCalculateStereoParallax. */
-/* Supplied declaration required: FUN_002ba1e0. */
-/* Supplied declaration required: texDrawTableEntryAtStoredOrigin. */
-/* Supplied declaration required: texDrawCompositeSprite. */
-/* Supplied declaration required: efctSetSpeed. */
-/* Supplied declaration required: renderCtxSelectTexture. */
-/* Supplied declaration required: renderCtxSelectStereoLayout. */
-extern int renderCtxPackPassFlags(unsigned int, unsigned int);
-extern int packNibblesAndByte(unsigned int, unsigned int, unsigned int);
-
-
-void FUN_0011340c(unsigned int param_1)
-
+/* Draws the camp background: the captured screen as a quad shifted by the stereo parallax, then the frame
+ * texture, the camp items and the close widget. */
+void FUN_0011340c(s32 alternate)
 {
-/* irregular: irregular input(s): in_fpscr; 10 native warning(s); review required */
-  int temp_v0;
-  unsigned int temp_v1;
-  int temp_v2;
-  int temp_v3;
-  int temp_v4;
-  int temp_v5;
-  int *piVar7;
-  unsigned int in_fpscr;
-  float temp_v6;
-  float temp_v7;
-  float temp_v8;
-  float temp_v9;
-  unsigned int temp_v10;
-  
-  temp_v5 = g_titleScene;
-  temp_v0 = g_frameTex;
-  temp_v1 = param_1;
-  if (g_frameTex != 0) {
-    temp_v1 = (unsigned int)*(unsigned char *)(g_frameTex + 0x25);
-  }
-  if (g_frameTex != 0 && temp_v1 != 0) {
-    temp_v2 = renderCtxPackPassFlags(1,0);
-    piVar7 = (int *)(temp_v5 + 0x124c);
-    temp_v3 = *piVar7;
-    temp_v4 = piVar7[temp_v3 + 2];
-    *piVar7 = temp_v3 + 1;
-    piVar7[temp_v3 + 3] = temp_v2;
-    if (*(char *)(temp_v5 + 0x1264) != '\0' || temp_v4 != temp_v2) {
-      (**(romwright_code **)(temp_v5 + 0x1268))();
-      *(unsigned char *)(temp_v5 + 0x1264) = 0;
-    }
-    temp_v5 = g_titleScene;
-    temp_v2 = packNibblesAndByte(6,7,0);
-    piVar7 = (int *)(temp_v5 + 0x12ac);
-    temp_v3 = *piVar7;
-    temp_v4 = piVar7[temp_v3 + 2];
-    *piVar7 = temp_v3 + 1;
-    piVar7[temp_v3 + 3] = temp_v2;
-    if (*(char *)(temp_v5 + 0x12c4) != '\0' || temp_v4 != temp_v2) {
-      (**(romwright_code **)(temp_v5 + 0x12c8))();
-      *(unsigned char *)(temp_v5 + 0x12c4) = 0;
-    }
+    FrameTexWork *work = g_frameTex;
+    if (work == NULL || work->value == 0)
+        return;
+
+    renderCtxPushA(g_titleScene, renderCtxPackPassFlags(1, false));
+    renderCtxPushB(g_titleScene, packNibblesAndByte(6, 7, 0));
     renderCtxSelectStereoLayout(g_titleScene);
-    temp_v6 = *(float *)(temp_v0 + 0x28);
-    renderCtxCalculateStereoParallax(g_titleScene);
-    temp_v5 = g_frameTex;
-    temp_v10 = 0;
-    temp_v9 = 400.0f;
-    VectorSignedToFloat((int)temp_v6,(unsigned char)(in_fpscr >> 0x16) & 3);
-    temp_v7 = 2.0f;
-    FUN_002b99b8();
-    if ((param_1 == 0) && (*(char *)(temp_v5 + 0xf2c) != '\0')) {
-      temp_v5 = *(int *)(temp_v5 + 8);
+    s32 shift = (s32)renderCtxCalculateStereoParallax(g_titleScene, work->campWidthScale);
+
+    const f32 left = (f32)shift;
+    const f32 top = 0.0f;
+    const f32 right = left + 400.0f;
+    const f32 bottom = 240.0f;
+    const f32 depth = 0.0f;
+    u32 color = 0xffffffff;
+    FrameTexWork *capture = g_frameTex;
+    f32 textureExtent = bottom;
+    if (capture->campCaptureResult == 0)
+        textureExtent = 480.0f;
+    f32 scale = FUN_002b99b8(2.0f, 1.0f);
+    f32 screenWidth = 400.0f / scale;
+    f32 captureExtent = textureExtent / scale;
+    AsdTexture *surface;
+    if (alternate == 0 && capture->campCapturedRight) {
+        surface = capture->surfaceRight;
+    } else {
+        surface = capture->surfaceLeft;
     }
-    else {
-      temp_v5 = *(int *)(temp_v5 + 4);
+    /* The capture is stored sideways: the texture's height is the screen's width. */
+    f32 v = screenWidth / static_cast<f32>(surface->dimensions.height);
+    f32 u = captureExtent / static_cast<f32>(surface->dimensions.width);
+    surface->filterX = 1;
+    surface->filterY = 1;
+    renderCtxSelectTexture(g_titleScene, surface);
+    FUN_002ba1e0(color, color, color, color,
+        left, top, depth, right, top, depth,
+        left, bottom, depth, right, bottom, depth,
+        u, 0.0f, u, v, 0.0f, 0.0f, 0.0f, v);
+
+    efctSetSpeed(vec2GetSpeed(&work->campFrameWidget));
+    texDrawTableEntryAtStoredOrigin(2, 29, 2000, shift, 0, 11);
+    efctSetSpeed(1.0f);
+
+    s32 itemShift = (s32)renderCtxCalculateStereoParallax(g_titleScene, work->campHeightScale);
+    renderCtxPushB(g_titleScene, packNibblesAndByte(6, 1, 0));
+    for (s32 i = 0; i < 24; i++)
+        effectRenderTransformedInstance(&work->campItems[i], (f32)itemShift);
+    if (!work->campClosing) {
+        s32 x = vec2GetXInt(&work->campCloseWidget);
+        s32 y = vec2GetYInt(&work->campCloseWidget);
+        texDrawCompositeSprite(2, 29, 10, x + itemShift, y, 21);
     }
-    *(unsigned int *)(temp_v5 + 0x3c) = 1;
-    temp_v8 = (float)VectorSignedToFloat(*(unsigned int *)(temp_v5 + 0x18),(unsigned char)(in_fpscr >> 0x16) & 3);
-    VectorSignedToFloat(*(unsigned int *)(temp_v5 + 0x14),(unsigned char)(in_fpscr >> 0x16) & 3);
-    *(unsigned int *)(temp_v5 + 0x40) = 1;
-    temp_v8 = (temp_v9 / temp_v7) / temp_v8;
-    renderCtxSelectTexture(g_titleScene);
-    FUN_002ba1e0(0xffffffff);
-    efctSetSpeed();
-    texDrawTableEntryAtStoredOrigin(2,0x1d,2000,(int)temp_v6,0,0xb,temp_v10,temp_v8);
-    efctSetSpeed();
-    temp_v6 = *(float *)(temp_v0 + 0x2c);
-    renderCtxCalculateStereoParallax(g_titleScene);
-    temp_v5 = g_titleScene;
-    temp_v2 = packNibblesAndByte(6,1,0);
-    piVar7 = (int *)(temp_v5 + 0x12ac);
-    temp_v3 = *piVar7;
-    temp_v4 = piVar7[temp_v3 + 2];
-    *piVar7 = temp_v3 + 1;
-    piVar7[temp_v3 + 3] = temp_v2;
-    if (*(char *)(temp_v5 + 0x12c4) != '\0' || temp_v4 != temp_v2) {
-      (**(romwright_code **)(temp_v5 + 0x12c8))();
-      *(unsigned char *)(temp_v5 + 0x12c4) = 0;
-    }
-    temp_v5 = 0;
-    do {
-      VectorSignedToFloat((int)temp_v6,(unsigned char)(in_fpscr >> 0x16) & 3);
-      effectRenderTransformedInstance(temp_v0 + temp_v5 * 0x8c + 0x54);
-      temp_v5 = temp_v5 + 1;
-    } while (temp_v5 < 0x18);
-    if (*(char *)(temp_v0 + 0x24) == '\0') {
-      temp_v5 = vec2GetXInt((UiSpriteState *)(temp_v0 + 0xe00));
-      temp_v10 = vec2GetYInt((UiSpriteState *)(temp_v0 + 0xe00));
-      texDrawCompositeSprite(2,0x1d,10,temp_v5 + (int)temp_v6,temp_v10,0x15);
-    }
-    temp_v0 = g_titleScene;
-    piVar7 = (int *)(g_titleScene + 0x12ac);
-    temp_v5 = *piVar7;
-    temp_v2 = piVar7[temp_v5 + 2];
-    *piVar7 = temp_v5 - 1;
-    if (*(char *)(temp_v0 + 0x12c4) != '\0' || temp_v2 != piVar7[temp_v5 + 1]) {
-      (**(romwright_code **)(temp_v0 + 0x12c8))();
-      *(unsigned char *)(temp_v0 + 0x12c4) = 0;
-    }
-    temp_v0 = g_titleScene;
-    piVar7 = (int *)(g_titleScene + 0x12ac);
-    temp_v5 = *piVar7;
-    temp_v2 = piVar7[temp_v5 + 2];
-    *piVar7 = temp_v5 - 1;
-    if (*(char *)(temp_v0 + 0x12c4) != '\0' || temp_v2 != piVar7[temp_v5 + 1]) {
-      (**(romwright_code **)(temp_v0 + 0x12c8))();
-      *(unsigned char *)(temp_v0 + 0x12c4) = 0;
-    }
-    temp_v0 = g_titleScene;
-    piVar7 = (int *)(g_titleScene + 0x124c);
-    temp_v5 = *piVar7;
-    temp_v2 = piVar7[temp_v5 + 2];
-    *piVar7 = temp_v5 - 1;
-    if (*(char *)(temp_v0 + 0x1264) != '\0' || temp_v2 != piVar7[temp_v5 + 1]) {
-      (**(romwright_code **)(temp_v0 + 0x1268))();
-      *(unsigned char *)(temp_v0 + 0x1264) = 0;
-    }
-  }
-  return;
+    renderCtxPopCounted(g_titleScene, RENDER_STACK_B);
+    renderCtxPopCounted(g_titleScene, RENDER_STACK_B);
+    renderCtxPopCounted(g_titleScene, RENDER_STACK_A);
 }
 
 } /* extern "C" */

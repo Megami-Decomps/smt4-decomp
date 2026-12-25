@@ -3174,8 +3174,6 @@
 0x001a9110 __ARM_common_memcpy4_8 name
 0x001a9124 FUN_001a9124 callers
 0x001a91ec FUN_001a91ec callers
-0x001a9380 FUN_001a9380 between
-0x001a9e0c FUN_001a9e0c between
 0x001aa030 FUN_001aa030 callers
 0x001aa0c0 nn_os_detail_BlockingQueueBase_nn_os_CriticalSection_TryDequeue name
 0x001aa14c nn_os_detail_BlockingQueueBase_nn_os_CriticalSection_Dequeue name

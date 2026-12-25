@@ -1,72 +1,65 @@
-/* NON_MATCHING: romwright 0.5.0 decompilation of `FUN_001481e4` (_code @ 0x1481e4, 0xc4 bytes) from smt4a.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
-#include "romwright_types.h"
+/* NON_MATCHING: retail is the loader's C++ constructor (this is recovered from the array constructor's and the
+ * thread constructor FUN_0015f434's returns: `sub r0, r0, #12`, `sub r4, r0, #0x4510`). As an extern "C" function the
+ * placement new keeps the loader in a register and tests the array address for NULL. Matching needs the two
+ * constructors under their C++ names (a rename). */
+#include <new>
+#include "classes/Obj422224.h"
+#include "addon/sys/aocThread.h"
+#include "AsdSDK/Source/Sys/Kernel/AsdProcess.h"
+#include "shard/W5_W5Match1_RecordKeys.h"
+#include "sys/ResultReport.h"
+#include "nn/Result.h"
+
+/* The 0x4528-byte add-on file loader (g_aocDisplay): 96 queued requests and the thread that works them. */
+struct AocFileLoader {
+    /* 0x0000 */ u8 unk0000[0xC];
+    /* 0x000C */ Obj422224 requests[0x60];
+    /* 0x450C */ u8 unk450C;
+    /* 0x450D */ u8 unk450D[3];
+    /* 0x4510 */ AocThread thread;
+    /* 0x4520 */ u32 semaphore;
+    /* 0x4524 */ u32 process;
+};
+typedef char AocFileLoaderSizeCheck[sizeof(AocFileLoader) == 0x4528 ? 1 : -1];
 
 extern "C" {
+extern const s8 DAT_00526598[]; /* "Aoc fileload Calc" */
+InitialWorkState *FUN_0015f434(InitialWorkState *work);
+void aocThreadAllocateStorage(AocThread *thread, u32 heap);
+s32 FUN_0015f0f4(u32 job);
+s32 svcCreateSemaphore(u32 *handle, u32 initialCount, u32 maxCount);
 
-int svcCreateSemaphore(...);
-int asdProcessCreateSimple(...);
-int aocThreadAllocateStorage(...);
-int resultHandleFailure(...);
-int __aeabi_vec_ctor_nocookie_nodtor(...);
-
-typedef int romwright_code(...);
-/* stack frame of param_1: 2 slot(s), 8 byte(s) */
-typedef struct {
-    unsigned int sp18; /* 0x18: local_18 */
-    unsigned int sp20; /* 0x20: local_20 */
-} param_1_stack;
-
-extern int FUN_0015f0f4(...); /* 0x15f0f4 */
-extern int FUN_001a6c40(...); /* 0x1a6c40 */
-
-/* Supplied declaration required: svcCreateSemaphore. */
-/* Supplied declaration required: asdProcessCreateSimple. */
-/* Supplied declaration required: aocThreadAllocateStorage. */
-extern int FUN_0015f434(int);
-/* Supplied declaration required: resultHandleFailure. */
-/* Supplied declaration required: __aeabi_vec_ctor_nocookie_nodtor. */
-
-
-int FUN_001481e4(int param_1)
-
+/* nn::os's Semaphore::TryInitialize: creates the semaphore once. */
+static __inline s32 semaphoreTryInitialize(u32 *semaphore, u32 initialCount, u32 maxCount)
 {
-/* irregular: 7 native warning(s); review required */
-  int temp_v0;
-  char *pcVar2;
-  romwright_code **ppcVar3;
-  romwright_code *temp_v1;
-  unsigned int uStack_1c;
-  int temp_v2;
-  
-  ppcVar3 = &temp_v1;
-  param_1 = param_1 + 0xc;
-  __aeabi_vec_ctor_nocookie_nodtor(param_1,FUN_001a6c40,0xb8,0x60);
-  *(unsigned char *)(param_1 + 0x4500) = 0;
-  temp_v0 = FUN_0015f434(param_1 + 0x4504);
-  *(unsigned int *)(temp_v0 + 0x10) = 0;
-  aocThreadAllocateStorage(temp_v0,0x4000);
-  temp_v1 = FUN_0015f0f4;
-  uStack_1c = 0;
-  pcVar2 = "Aoc fileload Calc";
-  temp_v2 = temp_v0 - 0x4510;
-  asdProcessCreateSimple("Aoc fileload Calc",4,0);
-  *(char **)(temp_v0 + 0x14) = pcVar2;
-  temp_v1 = (romwright_code *)0x0;
-  if (*(int *)(temp_v0 + 0x10) != 0) {
-    ppcVar3 = (romwright_code **)0xe0a0183b;
-  }
-  else {
-    svcCreateSemaphore(&temp_v1,1,1);
-    if (-1 < (int)ppcVar3) {
-      ppcVar3 = (romwright_code **)0x0;
-      *(romwright_code **)(temp_v0 + 0x10) = temp_v1;
+    u32 handle = 0;
+    if (*semaphore != 0) {
+        return 0xE0A0183B; /* already created */
     }
-  }
-  if ((int)ppcVar3 < 0) {
-    resultHandleFailure();
-  }
-  return temp_v0 - 0x4510;
+    s32 result = svcCreateSemaphore(&handle, initialCount, maxCount);
+    if (!nnResultIsFailure(result)) {
+        *semaphore = handle;
+        result = 0;
+    }
+    return result;
+}
+
+/* Constructs the file loader and starts its process. */
+AocFileLoader *FUN_001481e4(AocFileLoader *loader)
+{
+    new (loader->requests) Obj422224[0x60];
+    loader->unk450C = 0;
+    AocThread *thread = (AocThread *)FUN_0015f434((InitialWorkState *)&loader->thread);
+    loader->semaphore = 0;
+    aocThreadAllocateStorage(thread, 0x4000);
+    loader->process = asdProcessCreateSimple(DAT_00526598, 4, 0, 0, FUN_0015f0f4, NULL, (u32)loader);
+
+    s32 result = semaphoreTryInitialize(&loader->semaphore, 1, 1);
+    bool failed = nnResultIsFailure(result);
+    if (failed) {
+        resultHandleFailure(result, failed);
+    }
+    return loader;
 }
 
 } /* extern "C" */

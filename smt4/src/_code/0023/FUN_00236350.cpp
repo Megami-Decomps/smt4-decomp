@@ -1,19 +1,7 @@
 /* NON_MATCHING: the three phase lookups schedule with higher register pressure than retail (extra r8/r9 and d8-d9 saves); table loads are not paired as retail's. */
 #include "gfx/CameraMatrixCache.h"
 #include "shard/W6_W6Match6_PhaseTrig.h"
-
-/* A node transform: three rows of rotation plus translation, and the dirty flags in the last word. */
-struct TransformBlock {
-    /* 0x00 */ f32 rotation00, rotation01, rotation02;
-    /* 0x0C */ u32 translationX;
-    /* 0x10 */ f32 rotation10, rotation11, rotation12;
-    /* 0x1C */ u32 translationY;
-    /* 0x20 */ f32 rotation20, rotation21, rotation22;
-    /* 0x2C */ u32 translationZ;
-    /* 0x30 */ u32 unk30[3];
-    /* 0x3C */ u32 flags;
-};
-struct TranslationBits { u32 x, y, z; };
+#include "gfx/TransformBlock.h"
 
 extern "C" {
 

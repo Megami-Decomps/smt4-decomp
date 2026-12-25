@@ -6,7 +6,7 @@
 extern "C" {
 
 int FUN_002b64b8(void);
-int FUN_002b659c(int, int, int, int);
+int renderCtxSetMirroredScissorRect(int, int, int, int);
 int renderCtxCalculateStereoParallax(unsigned int);
 int gxResetUniformQuadColorsAndScale(void);
 int textDrawFormattedAligned(...);
@@ -33,7 +33,7 @@ extern unsigned int g_titleScene; /* 0x44ea00 */
 #define romwright_subpiece_4_1_0(value, offset) ((unsigned char)(unsigned int)(value))
 #endif
 /* Supplied declaration required: FUN_002b64b8. */
-/* Supplied declaration required: FUN_002b659c. */
+/* Supplied declaration required: renderCtxSetMirroredScissorRect. */
 /* Supplied declaration required: renderCtxCalculateStereoParallax. */
 /* Supplied declaration required: gxResetUniformQuadColorsAndScale. */
 /* Supplied declaration required: textDrawFormattedAligned. */
@@ -124,7 +124,7 @@ void btlTargetSelectDrawPanel(int param_1)
   if (temp_v4 + temp_v1 >= 401) {
     temp_v1 = 400 - temp_v4;
   }
-  FUN_002b659c(temp_v4,0,temp_v1,0xf0);
+  renderCtxSetMirroredScissorRect(temp_v4,0,temp_v1,0xf0);
   uiDrawRoutedConnector(param_1,&temp_v11,&temp_v12,
                *(unsigned int *)(param_1 + (unsigned int)(*(char *)(param_1 + 0x55) != '\0') * 4 + 0xdc),0x41)
   ;

@@ -58727,13 +58727,13 @@
       "target_path": "orig/target/_code/0015/FUN_0015a318.o"
     },
     {
-      "base_path": "build/obj/_code/0015/FUN_0015a32c.o",
+      "base_path": "build/obj/_code/0015/appletTransitionInitialize.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0015a32c",
+            "name": "appletTransitionInitialize",
             "size": 140,
             "vram": "0x15a32c"
           }
@@ -58741,10 +58741,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0015/FUN_0015a32c.cpp"
+        "source_path": "src/_code/0015/appletTransitionInitialize.cpp"
       },
-      "name": "_code/0015/FUN_0015a32c",
-      "target_path": "orig/target/_code/0015/FUN_0015a32c.o"
+      "name": "_code/0015/appletTransitionInitialize",
+      "target_path": "orig/target/_code/0015/appletTransitionInitialize.o"
     },
     {
       "base_path": "build/obj/_code/0015/FUN_0015a3c0.o",
@@ -58887,13 +58887,13 @@
       "target_path": "orig/target/_code/0015/FUN_0015a440.o"
     },
     {
-      "base_path": "build/obj/_code/0015/FUN_0015a450.o",
+      "base_path": "build/obj/_code/0015/appletSleepHookRemove.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0015a450",
+            "name": "appletSleepHookRemove",
             "size": 120,
             "vram": "0x15a450"
           }
@@ -58901,10 +58901,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0015/FUN_0015a450.cpp"
+        "source_path": "src/_code/0015/appletSleepHookRemove.cpp"
       },
-      "name": "_code/0015/FUN_0015a450",
-      "target_path": "orig/target/_code/0015/FUN_0015a450.o"
+      "name": "_code/0015/appletSleepHookRemove",
+      "target_path": "orig/target/_code/0015/appletSleepHookRemove.o"
     },
     {
       "base_path": "build/obj/_code/0015/FUN_0015a4d0.o",
@@ -70341,13 +70341,13 @@
       "target_path": "orig/target/_code/0017/gfxMarkMaterialAnimationCapabilities.o"
     },
     {
-      "base_path": "build/obj/_code/0017/FUN_001782c8.o",
+      "base_path": "build/obj/_code/0017/uvAnimApplyVisibility.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001782c8",
+            "name": "uvAnimApplyVisibility",
             "size": 308,
             "vram": "0x1782c8"
           }
@@ -70355,10 +70355,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0017/FUN_001782c8.cpp"
+        "source_path": "src/_code/0017/uvAnimApplyVisibility.cpp"
       },
-      "name": "_code/0017/FUN_001782c8",
-      "target_path": "orig/target/_code/0017/FUN_001782c8.o"
+      "name": "_code/0017/uvAnimApplyVisibility",
+      "target_path": "orig/target/_code/0017/uvAnimApplyVisibility.o"
     },
     {
       "base_path": "build/obj/_code/0017/soundArchiveReadSoundInfoWithExtension.o",
@@ -87486,13 +87486,13 @@
       "target_path": "orig/target/_code/001a/texTableRequestNamedTextureLoad.o"
     },
     {
-      "base_path": "build/obj/_code/001a/FUN_001a6738.o",
+      "base_path": "build/obj/_code/001a/aocPackageFindWordForRecord.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001a6738",
+            "name": "aocPackageFindWordForRecord",
             "size": 288,
             "vram": "0x1a6738"
           }
@@ -87500,19 +87500,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/001a/FUN_001a6738.cpp"
+        "source_path": "src/_code/001a/aocPackageFindWordForRecord.cpp"
       },
-      "name": "_code/001a/FUN_001a6738",
-      "target_path": "orig/target/_code/001a/FUN_001a6738.o"
+      "name": "_code/001a/aocPackageFindWordForRecord",
+      "target_path": "orig/target/_code/001a/aocPackageFindWordForRecord.o"
     },
     {
-      "base_path": "build/obj/_code/001a/FUN_001a6858.o",
+      "base_path": "build/obj/_code/001a/aocContentFindItemRecord.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001a6858",
+            "name": "aocContentFindItemRecord",
             "size": 208,
             "vram": "0x1a6858"
           }
@@ -87520,19 +87520,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/001a/FUN_001a6858.cpp"
+        "source_path": "src/_code/001a/aocContentFindItemRecord.cpp"
       },
-      "name": "_code/001a/FUN_001a6858",
-      "target_path": "orig/target/_code/001a/FUN_001a6858.o"
+      "name": "_code/001a/aocContentFindItemRecord",
+      "target_path": "orig/target/_code/001a/aocContentFindItemRecord.o"
     },
     {
-      "base_path": "build/obj/_code/001a/FUN_001a6928.o",
+      "base_path": "build/obj/_code/001a/aocPackageReleaseResources.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001a6928",
+            "name": "aocPackageReleaseResources",
             "size": 792,
             "vram": "0x1a6928"
           }
@@ -87540,10 +87540,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/001a/FUN_001a6928.cpp"
+        "source_path": "src/_code/001a/aocPackageReleaseResources.cpp"
       },
-      "name": "_code/001a/FUN_001a6928",
-      "target_path": "orig/target/_code/001a/FUN_001a6928.o"
+      "name": "_code/001a/aocPackageReleaseResources",
+      "target_path": "orig/target/_code/001a/aocPackageReleaseResources.o"
     },
     {
       "base_path": "build/obj/_code/001a/Obj422224__Obj422224.o",
@@ -87606,13 +87606,13 @@
       "target_path": "orig/target/_code/001a/dataTableFileGetTable.o"
     },
     {
-      "base_path": "build/obj/_code/001a/FUN_001a6fbc.o",
+      "base_path": "build/obj/_code/001a/orientedBoundsUpdateAxes.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001a6fbc",
+            "name": "orientedBoundsUpdateAxes",
             "size": 280,
             "vram": "0x1a6fbc"
           }
@@ -87620,10 +87620,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/001a/FUN_001a6fbc.cpp"
+        "source_path": "src/_code/001a/orientedBoundsUpdateAxes.cpp"
       },
-      "name": "_code/001a/FUN_001a6fbc",
-      "target_path": "orig/target/_code/001a/FUN_001a6fbc.o"
+      "name": "_code/001a/orientedBoundsUpdateAxes",
+      "target_path": "orig/target/_code/001a/orientedBoundsUpdateAxes.o"
     },
     {
       "base_path": "build/obj/_code/001a/asdFileHashPackFindNamedEntry.o",
@@ -87666,13 +87666,13 @@
       "target_path": "orig/target/_code/001a/pathStripScheme.o"
     },
     {
-      "base_path": "build/obj/_code/001a/FUN_001a7388.o",
+      "base_path": "build/obj/_code/001a/drawSortLessAscending.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001a7388",
+            "name": "drawSortLessAscending",
             "size": 116,
             "vram": "0x1a7388"
           }
@@ -87680,19 +87680,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/001a/FUN_001a7388.cpp"
+        "source_path": "src/_code/001a/drawSortLessAscending.cpp"
       },
-      "name": "_code/001a/FUN_001a7388",
-      "target_path": "orig/target/_code/001a/FUN_001a7388.o"
+      "name": "_code/001a/drawSortLessAscending",
+      "target_path": "orig/target/_code/001a/drawSortLessAscending.o"
     },
     {
-      "base_path": "build/obj/_code/001a/FUN_001a73fc.o",
+      "base_path": "build/obj/_code/001a/drawSortLessDescending.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001a73fc",
+            "name": "drawSortLessDescending",
             "size": 116,
             "vram": "0x1a73fc"
           }
@@ -87700,10 +87700,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/001a/FUN_001a73fc.cpp"
+        "source_path": "src/_code/001a/drawSortLessDescending.cpp"
       },
-      "name": "_code/001a/FUN_001a73fc",
-      "target_path": "orig/target/_code/001a/FUN_001a73fc.o"
+      "name": "_code/001a/drawSortLessDescending",
+      "target_path": "orig/target/_code/001a/drawSortLessDescending.o"
     },
     {
       "base_path": "build/obj/_code/001a/objGetFlagBit0.o",
@@ -87746,13 +87746,13 @@
       "target_path": "orig/target/_code/001a/objGetFlagBit1.o"
     },
     {
-      "base_path": "build/obj/_code/001a/FUN_001a748c.o",
+      "base_path": "build/obj/_code/001a/materialLightEmitCommands.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001a748c",
+            "name": "materialLightEmitCommands",
             "size": 600,
             "vram": "0x1a748c"
           }
@@ -87760,10 +87760,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/001a/FUN_001a748c.cpp"
+        "source_path": "src/_code/001a/materialLightEmitCommands.cpp"
       },
-      "name": "_code/001a/FUN_001a748c",
-      "target_path": "orig/target/_code/001a/FUN_001a748c.o"
+      "name": "_code/001a/materialLightEmitCommands",
+      "target_path": "orig/target/_code/001a/materialLightEmitCommands.o"
     },
     {
       "base_path": "build/obj/_code/001a/FUN_001a76fc.o",
@@ -88966,13 +88966,13 @@
       "target_path": "orig/target/_code/001a/FUN_001a9e0c.o"
     },
     {
-      "base_path": "build/obj/_code/001a/FUN_001a9f08.o",
+      "base_path": "build/obj/_code/001a/asdGxCommandBufferSaveSnapshot.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001a9f08",
+            "name": "asdGxCommandBufferSaveSnapshot",
             "size": 292,
             "vram": "0x1a9f08"
           }
@@ -88980,10 +88980,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/001a/FUN_001a9f08.cpp"
+        "source_path": "src/_code/001a/asdGxCommandBufferSaveSnapshot.cpp"
       },
-      "name": "_code/001a/FUN_001a9f08",
-      "target_path": "orig/target/_code/001a/FUN_001a9f08.o"
+      "name": "_code/001a/asdGxCommandBufferSaveSnapshot",
+      "target_path": "orig/target/_code/001a/asdGxCommandBufferSaveSnapshot.o"
     },
     {
       "base_path": "build/obj/_code/001a/FUN_001aa030.o",
@@ -99735,13 +99735,13 @@
       "target_path": "orig/target/_code/001c/titleContentStreamCreate.o"
     },
     {
-      "base_path": "build/obj/_code/001c/FUN_001c5da0.o",
+      "base_path": "build/obj/_code/001c/combinationStateLayOutTables.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001c5da0",
+            "name": "combinationStateLayOutTables",
             "size": 520,
             "vram": "0x1c5da0"
           }
@@ -99749,10 +99749,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/001c/FUN_001c5da0.cpp"
+        "source_path": "src/_code/001c/combinationStateLayOutTables.cpp"
       },
-      "name": "_code/001c/FUN_001c5da0",
-      "target_path": "orig/target/_code/001c/FUN_001c5da0.o"
+      "name": "_code/001c/combinationStateLayOutTables",
+      "target_path": "orig/target/_code/001c/combinationStateLayOutTables.o"
     },
     {
       "base_path": "build/obj/_code/001c/FUN_001c5fa8.o",
@@ -99775,13 +99775,13 @@
       "target_path": "orig/target/_code/001c/FUN_001c5fa8.o"
     },
     {
-      "base_path": "build/obj/_code/001c/FUN_001c6988.o",
+      "base_path": "build/obj/_code/001c/combinationStateBuildOffsets.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_001c6988",
+            "name": "combinationStateBuildOffsets",
             "size": 428,
             "vram": "0x1c6988"
           }
@@ -99789,10 +99789,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/001c/FUN_001c6988.cpp"
+        "source_path": "src/_code/001c/combinationStateBuildOffsets.cpp"
       },
-      "name": "_code/001c/FUN_001c6988",
-      "target_path": "orig/target/_code/001c/FUN_001c6988.o"
+      "name": "_code/001c/combinationStateBuildOffsets",
+      "target_path": "orig/target/_code/001c/combinationStateBuildOffsets.o"
     },
     {
       "base_path": "build/obj/_code/001c/FUN_001c6b34.o",
@@ -168950,13 +168950,13 @@
       "target_path": "orig/target/_code/0030/FUN_003024d8.o"
     },
     {
-      "base_path": "build/obj/_code/0030/FUN_0030250c.o",
+      "base_path": "build/obj/_code/0030/lmapCameraUpdateRaisedHeight.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0030250c",
+            "name": "lmapCameraUpdateRaisedHeight",
             "size": 272,
             "vram": "0x30250c"
           }
@@ -168964,10 +168964,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0030/FUN_0030250c.cpp"
+        "source_path": "src/_code/0030/lmapCameraUpdateRaisedHeight.cpp"
       },
-      "name": "_code/0030/FUN_0030250c",
-      "target_path": "orig/target/_code/0030/FUN_0030250c.o"
+      "name": "_code/0030/lmapCameraUpdateRaisedHeight",
+      "target_path": "orig/target/_code/0030/lmapCameraUpdateRaisedHeight.o"
     },
     {
       "base_path": "build/obj/_code/0030/Obj559374__dtor_Obj559374.o",
@@ -288753,13 +288753,13 @@
       "target_path": "orig/target/_code/0044/FUN_0044b9bc.o"
     },
     {
-      "base_path": "build/obj/_code/0044/FUN_0044baf4.o",
+      "base_path": "build/obj/_code/0044/transformSetEulerXyz.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0044baf4",
+            "name": "transformSetEulerXyz",
             "size": 532,
             "vram": "0x44baf4"
           }
@@ -288767,10 +288767,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0044/FUN_0044baf4.cpp"
+        "source_path": "src/_code/0044/transformSetEulerXyz.cpp"
       },
-      "name": "_code/0044/FUN_0044baf4",
-      "target_path": "orig/target/_code/0044/FUN_0044baf4.o"
+      "name": "_code/0044/transformSetEulerXyz",
+      "target_path": "orig/target/_code/0044/transformSetEulerXyz.o"
     },
     {
       "base_path": "build/obj/_code/0044/FUN_0044bd1c.o",

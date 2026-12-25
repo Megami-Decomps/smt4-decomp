@@ -3,10 +3,11 @@
 extern "C" {
 
 /* Initializes the work value and activates it. */
-void FUN_0015f434(InitialWorkState *work)
+InitialWorkState *FUN_0015f434(InitialWorkState *work)
 {
     work->value = 0;
     work->active = 1;
+    return work;
 }
 
 } /* extern "C" */

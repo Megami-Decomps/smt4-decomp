@@ -11564,13 +11564,13 @@
       "target_path": "orig/target/_code/0011/FUN_0011d1fc.o"
     },
     {
-      "base_path": "build/obj/_code/0011/FUN_0011d20c.o",
+      "base_path": "build/obj/_code/0011/appletTransitionInitialize.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0011d20c",
+            "name": "appletTransitionInitialize",
             "size": 140,
             "vram": "0x11d20c"
           }
@@ -11578,10 +11578,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0011/FUN_0011d20c.cpp"
+        "source_path": "src/_code/0011/appletTransitionInitialize.cpp"
       },
-      "name": "_code/0011/FUN_0011d20c",
-      "target_path": "orig/target/_code/0011/FUN_0011d20c.o"
+      "name": "_code/0011/appletTransitionInitialize",
+      "target_path": "orig/target/_code/0011/appletTransitionInitialize.o"
     },
     {
       "base_path": "build/obj/_code/0011/FUN_0011d2a0.o",
@@ -11644,13 +11644,13 @@
       "target_path": "orig/target/_code/0011/FUN_0011d2c0.o"
     },
     {
-      "base_path": "build/obj/_code/0011/FUN_0011d2d0.o",
+      "base_path": "build/obj/_code/0011/appletSleepHookRemove.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0011d2d0",
+            "name": "appletSleepHookRemove",
             "size": 120,
             "vram": "0x11d2d0"
           }
@@ -11658,10 +11658,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0011/FUN_0011d2d0.cpp"
+        "source_path": "src/_code/0011/appletSleepHookRemove.cpp"
       },
-      "name": "_code/0011/FUN_0011d2d0",
-      "target_path": "orig/target/_code/0011/FUN_0011d2d0.o"
+      "name": "_code/0011/appletSleepHookRemove",
+      "target_path": "orig/target/_code/0011/appletSleepHookRemove.o"
     },
     {
       "base_path": "build/obj/_code/0011/FUN_0011d350.o",
@@ -28223,13 +28223,13 @@
       "target_path": "orig/target/_code/0014/aocTextureNodeLoad.o"
     },
     {
-      "base_path": "build/obj/_code/0014/FUN_0014ce2c.o",
+      "base_path": "build/obj/_code/0014/orientedBoundsUpdateAxes.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0014ce2c",
+            "name": "orientedBoundsUpdateAxes",
             "size": 280,
             "vram": "0x14ce2c"
           }
@@ -28237,10 +28237,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0014/FUN_0014ce2c.cpp"
+        "source_path": "src/_code/0014/orientedBoundsUpdateAxes.cpp"
       },
-      "name": "_code/0014/FUN_0014ce2c",
-      "target_path": "orig/target/_code/0014/FUN_0014ce2c.o"
+      "name": "_code/0014/orientedBoundsUpdateAxes",
+      "target_path": "orig/target/_code/0014/orientedBoundsUpdateAxes.o"
     },
     {
       "base_path": "build/obj/_code/0014/nn_ulcd_CTR_StereoCamera_GetParallax.o",
@@ -29003,13 +29003,13 @@
       "target_path": "orig/target/_code/0014/FUN_0014d7cc.o"
     },
     {
-      "base_path": "build/obj/_code/0014/FUN_0014d8c8.o",
+      "base_path": "build/obj/_code/0014/asdGxCommandBufferSaveSnapshot.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0014d8c8",
+            "name": "asdGxCommandBufferSaveSnapshot",
             "size": 292,
             "vram": "0x14d8c8"
           }
@@ -29017,10 +29017,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0014/FUN_0014d8c8.cpp"
+        "source_path": "src/_code/0014/asdGxCommandBufferSaveSnapshot.cpp"
       },
-      "name": "_code/0014/FUN_0014d8c8",
-      "target_path": "orig/target/_code/0014/FUN_0014d8c8.o"
+      "name": "_code/0014/asdGxCommandBufferSaveSnapshot",
+      "target_path": "orig/target/_code/0014/asdGxCommandBufferSaveSnapshot.o"
     },
     {
       "base_path": "build/obj/_code/0014/FUN_0014d9f0.o",
@@ -111845,13 +111845,13 @@
       "target_path": "orig/target/_code/002b/FUN_002b64b8.o"
     },
     {
-      "base_path": "build/obj/_code/002b/FUN_002b659c.o",
+      "base_path": "build/obj/_code/002b/renderCtxSetMirroredScissorRect.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_002b659c",
+            "name": "renderCtxSetMirroredScissorRect",
             "size": 440,
             "vram": "0x2b659c"
           }
@@ -111859,10 +111859,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/002b/FUN_002b659c.cpp"
+        "source_path": "src/_code/002b/renderCtxSetMirroredScissorRect.cpp"
       },
-      "name": "_code/002b/FUN_002b659c",
-      "target_path": "orig/target/_code/002b/FUN_002b659c.o"
+      "name": "_code/002b/renderCtxSetMirroredScissorRect",
+      "target_path": "orig/target/_code/002b/renderCtxSetMirroredScissorRect.o"
     },
     {
       "base_path": "build/obj/_code/002b/uiDrawDemonIcon.o",

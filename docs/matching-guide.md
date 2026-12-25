@@ -734,6 +734,9 @@ asks for.
   A third spelling of the same pop, `renderStackPopCounted(renderCtxStackAt(ctx, RENDER_STACK_A))` through a stack
   accessor, makes those three and smt4a `FUN_0046a868` IDENTICAL, but written as `renderCtxPopCounted`'s body it
   loses `guestWinDraw` (both games) and `runWinDraw`: rejected as a spelling chosen per unit (wave 91).
+- `flagsSetBits` at both flag writes made both games' `aocTextureNodeLoad` IDENTICAL (4 lines with `|=`) and took both
+  `texTableEntryLoadSync`s from 12 to 8 (wave 97). It is no general rule: tried at every plain flag update of 341 near
+  misses it was better in 14 units, worse in 73 and matched none.
 - Evidence (wave 96): a slot search that leaves its loop with the index or falls through to `mvn r0, #0`, both paths meeting
   at one narrowing (`sxth r0, r0; cmn r0, #1`), is an inlined search function with two returns: `mapObjFindFreeSlot` made both
   games' `mapObjUpdatePlacementLoad` IDENTICAL (48 lines; more than 20 open-coded loops stay at 33 or more).

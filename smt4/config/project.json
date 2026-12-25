@@ -5666,12 +5666,12 @@
     },
     {
       "address": "0x11d20c",
-      "function": "FUN_0011d20c",
+      "function": "appletTransitionInitialize",
       "module": "_code",
-      "object": "build/obj/_code/0011/FUN_0011d20c.o",
+      "object": "build/obj/_code/0011/appletTransitionInitialize.o",
       "size": 140,
-      "source": "src/_code/0011/FUN_0011d20c.cpp",
-      "target": "orig/target/_code/0011/FUN_0011d20c.o",
+      "source": "src/_code/0011/appletTransitionInitialize.cpp",
+      "target": "orig/target/_code/0011/appletTransitionInitialize.o",
       "thumb": false
     },
     {
@@ -5706,12 +5706,12 @@
     },
     {
       "address": "0x11d2d0",
-      "function": "FUN_0011d2d0",
+      "function": "appletSleepHookRemove",
       "module": "_code",
-      "object": "build/obj/_code/0011/FUN_0011d2d0.o",
+      "object": "build/obj/_code/0011/appletSleepHookRemove.o",
       "size": 120,
-      "source": "src/_code/0011/FUN_0011d2d0.cpp",
-      "target": "orig/target/_code/0011/FUN_0011d2d0.o",
+      "source": "src/_code/0011/appletSleepHookRemove.cpp",
+      "target": "orig/target/_code/0011/appletSleepHookRemove.o",
       "thumb": false
     },
     {
@@ -14086,12 +14086,12 @@
     },
     {
       "address": "0x14ce2c",
-      "function": "FUN_0014ce2c",
+      "function": "orientedBoundsUpdateAxes",
       "module": "_code",
-      "object": "build/obj/_code/0014/FUN_0014ce2c.o",
+      "object": "build/obj/_code/0014/orientedBoundsUpdateAxes.o",
       "size": 280,
-      "source": "src/_code/0014/FUN_0014ce2c.cpp",
-      "target": "orig/target/_code/0014/FUN_0014ce2c.o",
+      "source": "src/_code/0014/orientedBoundsUpdateAxes.cpp",
+      "target": "orig/target/_code/0014/orientedBoundsUpdateAxes.o",
       "thumb": false
     },
     {
@@ -14476,12 +14476,12 @@
     },
     {
       "address": "0x14d8c8",
-      "function": "FUN_0014d8c8",
+      "function": "asdGxCommandBufferSaveSnapshot",
       "module": "_code",
-      "object": "build/obj/_code/0014/FUN_0014d8c8.o",
+      "object": "build/obj/_code/0014/asdGxCommandBufferSaveSnapshot.o",
       "size": 292,
-      "source": "src/_code/0014/FUN_0014d8c8.cpp",
-      "target": "orig/target/_code/0014/FUN_0014d8c8.o",
+      "source": "src/_code/0014/asdGxCommandBufferSaveSnapshot.cpp",
+      "target": "orig/target/_code/0014/asdGxCommandBufferSaveSnapshot.o",
       "thumb": false
     },
     {
@@ -56685,12 +56685,12 @@
     },
     {
       "address": "0x2b659c",
-      "function": "FUN_002b659c",
+      "function": "renderCtxSetMirroredScissorRect",
       "module": "_code",
-      "object": "build/obj/_code/002b/FUN_002b659c.o",
+      "object": "build/obj/_code/002b/renderCtxSetMirroredScissorRect.o",
       "size": 440,
-      "source": "src/_code/002b/FUN_002b659c.cpp",
-      "target": "orig/target/_code/002b/FUN_002b659c.o",
+      "source": "src/_code/002b/renderCtxSetMirroredScissorRect.cpp",
+      "target": "orig/target/_code/002b/renderCtxSetMirroredScissorRect.o",
       "thumb": false
     },
     {

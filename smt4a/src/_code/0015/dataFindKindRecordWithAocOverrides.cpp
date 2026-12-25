@@ -34,7 +34,7 @@ void *libc_bsearch(const void *key, const void *base, u32 count, u32 size, s32 (
 s32 FUN_0019e30c(const void *a, const void *b);
 
 s32 FUN_00169230(const void *a, const void *b);
-void *FUN_001a6858(AocSystemA *system, u32 id);
+void *aocContentFindItemRecord(AocSystemA *system, u32 id);
 void *idEntryTableFindById(AocSystemA *system, u32 id);
 void *keyedEntryListFindByKey(AocSystemA *system, u32 id);
 u32 dataTableGet(u32 table, u32 index);
@@ -56,7 +56,7 @@ void *dataFindKindRecordWithAocOverrides(u32 id)
     case 0: {
         ItemRecord key;
         key.id = id;
-        if (g_aocSystem->table08[0].records == NULL || (record = FUN_001a6858(g_aocSystem, id)) == NULL) {
+        if (g_aocSystem->table08[0].records == NULL || (record = aocContentFindItemRecord(g_aocSystem, id)) == NULL) {
             u32 table = dataTableGet(8, 0);
             if (table == 0)
                 return NULL;

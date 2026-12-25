@@ -1,5 +1,6 @@
 /* NON_MATCHING: only scheduling differs: retail stores the file data before loading the flags (no write-back addressing) and loads dataOffset before the texture pointer. */
 #include "gfx/StexLoad.h"
+#include "util/BitsAndBytes.h"
 #include "AsdSDK/AsdLoadFileSyncDefault.h"
 
 extern "C" {
@@ -61,7 +62,7 @@ u32 texTableEntryLoadSync(TexTableNamedEntry *entry)
                     entry->texture->image.format = data->format;
                     entry->texture->image.type = data->type;
                     entry->texture->storage.bytes = size - data->dataOffset;
-                    entry->texture->storage.flags |= 0x10;
+                    flagsSetBits(&entry->texture->storage.flags, 0x10);
                     if (data->version == 1) {
                         entry->texture->unk3c = 1;
                         entry->texture->unk40 = 1;
@@ -71,7 +72,7 @@ u32 texTableEntryLoadSync(TexTableNamedEntry *entry)
                     entry->texture = NULL;
                 }
                 entry->fileData = (u8 *)data;
-                entry->flags |= 2;
+                flagsSetBits(&entry->flags, 2);
                 return 1;
             }
             asdMemFree(data);

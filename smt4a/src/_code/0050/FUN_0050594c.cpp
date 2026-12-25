@@ -6,7 +6,7 @@ extern "C" {
 
 int FUN_0044b3c8(int);
 int FUN_0044b92c(int);
-int FUN_0044baf4(int, unsigned int *, unsigned int *);
+int transformSetEulerXyz(int, unsigned int *, unsigned int *);
 int FUN_0046722c(int);
 
 typedef struct fn_0050594c_arg0 fn_0050594c_arg0;
@@ -35,7 +35,7 @@ typedef struct {
 
 /* Supplied declaration required: FUN_0044b3c8. */
 /* Supplied declaration required: FUN_0044b92c. */
-/* Supplied declaration required: FUN_0044baf4. */
+/* Supplied declaration required: transformSetEulerXyz. */
 /* Supplied declaration required: FUN_0046722c. */
 
 
@@ -234,7 +234,7 @@ void FUN_0050594c(fn_0050594c_arg0 *param_1,int param_2,unsigned int *param_3,un
     *(unsigned int *)(param_2 + 0x30) = temp_v5;
     *(unsigned int *)(param_2 + 0x34) = temp_v6;
     *(unsigned int *)(param_2 + 0x38) = temp_v7;
-    FUN_0044baf4(param_2,&temp_v8,&temp_v11);
+    transformSetEulerXyz(param_2,&temp_v8,&temp_v11);
     temp_v1 = *(unsigned int *)(param_2 + 0x3c);
   }
   else {

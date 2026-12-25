@@ -1,101 +1,41 @@
+/* NON_MATCHING: as the Apocalypse twin FUN_00429a1c: the looked-up values take other registers, the not-found
+ * branches of both lookups go the other way (retail `beq` to the report, `b` past it) and the pool words are
+ * placed differently. */
 #include "nn/err/Fatal.h"
-/* NON_MATCHING: romwright 0.5.0 decompilation of `FUN_00354834` (_code @ 0x354834, 0x198 bytes) from smt4_v1.2.0.cxi.
- * build.py compiles it with the retail compiler and objdiff compares it with the retail bytes: remove this marker once it matches. */
-#include "romwright_types.h"
+#include "common.h"
+#include "net/ECardParameters.h"
 
 extern "C" {
-
-int libc_strncmp(...);
-
-extern unsigned char LAB_003549cc; /* 0x3549cc */
-extern unsigned char LAB_003549fc; /* 0x3549fc */
-
-/* Supplied declaration required: libc_strncmp. */
-/* Supplied declaration required: errThrowFatal. */
-
-
-unsigned int FUN_00354834(int param_1)
-
-{
-/* irregular: 3 goto(s); 2 native warning(s); review required */
-  int temp_v0;
-  int temp_v1;
-  int *piVar3;
-  unsigned int temp_v2;
-  unsigned int temp_v3;
-  int temp_v4;
-  unsigned int temp_v5;
-  
-  temp_v4 = 0;
-  piVar3 = *(int **)(param_1 + 4);
-  temp_v3 = 0xf9613903;
-  temp_v2 = 0;
-  temp_v5 = piVar3[1];
-  if (temp_v5 != 0) {
-    do {
-      temp_v0 = libc_strncmp(*(unsigned int *)(*piVar3 + temp_v2 * 8),&LAB_003549cc,0x40);
-      if (temp_v0 == 0) {
-        temp_v0 = *(int *)(*piVar3 + temp_v2 * 8 + 4);
-        if (temp_v0 != 0) goto LAB_0035489c;
-        goto LAB_00354890;
-      }
-      temp_v2 = temp_v2 + 1;
-    } while (temp_v2 < temp_v5);
-  }
-  temp_v0 = 0;
-LAB_00354890:
-  errThrowFatal(0xf9613903,0x35489c);
-LAB_0035489c:
-  temp_v1 = libc_strncmp("REDEEMABLE",temp_v0,0xb);
-  if (temp_v1 != 0) {
-    temp_v4 = libc_strncmp("REDEEMED",temp_v0,9);
-    if (temp_v4 == 0) {
-      temp_v3 = 0xc8a13900;
-    }
-    else {
-      temp_v4 = libc_strncmp("REVOKED",temp_v0,8);
-      if (temp_v4 == 0) {
-        temp_v3 = 0xc8a13901;
-      }
-      else {
-        temp_v4 = libc_strncmp("INACTIVE",temp_v0,9);
-        if (temp_v4 == 0) {
-          temp_v3 = 0xc8a13902;
-        }
-      }
-    }
-  }
-  else {
-    piVar3 = *(int **)(param_1 + 4);
-    temp_v2 = 0;
-    temp_v5 = piVar3[1];
-    if (temp_v5 != 0) {
-      do {
-        temp_v0 = libc_strncmp(*(unsigned int *)(*piVar3 + temp_v2 * 8),&LAB_003549fc,0x40);
-        if (temp_v0 == 0) {
-          temp_v4 = *(int *)(*piVar3 + temp_v2 * 8 + 4);
-          if (temp_v4 != 0) goto LAB_00354978;
-          break;
-        }
-        temp_v2 = temp_v2 + 1;
-      } while (temp_v2 < temp_v5);
-    }
-    errThrowFatal(0xf9613903,0x354978);
-LAB_00354978:
-    temp_v0 = libc_strncmp("GUNIT",temp_v4,6);
-    temp_v3 = 0;
-    if (temp_v0 != 0) {
-      temp_v4 = libc_strncmp("POINTS",temp_v4,7);
-      if (temp_v4 == 0) {
-        temp_v3 = 0xc8a13904;
-      }
-      else {
-        temp_v3 = 0xc8a13906;
-      }
-      return temp_v3;
-    }
-  }
-  return temp_v3;
+extern const char DAT_00407e5e[]; // REDEEMABLE
+extern const char DAT_00407e69[]; // REDEEMED
+extern const char DAT_00407e56[]; // REVOKED
+extern const char DAT_00407e72[]; // INACTIVE
+extern const char DAT_00407e49[]; // GUNIT
+extern const char DAT_00407e4f[]; // POINTS
 }
 
-} /* extern "C" */
+// Translate card status and currency parameters into the native eCard result codes.
+extern "C" u32 FUN_00354834(ECardResponse *response)
+{
+    const u32 malformed = 0xF9613903;
+    const char *status = findECardParameter(response->parameters, "sys.ECardStatus");
+    if (status == NULL)
+        errThrowFatal(malformed, __current_pc());
+    if (libc_strncmp(DAT_00407e5e, status, 11) != 0) {
+        if (libc_strncmp(DAT_00407e69, status, 9) == 0)
+            return 0xC8A13900;
+        if (libc_strncmp(DAT_00407e56, status, 8) == 0)
+            return 0xC8A13901;
+        if (libc_strncmp(DAT_00407e72, status, 9) == 0)
+            return 0xC8A13902;
+        return malformed;
+    }
+    const char *currency = findECardParameter(response->parameters, "sys.ECardCurrency");
+    if (currency == NULL)
+        errThrowFatal(malformed, __current_pc());
+    if (libc_strncmp(DAT_00407e49, currency, 6) == 0)
+        return 0;
+    if (libc_strncmp(DAT_00407e4f, currency, 7) == 0)
+        return 0xC8A13904;
+    return 0xC8A13906;
+}

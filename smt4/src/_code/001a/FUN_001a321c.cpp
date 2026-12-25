@@ -15,7 +15,7 @@ int FUN_002888a8(...);
 int table8Type5GetValue(...);
 int uiDrawTableTextureSized(...);
 int FUN_002b64b8(void);
-int FUN_002b659c(...);
+int renderCtxSetMirroredScissorRect(...);
 int FUN_002b6c34(...);
 int nkmBaseGetRecord(void);
 int renderCtxCalculateStereoParallax(...);
@@ -126,7 +126,7 @@ extern unsigned int FUN_00288ddc(int, int);
 extern int itemIsCollectedWithRelated(unsigned short);
 /* Supplied declaration required: uiDrawTableTextureSized. */
 /* Supplied declaration required: FUN_002b64b8. */
-/* Supplied declaration required: FUN_002b659c. */
+/* Supplied declaration required: renderCtxSetMirroredScissorRect. */
 /* Supplied declaration required: FUN_002b6c34. */
 /* Supplied declaration required: fontMeasureLineAdvance. */
 /* Supplied declaration required: nkmBaseGetRecord. */
@@ -1290,7 +1290,7 @@ LAB_001a3ea8:
                 temp_v10 = (int)*(short *)(temp_v36 + 10) + (int)temp_v30;
                 if (psVar24 == (short *)0x3e7) {
                   texDrawTableEntryAtStoredOrigin(2,0x1a,0x74,temp_v28,temp_v10,0xdd);
-                  FUN_002b659c((unsigned char *)((int)temp_v28 + (int)temp_v23[4]),
+                  renderCtxSetMirroredScissorRect((unsigned char *)((int)temp_v28 + (int)temp_v23[4]),
                                (int)*(short *)(temp_v36 + 10) + (int)temp_v23[5] + (int)temp_v30,
                                (int)**(short **)(temp_v23 + 6),(int)(*(short **)(temp_v23 + 6))[1]);
                   temp_v10 = g_titleScene;
@@ -1320,7 +1320,7 @@ LAB_001a3ea8:
                 }
                 else {
                   texDrawTableEntryAtStoredOrigin(2,0x1a,0x72,temp_v28,temp_v10,0xdd);
-                  FUN_002b659c((unsigned char *)((int)temp_v28 + (int)temp_v23[4]),
+                  renderCtxSetMirroredScissorRect((unsigned char *)((int)temp_v28 + (int)temp_v23[4]),
                                (int)*(short *)(temp_v36 + 10) + (int)temp_v23[5] + (int)temp_v30,
                                (int)**(short **)(temp_v23 + 6),(int)(*(short **)(temp_v23 + 6))[1]);
                   temp_v10 = g_titleScene;

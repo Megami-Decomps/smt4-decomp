@@ -11,7 +11,7 @@ typedef struct Entry00192690 {
 
 typedef s32 Compare00192690(const Entry00192690 *a, const Entry00192690 *b);
 
-Entry00192690 *FUN_001a6858(AocSystemA *aoc, u32 id);
+Entry00192690 *aocContentFindItemRecord(AocSystemA *aoc, u32 id);
 void *dataTableGet(s32 table, s32 slot);
 Entry00192690 *dataTableGetEntries(void *table);
 u32 dataTableGetCount(void *table);
@@ -31,7 +31,7 @@ Entry00192690 *contentEntryFindById2(u32 id)
 
     key.id = id;
     if (g_aocSystem->table08[0].records != 0) {
-        entry = FUN_001a6858(g_aocSystem, id);
+        entry = aocContentFindItemRecord(g_aocSystem, id);
         if (entry != NULL) {
             return entry;
         }

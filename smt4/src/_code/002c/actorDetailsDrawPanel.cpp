@@ -19,7 +19,7 @@ void gxResetColorQuadToWhite(void);
 void efctSetSpeed(f32 alpha);
 f32 renderCtxCalculateStereoParallax(RenderCtx *context, f32 value);
 void texDrawCompositeSprite(s32 layer, s32 group, s32 image, s32 x, s32 y, s32 depth);
-void FUN_002b659c(s32 x, s32 y, s32 width, s32 height);
+void renderCtxSetMirroredScissorRect(s32 x, s32 y, s32 width, s32 height);
 void textureLoadOptionalDemonModel(s32 portrait, s32 x, s32 y, s32 depth, s32 mode);
 void FUN_002b64b8(void);
 void drawSetColorFromRGBA8(u32 color);
@@ -57,7 +57,7 @@ void actorDetailsDrawPanel(const ActorDetailsTextObjectsIV *texts, const ActorDe
         offset = (s32)renderCtxCalculateStereoParallax(g_titleScene, 0.3f);
         const TextureTableEntryIV *portrait = asdTMTexTableEntryAt(0x39, 0x23);
         const TextureTableEntryIV *clip = asdTMTexTableEntryAt(0x39, 0x22);
-        FUN_002b659c(clip->x + offset + x, clip->y + y,
+        renderCtxSetMirroredScissorRect(clip->x + offset + x, clip->y + y,
                       clip->placement->width, clip->placement->height);
         textureLoadOptionalDemonModel(texts->portrait, portrait->x + offset + x,
                                       portrait->y + y, 0x72, 1);

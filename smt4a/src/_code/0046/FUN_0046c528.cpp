@@ -4,7 +4,7 @@
 
 extern "C" {
 
-int FUN_001a6928(...);
+int aocPackageReleaseResources(...);
 
 int qsort(...);
 int nnnstdMemCpy(...);
@@ -153,7 +153,7 @@ extern unsigned char FUN_0046e448; /* 0x46e448 */
 /* Supplied declaration required: aocPackageOwnerFreeTables. */
 extern int dataTableGetCount(void);
 extern unsigned int dataTableGetEntries(unsigned int);
-/* Supplied declaration required: FUN_001a6928. */
+/* Supplied declaration required: aocPackageReleaseResources. */
 /* Supplied declaration required: dataTableFileGetTable. */
 /* Supplied declaration required: packageEntryIsLoaded. */
 /* Supplied declaration required: packageEntryGetDirectory. */
@@ -1057,7 +1057,7 @@ void FUN_0046c528(fn_0046c528_arg0 *param_1)
   temp_v2 = 0;
   if (temp_v2 < param_1->field_0x310) {
     do {
-      FUN_001a6928(param_1->field_0x318 + temp_v2 * 0x50,0);
+      aocPackageReleaseResources(param_1->field_0x318 + temp_v2 * 0x50,0);
       temp_v2 = temp_v2 + 1;
     } while (temp_v2 < param_1->field_0x310);
   }

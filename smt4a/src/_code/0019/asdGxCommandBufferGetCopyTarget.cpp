@@ -4,7 +4,7 @@
 extern "C" {
 extern u8 *g_commandBufferCursor;
 
-void FUN_001a9f08(AsdCmdBuffer *buffer, u32 first, AsdCmdRecord *entries, u32 second, s32 index, u32 third);
+void asdGxCommandBufferSaveSnapshot(AsdCmdBuffer *buffer, u32 first, AsdCmdRecord *entries, u32 second, s32 index, u32 third);
 
 /* Finds the command buffer named `handle`, records how much of it has been written when it is the active one,
  * then passes on the command record entries[index]; returns the address of that record's copy target. */
@@ -25,7 +25,7 @@ void *asdGxCommandBufferGetCopyTarget(u32 handle, u32 first, AsdCmdRecord *entri
     if (g_asdGfxContext.cmdBuffer == &node->buffer) {
         node->buffer.writeOffset = g_commandBufferCursor - node->buffer.start;
     }
-    FUN_001a9f08(&node->buffer, first, entries, second, index, third);
+    asdGxCommandBufferSaveSnapshot(&node->buffer, first, entries, second, index, third);
     return target;
 }
 

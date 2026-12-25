@@ -10,7 +10,7 @@ int libm_cosf(void); // declcheck: local (romwright prototype; the shared declar
 int libm_sinf(void); // declcheck: local (decompiler placeholder; its calls do not fit the real libm_sinf(f32))
 int mathAngleDeltaDegrees(void);
 int mapIfStart(...);
-int FUN_0030250c(void);
+int lmapCameraUpdateRaisedHeight(void);
 float FUN_0033abb4(float, float);
 int SBORROW4(int, int);
 int VectorSignedToFloat(unsigned int, int);
@@ -46,7 +46,7 @@ extern int padButtonIsPressed(unsigned int);
 extern unsigned int FUN_0029202c(void);
 /* Supplied declaration required: mathAngleDeltaDegrees. */
 /* Supplied declaration required: mapIfStart. */
-/* Supplied declaration required: FUN_0030250c. */
+/* Supplied declaration required: lmapCameraUpdateRaisedHeight. */
 extern int lmapSceneGetUnk0(void);
 /* Supplied declaration required: FUN_0033abb4. */
 extern int mapCollisionRaySegmentTest(float *, unsigned int *, unsigned int);
@@ -408,7 +408,7 @@ LAB_00339bb4:
   }
   if (g_lmapViewHolder == '\0') {
     DAT_005806a8 = temp_v20;
-    FUN_0030250c();
+    lmapCameraUpdateRaisedHeight();
     return;
   }
   DAT_005806ac = *(float *)(g_lmapScene + 0x50);
@@ -552,7 +552,7 @@ LAB_00339bb4:
     temp_v20 = DAT_005806a8;
   }
   DAT_005806a8 = temp_v20;
-  FUN_0030250c();
+  lmapCameraUpdateRaisedHeight();
   return;
 }
 

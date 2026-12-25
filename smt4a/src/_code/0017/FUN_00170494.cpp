@@ -33,7 +33,7 @@ typedef struct {
 } void_stack;
 
 extern unsigned int DAT_00569000; /* 0x569000 */
-extern signed char DAT_005891f4; /* 0x5891f4 */
+extern signed char g_appletSleepModuleState; /* 0x5891f4 */
 extern int DAT_005891f8; /* 0x5891f8 */
 extern romwright_code *DAT_00589200; /* 0x589200 */
 extern romwright_code *DAT_00589204; /* 0x589204 */
@@ -241,7 +241,7 @@ unsigned int FUN_00170494(void)
         if (DAT_00589214 != (romwright_code *)0x0) {
           temp_v0 = (*DAT_00589214)(DAT_00589254);
         }
-        if ((DAT_005891f4 != '\0') || (temp_v1 = FUN_0017169c(), temp_v1 == 0)) goto LAB_00170620;
+        if ((g_appletSleepModuleState != '\0') || (temp_v1 = FUN_0017169c(), temp_v1 == 0)) goto LAB_00170620;
         temp_v0 = 0;
       }
       temp_v2 = 3;

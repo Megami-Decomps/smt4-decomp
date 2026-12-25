@@ -12,7 +12,7 @@ int nn_math_ARMv6_MTX34MultTranslateAsm_2A3504(float *, float *, float *);
 int gxSetUniformQuadColors(...);
 int texTableRecordCallWithParams(...);
 int FUN_002b64b8(void);
-int FUN_002b659c(int, int, int, int);
+int renderCtxSetMirroredScissorRect(int, int, int, int);
 int renderCtxCalculateStereoParallax(int);
 int gxResetColorQuadToWhite(void);
 int texDrawTableEntryAtStoredOrigin(...);
@@ -83,7 +83,7 @@ extern unsigned int mathTriangleWaveBlend(unsigned int, unsigned int, unsigned i
 /* Supplied declaration required: gxSetUniformQuadColors. */
 /* Supplied declaration required: texTableRecordCallWithParams. */
 /* Supplied declaration required: FUN_002b64b8. */
-/* Supplied declaration required: FUN_002b659c. */
+/* Supplied declaration required: renderCtxSetMirroredScissorRect. */
 extern int resultIsIdle(void);
 /* Supplied declaration required: renderCtxCalculateStereoParallax. */
 /* Supplied declaration required: gxResetColorQuadToWhite. */
@@ -227,7 +227,7 @@ void FUN_00285584(fn_00285584_arg0 *param_1,int param_2,int param_3)
           temp_v6 = (float)VectorSignedToFloat((int)(float)piVar2[7] + temp_v1 + piVar2[4] + param_2,
                                              (unsigned char)(temp_v5 >> 0x16) & 3);
           texDrawCompositeSprite(2,0x32,0,(int)(temp_v6 - (float)piVar2[0x1d]));
-          FUN_002b659c(piVar2[4] + param_2 + temp_v1,piVar2[5] + param_3,(int)(float)piVar2[0x23],
+          renderCtxSetMirroredScissorRect(piVar2[4] + param_2 + temp_v1,piVar2[5] + param_3,(int)(float)piVar2[0x23],
                        (int)(float)piVar2[0x24]);
           VectorSignedToFloat(piVar2[0x1b],(unsigned char)(temp_v5 >> 0x16) & 3);
           temp_v6 = -10.0f;

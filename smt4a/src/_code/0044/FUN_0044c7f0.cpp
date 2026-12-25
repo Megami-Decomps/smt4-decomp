@@ -5,7 +5,7 @@
 extern "C" {
 
 int FUN_0044b92c(unsigned int *);
-int FUN_0044baf4(unsigned int *, unsigned int *, unsigned int *);
+int transformSetEulerXyz(unsigned int *, unsigned int *, unsigned int *);
 int nw_gfx_CalculatedTransform_UpdateRotateFlags(unsigned int *);
 int nw_gfx_CalculatedTransform_UpdateTranslateFlags(unsigned int *);
 
@@ -44,7 +44,7 @@ typedef struct {
 } param_3_stack;
 
 /* Supplied declaration required: FUN_0044b92c. */
-/* Supplied declaration required: FUN_0044baf4. */
+/* Supplied declaration required: transformSetEulerXyz. */
 /* Supplied declaration required: nw_gfx_CalculatedTransform_UpdateRotateFlags. */
 /* Supplied declaration required: nw_gfx_CalculatedTransform_UpdateTranslateFlags. */
 
@@ -111,7 +111,7 @@ void FUN_0044c7f0(fn_0044c7f0_arg0 *param_1,fn_0044c7f0_arg1 *param_2,int param_
           }
           temp_v13 = (temp_v1 & temp_v7) == 0;
           if (!temp_v13) {
-            FUN_0044baf4(puVar12,puVar13 + 3,puVar13 + 6);
+            transformSetEulerXyz(puVar12,puVar13 + 3,puVar13 + 6);
           }
           if ((temp_v7 & temp_v10) != 0) {
             temp_v2 = puVar13[1];

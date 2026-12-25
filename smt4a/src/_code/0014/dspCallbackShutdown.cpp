@@ -22,7 +22,7 @@ extern u32 DAT_00589298;
 extern ResetValues DAT_00536c80;
 
 void sysFatalBreak(void);
-void FUN_0015a450(u8 *buffer);
+void appletSleepHookRemove(u8 *buffer);
 
 /* Shuts the callback state down: asserts nothing is pending, closes its handle and restores the default value. */
 void dspCallbackShutdown(void)
@@ -38,7 +38,7 @@ void dspCallbackShutdown(void)
                 sysFatalBreak();
             }
         }
-        FUN_0015a450(&DAT_0061a6a4);
+        appletSleepHookRemove(&DAT_0061a6a4);
         svcCloseHandle(DAT_00589298);
         g_callbackState.value = DAT_00536c80.value;
         g_callbackState.active = 0;

@@ -6680,3 +6680,8 @@
 003c40ac btlDebugApplyFlagMenuItem
 0026b9bc partyPanelRefreshSlotGrids
 0039bd04 loadingRingDraw
+0011d20c appletTransitionInitialize
+002b659c renderCtxSetMirroredScissorRect
+0011d2d0 appletSleepHookRemove
+0014d8c8 asdGxCommandBufferSaveSnapshot
+0014ce2c orientedBoundsUpdateAxes

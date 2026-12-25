@@ -6,7 +6,7 @@
 extern "C" {
 
 int CONCAT44(...);
-int FUN_0014ce2c(float *);
+int orientedBoundsUpdateAxes(float *);
 int lmapSlotSetVisible(int, int);
 int nn_math_ARMv6_MTX33CopyAsm(float *, float *);
 int nn_math_ARMv6_MTX44MultAsm(float *, int, int);
@@ -103,7 +103,7 @@ static float romwright_sqrt_4(float value)
 }
 #endif
 /* Unsupported intrinsic, declaration required: CONCAT44 (PIECE). */
-/* Supplied declaration required: FUN_0014ce2c. */
+/* Supplied declaration required: orientedBoundsUpdateAxes. */
 /* Supplied declaration required: lmapSlotSetVisible. */
 extern int __cxa_guard_acquire(unsigned int *);
 extern int asdCameraGetSavedRenderPairs(void);
@@ -415,7 +415,7 @@ void FUN_00265180(void)
           temp_v73 = *(float *)(temp_v6 + 0xae0) * temp_v14 * temp_v74;
           temp_v74 = *(float *)(temp_v6 + 0xae4) * temp_v14 * temp_v74;
           temp_v80 = temp_v71;
-          FUN_0014ce2c(temp_v61 + 0xc);
+          orientedBoundsUpdateAxes(temp_v61 + 0xc);
           temp_v36 = temp_v73;
           if (temp_v73 < temp_v72) {
             temp_v36 = temp_v72;

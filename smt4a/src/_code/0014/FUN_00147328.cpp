@@ -13,12 +13,12 @@ struct SleepModuleState {
 
 extern "C" {
 
-extern SleepModuleState DAT_005891f4;
+extern SleepModuleState g_appletSleepModuleState;
 
 /* Stores the two words of the handler slot at offset 0x20. */
 void FUN_00147328(u32 first, u32 second)
 {
-    SleepHandlerSlot *slot = &DAT_005891f4.slot;
+    SleepHandlerSlot *slot = &g_appletSleepModuleState.slot;
     slot->first = first;
     slot->second = second;
 }
