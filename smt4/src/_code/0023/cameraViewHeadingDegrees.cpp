@@ -1,3 +1,4 @@
+#include "util/Angle256.h"
 #include "common.h"
 #include <math.h>
 #include "nw/math/VEC3.h"
@@ -14,7 +15,6 @@ struct CameraView {
 
 extern "C" {
 
-f32 mathAtan2Angle256(f32 y, f32 x);
 
 // Heading of the camera's horizontal view direction in degrees, wrapped into the 0..360 range.
 f32 cameraViewHeadingDegrees(void)

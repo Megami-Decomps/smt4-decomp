@@ -1,4 +1,3 @@
-/* NON_MATCHING: only the count field address (`add r6, r4, #0xa00`) is hoisted above the first loop here; retail forms it after the handle reset. */
 #include "ui/PartyPanelStateA.h"
 #include "shard/W5_W5Match5_GameSaveViews.h"
 #include "gamedata/SaveSlotTable.h"
@@ -9,8 +8,9 @@ u16 ifTouchRegionAddRequested(u32, s32);
 void __aeabi_memset4(void *, u32, s32);
 
 // Removes the panel's touch regions and clears its handle table.
-static __inline void touchPanelClearRegions(PartyPanelStateA *panel)
+static __inline void partyPanelClearTouchRegions(void)
 {
+    PartyPanelStateA *panel = g_partyPanel;
     for (s32 i = 0; i < panel->touch.count; ++i)
         ifTouchRegionRemove();
     panel->touch.count = 0;
@@ -21,7 +21,7 @@ static __inline void touchPanelClearRegions(PartyPanelStateA *panel)
 void FUN_0023e908(void)
 {
     PartyPanelStateA *panel = g_partyPanel;
-    touchPanelClearRegions(panel);
+    partyPanelClearTouchRegions();
     if (panel->alternate) {
         for (s32 i = 0; i < 4; ++i) {
             panel->touch.characters[i] = ifTouchRegionAddRequested(0x11, i + 0x57);

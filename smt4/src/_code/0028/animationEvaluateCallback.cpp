@@ -1,4 +1,3 @@
-/* NON_MATCHING: the dirty-byte store is scheduled before the previous-value store (retail stores previous, then sets dirty). */
 #include "shard/Shard0034.h"
 #include "AsdSDK/Source/Gfx/Model/AsdMotionControlApi.h"
 
@@ -15,8 +14,7 @@ extern "C" void animationEvaluateCallback(ScalarAnimationOwner *owner, f32 time)
             time = end;
         }
         f32 value = channel->interpolate(channel->range, time, channel->work);
-        channel->previous = channel->current;
-        channel->current = value;
+        scalarAnimationSetCurrent(channel, value);
         channel->dirty = 1;
     }
 }

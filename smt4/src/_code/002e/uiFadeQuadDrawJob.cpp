@@ -1,4 +1,4 @@
-/* NON_MATCHING: alpha/extent conversion scheduling differs; the preset lookups' stereo mode is the inlined renderCtxGetStereoMode getter (armcc's hint NOPs around it now match). */
+/* NON_MATCHING: only VFP register allocation differs: retail keeps the 0.0f constant in s17 and the height in s16 (the build swaps them) and loads the fade amount into s1. */
 #include "common.h"
 #include "gfx/ColoredQuad.h"
 #include "camp/RenderCtx.h"
@@ -16,7 +16,7 @@ u32 uiFadeQuadDrawJob(u32 job)
     if (work->alpha != 0.0f) {
         u32 color = work->color;
         RenderCtx *context = g_titleScene;
-        u32 alpha = static_cast<u32>(work->alpha * static_cast<f32>(color & 0xff));
+        u32 alpha = static_cast<u32>(static_cast<f32>(color & 0xff) * work->alpha);
         if (alpha > 255) {
             alpha = 255;
         }

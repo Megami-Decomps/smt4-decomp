@@ -73,4 +73,18 @@ typedef char CommandHolderLayoutCheck[
     offsetof(CommandHolderEntry, address) == 0xC && offsetof(CommandHolder, entries) == 0x38 &&
     offsetof(CommandHolder, lines) == 0x1F8 && sizeof(CommandHolder) == 0x860 ? 1 : -1];
 
+/* The upload address of attribute `index` in the current buffer, 0 when the attribute is inactive (smt4a FUN_001ce8e4
+ * and smt4 FUN_00149488 inline the same lookup). */
+static __inline u32 streamAddress(const CommandHolder *state, s32 index)
+{
+    if (!state->entries[index].active) {
+        return 0;
+    }
+    u32 slot = 0;
+    if (state->bufferIndex != 0) {
+        slot = 1;
+    }
+    return state->entries[index].address[slot];
+}
+
 #endif

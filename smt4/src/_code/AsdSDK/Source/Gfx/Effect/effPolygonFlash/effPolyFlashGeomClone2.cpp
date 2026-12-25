@@ -1,6 +1,8 @@
 /* NON_MATCHING: allocation head (allocGeomBlock, here static __inline: as plain static the new block moves to r5 before the
  * unk70 clamp), the clone-source writeback load and the cached segment count match; only retail's copy of the geometry
- * result into r1 (`mov r1, r0` before the segment test) differs. */
+ * result into r1 (`mov r1, r0` before the segment test) differs.
+ * Moving the clamp into the allocator, as effPolygonWind does, makes this IDENTICAL but takes effPolyFlashGeomTexCreate2,
+ * which traces the same line, much further from retail. */
 #include "AsdSDK/Source/Gfx/Effect/effPolygonFlash.h"
 #include "AsdSDK/AsdDebug.h"
 

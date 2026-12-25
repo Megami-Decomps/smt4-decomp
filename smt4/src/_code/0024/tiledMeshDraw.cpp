@@ -1,4 +1,3 @@
-/* NON_MATCHING: the final render-stack pop loads its context into r4 instead of retail's r0. */
 #include "gfx/TiledIndexMesh.h"
 #include "gfx/DynamicMesh.h"
 #include "camp/RenderCtx.h"
@@ -41,11 +40,10 @@ void tiledMeshDraw(TiledMeshDrawWork *work, u32 mode)
     matrix.values[15] = 1.0f;
     camSetMatrixB(g_titleScene, &matrix);
     renderCtxSelectBlendPreset(mode);
-    RenderCtx *context = g_titleScene;
     if ((work->flags & 0x100) != 0) {
-        renderCtxPushA(context, renderCtxPackPassFlags(5, 0));
+        renderCtxPush(g_titleScene, RENDER_STACK_A, renderCtxPackPassFlags(5, 0));
     } else {
-        renderCtxPushA(context, renderCtxPackPassFlags(1, 0));
+        renderCtxPush(g_titleScene, RENDER_STACK_A, renderCtxPackPassFlags(1, 0));
     }
     if (u32 dirtyMask = work->dirty) {
         dynamicMeshFlushAttributes((DynamicMesh *)work->mesh, dirtyMask);
@@ -58,6 +56,6 @@ void tiledMeshDraw(TiledMeshDrawWork *work, u32 mode)
     }
     renderCtxResetColorScale(g_titleScene);
     renderCtxApplyTransforms(g_titleScene);
-    renderStackPopChecked(g_titleScene->stacks + RENDER_STACK_A);
+    renderCtxPopCounted(g_titleScene, RENDER_STACK_A);
 }
 }

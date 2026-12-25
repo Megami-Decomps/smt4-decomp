@@ -1,4 +1,4 @@
-/* NON_MATCHING: the yaw call loads the direction's x and z components in reverse retail order. */
+#include "util/Angle256.h"
 #include "gfx/CameraDirection.h"
 #include "util/TrigF32.h"
 #include "shard/W9_W9Match7_RenderVectorOverride.h"
@@ -11,7 +11,6 @@ static __inline void vector4Copy(const Vector4 *source, Vector4 *destination)
 }
 
 extern "C" {
-f32 mathAtan2Angle256(f32 first, f32 second);
 void FUN_001bc2f0(f32 pitch, f32 yaw, f32 roll);
 void gfxQuaternionScratchMultiply(void);
 
@@ -29,8 +28,8 @@ void renderVectorOverrideResolve(RenderVectorOverride *override, const Vector4 *
         } else {
             pitch = libm_acosf(-direction.y);
         }
-        f32 yaw = mathAtan2Angle256(direction.x, direction.z);
-        FUN_001bc2f0(pitch, yaw * 0.02454369328916073f, 0.0f);
+        f32 yaw = atan2Radians(direction.x, direction.z);
+        FUN_001bc2f0(pitch, yaw, 0.0f);
         if (override->flags & 0x40) {
             Vector4 *first = &g_vectorScratch.first.vector;
             vector4Copy(first, &g_vectorScratch.second.vector);

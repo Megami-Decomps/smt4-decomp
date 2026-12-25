@@ -378,6 +378,22 @@ typedef struct ScalarAnimationOwner {
     /* 0x4C */ ScalarAnimationChannel *channel;
 } ScalarAnimationOwner;
 
+/* Makes `value` the channel's current value, keeping the old one as the previous value. A plain static function: the
+ * callers' store order is not reproduced by `static __inline`. */
+static void scalarAnimationSetCurrent(ScalarAnimationChannel *channel, f32 value)
+{
+    channel->previous = channel->current;
+    channel->current = value;
+}
+
+/* The channel's interpolated value at `time`. */
+static __inline f32 scalarAnimationEvaluate(const ScalarAnimationChannel *channel, f32 time)
+{
+    void *work = channel->work;
+    ScalarRange range = channel->range;
+    return channel->interpolate(range, time, work);
+}
+
 static __inline ScalarAnimationChannel *modelPropertyScalarChannel(ModelPropertyNode *node, u32 channel)
 {
     if (node->count == 0) {

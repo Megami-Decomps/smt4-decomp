@@ -134,4 +134,15 @@ void partyPanelPreviewStatItem(s32 slot, s32 index, u32 stock);
 }
 #endif
 
+/* Sets the panel's disabled flag from the opposite argument. The panel is passed in: retail tests `visible` before it
+ * reads g_partyPanel for the store (three setters over both games). */
+static __inline void partyPanelApplyVisible(PartyPanelStateA *panel, s32 visible)
+{
+    if (visible) {
+        panel->disabled = 0;
+    } else {
+        panel->disabled = 1;
+    }
+}
+
 #endif

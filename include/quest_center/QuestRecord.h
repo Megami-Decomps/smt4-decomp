@@ -27,7 +27,7 @@ struct QuestRecord {
     /* 0x038 */ char description[0x80];
     /* 0x0B8 */ u8 payload[0x30];        /* named-data payload (dataTableGetNamePayload) */
     /* 0x0E8 */ u8 detail[0x50];         /* encoded detail text */
-    /* 0x138 */ char token[15];
+    /* 0x138 */ s8 token[15];
     /* 0x147 */ u8 flagIndex;
     union {
         /* 0x148 */ u16 values[4];      /* read by index from scripts (scrComm_Data_GetRecordValue) */

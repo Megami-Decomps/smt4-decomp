@@ -1,7 +1,3 @@
-/* NON_MATCHING: 4 lines, marker-ring draw split from FUN_0041c108 (+0xcc); with the pop through renderStackPopChecked
- * the only difference left is the pop's base: retail loads g_renderCtx into r0 and builds the stack address in r4
- * (add r4, r0, ...), the build loads it into r4 directly. (The pop with its apply test written out instead of
- * renderStackNeedsApply matches; the wave 82 review rejected that as a second spelling of one inline.) */
 #include "camp/RenderCtx.h"
 #include "ui/MarkerRing.h"
 #include "camp/RenderCtxA.h"
@@ -18,7 +14,7 @@ void gxResetColorQuadToWhite(void);
 void uiDrawMarkerRing(MarkerRing *ring)
 {
     f32 positions[9][2];
-    renderCtxPushA(g_renderCtx, renderCtxPackPassFlags(1, 0));
+    renderCtxPush(g_renderCtx, RENDER_STACK_A, renderCtxPackPassFlags(1, 0));
     efctSetSpeed(1.0f);
     gxResetColorQuadToWhite();
     asdTMTexTableEntryAt(43, ring->image);
@@ -42,7 +38,7 @@ void uiDrawMarkerRing(MarkerRing *ring)
     texDrawTableEntryAtStoredOrigin(2, 43, 96, (s32)positions[second][0], (s32)positions[second][1], 211);
     texDrawTableEntryAtStoredOrigin(2, 43, 97, (s32)positions[third][0], (s32)positions[third][1], 211);
     texDrawTableEntryAtStoredOrigin(2, 43, 96, (s32)positions[fourth][0], (s32)positions[fourth][1], 211);
-    renderStackPopChecked(g_renderCtx->stacks + RENDER_STACK_A);
+    renderCtxPopCounted(g_renderCtx, RENDER_STACK_A);
     efctSetSpeed(1.0f);
 }
 } /* extern "C" */

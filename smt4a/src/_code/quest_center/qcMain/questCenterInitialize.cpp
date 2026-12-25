@@ -1,6 +1,5 @@
 /* NON_MATCHING: initialised through g_qcMain.work as retail; only the first draw task's work/callback argument loads take r1/r2 the other way round. */
-#include "quest_center/qcMain.h"
-extern "C" QcGlobalsA g_qcMain;
+#include "quest_center/qcMainBusy.h"
 #include "AsdSDK/AsdDebug.h"
 #include "AsdSDK/Source/Sys/Kernel/AsdProcess.h"
 #include "AsdSDK/AsdMemAlloc.h"

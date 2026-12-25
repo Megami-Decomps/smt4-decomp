@@ -1,4 +1,5 @@
-/* NON_MATCHING: 10 lines: only the active-party loop's compare differs (retail loads the slot into r1 and the selection into r0; armcc swaps them). */
+/* NON_MATCHING: 6 lines: only the stock loop's compare differs, as in FUN_0026b7c0: retail loads the selection first (as
+ * here) but compares the unit with it. */
 #include "battle/BtlMainAccess.h"
 #include "ui/PartyPanelState.h"
 
@@ -50,7 +51,7 @@ void FUN_0026d144(void *selection, s32 stockOnly)
                 }
             }
             for (s32 i = 0; i < 24; i++) {
-                if (panel->entries[i].packedIndex == panel->selection) {
+                if (panel->selection == static_cast<s32>(panel->entries[i].packedIndex)) {
                     partyWidgetSetCost(panel->demons[i], -appGetRemainingCapacity(panel->previewItem));
                 }
             }

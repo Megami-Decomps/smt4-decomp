@@ -1,10 +1,9 @@
-#include "quest_center/qcMain.h"
+#include "quest_center/qcMainBusy.h"
 
 extern "C" {
 
 void FUN_0046b068(void);
 
-extern QcGlobalsA g_qcMain;
 
 /* When the target's mode is 1, 3 or 4 and it has a handle, runs FUN_0046b068; always returns 0. */
 u32 FUN_002bd3a4(void)

@@ -1,10 +1,9 @@
-#include "quest_center/qcMain.h"
+#include "quest_center/qcMainBusy.h"
 
 struct QuestEntry;
 
 extern "C" {
 
-extern QcGlobalsA g_qcMain;
 
 void titleDrawSceneOverlay(QuestEntry *entry);
 s32 qcMainRunEntryIfLoaded(void)

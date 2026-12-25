@@ -1,10 +1,13 @@
-/* NON_MATCHING: block layout matches with the search in a helper; only the id and result registers are swapped (retail id r4, result r5). */
+/* NON_MATCHING: 2 lines: retail copies the id into r4 before it clears the result in r5, the build after. The search
+ * starts from the job, as asdListBoxGetSelectedItemId's does (it fetches the work again before walking the list). With
+ * the id taken as `const u32 &` both games are IDENTICAL, but nothing else shows a reference. */
 #include "AsdSDK/Source/Util/AsdListBox.h"
 #include "shard/JobWork.h"
 
-/* Finds the node whose item has the requested id. */
-static __inline AsdListNode* listBoxFindNode(AsdListBoxModel* model, u32 id)
+/* Finds the node of the list box's model whose item has the requested id. */
+static __inline AsdListNode* listBoxFindNode(u32 job, u32 id)
 {
+    AsdListBoxModel* model = (AsdListBoxModel *)jobGetWork(job);
     for (AsdListNode* node = model->items.first; node != NULL; node = node->next) {
         if (((AsdListBoxItem*)node->item)->id == id)
             return node;
@@ -16,7 +19,7 @@ static __inline AsdListNode* listBoxFindNode(AsdListBoxModel* model, u32 id)
 extern "C" AsdListBoxItem* asdListBoxFindItem(u32 job, u32 id)
 {
     AsdListBoxItem* item = NULL;
-    AsdListNode* node = listBoxFindNode((AsdListBoxModel *)jobGetWork(job), id);
+    AsdListNode* node = listBoxFindNode(job, id);
     if (node != NULL)
         item = (AsdListBoxItem*)node->item;
     return item;

@@ -1,3 +1,4 @@
+#include "util/Angle256.h"
 #include "common.h"
 #include "game/GameStateA.h"
 #include <math.h>
@@ -19,7 +20,6 @@ struct NaviMainView {
 
 extern "C" {
 extern NaviMainView* g_naviMain;
-f32 mathAtan2Angle256(f32 directionX, f32 directionZ);
 }
 
 // Heading of the camera's horizontal view direction in degrees (0..360), or the navigation map's own on the alternate map.

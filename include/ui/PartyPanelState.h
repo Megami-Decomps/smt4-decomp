@@ -119,4 +119,15 @@ u16 *FUN_0029acb0(void);
 }
 #endif
 
+/* Sets the panel's disabled flag from the opposite argument. The panel is passed in: retail tests `visible` before it
+ * reads g_partyPanel for the store (three setters over both games). */
+static __inline void partyPanelApplyVisible(PartyPanelState *panel, s32 visible)
+{
+    if (visible) {
+        panel->disabled = 0;
+    } else {
+        panel->disabled = 1;
+    }
+}
+
 #endif

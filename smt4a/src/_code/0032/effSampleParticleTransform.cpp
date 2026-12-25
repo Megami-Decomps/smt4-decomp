@@ -1,8 +1,8 @@
+#include "util/Angle256.h"
 #include "gfx/ParticleTransform.h"
 #include "gfx/VectorScratch.h"
 extern "C" {
 void FUN_002cf548(void);
-f32 mathAtan2Angle256(f32 y, f32 x);
 f32 FUN_0034f8b4(const void *curve, s32 frame, s32 duration);
 u32 colorRampBlendWithFade(const void *curve, const u32 *opacity, s32 frame, s32 duration);
 
@@ -26,7 +26,7 @@ void effSampleParticleTransform(ParticleTransformSample *sample, ParticleTransfo
         if (x == 0.0f && y == 0.0f) {
             sample->angle = 0.0f;
         } else {
-            sample->angle = mathAtan2Angle256(y, x) * 0.024543693f;
+            sample->angle = atan2Radians(y, x);
         }
     }
 }

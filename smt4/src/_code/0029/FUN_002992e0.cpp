@@ -1,5 +1,4 @@
-/* NON_MATCHING: only the registers holding the transition step and state constants are swapped. */
-#include "shard/GameGlobals.h"
+#include "game/GameSetState.h"
 #include "status/StatusBustUp.h"
 
 /* Reloads the selected equipment part and enters the status-model transition. */
@@ -16,6 +15,5 @@ extern "C" void FUN_002992e0(s32 mode)
     if (mode == 2) {
         playerModelLoadPart(data->unk1E80, 2, PART_LOAD_FLAGS);
     }
-    g_gameGlobals.data->unk10 = 0;
-    g_gameGlobals.data->activeState = TRANSITION_STATE;
+    gameSetState(TRANSITION_STATE);
 }

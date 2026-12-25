@@ -1,30 +1,16 @@
 /* Polls quest-center shutdown, releasing its work once the task has finished. */
-#include "quest_center/qcMain.h"
+#include "quest_center/qcMainBusy.h"
 
-extern "C" {
-
-int scriptPanelRelease(QuestEntry *entry);
-int asdMemFree(void *ptr);
-int asdOperatorDelete(void *ptr);
-int jobFind(u32 task);
-
-extern QcGlobalsA g_qcMain;
-
-u32 QuestCenterMode_IsBusy(void)
+extern "C" u32 QuestCenterMode_IsBusy(void)
 {
     QcWork *work = g_qcMain.work;
+
     if (work != NULL) {
         if (jobFind(work->task) != 0 || work->done == 0) {
             return 1;
         }
-        work = g_qcMain.work;
-        if (work != NULL) {
-            work->done = 1;
-            if (work->entry != NULL) {
-                scriptPanelRelease(work->entry);
-                asdOperatorDelete(work->entry);
-                work->entry = NULL;
-            }
+        if (g_qcMain.work != NULL) {
+            qcWorkFinalize(g_qcMain.work);
             asdMemFree(g_qcMain.work);
             g_qcMain.work = NULL;
         }
@@ -32,4 +18,3 @@ u32 QuestCenterMode_IsBusy(void)
     return 0;
 }
 
-}
