@@ -5,6 +5,7 @@
 #include "battle/BattleUnitSlot.h"
 #include "gamedata/FlagBitTests.h"
 #include "gamedata/UnitRecordAccess.h"
+#include "battle/BtlActionResolve.h"
 
 extern "C" {
 extern u32 g_btlScriptUnit;
@@ -13,7 +14,6 @@ u32 FUN_00246d38(s32 actor, u32 unit, BtlActionRecord *target, u32 mask);
 u32 FUN_00246e24(s32 actor, u32 unit, BtlActionRecord *target, u32 mask, s32 clearStatus);
 void objectFlagsClear(StatBlock *unit, u16 mask);
 void objectFlagSetBit(StatBlock *unit, u16 bit);
-void btlQueueKeyedScalarReflectAction(s32 kind, u32 unit, u32 effect, s32, s32, s32, s32);
 
 /* Sets or clears a status bit on a battle target or stored unit, playing the status effect when set. */
 u32 btlScriptSetTargetStatus(void)

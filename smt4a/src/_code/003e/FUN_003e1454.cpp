@@ -64,7 +64,7 @@ void words10CopyHighToLow(u32 camera);
 s32 FUN_003e0f94(BtlStep *request, BtlStartState *state);
 UnitDataBlock *btlFindEntryBlockByMemberId(BtlStartState *state, s32 resourceId);
 s32 pairedEntryTableContains(BtlStartState *state, u16 id);
-void btlQueueActionMessage(s32 a, s32 b, u32 id, s32 c, s32 d, s32 e, s32 f);
+void btlQueueActionMessage(s32 a, s32 b, u32 id, s32 c, s32 d, s32 e, s32 f); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_003ed6e8(BtlStartState *state);
 void btlAiBuildTurnOrder(BtlStartState *state);
 void frameTexApplyMode(s32 mode);

@@ -7,7 +7,7 @@
 extern "C" {
 void scrSetResult(s32);
 s32 scrGetArg(s32);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *);
+BtlEntry *btlMainFindActiveEntry(BtlMainState *); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Report whether the selected group or active entry has either pending effect.
 u32 FUN_0031eff4(void)

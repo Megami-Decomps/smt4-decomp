@@ -28,7 +28,7 @@ enum {
 };
 
 extern "C" {
-extern BtlEffectFiles *g_btlAux;
+extern BtlEffectFiles *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern BattleMarkerTimings g_btlMarkerTimings;
 extern u32 DAT_0057aa1c;
 
@@ -38,7 +38,7 @@ s32 aocResourceStartOnce(BattleCleanupResource *resource, s32 argument);
 void btlEnsureEnemyDrawResources(BattleCleanupResource *resource, s32 mode);
 BattleCleanupResource *resourceCacheGetOrLoadModel(s32 id, s32 load, s32 synchronous);
 void FUN_004cae0c(BtlMainStateA *battle, BattleRosterRecordA *record, s32 duration, u32 alpha);
-void FUN_004fe764(s32 unit, u32 argument, u32 target, u32 value, u32 parameter);
+void btlReflectInitKind10(s32 unit, u32 argument, u32 target, u32 value, u32 parameter); // declcheck: local (the shared declaration does not compile here or changes this unit)
 f32 battleCameraGetProjectionScale(s32 plane);
 
 /* Whether one of the battle's loaded resources has the id: stateEntryFindById's search, inlined (the SMT IV
@@ -149,7 +149,7 @@ s32 btlSummonLoadAndSpawn(BtlMainStateA *battle, u32 id)
         if (record->summon.status & 0x10) {
             marker = 7;
         }
-        FUN_004fe764(startDelay, (u32)btlUnitGet((BtlMainStateA *const *)g_btlScriptUnit), (u32)record, marker, 13);
+        btlReflectInitKind10(startDelay, (u32)btlUnitGet((BtlMainStateA *const *)g_btlScriptUnit), (u32)record, marker, 13);
         return 1;
     }
     }

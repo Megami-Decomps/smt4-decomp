@@ -32,7 +32,7 @@ SlotRecordA *btlMainGetUnk14(void);
 s32 btlScriptUnitHasFlags(u32 job);
 s32 uiEntryGetState(u32 job, s32 slot);
 s32 bitsAt60Test(SlotRecordA *record, u32 bit);
-void btlQueueActionMessage(s32 a, s32 b, u32 id, s32 c, s32 d, s32 e, s32 f);
+void btlQueueActionMessage(s32 a, s32 b, u32 id, s32 c, s32 d, s32 e, s32 f); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 /* Refreshes slot `slot` of the screen: clears its stats, then fills them from the player, the
  * battle unit or the stock record the slot points at, marking it unavailable when it cannot be used. */

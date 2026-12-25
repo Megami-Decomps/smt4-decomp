@@ -27,7 +27,7 @@ struct BtlMainStateEffectSet {
 };
 
 extern "C" {
-void btlQueueActionMessage(s32 actor, u32 options, void *payload, s32 initializeValue, s32 suppressDuplicate,
+void btlQueueActionMessage(s32 actor, u32 options, void *payload, s32 initializeValue, s32 suppressDuplicate, // declcheck: local (the shared declaration does not compile here or changes this unit)
                   u32 parameterBits, s32 firstId);
 u32 jyoucyuGetTableEntry(s32 index);
 

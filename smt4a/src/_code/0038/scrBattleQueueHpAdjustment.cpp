@@ -7,10 +7,10 @@
 extern "C" {
 extern u32 g_btlScriptUnit;
 u32 scrGetArg(u32);
-void btlAdjustPropertyAndQueueAction(s32, u32, s32, BattleRosterRecordA *, s32, s32, s32, s32,
+void btlQueueHit(s32, u32, s32, BattleRosterRecordA *, s32, s32, s32, s32, // declcheck: local (the shared declaration does not compile here or changes this unit)
                   s32, s32, s32, s32, s32, s32, s32, s32, s32, s32,
                   s32, s32, s32, s32, s32, s32, s32, s32);
-void btlQueueActionMessage(s32, u32, u32, s32, s32, s32, s32);
+void btlQueueActionMessage(s32, u32, u32, s32, s32, s32, s32); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 /* Queue the script unit's HP adjustment and its accompanying effect. */
 u32 scrBattleQueueHpAdjustment(void)
@@ -20,7 +20,7 @@ u32 scrBattleQueueHpAdjustment(void)
     btlSlotManagerResetStates(btlGetMainState());
     s32 maxHp = btlGetMainState()->entries->data.maxHp;
     s32 hp = btlGetMainState()->entries->data.hp;
-    btlAdjustPropertyAndQueueAction(0, unit, 0, btlGetMainState()->roster, 0, -1, amount, -1,
+    btlQueueHit(0, unit, 0, btlGetMainState()->roster, 0, -1, amount, -1,
         hp, maxHp, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1);
     btlQueueActionMessage(0, unit, 0x1000257, 0, 0, 0, 0);
     return 1;

@@ -5,7 +5,7 @@
 #include "battle/btlScript.h"
 
 extern "C" {
-s32 btlStateHasSelectionGateFlag(BtlMainStateA *battle);
+s32 btlStateHasSelectionGateFlag(BtlMainStateA *battle); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 /* Decide whether the battle camera can advance. */
 u32 btlCameraCanAdvance(u32, BtlMainStateA *battle, s32 checkTransition)

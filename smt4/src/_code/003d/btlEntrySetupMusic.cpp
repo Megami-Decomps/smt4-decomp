@@ -81,7 +81,7 @@ struct BtlMainFlags {
 extern "C" {
 
 extern BtlMainFlags *g_btlMain;
-extern u32 g_btlAux;
+extern u32 g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 void FUN_002569ac(BtlMainState **battle, u32 value);
 void entryInvalidateStateTable(BtlMainState *state);
@@ -91,7 +91,7 @@ void FUN_003d9d74(u32 table);
 void FUN_003cee94(BtlMainState **battle, BtlSetupEntry *entry);
 void runFourUpdates(u32 table);
 s32 btlFindNthActiveSpecialEntry(BtlMainState *state, s32 flag);
-BtlSoundRecord *btlEffectFindNamedEntry(u32 table, s32 flag);
+BtlSoundRecord *btlEffectFindNamedEntry(u32 table, s32 flag); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void FUN_0023e52c(BtlMainState **battle, BtlSetupEntry *entry, u32 first, u32 second, s32 mode);
 void FUN_003cc944(BtlMainState **battle, BtlSetupEntry *entry, s32 flag);
 void modelSetResetSlots(u32 table);

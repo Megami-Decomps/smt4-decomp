@@ -9,7 +9,7 @@ extern "C" {
 int btlReflectQueueMemberAction(...);
 int FUN_002267b8(...);
 
-int FUN_0027e3e8(...);
+int btlEventSelectDefeatTrigger(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlGetMainState(...);
 int btlQueueUnitReflectAction25(...);
 
@@ -37,7 +37,7 @@ typedef struct {
     unsigned int sp54; /* 0x54: local_54 */
     unsigned int sp58; /* 0x58: local_58 */
 } param_6_stack;
-extern int g_btlAux; /* 0x435d18 */
+extern int g_btlAux; /* 0x435d18 */ // declcheck: local (kept as drafted until this unit is rewritten)
 extern unsigned int g_btlEvent; /* 0x435d48 */
 
 /* Supplied declaration required: btlReflectQueueMemberAction. */
@@ -45,7 +45,7 @@ extern unsigned int g_btlEvent; /* 0x435d48 */
 /* Supplied declaration required: btlQueueReflectAction. */
 /* Supplied declaration required: btlFindEntryBlockByMemberId. */
 extern int idSetFindSubjectIndex(unsigned int, int);
-/* Supplied declaration required: FUN_0027e3e8. */
+/* Supplied declaration required: btlEventSelectDefeatTrigger. */
 /* Supplied declaration required: btlMainFindEntryByListedId. */
 /* Supplied declaration required: btlGetMainState. */
 /* Supplied declaration required: btlQueueUnitReflectAction25. */
@@ -75,7 +75,7 @@ FUN_003ddee0(int param_1,unsigned int param_2,fn_003ddee0_arg2 *param_3,int para
   
   puVar2 = (unsigned int *)btlGetMainState();
   temp_v4 = (param_3->field_0x50 & 0x10) >> 4;
-  temp_v1 = FUN_0027e3e8(g_btlEvent,param_3,1);
+  temp_v1 = btlEventSelectDefeatTrigger(g_btlEvent,param_3,1);
   temp_v2 = param_3->field_0x50;
   if ((temp_v2 & 0x200) == 0) {
     temp_v0 = (short)param_1;
@@ -105,7 +105,7 @@ FUN_003ddee0(int param_1,unsigned int param_2,fn_003ddee0_arg2 *param_3,int para
           *(unsigned int *)(temp_v9 + 0x4c) = 0xc0;
           *(unsigned short *)(temp_v9 + 0x26) = 1;
           g_btlMain->flags = g_btlMain->flags | 0x2000000;
-          FUN_0027e3e8(g_btlEvent,param_3,0);
+          btlEventSelectDefeatTrigger(g_btlEvent,param_3,0);
         }
       }
       if (param_4 == 0) {

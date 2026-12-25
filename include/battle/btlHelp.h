@@ -140,7 +140,7 @@ void FUN_00229a24(BtlUi *ui);
 extern "C" {
 #endif
 
-void FUN_00229a3c(s32 actorId, u32 options, u32 value, u32 parameter, u32 checkDuplicates);
+void btlQueueHelpMessage(s32 actorId, u32 options, u32 value, u32 parameter, u32 checkDuplicates);
 
 #ifdef __cplusplus
 }

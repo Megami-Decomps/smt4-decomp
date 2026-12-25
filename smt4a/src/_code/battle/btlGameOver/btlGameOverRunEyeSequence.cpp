@@ -16,7 +16,7 @@ struct GameOverEyeTimeline {
     s32 endFrame;
 };
 extern "C" {
-extern BtlAuxA *g_btlAux;
+extern BtlAuxA *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern GameOverEyeTimeline g_btlGameOverEyeTimeline;
 extern const char DAT_00530eb0[]; // "Dead_eyes"
 void effectRequestByName(BtlAuxA *, const char *);

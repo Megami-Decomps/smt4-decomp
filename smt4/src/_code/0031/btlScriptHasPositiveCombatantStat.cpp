@@ -2,13 +2,13 @@
 #include "battle/BtlEntry.h"
 #include "battle/btlMain.h"
 #include "battle/BtlMainAccess.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 u32 scrGetArg(s32 index);
 void scrSetResult(s32 result);
 s32 btlScriptResolveGroupArg(s32 group);
 void btlSideGetEntryRange(s32 group, u32 *first, u32 *count);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *battle);
 
 // Report whether a matching combatant has a positive value for the selected statistic.
 u32 btlScriptHasPositiveCombatantStat()

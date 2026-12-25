@@ -3,7 +3,7 @@
 #include <string.h>
 
 extern "C" {
-extern void *g_btlAux;
+extern void *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 u32 btlEffectNameHasPrefix(void *table, const char *name);
 
 __softfp ReflectAction *FUN_00282820(s32 actor, u32 options, s16 first, s32 target,

@@ -69611,12 +69611,12 @@
     },
     {
       "address": "0x2c7bf4",
-      "function": "FUN_002c7bf4",
+      "function": "dataTable11FindById",
       "module": "_code",
-      "object": "build/obj/_code/002c/FUN_002c7bf4.o",
+      "object": "build/obj/_code/002c/dataTable11FindById.o",
       "size": 92,
-      "source": "src/_code/002c/FUN_002c7bf4.cpp",
-      "target": "orig/target/_code/002c/FUN_002c7bf4.o",
+      "source": "src/_code/002c/dataTable11FindById.cpp",
+      "target": "orig/target/_code/002c/dataTable11FindById.o",
       "thumb": false
     },
     {
@@ -131337,12 +131337,12 @@
     },
     {
       "address": "0x3f2aac",
-      "function": "FUN_003f2aac",
+      "function": "btlTargetMarkSmirk",
       "module": "_code",
-      "object": "build/obj/_code/003f/FUN_003f2aac.o",
+      "object": "build/obj/_code/003f/btlTargetMarkSmirk.o",
       "size": 64,
-      "source": "src/_code/003f/FUN_003f2aac.cpp",
-      "target": "orig/target/_code/003f/FUN_003f2aac.o",
+      "source": "src/_code/003f/btlTargetMarkSmirk.cpp",
+      "target": "orig/target/_code/003f/btlTargetMarkSmirk.o",
       "thumb": false
     },
     {
@@ -164968,12 +164968,12 @@
     },
     {
       "address": "0x4c14c8",
-      "function": "FUN_004c14c8",
+      "function": "btlRollPassiveSkill",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c14c8.o",
+      "object": "build/obj/_code/004c/btlRollPassiveSkill.o",
       "size": 204,
-      "source": "src/_code/004c/FUN_004c14c8.cpp",
-      "target": "orig/target/_code/004c/FUN_004c14c8.o",
+      "source": "src/_code/004c/btlRollPassiveSkill.cpp",
+      "target": "orig/target/_code/004c/btlRollPassiveSkill.o",
       "thumb": false
     },
     {
@@ -165188,22 +165188,22 @@
     },
     {
       "address": "0x4c52ec",
-      "function": "btlGetPropertyMaximum",
+      "function": "btlGetStatMaximum",
       "module": "_code",
-      "object": "build/obj/_code/004c/btlGetPropertyMaximum.o",
+      "object": "build/obj/_code/004c/btlGetStatMaximum.o",
       "size": 268,
-      "source": "src/_code/004c/btlGetPropertyMaximum.cpp",
-      "target": "orig/target/_code/004c/btlGetPropertyMaximum.o",
+      "source": "src/_code/004c/btlGetStatMaximum.cpp",
+      "target": "orig/target/_code/004c/btlGetStatMaximum.o",
       "thumb": false
     },
     {
       "address": "0x4c53fc",
-      "function": "mapCategoryToDestinationGroup",
+      "function": "btlGetStatMinimum",
       "module": "_code",
-      "object": "build/obj/_code/004c/mapCategoryToDestinationGroup.o",
+      "object": "build/obj/_code/004c/btlGetStatMinimum.o",
       "size": 76,
-      "source": "src/_code/004c/mapCategoryToDestinationGroup.cpp",
-      "target": "orig/target/_code/004c/mapCategoryToDestinationGroup.o",
+      "source": "src/_code/004c/btlGetStatMinimum.cpp",
+      "target": "orig/target/_code/004c/btlGetStatMinimum.o",
       "thumb": false
     },
     {
@@ -165236,8 +165236,8 @@
       "target": "orig/target/_code/004c/btlAdjustPropertyClamped.o",
       "thumb": false,
       "multifile": [
-        "mapCategoryToDestinationGroup",
-        "btlGetPropertyMaximum"
+        "btlGetStatMinimum",
+        "btlGetStatMaximum"
       ]
     },
     {
@@ -165252,12 +165252,12 @@
     },
     {
       "address": "0x4c5848",
-      "function": "FUN_004c5848",
+      "function": "btlHasWeaknessAnswer",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c5848.o",
+      "object": "build/obj/_code/004c/btlHasWeaknessAnswer.o",
       "size": 152,
-      "source": "src/_code/004c/FUN_004c5848.cpp",
-      "target": "orig/target/_code/004c/FUN_004c5848.o",
+      "source": "src/_code/004c/btlHasWeaknessAnswer.cpp",
+      "target": "orig/target/_code/004c/btlHasWeaknessAnswer.o",
       "thumb": false
     },
     {
@@ -165282,12 +165282,12 @@
     },
     {
       "address": "0x4c5ec0",
-      "function": "FUN_004c5ec0",
+      "function": "btlRollFollowUpSkill",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c5ec0.o",
+      "object": "build/obj/_code/004c/btlRollFollowUpSkill.o",
       "size": 204,
-      "source": "src/_code/004c/FUN_004c5ec0.cpp",
-      "target": "orig/target/_code/004c/FUN_004c5ec0.o",
+      "source": "src/_code/004c/btlRollFollowUpSkill.cpp",
+      "target": "orig/target/_code/004c/btlRollFollowUpSkill.o",
       "thumb": false
     },
     {
@@ -165352,22 +165352,22 @@
     },
     {
       "address": "0x4c63f0",
-      "function": "btlSelectActionTier",
+      "function": "btlSelectSurvivalSkill",
       "module": "_code",
-      "object": "build/obj/_code/004c/btlSelectActionTier.o",
+      "object": "build/obj/_code/004c/btlSelectSurvivalSkill.o",
       "size": 496,
-      "source": "src/_code/004c/btlSelectActionTier.cpp",
-      "target": "orig/target/_code/004c/btlSelectActionTier.o",
+      "source": "src/_code/004c/btlSelectSurvivalSkill.cpp",
+      "target": "orig/target/_code/004c/btlSelectSurvivalSkill.o",
       "thumb": false
     },
     {
       "address": "0x4c65e8",
-      "function": "FUN_004c65e8",
+      "function": "btlGetAttackAnswerSkill",
       "module": "_code",
-      "object": "build/obj/_code/004c/FUN_004c65e8.o",
+      "object": "build/obj/_code/004c/btlGetAttackAnswerSkill.o",
       "size": 60,
-      "source": "src/_code/004c/FUN_004c65e8.cpp",
-      "target": "orig/target/_code/004c/FUN_004c65e8.o",
+      "source": "src/_code/004c/btlGetAttackAnswerSkill.cpp",
+      "target": "orig/target/_code/004c/btlGetAttackAnswerSkill.o",
       "thumb": false
     },
     {
@@ -167322,12 +167322,12 @@
     },
     {
       "address": "0x4d7a60",
-      "function": "FUN_004d7a60",
+      "function": "btlEventSelectDefeatTrigger",
       "module": "_code",
-      "object": "build/obj/_code/004d/FUN_004d7a60.o",
+      "object": "build/obj/_code/004d/btlEventSelectDefeatTrigger.o",
       "size": 16,
-      "source": "src/_code/004d/FUN_004d7a60.cpp",
-      "target": "orig/target/_code/004d/FUN_004d7a60.o",
+      "source": "src/_code/004d/btlEventSelectDefeatTrigger.cpp",
+      "target": "orig/target/_code/004d/btlEventSelectDefeatTrigger.o",
       "thumb": false
     },
     {
@@ -168696,12 +168696,12 @@
     {
       "address": "0x4e20c0",
       "file": "battle/btlAction",
-      "function": "FUN_004e20c0",
+      "function": "btlActionApplyToTarget",
       "module": "_code",
-      "object": "build/obj/_code/battle/btlAction/FUN_004e20c0.o",
+      "object": "build/obj/_code/battle/btlAction/btlActionApplyToTarget.o",
       "size": 13712,
-      "source": "src/_code/battle/btlAction/FUN_004e20c0.cpp",
-      "target": "orig/target/_code/battle/btlAction/FUN_004e20c0.o",
+      "source": "src/_code/battle/btlAction/btlActionApplyToTarget.cpp",
+      "target": "orig/target/_code/battle/btlAction/btlActionApplyToTarget.o",
       "thumb": false
     },
     {
@@ -168726,12 +168726,12 @@
     },
     {
       "address": "0x4e5a40",
-      "function": "FUN_004e5a40",
+      "function": "btlUnitAddTargetResult",
       "module": "_code",
-      "object": "build/obj/_code/004e/FUN_004e5a40.o",
+      "object": "build/obj/_code/004e/btlUnitAddTargetResult.o",
       "size": 80,
-      "source": "src/_code/004e/FUN_004e5a40.cpp",
-      "target": "orig/target/_code/004e/FUN_004e5a40.o",
+      "source": "src/_code/004e/btlUnitAddTargetResult.cpp",
+      "target": "orig/target/_code/004e/btlUnitAddTargetResult.o",
       "thumb": false,
       "multifile": [
         "btlUnitGet"
@@ -168777,12 +168777,12 @@
     },
     {
       "address": "0x4e5f2c",
-      "function": "FUN_004e5f2c",
+      "function": "btlUnitChangeTargetHp",
       "module": "_code",
-      "object": "build/obj/_code/004e/FUN_004e5f2c.o",
+      "object": "build/obj/_code/004e/btlUnitChangeTargetHp.o",
       "size": 224,
-      "source": "src/_code/004e/FUN_004e5f2c.cpp",
-      "target": "orig/target/_code/004e/FUN_004e5f2c.o",
+      "source": "src/_code/004e/btlUnitChangeTargetHp.cpp",
+      "target": "orig/target/_code/004e/btlUnitChangeTargetHp.o",
       "thumb": false
     },
     {
@@ -169008,12 +169008,12 @@
     },
     {
       "address": "0x4e83ac",
-      "function": "btlActionTargetSlotScore",
+      "function": "btlUnitTargetIsDefeated",
       "module": "_code",
-      "object": "build/obj/_code/004e/btlActionTargetSlotScore.o",
+      "object": "build/obj/_code/004e/btlUnitTargetIsDefeated.o",
       "size": 164,
-      "source": "src/_code/004e/btlActionTargetSlotScore.cpp",
-      "target": "orig/target/_code/004e/btlActionTargetSlotScore.o",
+      "source": "src/_code/004e/btlUnitTargetIsDefeated.cpp",
+      "target": "orig/target/_code/004e/btlUnitTargetIsDefeated.o",
       "thumb": false
     },
     {
@@ -169941,22 +169941,22 @@
     },
     {
       "address": "0x4f5d2c",
-      "function": "btlUnitGetSkillValue",
+      "function": "btlEffectGetRepeatDelay",
       "module": "_code",
-      "object": "build/obj/_code/004f/btlUnitGetSkillValue.o",
+      "object": "build/obj/_code/004f/btlEffectGetRepeatDelay.o",
       "size": 56,
-      "source": "src/_code/004f/btlUnitGetSkillValue.cpp",
-      "target": "orig/target/_code/004f/btlUnitGetSkillValue.o",
+      "source": "src/_code/004f/btlEffectGetRepeatDelay.cpp",
+      "target": "orig/target/_code/004f/btlEffectGetRepeatDelay.o",
       "thumb": false
     },
     {
       "address": "0x4f5d64",
-      "function": "btlEffectFindSlotId",
+      "function": "btlEffectGetPanelId",
       "module": "_code",
-      "object": "build/obj/_code/004f/btlEffectFindSlotId.o",
+      "object": "build/obj/_code/004f/btlEffectGetPanelId.o",
       "size": 124,
-      "source": "src/_code/004f/btlEffectFindSlotId.cpp",
-      "target": "orig/target/_code/004f/btlEffectFindSlotId.o",
+      "source": "src/_code/004f/btlEffectGetPanelId.cpp",
+      "target": "orig/target/_code/004f/btlEffectGetPanelId.o",
       "thumb": false
     },
     {
@@ -170101,12 +170101,12 @@
     },
     {
       "address": "0x4f6478",
-      "function": "FUN_004f6478",
+      "function": "btlEffectGetNotEffectFrame",
       "module": "_code",
-      "object": "build/obj/_code/004f/FUN_004f6478.o",
+      "object": "build/obj/_code/004f/btlEffectGetNotEffectFrame.o",
       "size": 120,
-      "source": "src/_code/004f/FUN_004f6478.cpp",
-      "target": "orig/target/_code/004f/FUN_004f6478.o",
+      "source": "src/_code/004f/btlEffectGetNotEffectFrame.cpp",
+      "target": "orig/target/_code/004f/btlEffectGetNotEffectFrame.o",
       "thumb": false
     },
     {
@@ -170271,12 +170271,12 @@
     },
     {
       "address": "0x4f7a58",
-      "function": "resolveBattleValue",
+      "function": "btlEffectGetDeathFrame",
       "module": "_code",
-      "object": "build/obj/_code/004f/resolveBattleValue.o",
+      "object": "build/obj/_code/004f/btlEffectGetDeathFrame.o",
       "size": 76,
-      "source": "src/_code/004f/resolveBattleValue.cpp",
-      "target": "orig/target/_code/004f/resolveBattleValue.o",
+      "source": "src/_code/004f/btlEffectGetDeathFrame.cpp",
+      "target": "orig/target/_code/004f/btlEffectGetDeathFrame.o",
       "thumb": false
     },
     {
@@ -170361,12 +170361,12 @@
     },
     {
       "address": "0x4f8054",
-      "function": "btlFindEffectValueByNamePrefix",
+      "function": "btlEffectGetPanelFrame",
       "module": "_code",
-      "object": "build/obj/_code/004f/btlFindEffectValueByNamePrefix.o",
+      "object": "build/obj/_code/004f/btlEffectGetPanelFrame.o",
       "size": 140,
-      "source": "src/_code/004f/btlFindEffectValueByNamePrefix.cpp",
-      "target": "orig/target/_code/004f/btlFindEffectValueByNamePrefix.o",
+      "source": "src/_code/004f/btlEffectGetPanelFrame.cpp",
+      "target": "orig/target/_code/004f/btlEffectGetPanelFrame.o",
       "thumb": false
     },
     {
@@ -170481,12 +170481,12 @@
     },
     {
       "address": "0x4f8f44",
-      "function": "btlSelectionGetUsableUnit",
+      "function": "btlEffectGetHitFrame",
       "module": "_code",
-      "object": "build/obj/_code/004f/btlSelectionGetUsableUnit.o",
+      "object": "build/obj/_code/004f/btlEffectGetHitFrame.o",
       "size": 92,
-      "source": "src/_code/004f/btlSelectionGetUsableUnit.cpp",
-      "target": "orig/target/_code/004f/btlSelectionGetUsableUnit.o",
+      "source": "src/_code/004f/btlEffectGetHitFrame.cpp",
+      "target": "orig/target/_code/004f/btlEffectGetHitFrame.o",
       "thumb": false
     },
     {
@@ -170611,22 +170611,22 @@
     },
     {
       "address": "0x4f9a20",
-      "function": "FUN_004f9a20",
+      "function": "btlEffectGetAilmentFrame",
       "module": "_code",
-      "object": "build/obj/_code/004f/FUN_004f9a20.o",
+      "object": "build/obj/_code/004f/btlEffectGetAilmentFrame.o",
       "size": 192,
-      "source": "src/_code/004f/FUN_004f9a20.cpp",
-      "target": "orig/target/_code/004f/FUN_004f9a20.o",
+      "source": "src/_code/004f/btlEffectGetAilmentFrame.cpp",
+      "target": "orig/target/_code/004f/btlEffectGetAilmentFrame.o",
       "thumb": false
     },
     {
       "address": "0x4f9ae4",
-      "function": "FUN_004f9ae4",
+      "function": "btlEffectGetNumberFrame",
       "module": "_code",
-      "object": "build/obj/_code/004f/FUN_004f9ae4.o",
+      "object": "build/obj/_code/004f/btlEffectGetNumberFrame.o",
       "size": 112,
-      "source": "src/_code/004f/FUN_004f9ae4.cpp",
-      "target": "orig/target/_code/004f/FUN_004f9ae4.o",
+      "source": "src/_code/004f/btlEffectGetNumberFrame.cpp",
+      "target": "orig/target/_code/004f/btlEffectGetNumberFrame.o",
       "thumb": false
     },
     {
@@ -170911,12 +170911,12 @@
     },
     {
       "address": "0x4fb798",
-      "function": "btlRecoverHpMpByPercent",
+      "function": "btlQueueHeal",
       "module": "_code",
-      "object": "build/obj/_code/004f/btlRecoverHpMpByPercent.o",
+      "object": "build/obj/_code/004f/btlQueueHeal.o",
       "size": 1164,
-      "source": "src/_code/004f/btlRecoverHpMpByPercent.cpp",
-      "target": "orig/target/_code/004f/btlRecoverHpMpByPercent.o",
+      "source": "src/_code/004f/btlQueueHeal.cpp",
+      "target": "orig/target/_code/004f/btlQueueHeal.o",
       "thumb": false
     },
     {
@@ -170982,12 +170982,12 @@
     },
     {
       "address": "0x4fbeac",
-      "function": "FUN_004fbeac",
+      "function": "btlQueueHelpMessage",
       "module": "_code",
-      "object": "build/obj/_code/004f/FUN_004fbeac.o",
+      "object": "build/obj/_code/004f/btlQueueHelpMessage.o",
       "size": 148,
-      "source": "src/_code/004f/FUN_004fbeac.cpp",
-      "target": "orig/target/_code/004f/FUN_004fbeac.o",
+      "source": "src/_code/004f/btlQueueHelpMessage.cpp",
+      "target": "orig/target/_code/004f/btlQueueHelpMessage.o",
       "thumb": false
     },
     {
@@ -171033,12 +171033,12 @@
     {
       "address": "0x4fc094",
       "file": "battle/btlDebug",
-      "function": "btlAdjustPropertyAndQueueAction",
+      "function": "btlQueueHit",
       "module": "_code",
-      "object": "build/obj/_code/battle/btlDebug/btlAdjustPropertyAndQueueAction.o",
+      "object": "build/obj/_code/battle/btlDebug/btlQueueHit.o",
       "size": 3400,
-      "source": "src/_code/battle/btlDebug/btlAdjustPropertyAndQueueAction.cpp",
-      "target": "orig/target/_code/battle/btlDebug/btlAdjustPropertyAndQueueAction.o",
+      "source": "src/_code/battle/btlDebug/btlQueueHit.cpp",
+      "target": "orig/target/_code/battle/btlDebug/btlQueueHit.o",
       "thumb": false
     },
     {
@@ -171104,12 +171104,12 @@
     },
     {
       "address": "0x4fd1b8",
-      "function": "FUN_004fd1b8",
+      "function": "btlReflectInitKind22",
       "module": "_code",
-      "object": "build/obj/_code/004f/FUN_004fd1b8.o",
+      "object": "build/obj/_code/004f/btlReflectInitKind22.o",
       "size": 72,
-      "source": "src/_code/004f/FUN_004fd1b8.cpp",
-      "target": "orig/target/_code/004f/FUN_004fd1b8.o",
+      "source": "src/_code/004f/btlReflectInitKind22.cpp",
+      "target": "orig/target/_code/004f/btlReflectInitKind22.o",
       "thumb": false
     },
     {
@@ -171276,12 +171276,12 @@
     },
     {
       "address": "0x4fe764",
-      "function": "FUN_004fe764",
+      "function": "btlReflectInitKind10",
       "module": "_code",
-      "object": "build/obj/_code/004f/FUN_004fe764.o",
+      "object": "build/obj/_code/004f/btlReflectInitKind10.o",
       "size": 72,
-      "source": "src/_code/004f/FUN_004fe764.cpp",
-      "target": "orig/target/_code/004f/FUN_004fe764.o",
+      "source": "src/_code/004f/btlReflectInitKind10.cpp",
+      "target": "orig/target/_code/004f/btlReflectInitKind10.o",
       "thumb": false
     },
     {
@@ -171356,12 +171356,12 @@
     },
     {
       "address": "0x4fec2c",
-      "function": "FUN_004fec2c",
+      "function": "btlQueueNamedHelpMessage",
       "module": "_code",
-      "object": "build/obj/_code/004f/FUN_004fec2c.o",
+      "object": "build/obj/_code/004f/btlQueueNamedHelpMessage.o",
       "size": 164,
-      "source": "src/_code/004f/FUN_004fec2c.cpp",
-      "target": "orig/target/_code/004f/FUN_004fec2c.o",
+      "source": "src/_code/004f/btlQueueNamedHelpMessage.cpp",
+      "target": "orig/target/_code/004f/btlQueueNamedHelpMessage.o",
       "thumb": false,
       "cflags": [
         "--cpu=MPCore",

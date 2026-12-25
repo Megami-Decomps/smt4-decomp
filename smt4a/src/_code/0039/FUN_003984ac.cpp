@@ -5,7 +5,7 @@
 extern "C" {
 
 int FUN_003f034c(...);
-int FUN_004fbeac(...);
+int btlQueueHelpMessage(...); // declcheck: local (kept as drafted until this unit is rewritten)
 
 int jyoucyuGetTableEntry(...);
 int skillDataFindById(void);
@@ -15,8 +15,8 @@ int btlHasFilteredCommand(void);
 int FUN_004abba8(...);
 int btlUiIdsRefresh(unsigned int);
 int btlRollAilment(...);
-int btlSlotSetStoreValue(...);
-int btlAdjustPropertyClamped(...);
+int btlSlotSetStoreValue(...); // declcheck: local (kept as drafted until this unit is rewritten)
+int btlAdjustPropertyClamped(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlSelectSourceTriggeredSkill(int, int);
 unsigned int hasFlag80Or1000(unsigned int, unsigned int *);
 int FUN_004fcffc(...);
@@ -85,12 +85,12 @@ extern int FUN_003e4978(void);
 /* Supplied declaration required: btlUiIdsRefresh. */
 /* Supplied declaration required: btlRollAilment. */
 /* Supplied declaration required: btlSlotSetStoreValue. */
-extern unsigned int mapCategoryToDestinationGroup(unsigned int);
+extern unsigned int btlGetStatMinimum(unsigned int);
 /* Supplied declaration required: btlAdjustPropertyClamped. */
 /* Supplied declaration required: btlSelectSourceTriggeredSkill. */
 /* Supplied declaration required: hasFlag80Or1000. */
 extern int btlUnitGet(unsigned int);
-/* Supplied declaration required: FUN_004fbeac. */
+/* Supplied declaration required: btlQueueHelpMessage. */
 /* Supplied declaration required: FUN_004fcffc. */
 
 
@@ -217,7 +217,7 @@ LAB_003987dc:
                 }
               }
               else {
-                temp_v2 = mapCategoryToDestinationGroup(0x22);
+                temp_v2 = btlGetStatMinimum(0x22);
                 btlSlotSetStoreValue((int)(short)puVar10[2],0x22,temp_v2);
               }
             }
@@ -296,49 +296,49 @@ LAB_00398c7c:
                     btlAdjustPropertyClamped(temp_v7,0x1b,1,0);
                   }
                   else {
-                    temp_v2 = mapCategoryToDestinationGroup(0x1b);
+                    temp_v2 = btlGetStatMinimum(0x1b);
                     btlSlotSetStoreValue(temp_v7,0x1b,temp_v2);
                   }
                   if ((puVar10[0x9d] & 0x40) != 0) {
                     btlAdjustPropertyClamped(temp_v7,0x1c,1,0);
                   }
                   else {
-                    temp_v2 = mapCategoryToDestinationGroup(0x1c);
+                    temp_v2 = btlGetStatMinimum(0x1c);
                     btlSlotSetStoreValue(temp_v7,0x1c,temp_v2);
                   }
                   if ((puVar10[0x9d] & 0x100) != 0) {
                     btlAdjustPropertyClamped(temp_v7,0x1d,1,0);
                   }
                   else {
-                    temp_v2 = mapCategoryToDestinationGroup(0x1d);
+                    temp_v2 = btlGetStatMinimum(0x1d);
                     btlSlotSetStoreValue(temp_v7,0x1d,temp_v2);
                   }
                   if ((puVar10[0x9d] & 8) != 0) {
                     btlAdjustPropertyClamped(temp_v7,0x1e,1,0);
                   }
                   else {
-                    temp_v2 = mapCategoryToDestinationGroup(0x1e);
+                    temp_v2 = btlGetStatMinimum(0x1e);
                     btlSlotSetStoreValue(temp_v7,0x1e,temp_v2);
                   }
                   if ((puVar10[0x9d] & 0x800) != 0) {
                     btlAdjustPropertyClamped(temp_v7,0x1f,1,0);
                   }
                   else {
-                    temp_v2 = mapCategoryToDestinationGroup(0x1f);
+                    temp_v2 = btlGetStatMinimum(0x1f);
                     btlSlotSetStoreValue(temp_v7,0x1f,temp_v2);
                   }
                   if ((puVar10[0x9d] & 0x1000) != 0) {
                     btlAdjustPropertyClamped(temp_v7,0x20,1,0);
                   }
                   else {
-                    temp_v2 = mapCategoryToDestinationGroup(0x20);
+                    temp_v2 = btlGetStatMinimum(0x20);
                     btlSlotSetStoreValue(temp_v7,0x20,temp_v2);
                   }
                   if ((puVar10[0x9d] & 0x2000) != 0) {
                     btlAdjustPropertyClamped(temp_v7,0x21,1,0);
                   }
                   else {
-                    temp_v2 = mapCategoryToDestinationGroup(0x21);
+                    temp_v2 = btlGetStatMinimum(0x21);
                     btlSlotSetStoreValue(temp_v7,0x21,temp_v2);
                   }
                 }
@@ -447,7 +447,7 @@ LAB_00398c7c:
               ((temp_v6 = gameFlagIsSet(0xed), temp_v6 == 0 &&
                ((*puVar6 & DAT_00573a50) == 0 && (*(unsigned int *)(param_1 + 0x45a4) & DAT_00573a54) == 0))
               )))) {
-            FUN_004fbeac(0,0,0,0x47,0);
+            btlQueueHelpMessage(0,0,0,0x47,0);
           }
         }
         temp_v3 = *(unsigned int *)(param_1 + 0x45a4) | DAT_00573a2c;

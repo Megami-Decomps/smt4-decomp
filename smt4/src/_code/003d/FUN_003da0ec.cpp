@@ -17,7 +17,7 @@ int pairSourceGet(unsigned int, unsigned int *, int);
 int animationSelectThirdPart(...);
 int textureCachePollReady(void);
 int FUN_00249e54(unsigned int, char *);
-int btlQueueKeyedScalarReflectAction(...);
+int btlQueueKeyedScalarReflectAction(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int effShakeParticleAdvance(unsigned int);
 int asdOperatorNew(void);
 int FUN_0034c7a8(unsigned int, float *);

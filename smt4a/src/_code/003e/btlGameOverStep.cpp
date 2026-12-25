@@ -5,9 +5,9 @@
 #include "gamedata/GameSaveDataA.h"
 #include "AsdSDK/Source/Sys/File/AsdLoadFile.h"
 #include "script/ScriptEntry.h"
+#include "battle/BtlEffectGlobal.h"
 
 extern "C" {
-extern void *g_btlAux;
 extern const char DAT_00528618[]; /* Dead_eyes */
 extern const char DAT_005285fc[]; /* battle/gameover/gameover.bf */
 extern const char DAT_005285dc[]; /* battle/gameover/gameover.mbm */

@@ -6709,3 +6709,26 @@
 002463e8 ailmentGetAffinitySlot inferred affinity slot (BtlUnitData.values) of an ailment kind
 00255de0 randomBetween inferred inclusive random integer between two bounds
 0022aa38 btlEntryPiercesElement inferred the hit roll ignores null, drain and repel for the element when true; Apocalypse's counterpart has this name
+003ccaac btlActionApplyToTarget inferred applies one action to one target after btlRollHit: repel/drain/null, critical, damage, ailments, survival, drains, counters and the press-turn result
+002551ac btlQueueHit inferred queues the display and the HP, MP and ailment change of one hit on a target (every caller passes a damage amount)
+0027df30 btlQueueHeal inferred queues the display and the HP, MP and cure change of a heal (callers pass amounts, -1 for none, and the cured ailments)
+00228930 btlUnitAddTargetResult inferred adds a (target, result) pair to the acting unit's list; btlUnitClearMatchingPairs removes it
+00227fac btlSelectSurvivalSkill inferred picks the strongest unused passive skill that survives a defeating blow (1 or 2) and marks it used
+0023c0d0 btlUnitChangeTargetHp inferred changes the HP the acting unit tracks for a target while its hits are queued
+003bcda0 btlScaleWeakness inferred multiplies a damage rate by 1.25, applied when btlRollCritical reports a weakness
+003d0ac8 btlQueueAllyFollowUps inferred queues the passive follow-up skills the target's allies roll
+00227d18 btlMarkSurvivalSkillsUsed inferred records the entry flags btlSelectSurvivalSkill set in the unit's status record
+00229a3c btlQueueHelpMessage inferred queues the action that shows a battle help message
+0022a8c8 btlTargetMarkSmirk inferred sets the smirk bit (0x10) of the statuses a target gains or loses at the end of the turn (btlCommandTurnEnd)
+003dcad0 btlEffectGetAilmentFrame inferred frame of the effect's BADSTATUS timing entry
+00227d70 btlEffectGetDeathFrame inferred frame of the effect's DEAD or DEAD_LEGION timing entry
+00227dbc btlEffectGetPanelFrame inferred frame of the effect's PANEL timing entry
+00227e4c btlEffectGetPanelId inferred id of the effect's PANEL timing entry
+002280b0 btlEffectGetHitFrame inferred frame of the effect record at which the hit reaction starts (+0x192)
+0022810c btlEffectGetNumberFrame inferred frame of the effect record at which the damage number shows (+0x190)
+0028299c btlEffectGetRepeatDelay inferred frames between the hits or targets of one action (+0x194)
+002281a4 btlEffectGetNotEffectFrame inferred frame of the effect's NOT_EFT timing entry, shown when the attack is repelled or drained; 30 when none
+00229914 btlUnitTargetIsDefeated inferred the tracked HP of a target are gone and no survival skill saved it
+0027e3e8 btlEventSelectDefeatTrigger inferred calls btlEventSelectTrigger with type 5 for a defeated combatant
+00245cc0 btlGetStatMinimum inferred the minimum of a combatant's stat or counter; btlAdjustPropertyClamped keeps the value within the two
+0023dcfc btlGetStatMaximum inferred the maximum of a combatant's stat or counter; btlAdjustPropertyClamped keeps the value within the two

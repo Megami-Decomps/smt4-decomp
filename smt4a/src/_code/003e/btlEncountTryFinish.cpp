@@ -1,5 +1,6 @@
 #include "battle/btlMain.h"
 #include "battle/BtlGlobals.h"
+#include "battle/BtlEffectGlobal.h"
 
 extern "C" {
 
@@ -9,7 +10,6 @@ s32 recordAreAllCountsNonpositive(void *object);
 s32 chainCountIdUnflagged(s32 value, s32 arg);
 
 extern s32 g_btlActionReflect;
-extern void *g_btlAux;
 
 u32 btlEncountTryFinish(void)
 {

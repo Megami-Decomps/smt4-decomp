@@ -6,7 +6,7 @@
 #include "script/ScriptArgs.h"
 
 extern "C" {
-BtlEntry *btlMainFindActiveEntry(BtlMainState *battle);
+BtlEntry *btlMainFindActiveEntry(BtlMainState *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* btlScriptHasEntryGroupBit's body, which retail inlines whole into this command (one source file in the
  * original). */

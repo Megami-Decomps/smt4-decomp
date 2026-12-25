@@ -26,6 +26,6 @@ s32 btlUiHasSelection(void *arg0);
 
 void btlUnitClearRecordFields(void *units, s32 unitIndex);
 
-int btlUnitGetSkillValue(void *unit);
+int btlEffectGetRepeatDelay(void *unit);
 
 } /* extern "C" */

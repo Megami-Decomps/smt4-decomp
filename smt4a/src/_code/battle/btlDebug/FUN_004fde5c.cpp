@@ -7,9 +7,9 @@
 extern "C" {
 
 int btlGetMainState(...);
-int FUN_003f0254(...);
-int btlHasDuplicateEnemyDemonId(...);
-int FUN_004d7a60(...);
+int FUN_003f0254(...); // declcheck: local (kept as drafted until this unit is rewritten)
+int btlHasDuplicateEnemyDemonId(...); // declcheck: local (kept as drafted until this unit is rewritten)
+int btlEventSelectDefeatTrigger(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004fd3f0(...);
 int btlReflectQueueMemberAction(...);
 int FUN_004feb50(...);
@@ -37,7 +37,7 @@ typedef struct {
     unsigned int sp54; /* 0x54: local_54 */
     unsigned int sp58; /* 0x58: local_58 */
 } param_6_stack;
-extern int g_btlAux; /* 0x573808 */
+extern int g_btlAux; /* 0x573808 */ // declcheck: local (kept as drafted until this unit is rewritten)
 extern unsigned int g_btlEvent; /* 0x573898 */
 extern unsigned int DAT_00573c18; /* 0x573c18 */
 extern unsigned int DAT_00573c1c; /* 0x573c1c */
@@ -52,7 +52,7 @@ extern int idSetFindSubjectIndex(unsigned int, int);
 /* Supplied declaration required: FUN_003f0254. */
 /* Supplied declaration required: btlHasDuplicateEnemyDemonId. */
 /* Supplied declaration required: btlMainFindEntryByListedId. */
-/* Supplied declaration required: FUN_004d7a60. */
+/* Supplied declaration required: btlEventSelectDefeatTrigger. */
 /* Supplied declaration required: FUN_004fd3f0. */
 /* Supplied declaration required: btlReflectQueueMemberAction. */
 /* Supplied declaration required: FUN_004feb50. */
@@ -81,7 +81,7 @@ FUN_004fde5c(int param_1,unsigned int param_2,fn_004fde5c_arg2 *param_3,int para
   
   puVar2 = (unsigned int *)btlGetMainState();
   temp_v8 = (param_3->field_0x50 & 0x10) >> 4;
-  temp_v1 = FUN_004d7a60(g_btlEvent,param_3,1);
+  temp_v1 = btlEventSelectDefeatTrigger(g_btlEvent,param_3,1);
   if ((temp_v1 != 0) && (puVar4 = puVar2, btlHasDuplicateEnemyDemonId(puVar2,param_3), puVar4 != (unsigned int *)0x0)) {
     puVar4 = puVar2;
     btlMainFindEntryByListedId(reinterpret_cast<BtlMainStateA *>(puVar2), (int)param_3->field_0x6a);
@@ -127,7 +127,7 @@ FUN_004fde5c(int param_1,unsigned int param_2,fn_004fde5c_arg2 *param_3,int para
       *(unsigned int *)(temp_v7 + 0x4c) = 0xc0;
       *(unsigned short *)(temp_v7 + 0x26) = 1;
       g_btlCamera->flags = g_btlCamera->flags | 0x2000000;
-      FUN_004d7a60(g_btlEvent,param_3,0);
+      btlEventSelectDefeatTrigger(g_btlEvent,param_3,0);
     }
   }
   if ((*puVar4 & DAT_00573c18) == 0 && (puVar4[1] & DAT_00573c1c) == 0) {

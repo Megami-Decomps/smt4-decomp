@@ -169,7 +169,8 @@ struct BattleMotionSequence {
     /* 0x38 */ u8 unk38;
     /* 0x39 */ u8 cameraFlags;       /* bit 0: starts a camera switch; bit 1: the switch holds the camera */
     /* 0x3A */ s16 cameraSwitch;
-    /* 0x3C */ u8 unk3C[0x2C];
+    /* 0x3C */ u8 unk3C[0x28];
+    /* 0x64 */ s32 actionDelay;       /* frames from its start to the first thing an action shows */
 };
 typedef char BattleMotionRecordLayoutCheck[
     sizeof(BattleMotionSelection) == 0x38 && sizeof(BattleMotionStep) == 0x10 &&

@@ -1,10 +1,10 @@
 #include "common.h"
+#include "battle/BtlEffectGlobal.h"
 
 extern "C" {
 
 void state339CFinish(void);
 
-extern void *g_btlAux;
 
 void stateFinishIfPresent(void)
 {

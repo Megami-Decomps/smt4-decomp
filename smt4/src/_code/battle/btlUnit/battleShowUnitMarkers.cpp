@@ -12,10 +12,10 @@
 #include "battle/BattleHelpers.h"
 #include "shard/W6_W6Match1_BattleVersionResources.h"
 #include "AsdSDK/Source/Gfx/Effect/effGeometry.h"
+#include "battle/BtlEffectGlobal.h"
 
 extern "C" {
 
-extern BtlEffectWork *g_btlAux;
 extern BattleMarkerTimings g_btlMarkerTimings;
 
 s32 compareDistanceFromOrigin(const void *left, const void *right);

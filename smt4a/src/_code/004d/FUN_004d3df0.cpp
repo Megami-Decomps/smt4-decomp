@@ -47,7 +47,7 @@ void asdListBoxSetFloatItem(u32 listBox, u32 id, s32 minimum, s32 maximum, f32 v
 BtlCombatantEntryA *FUN_003e83b4(BtlMainStateA *state, s32 index, s32 matches);
 u16 saveIsRecordValueBounded(u32 index);
 s32 gameRecordSetValueClamped(u32 index, s32 value);
-void btlSlotSetStoreValue(u32 key, s32 index, u32 value);
+void btlSlotSetStoreValue(u32 key, s32 index, u32 value); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Apply the edited item of the combatant editor to the selected combatant, or refill the list when the selection changes.
 void FUN_004d3df0(CombatantEditor *editor, BtlMainStateA *battle)

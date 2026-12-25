@@ -2,6 +2,7 @@
 #include "battle/BtlMainAccess.h"
 #include "battle/BattleHelpers.h"
 #include <string.h>
+#include "battle/BtlEffectGlobal.h"
 
 struct BattleMessageEntry {
     char text[0x10]; /* 0x00 */
@@ -19,7 +20,6 @@ struct BattleMessageMask {
 };
 
 extern "C" {
-extern void *g_btlAux;
 extern BattleMessageMask g_btlMessageFlagMasks;
 s32 libc_strlen(const char *);
 u64 *btlMainFindEntryByListedId(void *battle, s32 target);
@@ -34,7 +34,7 @@ void btlEmitMessageTableEntries(s32 actor, u32 unused, BattleMessageTable *table
         const char *text = table->entries[index].text;
         if (libc_strlen(text) != 0 && strcmp(text, "0") != 0) {
             u16 type = table->entries[index].type;
-            s32 value = btlUnitGetSkillValue(g_btlAux) * multiplier;
+            s32 value = btlEffectGetRepeatDelay(g_btlAux) * multiplier;
             u32 side = 1;
             if (actor < 0) {
                 side = 2;

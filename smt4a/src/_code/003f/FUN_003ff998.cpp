@@ -22,8 +22,8 @@ u8 FUN_003ff22c(BtlCombatantEntryA *target, s32 change7, s32 change8, s32 change
 void FUN_003ff524(u16 *flags, s32 kind);
 s32 FUN_003ff888(void);
 u32 btlCanSelectReservePartyMember(const BtlCombatantEntryA *entry);
-int FUN_004c6b8c(BtlCombatantEntryA *entry, u32 id);
-u8 halfTable152TopIs2(BtlUnitDataA *data, s32 index);
+int FUN_004c6b8c(BtlCombatantEntryA *entry, u32 id); // declcheck: local (kept as drafted until this unit is rewritten)
+u8 halfTable152TopIs2(BtlUnitDataA *data, s32 index); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Sets `*mask` to the ailment bits a cure of `kind` removes. */
 static __inline void cureAilmentMask(u16 *mask, s32 kind)
@@ -262,9 +262,9 @@ u32 FUN_003ff998(BtlCombatantEntryA *unit, SkillDataRecordA *skill)
             effective |= 0x100;
         }
     }
-    if ((requested & 0x80) && (s16)btlFindEntryValue(unit->ids[0], 11) != (s16)btlGetPropertyMaximum(11) &&
-        (s16)btlFindEntryValue(unit->ids[0], 10) != (s16)btlGetPropertyMaximum(10) &&
-        (s16)btlFindEntryValue(unit->ids[0], 7) != (s16)btlGetPropertyMaximum(7)) {
+    if ((requested & 0x80) && (s16)btlFindEntryValue(unit->ids[0], 11) != (s16)btlGetStatMaximum(11) &&
+        (s16)btlFindEntryValue(unit->ids[0], 10) != (s16)btlGetStatMaximum(10) &&
+        (s16)btlFindEntryValue(unit->ids[0], 7) != (s16)btlGetStatMaximum(7)) {
         effective |= 0x80;
     }
 

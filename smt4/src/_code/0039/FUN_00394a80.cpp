@@ -2,7 +2,7 @@
 #include "AsdSDK/Source/Sys/Gx/AsdGxCommandList.h"
 
 extern "C" {
-s32 btlQueueKeyedScalarReflectAction(u32 index, u32 argument, u32 entryValue, u32 flag,
+s32 btlQueueKeyedScalarReflectAction(u32 index, u32 argument, u32 entryValue, u32 flag, // declcheck: local (kept as drafted until this unit is rewritten)
                  u32 unkStack0, u32 unkStack4, u32 unkStack8);
 
 static __inline const BtlActionFallback *findFallbackEntry(u32 id)

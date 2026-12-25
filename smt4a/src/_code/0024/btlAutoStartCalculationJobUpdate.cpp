@@ -38,7 +38,7 @@ extern int jobGetWork(void);
 /* Supplied declaration required: dialogClose. */
 extern int dialogIsActive(void);
 /* Supplied declaration required: battleFlagsQueryBlockedOrForced. */
-extern int btlStateHasSelectionGateFlag(int);
+extern int btlStateHasSelectionGateFlag(int); // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern int btlScriptUnitIsNotKind6(int);
 extern int btlReflectCountEntriesById(unsigned int, unsigned int);
 extern int btlUiCanStartMenu(void);

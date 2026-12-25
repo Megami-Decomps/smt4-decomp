@@ -26,16 +26,16 @@ void FUN_00246d38(s32 a, CommandState *work, BtlActionRecord *record, u32 mask);
 void FUN_00246e24(s32 a, CommandState *work, BtlActionRecord *record, u32 mask, s32 b);
 void btlSubmitAction(s32 effect, BtlEntry *entry, s32 mode);
 void FUN_003c05e8(s32 value);
-void FUN_00229a3c(s32 a, CommandState *work, s32 b, s32 c, s32 d);
+void btlQueueHelpMessage(s32 a, CommandState *work, s32 b, s32 c, s32 d); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 FUN_003cfe14(BtlMainState **block, CommandState *work, s32 value);
 void btlReflectQueueSelectionMarks(s32 a, CommandState *work, BtlEntry *entry);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *state);
+BtlEntry *btlMainFindActiveEntry(BtlMainState *state); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 battleGetEntryHalfword(s32 id, s32 kind);
-s32 questGetCurrentRecordValue6(void);
+s32 questGetCurrentRecordValue6(void); // declcheck: local (the shared declaration does not compile here or changes this unit)
 u16 questGetCurrentRecordValue8(void);
 u16 questCurrentGetValue(void);
 u16 questRecordValueIfState2(void);
-s32 mapCategoryToDestinationGroup(u32 kind);
+s32 btlGetStatMinimum(u32 kind); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void FUN_00255180(u32 unit, s32 kind, s32 value);
 void FUN_003d03f8(BtlMainState **block, CommandState *work, s32 value, s32 kind, BtlActionRecord *record, BtlEntry *entry);
 u16 FUN_003c8880(void);
@@ -62,7 +62,7 @@ static __inline bool opposingSideStands(BtlMainState **block, CommandState *work
         count = 4;
     }
     for (s32 index = first; index < first + count; ++index) {
-        if (((*block)->actions[index].status & 1) != 0 && btlUnitIsDeadAndUncopied(block, (BtlUnit *)work, index) == 0)
+        if (((*block)->actions[index].status & 1) != 0 && btlUnitTargetIsDefeated(block, (BtlUnit *)work, index) == 0)
             return true;
     }
     return false;
@@ -77,9 +77,9 @@ u32 btlCommandTurnEnd(BtlMainState **block, CommandState *work)
     bool marked = false;
     if ((work->flags & 0x1080) == 0) {
         for (s32 index = 0; index < 109; ++index) {
-            if (((*block)->actions[index].status & 1) != 0 && btlUnitIsDeadAndUncopied(block, (BtlUnit *)work, index) == 0) {
+            if (((*block)->actions[index].status & 1) != 0 && btlUnitTargetIsDefeated(block, (BtlUnit *)work, index) == 0) {
                 BtlUnitData *data = &btlMainFindEntryByListedId(*block, index)->data;
-                if (data->primaryFlags != 0 && data->statusFlags == 0) {
+                if (data->statusGained != 0 && data->statusFlags == 0) {
                     marked = true;
                     break;
                 }
@@ -118,15 +118,15 @@ u32 btlCommandTurnEnd(BtlMainState **block, CommandState *work)
         bool anyUp = false;
         u8 slotFlags[4] = {0, 0, 0, 0};
         for (s32 i = 0; i < 109; ++i) {
-            if (((*block)->actions[i].status & 1) == 0 || btlUnitIsDeadAndUncopied(block, (BtlUnit *)work, i) != 0)
+            if (((*block)->actions[i].status & 1) == 0 || btlUnitTargetIsDefeated(block, (BtlUnit *)work, i) != 0)
                 continue;
             BtlEntry *entry = btlMainFindEntryByListedId(*block, i);
             BtlUnitData *data = &entry->data;
-            if (data->alternateFlags != 0) {
+            if (data->statusLost != 0) {
                 FUN_00246d38(0, work, &(*block)->actions[i], 0x10);
-                data->alternateFlags = 0;
-                data->primaryFlags &= ~0x10;
-            } else if (data->primaryFlags == 0 || data->statusFlags != 0) {
+                data->statusLost = 0;
+                data->statusGained &= ~0x10;
+            } else if (data->statusGained == 0 || data->statusFlags != 0) {
                 if ((data->statusFlags & 0x10) != 0) {
                     s32 slot = entry->selectionIndex;
                     if (slot >= 0 && slot < 4)
@@ -135,7 +135,7 @@ u32 btlCommandTurnEnd(BtlMainState **block, CommandState *work)
             } else if (canRetry) {
                 FUN_00246e24(0, work, &(*block)->actions[i], 0x10, 0);
                 btlSubmitAction(25, entry, 1);
-                data->primaryFlags = 0;
+                data->statusGained = 0;
                 handled = true;
                 if ((entry->flags & 10) == 0)
                     continue;
@@ -147,7 +147,7 @@ u32 btlCommandTurnEnd(BtlMainState **block, CommandState *work)
         }
         if (anyUp && slotFlags[0] != 0 && slotFlags[1] != 0 && slotFlags[2] != 0 && slotFlags[3] != 0) {
             FUN_003c05e8(25);
-            FUN_00229a3c(0, work, 0, 33, 0);
+            btlQueueHelpMessage(0, work, 0, 33, 0);
         }
         if (!handled) {
             s32 marked = 0;
@@ -161,7 +161,7 @@ u32 btlCommandTurnEnd(BtlMainState **block, CommandState *work)
         }
     }
 
-    if (btlUnitIsDeadAndUncopied(block, (BtlUnit *)work, work->record->memberId) == 0 && (work->selection->responseFlags & 0x20) != 0 &&
+    if (btlUnitTargetIsDefeated(block, (BtlUnit *)work, work->record->memberId) == 0 && (work->selection->responseFlags & 0x20) != 0 &&
         opposingSideStands(block, work) && (*block)->actionState.mode == 0 && (work->entry->flags & 0x40) == 0 &&
         (work->entry->flags & 0x20000000) == 0 && (work->flags & 4) == 0) {
         s32 value = work->selection->power / 8;
@@ -195,7 +195,7 @@ u32 btlCommandTurnEnd(BtlMainState **block, CommandState *work)
             u32 required = questRecordValueIfState2();
             u32 have = battleGetEntryHalfword(work->record->memberId, 29);
             if (current != 0 && required <= have) {
-                FUN_00255180(work->record->memberId, 29, mapCategoryToDestinationGroup(29));
+                FUN_00255180(work->record->memberId, 29, btlGetStatMinimum(29));
                 FUN_003d03f8(block, work, current, 25, activeAction, active);
                 s32 result = FUN_003c8880();
                 if (result != 0)

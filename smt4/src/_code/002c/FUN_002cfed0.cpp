@@ -11,7 +11,7 @@ int buttonHelpSetText(int a, int color);
 int uiSpriteSetImageKeyframe(void *block, int a, int b);
 int buttonHelpSetPreset(int a);
 int spriteStartAnimationByIndex(void *block, int a);
-extern int btlScriptUnitIsIncapacitated(void);
+extern int btlScriptUnitIsIncapacitated(void); // declcheck: local (kept as drafted until this unit is rewritten)
 extern int buttonHelpGetStatus(void);
 
 

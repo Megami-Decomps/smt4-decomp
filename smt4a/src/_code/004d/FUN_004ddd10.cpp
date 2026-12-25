@@ -9,9 +9,9 @@ int skillDataFindById(void);
 int btlEntryBuildSummary(unsigned char [4], int, unsigned int);
 int btlResetSlot(int, int, int);
 int FUN_004ab8e4(unsigned int);
-int btlSlotSetStoreValue(int, int, int);
-int btlAdjustPropertyClamped(int, int, int, int);
-int FUN_004c6b8c(unsigned int, int);
+int btlSlotSetStoreValue(int, int, int); // declcheck: local (kept as drafted until this unit is rewritten)
+int btlAdjustPropertyClamped(int, int, int, int); // declcheck: local (kept as drafted until this unit is rewritten)
+int FUN_004c6b8c(unsigned int, int); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlEffectLoadVersionedSet(int);
 int FUN_004f95cc(void);
 int state339CSetMode10(int, unsigned int);
@@ -40,7 +40,7 @@ extern unsigned int DAT_005712bc; /* 0x5712bc */
 extern unsigned int DAT_005712c0; /* 0x5712c0 */
 extern unsigned int DAT_005712c4; /* 0x5712c4 */
 extern unsigned int g_btlActionReflect; /* 0x5712f0 */
-extern int g_btlAux; /* 0x573808 */
+extern int g_btlAux; /* 0x573808 */ // declcheck: local (kept as drafted until this unit is rewritten)
 extern unsigned int g_btlUiBlock; /* 0x57a9c8 */
 
 /* Supplied declaration required: skillDataFindById. */
@@ -48,7 +48,7 @@ extern int FUN_003e7adc(int);
 /* Supplied declaration required: btlEntryBuildSummary. */
 /* Supplied declaration required: btlResetSlot. */
 extern int btlSlotStateIs4To7(int, unsigned int);
-/* Supplied declaration required: FUN_003f2aac. */
+/* Supplied declaration required: btlTargetMarkSmirk. */
 extern int chainCountIdUnflagged(unsigned int, unsigned int *);
 extern int FUN_004ab8bc(unsigned int);
 /* Supplied declaration required: FUN_004ab8e4. */
@@ -249,7 +249,7 @@ unsigned int FUN_004ddd10(int *param_1,unsigned int *param_2)
         skillDataFindById();
         if ((*(short *)(temp_v2 + 0x86) != 0) && (temp_v2 = FUN_004c6b8c(param_2[8],temp_v5), temp_v2 == 0))
         {
-          FUN_003f2aac(*param_1,(int)*(short *)(param_2[9] + 0x6a),0);
+          btlTargetMarkSmirk((BtlMainStateA *)*param_1,(int)*(short *)(param_2[9] + 0x6a),0);
           return 1;
         }
       }
@@ -257,7 +257,7 @@ unsigned int FUN_004ddd10(int *param_1,unsigned int *param_2)
         return 1;
       }
     }
-    FUN_003f2aac(*param_1,(int)*(short *)(param_2[9] + 0x6a),0);
+    btlTargetMarkSmirk((BtlMainStateA *)*param_1,(int)*(short *)(param_2[9] + 0x6a),0);
     return 1;
   case 6:
     temp_v2 = chainCountIdUnflagged(g_btlActionReflect,param_2);

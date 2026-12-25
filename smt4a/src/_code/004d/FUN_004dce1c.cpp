@@ -56,7 +56,7 @@ struct BtlFlagsData {
 extern "C" {
 extern BtlActionMasks g_btlAction;
 extern BtlCamera *g_btlCamera;
-extern u32 g_btlAux;
+extern u32 g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 extern s32 g_btlEvent;
 
 void gameCounterAddSaturating(s32 kind, s32 flag);
@@ -65,7 +65,7 @@ s32 FUN_004d7a70(s32 event, s32 kind, s32 arg, s32 flag);
 void FUN_004d7fe4(s32 event);
 void nameEntriesRegisterVerNames(void *work);
 void btlQueueDuplicateSuppressedAction(s32 a, s32 b, s32 c);
-void FUN_004fbeac(s32 a, BtlAiAction *action, s32 b, s32 c, s32 d);
+void btlQueueHelpMessage(s32 a, BtlAiAction *action, s32 b, s32 c, s32 d); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_004fd508(s32 a, BtlAiAction *action, s32 kind, u32 uiIndex, s32 flag);
 void FUN_004feecc(s32 a, s32 b);
 s32 btlCameraCanAdvance(BtlCamera *camera, BtlBattleData *data, s32 flag);
@@ -81,7 +81,7 @@ void FUN_004dce1c(BtlUnitHandle *handle, BtlAiAction *action)
     BtlFlagsData *flagsData = (BtlFlagsData *)handle->data;
     if ((flagsData->flags & g_btlAction.mask128) == 0 && (handle->data->stateFlags & 0x40000) != 0) {
         if ((action->flags & 0x2000) == 0) {
-            FUN_004fbeac(0, action, 0, 5, 0);
+            btlQueueHelpMessage(0, action, 0, 5, 0);
             return;
         }
     } else if ((action->flags & 0x2000) == 0) {
@@ -127,13 +127,13 @@ void FUN_004dce1c(BtlUnitHandle *handle, BtlAiAction *action)
             FUN_004d7fe4(g_btlEvent);
             return;
         }
-        FUN_004fbeac(0, action, 0, 1, 0);
+        btlQueueHelpMessage(0, action, 0, 1, 0);
     } else {
         gameCounterAddSaturating(5, 1);
         handle->data->uiState = 0;
         ((BtlFlagsData *)handle->data)->flags |= g_btlAction.mask110;
         ((BtlFlagsData *)handle->data)->flags |= g_btlAction.mask150;
-        FUN_004fbeac(0, action, 0, 1, 0);
+        btlQueueHelpMessage(0, action, 0, 1, 0);
     }
 }
 

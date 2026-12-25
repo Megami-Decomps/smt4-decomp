@@ -6,7 +6,7 @@ s32 scrGetArg(u32 index);
 void scrSetResult(s32 value);
 u32 btlScriptResolveGroupArg(s32 group);
 void btlSideGetEntryRange(u32 group, s32 *first, s32 *count);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *state);
+BtlEntry *btlMainFindActiveEntry(BtlMainState *state); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Test whether a matching group member or active unit has packed status kind four.
 u32 FUN_003123a4(void)

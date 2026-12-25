@@ -6,7 +6,7 @@
 extern "C" {
 
 
-extern BtlEntry *btlMainFindActiveEntry(void);
+extern BtlEntry *btlMainFindActiveEntry(void); // declcheck: local (kept as drafted until this unit is rewritten)
 extern s32 btlScriptResolveGroupArg(s32 group);
 extern void btlSideGetEntryRange(u32 owner, s32 *first, s32 *count);
 

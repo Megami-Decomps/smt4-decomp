@@ -2,10 +2,10 @@
 #include "battle/btlMain.h"
 #include "battle/BtlMainAccess.h"
 #include "script/ScriptArgs.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 void btlSideGetEntryRange(u32, s32 *, s32 *);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *);
 u32 btlScriptResolveGroupArg(s32);
 
 // Test whether a selected eligible combatant has a negative stat modifier.

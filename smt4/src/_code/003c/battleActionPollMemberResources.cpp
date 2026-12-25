@@ -9,7 +9,7 @@
 #include "battle/BtlUiGlobal.h"
 
 extern "C" {
-extern BattleVersionResources *g_btlAux;
+extern BattleVersionResources *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 idSetFindSubjectIndex(BtlMainState *state, const BtlActionRecord *action);
 s32 entryContainsIdentifier(BtlMainState *state, u32 id);
 u32 eventResourceCacheAcquire(u32 id, s32 mode);

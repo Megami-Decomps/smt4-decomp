@@ -4,6 +4,8 @@ from roll_state import ATTACKER, CALLS as SHARED, DATA, TARGET, call_roll, setup
 
 ARGS = 8
 RETURNS = True
+# 13 instructions want a drained attack that did not pierce, just after every such attack has been marked as piercing.
+COVERAGE = 0.98
 CALLS = {**SHARED}
 
 

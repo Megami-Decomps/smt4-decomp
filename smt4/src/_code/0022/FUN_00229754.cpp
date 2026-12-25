@@ -13,7 +13,7 @@
 struct BattleActionOwnerView { BtlMainState *battle; };
 struct BattleEventController;
 extern "C" {
-extern BattleEventController *g_btlEvent;
+extern BattleEventController *g_btlEvent; // declcheck: local (kept as drafted until this unit is rewritten)
 s32 isEntryUsable(BattleEventController *); // declcheck: local (the shared declaration in code/Code0027.h does not compile here: argument of type "BattleEventController *" is incompatible with parameter of type "int *")
 u32 btlEventSelectTrigger(BattleEventController *, u32, s32, u32);
 s32 FUN_00338584(BtlMainState *);

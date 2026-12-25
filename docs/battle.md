@@ -194,3 +194,56 @@ its own (`ailmentListFill`). Kind 1 is an instant kill, which uses the attack's 
 The limits in Apocalypse are 30 for both stats, with the factors 4 and 8 beyond. Some Apocalypse skills inflict their
 ailment only with a smirk (`smirkCondition`). A daze (kind 12) does not stand beside kinds 6, 7, 8 and 11: it does not
 take hold on a target with one of them and ends when one of them does.
+
+## What an action does to a target
+
+`btlActionApplyToTarget` is where all of the above comes together. It runs once for each target after `btlRollHit`, rolls
+the rest, takes the HP off, queues what the player sees and notes what the action costs in press turns. The two games
+have the same function with the same steps; the source files are laid out alike, and `tests/behaviour/` compares both
+with retail.
+
+1. **Rolls.** The affinity rate, the ailments, the ailments cured and the critical. A critical hit multiplies the
+   damage by 1.5 in IV and a weakness by 1.25. Apocalypse favours the party: 1.3 and 1.2
+   for its attacks, 1.1 for those of the others (`mathScaleByCategoryEnabled`, `mathScaleByCategory`). A counter is
+   scaled by its passive skill (`counter.damagePercent`).
+2. **The affinity's answer** (`answerAffinity`). Repelled: the action lands on its user instead, without the critical
+   and with new ailment rolls. Drained: the damage heals the target. Nulled: nothing is lost. All three cut the action
+   to one hit, give the target a chance to smirk and take the attacker's smirk. In Apocalypse
+   an attacker that already smirks is left alone.
+3. **The hits** (`applyHits`). Only the first hit of an action is critical. Ailments come with the last one, and the
+   hits stop when the target falls. The damage is 99999 at most.
+4. **Survival** (`surviveBlow`). A passive skill can save the target from a blow that would defeat it, instant kills
+   included, once in an action.
+5. **Drains.** Healing goes to the target, a share of the damage to the attacker.
+6. **Stat changes** (`changeStats`). A skill whose changes are all at their limits already counts as wasted.
+7. **Counters.** Only attacks that count as physical are countered, by the target first and then by its allies.
+8. **The fall** (`defeatTarget`): rewards, the battle's special win conditions and its event script.
+
+### Press turns
+
+Each target raises `turnResult` of the acting unit to one of these, so the worst target decides (`BtlTurnResult` in
+`battle/BtlActionResult.h`):
+
+| Value | Meaning |
+|---|---|
+| 0 | nothing special |
+| 2 | hit a weakness |
+| 3 | critical hit |
+| 4 | no effect |
+| 5 | missed |
+| 6 | nulled |
+| 7 | repelled |
+| 8 | drained |
+
+An action on one's own side counts as 0 when it is repelled, drained or nulled; in Apocalypse also when it is critical
+or meets a weakness. What the numbers cost is worked out later, by the code that ends the turn.
+
+### Only in one of the games
+
+- In IV one kind of quest makes the guest take a share of the damage the hero takes (`hurtGuest`).
+- In Apocalypse, while game flag 0x591 is set, only enemies can fall.
+- Some Apocalypse skills lower a random resistance of the target (`lowerResistance`). A combatant with property 23
+  changes its weakness to another element each time it is hit on it (`moveWeakness`).
+- Apocalypse has two more answers beside counters: one to normal attacks (`btlGetAttackAnswerSkill`) and one to a hit on
+  a weakness, once for each target (`btlHasWeaknessAnswer`).
+- Apocalypse holds everything back until the attacker's motion has run (`getMotionDelay`).

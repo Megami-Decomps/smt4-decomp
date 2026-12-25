@@ -7,8 +7,8 @@ struct SlotManager;
 extern "C" {
 extern u32 g_btlScriptUnit;
 void btlSlotManagerResetAll(SlotManager *manager);
-void btlQueueKeyedScalarReflectAction(s32, void *, u32, s32, s32, s32, s32);
-void FUN_002551ac(s32, void *, BtlActionRecord *, s32, s32, s32, s32, s32, s32,
+void btlQueueKeyedScalarReflectAction(s32, void *, u32, s32, s32, s32, s32); // declcheck: local (the shared declaration does not compile here or changes this unit)
+void btlQueueHit(s32, void *, BtlActionRecord *, s32, s32, s32, s32, s32, s32, // declcheck: local (the shared declaration does not compile here or changes this unit)
                   s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 // Apply scripted party damage without reducing an eligible target below one HP.
@@ -32,7 +32,7 @@ u32 scrBattleDamagePartyHp()
             btlSlotManagerResetAll(reinterpret_cast<SlotManager *>(btlGetMainState()));
             battle = btlGetMainState();
             BtlActionRecord *unit = &battle->actions[target->ids[0]];
-            FUN_002551ac(0, source, unit, 0, damage, -1, -1, target->data.hp, target->data.maxHp,
+            btlQueueHit(0, source, unit, 0, damage, -1, -1, target->data.hp, target->data.maxHp,
                           0, 0, 0, 0, 1, 0, slot << 3, slot << 3, slot << 3, slot << 3, 1, 0, 1, 1, 0, 1);
             btlQueueKeyedScalarReflectAction(0, source, 0x1000185, 0, 0, 0, 0);
         }

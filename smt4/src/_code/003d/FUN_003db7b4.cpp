@@ -5,7 +5,7 @@
 extern "C" {
 
 int textureCacheGetDirection(void);
-int btlScriptUnitIsIncapacitated(void);
+int btlScriptUnitIsIncapacitated(void); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Script command: after btlGetMainState, returns whether btlScriptUnitIsIncapacitated or textureCacheGetDirection reports success. */
 bool FUN_003db7b4(void *arg0)

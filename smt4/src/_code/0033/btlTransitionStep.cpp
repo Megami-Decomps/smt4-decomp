@@ -4,9 +4,9 @@
 #include "gamedata/GameDataAccess.h"
 #include "shard/GameDataBlocks.h"
 #include "AsdSDK/Source/Sys/File/AsdLoadFile.h"
+#include "battle/BtlEffectGlobal.h"
 
 extern "C" {
-extern void *g_btlAux;
 extern const char DAT_00400a08[];
 extern const char DAT_004009cc[];
 extern const char DAT_004009e8[];

@@ -10,7 +10,7 @@ void bitsAt60Set(SlotRecordA *, u16);
 s32 bitsAt60Test(SlotRecordA *, u16);
 void FUN_004fcffc(u32, ScriptUnit *, BattleRosterRecordA *, u32);
 void FUN_004fdb18(u32, ScriptUnit *, BattleRosterRecordA *, u32, u32);
-void btlQueueActionMessage(u32, ScriptUnit *, u32, u32, u32, u32, u32);
+void btlQueueActionMessage(u32, ScriptUnit *, u32, u32, u32, u32, u32); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 /* Script command: sets or clears a status bit on a battle unit (targets below 109) or on a save slot's record,
  * and announces it when the bit was set. */

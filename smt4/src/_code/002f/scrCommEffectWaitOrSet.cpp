@@ -6,7 +6,7 @@ struct EffectCommandState {
 };
 
 extern "C" {
-extern EffectCommandState* g_btlAux;
+extern EffectCommandState* g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 u32 scrGetArg(u32 index);
 s32 btlEffectStateIsWaitEligible(EffectCommandState* state);
 void btlActionControllerStartSequence(EffectCommandState* state, s32 first, u32 second);

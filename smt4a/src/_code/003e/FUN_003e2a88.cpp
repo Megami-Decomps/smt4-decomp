@@ -11,7 +11,7 @@ void FUN_004aa2e0(BtlUiA *ui, s32 mode);
 void btlCameraStartMove(void *camera, s32 duration);
 s32 btlPollVersionedEffectTexture(BtlAuxA *effects);
 u32 effectRequestByName(void *effects, const char *name);
-extern BtlAuxA *g_btlAux;
+extern BtlAuxA *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 extern const char DAT_00528548[];
 
 // Wait for the Ancient effect, initialize the battle state masks, and advance the step.

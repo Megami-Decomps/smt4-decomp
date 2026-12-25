@@ -1,6 +1,7 @@
 #include "battle/BtlMainAccess.h"
 #include "common.h"
 #include <string.h>
+#include "battle/BtlMainQueries.h"
 
 struct BtlMainState;
 
@@ -26,7 +27,6 @@ static __inline EffectNameEntryView *effectNameTableGetEntry(EffectNameTableView
     return &table->entries[index];
 }
 extern "C" {
-s32 btlScriptUnitIsIncapacitated(BtlMainState *mainState);
 extern BattleEffectView g_btlEffect;
 }
 

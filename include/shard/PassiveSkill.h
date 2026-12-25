@@ -35,6 +35,10 @@ struct PassiveSkillRecord {
             /* 0x33 */ u8 hidesWeakness;  /* attacks do not count as hitting a weakness while the holder has no ailment */
         } rolls;                          /* what the hit, critical and ailment rolls read */
         struct {
+            u8 unk28[5];
+            /* 0x2D */ u8 damagePercent;  /* the damage of the attack the passive answers with, 0: unchanged */
+        } counter;
+        struct {
             u8 unk28[0xE];
             /* 0x36 */ u16 percent;
         } scaling;
@@ -72,7 +76,7 @@ typedef char PassiveSkillRecordCategoryOffsetCheck[
 typedef char PassiveSkillRecordRankOffsetCheck[
     offsetof(PassiveSkillRecord, rank.tier) == 0x35 && sizeof(PassiveSkillRecord) == 0x3C ? 1 : -1];
 typedef char PassiveSkillRecordScalingOffsetCheck[
-    offsetof(PassiveSkillRecord, scaling.percent) == 0x36 && sizeof(PassiveSkillRecord) == 0x3C ? 1 : -1];
+    offsetof(PassiveSkillRecord, scaling.percent) == 0x36 && offsetof(PassiveSkillRecord, counter.damagePercent) == 0x2D && sizeof(PassiveSkillRecord) == 0x3C ? 1 : -1];
 
 /* A skill list entry: the skill id and the unit that holds it (negative for none). */
 struct SkillListEntry {

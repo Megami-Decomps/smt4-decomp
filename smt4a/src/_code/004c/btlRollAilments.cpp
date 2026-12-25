@@ -5,9 +5,9 @@
 #include "code/Code0019_Smt4a.h"
 #include "gamedata/GameDataAccess_VariantG.h"
 #include "shard/W9_W9Match7_ModifierLists.h"
+#include "battle/BtlActionResolve.h"
 
 extern "C" {
-s32 FUN_003f21ec(BtlMainStateA *battle);
 s32 lcgRandomBetween(s32 minimum, s32 maximum);
 s32 skillSumAffinityBonuses(const SkillDataRecordA *skill, s32 affinity, s32 kind);
 s32 skillSumRankBonuses(const SkillDataRecordA *skill, s32 rank, s32 kind);

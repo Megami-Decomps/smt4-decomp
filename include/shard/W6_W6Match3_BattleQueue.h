@@ -11,7 +11,7 @@ extern "C" void btlPruneInvalidQueuedEntries(BtlMainState* state);
 extern "C" {
 #endif
 
-u32 btlQueueParamLimitForKind(u32 kind);
+u32 btlGetStatMaximum(u32 kind);
 
 #ifdef __cplusplus
 }

@@ -22,7 +22,7 @@ typedef char BattleEventCandidateOffsets[
 
 extern "C" {
 s32 FUN_004d7a70(BtlEvent *, s32, s32, s32);
-s32 btlStateHasSelectionGateFlag(BattleEventOwnerView *);
+s32 btlStateHasSelectionGateFlag(BattleEventOwnerView *); // declcheck: local (kept as drafted until this unit is rewritten)
 s32 isEntryUsable(BtlEvent *);
 extern BtlEvent *g_btlEvent;
 

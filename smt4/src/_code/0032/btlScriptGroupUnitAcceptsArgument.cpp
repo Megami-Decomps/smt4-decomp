@@ -1,12 +1,12 @@
 #include "battle/BtlEntry.h"
 #include "battle/btlMain.h"
 #include "battle/BtlMainAccess.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 u32 scrGetArg(u32 index);
 u32 btlScriptResolveGroupArg(u32 group);
 void btlSideGetEntryRange(u32 group, s32 *first, s32 *count);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *battle);
 s32 btlEntryHasActionSkillCategory(BtlEntry *entry, u32 argument);
 void scrSetResult(s32 value);
 

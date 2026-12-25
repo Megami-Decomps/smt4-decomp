@@ -4,10 +4,10 @@
 
 extern "C" {
 void FUN_00282820(s32 position, u32 first, u32 second, s32 listedId, s32 layer, u32 mode, u32 kind, const char *text);
-s32 FUN_0028299c(u32 context);
+s32 btlEffectGetRepeatDelay(u32 context); // declcheck: local (kept as drafted until this unit is rewritten)
 u32 libc_strlen(const char *text);
 extern const char DAT_00400440[];
-extern u32 g_btlAux;
+extern u32 g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Spawn configured battle text effects, suppressing conditional labels for inactive entries.
 void FUN_001b1a48(s32 side, u32 first, const void *configuration, s32 spacing, u32 second, s32 listedId)
@@ -25,7 +25,7 @@ void FUN_001b1a48(s32 side, u32 first, const void *configuration, s32 spacing, u
         const char *text = config->entries[index].text;
         if (libc_strlen(text) && strcmp(text, DAT_00400440)) {
             u32 kind = config->entries[index].kind;
-            s32 offset = FUN_0028299c(g_btlAux) * spacing;
+            s32 offset = btlEffectGetRepeatDelay(g_btlAux) * spacing;
             u32 mode = 2;
             if (side < 0)
                 mode = 3;

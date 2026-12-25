@@ -1,6 +1,7 @@
 /* NON_MATCHING: current/previous frame registers allocate r1/r0 instead of retail's r0/r1 (cascading into the cue-offset select registers); range-call arguments, loop count compare and stack setup match. */
 #include "battle/btlMain.h"
 #include "shard/W6_W6Match2_AnimationVisualState.h"
+#include "battle/BtlActionResolve.h"
 
 struct BattleAnimationCue {
     s16 first;
@@ -49,7 +50,6 @@ void FUN_00420f08(AnimationVisualState *);
 s32 FUN_004f5238(BtlAuxA *, u32, u32, s32, s32, u32, s32, u32, u32, f32, f32);
 void actionSequenceTriggerRangeAnimation(BtlAuxA *, s32, s32);
 void FUN_004fa414(BtlAuxA *);
-u32 btlQueueActionMessage(s16, u32, u32, s32, s32, s32, s32);
 
 void btlUpdateAttackAnimation(BtlAuxA *battle)
 {

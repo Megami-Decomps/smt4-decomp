@@ -1,9 +1,9 @@
 #include "battle/ReserveEditor.h"
 #include "battle/btlMain.h"
+#include "battle/BtlEffectGlobal.h"
 
 extern "C" {
 extern s32 DAT_00571140;
-extern BtlAuxA *g_btlAux;
 u32 asdListBoxGetSelectedItemId(u32);
 s32 *asdListBoxGetIntValuePtr(u32, s32);
 f32 *asdListBoxGetFloatValuePtr(u32, s32);

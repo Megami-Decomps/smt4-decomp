@@ -4,7 +4,7 @@
 
 extern "C" {
 
-s32 btlScriptUnitIsIncapacitated(void);
+s32 btlScriptUnitIsIncapacitated(void); // declcheck: local (the shared declaration does not compile here or changes this unit)
 u8 FUN_00249e54(u8 state, u8 *name);
 void btlEffectResolveNames(BattleVersionResources *resources);
 void btlEffectLoadVersionedResources(BattleVersionResources *resources);

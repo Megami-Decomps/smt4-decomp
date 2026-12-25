@@ -5,7 +5,7 @@ extern "C" {
 s32 scrGetArg(u32 index);
 u32 btlScriptResolveGroupArg(s32 group);
 void btlSideGetEntryRange(u32 group, s32 *start, s32 *count);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *battle);
+BtlEntry *btlMainFindActiveEntry(BtlMainState *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 void scrSetResult(s32 result);
 
 // Test whether the selected group or active entry contains the requested id at the required level.

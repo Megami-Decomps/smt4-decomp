@@ -12,12 +12,12 @@ struct BtlUnit;
 
 extern "C" {
 extern u32 g_btlScriptUnit;
-u32 btlReflectQueueTargetEntryAction(s16 priority, s16 mode, BtlUnit* source,
+u32 btlReflectQueueTargetEntryAction(s16 priority, s16 mode, BtlUnit* source, // declcheck: local (the shared declaration does not compile here or changes this unit)
                  BtlActionRecord* target, s32 kind);
 u32 FUN_00246d38(s16 priority, BtlUnit* source, BtlActionRecord* target, u32 mask);
 u32 FUN_00246e24(s16 priority, BtlUnit* source, BtlActionRecord* target,
                  u32 mask, s32 updateGroup);
-u32 btlQueueKeyedScalarReflectAction(s16 priority, BtlUnit* source, u32 message,
+u32 btlQueueKeyedScalarReflectAction(s16 priority, BtlUnit* source, u32 message, // declcheck: local (the shared declaration does not compile here or changes this unit)
                  s32 value, s32 option, s32 extra, s32 flags);
 
 // Apply or remove the selected status on each active front-line party member.

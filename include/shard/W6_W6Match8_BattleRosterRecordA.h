@@ -49,6 +49,14 @@ struct BattleRosterRecordA {
             /* 0x068 */ s16 combatantIndex;
             /* 0x06A */ s16 parameterIndex;
         } combatant;
+        struct {                              /* what an action reads of its user and targets */
+            /* 0x000 */ u8 unk000[0x50];
+            /* 0x050 */ u32 status;           /* 0x400: the model is on screen, 0x800000: hit while down */
+            /* 0x054 */ u8 unk054[0x10];
+            /* 0x064 */ s32 delay;
+            /* 0x068 */ s16 combatantIndex;
+            /* 0x06A */ s16 listedId;
+        } action;
         /* What the summon effect sets on the record it takes (btlSummonLoadAndSpawn). */
         struct {
             /* 0x000 */ u8 unk000[0xC];

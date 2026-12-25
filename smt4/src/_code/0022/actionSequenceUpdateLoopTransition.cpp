@@ -1,5 +1,6 @@
 /* NON_MATCHING: completion-condition lowering and frame/register allocation differ; -O2 candidate. */
 #include "shard/W6_W6Match6_ActionController.h"
+#include "battle/BtlActionResolve.h"
 
 extern "C" {
 s32 state2CIs4(void *);
@@ -8,7 +9,6 @@ void actionSequenceTriggerRangeAnimation(ActionController *, s16, s32);
 void FUN_0023c700(ActionController *, s32, s32, s32, s32, s32, f32, f32);
 void animationSelectThirdPart(void *);
 void actionSequenceDispatchTriggers(ActionController *);
-void btlQueueKeyedScalarReflectAction(s32, s32, u32, s32, s32, s32, s32);
 
 // Track animation loops and enter the next action phase when playback finishes.
 void actionSequenceUpdateLoopTransition(ActionController *controller)

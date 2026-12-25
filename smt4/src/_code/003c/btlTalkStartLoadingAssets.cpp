@@ -13,7 +13,7 @@ extern const char *const DAT_00439b70[];
 static const char sTonePathFormat[] = "battle/talk/Tone%s.tbb";
 extern const char DAT_004017c0[];
 extern const char DAT_004017ac[];
-extern u32 g_btlAux;
+extern u32 g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 void btlEffectLoadTransitionFiles(u32 value);
 s32 FUN_00256940(BtlMainState *battle, BtlMainState *owner, u32 flags);
 void btlReflectQueueKind34(u32 first, u32 second);

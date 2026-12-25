@@ -18,7 +18,7 @@ typedef struct BtlUnitTable {
     /* 0x5A8 */ BtlSlot slots[BTL_SLOT_COUNT];
 } BtlUnitTable;
 
-/* Largest slot value among the used slots whose entry is in the battle and passes btlUnitIsDeadAndUncopied. */
+/* Largest slot value among the used slots whose entry is in the battle and passes btlUnitTargetIsDefeated. */
 s32 btlSlotsGetMaxValue(BtlMainState **state)
 {
     BtlUnitTable *table = reinterpret_cast<BtlUnitTable *>(btlUnitGet(reinterpret_cast<BtlMainState *const *>(state)));
@@ -29,7 +29,7 @@ s32 btlSlotsGetMaxValue(BtlMainState **state)
         if (table->slots[i].entry >= 0 || table->slots[i].value != 0) {
             BtlEntry *entry = &(*state)->entries[table->slots[i].entry];
 
-            if ((entry->flags & 1) != 0 && btlUnitIsDeadAndUncopied(state, (BtlUnit *)table, entry->ids[0]) == 0 && best < table->slots[i].value) {
+            if ((entry->flags & 1) != 0 && btlUnitTargetIsDefeated(state, (BtlUnit *)table, entry->ids[0]) == 0 && best < table->slots[i].value) {
                 best = table->slots[i].value;
             }
         }

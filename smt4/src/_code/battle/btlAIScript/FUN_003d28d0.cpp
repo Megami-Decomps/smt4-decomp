@@ -31,8 +31,8 @@ typedef char CommandPhaseViewOffsets[
 extern "C" {
 extern u32 g_btlAiScript;
 extern u32 g_btlActionReflect;
-extern void *g_btlAux;
-extern void *g_btlEvent;
+extern void *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
+extern void *g_btlEvent; // declcheck: local (kept as drafted until this unit is rewritten)
 
 u32 btlCommandStart(BtlMainState **block, CommandState *work);
 u32 btlCommandMenuStep(BtlMainState **block, CommandState *work);

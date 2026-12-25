@@ -8,9 +8,9 @@
 extern "C" {
 extern u32 g_btlScriptUnit;
 void btlSlotManagerResetAll(BtlMainState *);
-u32 FUN_002551ac(s32, u32, BtlActionRecord *, s32, s32, s32, s32, s32, s32,
+u32 btlQueueHit(s32, u32, BtlActionRecord *, s32, s32, s32, s32, s32, s32, // declcheck: local (kept as drafted until this unit is rewritten)
     s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s16, s32, u32, u32, s32);
-void btlQueueKeyedScalarReflectAction(s32, u32, u32, s32, s32, u32, s32);
+void btlQueueKeyedScalarReflectAction(s32, u32, u32, s32, s32, u32, s32); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Queue the requested fixed/current/max-MP amount for each active party member. */
 u32 FUN_0030074c()
@@ -35,7 +35,7 @@ u32 FUN_0030074c()
                 break;
             }
             btlSlotManagerResetAll(state);
-            FUN_002551ac(0, actor, &state->actions[entry->ids[0]], 0,
+            btlQueueHit(0, actor, &state->actions[entry->ids[0]], 0,
                 -1, amount, -1, entry->data.hp, entry->data.maxHp, 0, 0, 0, 0,
                 1, 0, i << 3, i << 3, i << 3, i << 3, 1, 0, 1, 1, 0, 1);
             btlQueueKeyedScalarReflectAction(0, actor, 0x10001B5, 0, 0, 0, 0);

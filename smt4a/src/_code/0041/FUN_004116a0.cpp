@@ -19,7 +19,7 @@ struct ScriptOwner {
 };
 
 extern "C" {
-extern u32 g_btlAux;
+extern u32 g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 
 void asdMemFree(void *block);
 void FUN_004f85c8(u32 aux, s32 value);

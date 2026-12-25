@@ -7,10 +7,10 @@
 #include "battle/BtlUiGlobal.h"
 #include "battle/BattleEventAction.h"
 #include "script/scrScriptProcess.h"
+#include "battle/BtlEffectGlobal.h"
 
 extern "C" {
 extern BattleActionCamera *g_btlCamera;
-extern void *g_btlAux;
 s32 btlCameraCanAdvance(BattleActionCamera *camera, BtlMainStateA *battle, s32 flags);
 void btlQueueDuplicateSuppressedAction(s32, s32, s32);
 void btlPlayMenuConfirmSe(s32 mode);

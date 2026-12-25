@@ -1,12 +1,12 @@
 #include "battle/EntryStats.h"
 #include "battle/btlMain.h"
 #include "battle/BtlMainAccess.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 s32 scrGetArg(u32 index);
 u32 btlScriptResolveGroupArg(s32 group);
 void btlSideGetEntryRange(u32 group, s32 *start, s32 *count);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *battle);
 void scrSetResult(s32 result);
 
 // Find a member of the specified unit kind whose current HP percentage is below the threshold.

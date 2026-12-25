@@ -7,9 +7,9 @@
 #include "code/Code0023.h"
 
 extern "C" {
-extern void *g_btlEvent;
+extern void *g_btlEvent; // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern void *g_btlActionReflect;
-extern void *g_btlAux;
+extern void *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 isEntryUsable(void *event); // declcheck: local (the shared declaration in code/Code0027.h does not compile here: argument of type "void *" is incompatible with parameter of type "int *")
 s32 btlEventSelectTrigger(void *event, u32 kind, s32 index, u32 flags);
 void frameTexApplyMode(u32 mode);

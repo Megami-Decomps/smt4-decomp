@@ -24,7 +24,7 @@ s32 libc_strlen(const char *s);
 void btlEventUpdateCurrentWork(void);
 void btlEventDestroy(void);
 
-extern EventState001e2240 *g_btlEvent; /* 0x435d48 */
+extern EventState001e2240 *g_btlEvent; /* 0x435d48 */ // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern char DAT_00400988[]; /* 0x400988 */
 
 /* Creates the battle event's "btlEvent Calc" draw task and its state block, which starts active when the task has a script. */

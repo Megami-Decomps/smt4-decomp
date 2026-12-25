@@ -90,7 +90,7 @@ void FUN_003cf4f8(EnemyAiContext *context, EnemyTurnWork *work, TargetCandidate 
     }
     for (s32 target = 0; target < 0x6D; target++) {
         if (work->allowed[target] &&
-            ((context->battle->entries[target].flags & 0x40) || btlUnitIsDeadAndUncopied(&context->battle, (BtlUnit *)work, target)))
+            ((context->battle->entries[target].flags & 0x40) || btlUnitTargetIsDefeated(&context->battle, (BtlUnit *)work, target)))
             work->allowed[target] = 0;
     }
     if (pickOne) {

@@ -80,7 +80,7 @@ s32 btlScriptGetSelectedSkillDemonId(BtlMainStateA *battle);
 s32 FUN_003f23fc(BtlMainStateA *battle);
 s32 FUN_003e84fc(BtlMainStateA *battle);
 s32 FUN_003f25e8(BtlMainStateA *battle);
-s32 btlStateHasSelectionGateFlag(BtlMainStateA *battle);
+s32 btlStateHasSelectionGateFlag(BtlMainStateA *battle); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void btlUiQueueMenuAction(BtlUiA *uiBlock, s32 action, s32 a);
 void FUN_004eb838(BattleUnitRecordState *units, BtlAiCommand *cmd);
 

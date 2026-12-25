@@ -8,12 +8,12 @@
 
 extern "C" {
 extern u32 g_btlEvent;
-extern BtlEffectOwnerA *g_btlAux;
+extern BtlEffectOwnerA *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 extern BattleMessageFlagMasks g_btlMessageFlagMasks;
 s32 isEntryUsable(u32 event);
 s32 FUN_004f5a78(BtlEffectOwnerA *owner);
 void btlAuxQueryCommonUpDownPair(s32 message, s32 enabled);
-void btlReflectQueueParameterTargetWithFollowup(s32 slot, s32 mode, BattleRosterRecordA *record, u32 effect,
+void btlReflectQueueParameterTargetWithFollowup(s32 slot, s32 mode, BattleRosterRecordA *record, u32 effect, // declcheck: local (kept as drafted until this unit is rewritten)
     s32 message, s32 target, u32 flags);
 void btlEmitMessageTableEntries(s32 message, ScriptUnit *unit, BtlEffectSlotBlock *slots,
     s32 entry, s32 first, s32 second);

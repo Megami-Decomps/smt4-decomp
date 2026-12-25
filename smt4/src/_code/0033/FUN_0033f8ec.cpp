@@ -3,8 +3,8 @@
 #include "battle/btlHelp.h"
 
 extern "C" {
-extern u32 btlQueueParamLimitForKind(u32 kind);
-extern s32 mapCategoryToDestinationGroup(u32 stat);
+extern u32 btlGetStatMaximum(u32 kind); // declcheck: local (kept as drafted until this unit is rewritten)
+extern s32 btlGetStatMinimum(u32 stat); // declcheck: local (kept as drafted until this unit is rewritten)
 }
 
 /* A battle entry; its id selects the stat row. */
@@ -26,13 +26,13 @@ static __inline bool statMeetsCondition(s16 value, s32 condition, u32 stat)
         return value <= 0;
     }
     if (condition > 0) {
-        s16 cap = (s16)btlQueueParamLimitForKind(stat);
+        s16 cap = (s16)btlGetStatMaximum(stat);
         return value >= cap;
     }
     if (condition >= 0) {
         return false;
     }
-    s16 floor = (s16)mapCategoryToDestinationGroup(stat);
+    s16 floor = (s16)btlGetStatMinimum(stat);
     return floor >= value;
 }
 

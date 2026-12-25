@@ -1,7 +1,7 @@
 /* NON_MATCHING: the logic is retail's (tools/behave.py: same calls and result in every run); the code is not yet. */
 #include "battle/BtlRolls.h"
+#include "battle/BtlActionResolve.h"
 
-extern "C" s32 mapCategoryToDestinationGroup(s32 category);
 
 /* Whether a passive skill of the target hides its weaknesses, which it does while the target has no ailment. */
 static __inline bool hidesWeakness(const BtlEntry *target)
@@ -146,7 +146,7 @@ extern "C" s32 btlRollCritical(u32 skillId, s32 equipmentId, s32 itemId, s32 att
     }
     if ((s32)randRange(99) <= chance)
         return BTL_CRITICAL_HIT;
-    s32 value = mapCategoryToDestinationGroup(26);
+    s32 value = btlGetStatMinimum(26);
     BtlEntry *entry = btlMainFindEntryByListedId(btlGetMainState(), attackerId);
     if (entry != NULL)
         reinterpret_cast<s16 *>(entry->stat)[26] = value;

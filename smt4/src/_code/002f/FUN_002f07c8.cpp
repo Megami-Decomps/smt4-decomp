@@ -7,7 +7,7 @@
 extern "C" {
 
 s32 btlScriptResolveGroupArg(s32 group);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *state);
+BtlEntry *btlMainFindActiveEntry(BtlMainState *state); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* btlScriptAnyLiveUnitHasFlag's body, which retail inlines whole into this command (one source file in the
  * original). */

@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void btlAdjustPropertyClamped(s32 id, s32 arg1, s32 arg2, s32 arg3);
+void btlAdjustPropertyClamped(s32 id, s32 arg1, s32 arg2, s32 arg3); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Runs btlAdjustPropertyClamped(id, 24, 1, 0) on every battle entry whose mask passes the eligibility presets. */
 u32 FUN_003b8c60(void)

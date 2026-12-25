@@ -31,7 +31,7 @@ typedef struct {
 } param_3_stack;
 
 extern unsigned int g_btlActionReflect; /* 0x5712f0 */
-extern int g_btlAux; /* 0x573808 */
+extern int g_btlAux; /* 0x573808 */ // declcheck: local (kept as drafted until this unit is rewritten)
 extern unsigned int DAT_00573858; /* 0x573858 */
 extern unsigned int DAT_0057385c; /* 0x57385c */
 extern unsigned int DAT_00573878; /* 0x573878 */

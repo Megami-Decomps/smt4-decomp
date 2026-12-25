@@ -8,11 +8,11 @@ extern "C" {
 
 int btlSlotManagerResetStates(void);
 int bitsAt60Set(...);
-int btlQueueActionMessage(...);
+int btlQueueActionMessage(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlQueueKeyedScalarReflectAction(...);
 int btlReflectCreateKind10(...);
 int btlQueueUniqueScalarAction(...);
-int btlAdjustPropertyAndQueueAction(int, unsigned int, int, int, int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int);
+int btlQueueHit(int, unsigned int, int, int, int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* stack frame of void: 18 slot(s), 72 byte(s) */
 typedef struct {
@@ -48,7 +48,7 @@ extern int scrGetArg(unsigned int);
 /* Supplied declaration required: btlQueueKeyedScalarReflectAction. */
 /* Supplied declaration required: btlReflectCreateKind10. */
 /* Supplied declaration required: btlQueueUniqueScalarAction. */
-/* Supplied declaration required: btlAdjustPropertyAndQueueAction. */
+/* Supplied declaration required: btlQueueHit. */
 
 
 unsigned int FUN_002f8edc(void)
@@ -69,7 +69,7 @@ unsigned int FUN_002f8edc(void)
     btlMainFindEntryByListedId(reinterpret_cast<BtlMainStateA *>(temp_v2), temp_v0);
     reinterpret_cast<int>(btlGetMainState());
     btlSlotManagerResetStates();
-    btlAdjustPropertyAndQueueAction(0,temp_v1,0,temp_v3,0,*(unsigned int *)(temp_v2 + 0x25c),0xffffffff,0xffffffff,
+    btlQueueHit(0,temp_v1,0,temp_v3,0,*(unsigned int *)(temp_v2 + 0x25c),0xffffffff,0xffffffff,
                  *(unsigned int *)(temp_v2 + 600),*(unsigned int *)(temp_v2 + 0x25c),0,0,1,0,0,0,0,0,0,0,1,0
                  ,1,1,0,1);
     btlQueueKeyedScalarReflectAction(0x19,temp_v1,temp_v3,0);

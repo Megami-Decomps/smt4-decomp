@@ -22,7 +22,7 @@ typedef struct BtlFlagWord {
 
 extern BtlFlagWord DAT_005715d0[5];
 extern const char DAT_0052801c[];
-extern u32 g_btlAux;
+extern u32 g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 
 s32 dialogIsActive(void);
 void dialogClose(s32 arg);

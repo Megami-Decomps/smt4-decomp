@@ -3,7 +3,7 @@
 #include "battle/BtlMainAccess.h"
 
 extern "C" {
-BtlEntry *btlMainFindActiveEntry(BtlMainState *);
+BtlEntry *btlMainFindActiveEntry(BtlMainState *); // declcheck: local (kept as drafted until this unit is rewritten)
 u32 scrGetArg(s32);
 u32 btlScriptResolveGroupArg(u32);
 void btlSideGetEntryRange(u32, s32 *, s32 *);

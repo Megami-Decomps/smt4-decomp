@@ -24,11 +24,11 @@ static __inline bool statChangeApplies(u32 property, s32 change, s16 value)
         if (value > 0)
             applies = true;
     } else if (change > 0) {
-        if (value < (s16)btlGetPropertyMaximum(property))
+        if (value < (s16)btlGetStatMaximum(property))
             applies = true;
     } else if (change >= 0) {
         applies = true;
-    } else if ((s16)mapCategoryToDestinationGroup(property) < value) {
+    } else if ((s16)btlGetStatMinimum(property) < value) {
         applies = true;
     }
     return applies;

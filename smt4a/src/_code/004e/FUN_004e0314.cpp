@@ -48,8 +48,8 @@ extern void *g_btlActionReflect;
 s32 chainCountIdUnflagged(void *owner);
 BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlMainStateA *state);
 u32 FUN_004c9160(s32 kind, void *object, s32 mode, s32 option);
-void FUN_004fe764(s32 unit, CommandMenu *menu, s32 target, s32 value, s32 mode);
-void btlQueueActionMessage(s32 actor, CommandMenu *menu, u32 options, s32 a, s32 b, s32 c, s32 d);
+void btlReflectInitKind10(s32 unit, CommandMenu *menu, s32 target, s32 value, s32 mode); // declcheck: local (kept as drafted until this unit is rewritten)
+void btlQueueActionMessage(s32 actor, CommandMenu *menu, u32 options, s32 a, s32 b, s32 c, s32 d); // declcheck: local (kept as drafted until this unit is rewritten)
 void btlEntryRemove(s32 index, s32 a, s32 b, s32 c);
 void FUN_004fcf0c(s32 row, CommandMenu *menu, s32 first, s32 slot, s32 member, s32 last);
 void FUN_003f1b3c(BtlMainStateA *state, s32 section, s32 kind, u32 *effect, u32 *sound);
@@ -79,7 +79,7 @@ u32 FUN_004e0314(BattleMenuOwner *owner, CommandMenu *menu)
         }
         BtlCombatantEntryA *current = btlFindFirstEntryMatchingCategoryAndRequiredMask(owner->state);
         FUN_004c9160(0x38, current, 0, 1);
-        FUN_004fe764(0, menu, 0, 10, 6);
+        btlReflectInitKind10(0, menu, 0, 10, 6);
         btlQueueActionMessage(0, menu, 0x1000296, 0, 1, 0, 0);
         for (s32 i = 0; i < 109; i++) {
             BtlCombatantEntryA *entry = &owner->state->entries[i];

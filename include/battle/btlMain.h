@@ -159,6 +159,11 @@ typedef struct BtlMainState {
         } slotSkills;
         struct {
             u8 prefix[0xB8];
+            /* 0x00B8 */ s32 kind;     /* what ends the battle with result 13 when an enemy falls: 1 any blow that was
+                                        * not repelled, 2 a blow without ailments */
+        } winCondition;
+        struct {
+            u8 prefix[0xB8];
             /* 0x00B8 */ u32 mapId;
             /* 0x00BC */ u32 spawnId;
         } scenarioLocation;       /* the map start restored from battle/Systematic.tbb */

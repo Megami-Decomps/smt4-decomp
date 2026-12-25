@@ -11,7 +11,7 @@ int FUN_003edaf0(unsigned int *, int);
 int btlMainFindFreeCombatantEntry(void);
 int FUN_0041a7dc(int);
 int FUN_004c3d00(unsigned int *);
-int btlAdjustPropertyClamped(int, int, unsigned int *, int);
+int btlAdjustPropertyClamped(int, int, unsigned int *, int); // declcheck: local (kept as drafted until this unit is rewritten)
 int clearTwoWords(int);
 int __aeabi_memcpy4(unsigned int *, int, int);
 

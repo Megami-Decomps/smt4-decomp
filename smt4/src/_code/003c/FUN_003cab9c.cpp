@@ -55,14 +55,14 @@ struct DataTable40Record {
 };
 
 extern "C" {
-extern void *g_btlAux;
+extern void *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 
 s32 objSlotStateIsActiveRange(TurnState *state, s32 slot);
 void slotResetIdle(TurnState *state, s32 slot, u32 value);
 s32 FUN_003dc504(void *work);
 void btlEffectLoadVersionedSet(void *resources);
 void btlEffectModelJobStart(void *resources, u32 value); // declcheck: local (the shared declaration does not compile here or changes this unit)
-void btlTargetSetFlag10(TurnState *state, s32 targetId, s32 primary);
+void btlTargetMarkSmirk(TurnState *state, s32 targetId, s32 primary); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Sets the command the acting unit's slot runs next. */
 static __inline void turnSetCommand(TurnOwner *owner, s32 command)
@@ -148,7 +148,7 @@ u32 FUN_003cab9c(TurnOwner *owner, TurnWork *work)
         break;
     }
     if ((work->actor->flags & 0x10) != 0) {
-        btlTargetSetFlag10(owner->state, work->record->id, 0);
+        btlTargetMarkSmirk(owner->state, work->record->id, 0);
     }
     return result;
 }

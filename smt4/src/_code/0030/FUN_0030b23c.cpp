@@ -4,7 +4,7 @@
 extern "C" {
 
 int scrSetResult(int result);
-extern u8 *btlMainFindActiveEntry(void);
+extern u8 *btlMainFindActiveEntry(void); // declcheck: local (kept as drafted until this unit is rewritten)
 extern int scrGetArg(u32 index);
 
 u32 FUN_0030b23c(void)

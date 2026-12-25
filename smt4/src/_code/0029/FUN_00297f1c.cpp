@@ -6,7 +6,7 @@
 extern "C" {
 void FUN_0028cf30(PlayScene *scene, u32 argument, u32 flag);
 void FUN_0028e9ec(PlayScene *scene);
-s32 btlScriptUnitIsIncapacitated(void);
+s32 btlScriptUnitIsIncapacitated(void); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_00297b94(PlayScene *scene, u32 first, u32 second);
 u32 FUN_00297ca4(PlayScene *scene, u32 flag);
 void playSceneSetState(PlayScene *scene, s32 state, s32 flag);

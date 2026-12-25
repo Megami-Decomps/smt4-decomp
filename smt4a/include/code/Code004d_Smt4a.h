@@ -2,7 +2,7 @@
 #include "common.h"
 
 /* Functions in the 0x004d0000 code block whose subsystem is not known yet; each declaration matches its definition. */
-struct EntryFUN_004d7a60;
+struct BattleRosterRecordA;
 struct CountAt30;
 struct Tree;
 struct PtrTable44;
@@ -11,7 +11,8 @@ extern "C" {
 
 u32 FUN_004d0420(u32 first,u32 second,u32 third,u32 fourth);
 
-void FUN_004d7a60(void *obj, EntryFUN_004d7a60 *entry, int arg);
+/* Whether the battle event script has a trigger for the target's defeat; `queryOnly`: without starting it. */
+s32 btlEventSelectDefeatTrigger(void *event, const BattleRosterRecordA *target, s32 queryOnly);
 
 void releaseEntriesA(CountAt30 *obj);
 

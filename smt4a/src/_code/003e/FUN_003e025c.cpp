@@ -34,7 +34,7 @@ typedef char BattleCameraViewOffsetsCheck[
 }
 
 extern "C" {
-extern BtlAuxA *g_btlAux;
+extern BtlAuxA *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 extern const char DAT_00528568[];
 BattleCameraDefinition *btlMotionFindSelection(BtlMainStateA *battle, u16 id); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void FUN_004f2abc(BtlCameraA *camera, const char *path);

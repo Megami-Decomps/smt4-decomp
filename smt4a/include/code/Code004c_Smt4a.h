@@ -10,7 +10,7 @@ extern "C" {
  * zero the body never reads (retail's `mov r1, #0` before the call, in IV's caller too). */
 StatGrowthParameters playerGetGrowthParameters(s32 unused);
 
-s32 mapCategoryToDestinationGroup(u32 category);
+s32 btlGetStatMinimum(u32 category);
 
 void NaviMain_ResetFlags(Flags4C *obj, u8 mode);
 

@@ -7,10 +7,10 @@ extern u32 g_btlScriptUnit;
 s32 scrGetArg(s32 index);
 u32 ailmentGetAffinitySlot(u32 category); // declcheck: local (kept as drafted until this unit is rewritten)
 u32 btlGetAffinity(s32 unit, u32 options, u32 slot, s32 mode, s32 fallback); // declcheck: local (kept as drafted until this unit is rewritten)
-void btlReflectQueueTargetEntryAction(s32 actor, s32 secondary, u32 options, void *target, s32 value, u16 extraId);
+void btlReflectQueueTargetEntryAction(s32 actor, s32 secondary, u32 options, void *target, s32 value, u16 extraId); // declcheck: local (kept as drafted until this unit is rewritten)
 u32 FUN_004fdb18(s16 actor, u32 options, BattleRosterRecordA *target, u32 mask, s32 checkStatus);
 u32 FUN_004fcffc(s16 actor, u32 options, void *target, u32 mask);
-void btlQueueActionMessage(s32 actor, u32 options, void *payload, s32 initializeValue,
+void btlQueueActionMessage(s32 actor, u32 options, void *payload, s32 initializeValue, // declcheck: local (kept as drafted until this unit is rewritten)
                  s32 suppressDuplicate, u32 parameterBits, s32 firstId);
 
 // Queue a script-requested status application/removal and its feedback action.

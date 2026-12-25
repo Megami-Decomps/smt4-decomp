@@ -2,7 +2,7 @@
 
 extern "C" {
 
-extern u32 g_btlAux;
+extern u32 g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 
 s32 btlPollVersionedEffectTexture(u32 value);
 

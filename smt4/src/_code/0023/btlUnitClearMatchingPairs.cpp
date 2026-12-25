@@ -3,7 +3,7 @@
 #include "shard/W6_W6Match4_UnitPairs.h"
 
 extern "C" {
-/* Clears every pair of the selected battle unit that matches (first, second). */
+/* Takes every note of that result for the target back. */
 void btlUnitClearMatchingPairs(void *contextHandle, s32 first, s32 second)
 {
     UnitPairTable *unit = reinterpret_cast<UnitPairTable *>(btlUnitGet(reinterpret_cast<BtlMainState *const *>(contextHandle)));

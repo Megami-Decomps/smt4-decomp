@@ -30,7 +30,7 @@ static inline u32 findActionSlot(BtlUi *ui)
 
 extern "C" {
 void cameraProjectToScreen(f32 *screen, s32 display, const ProjectionMatrices *camera, const f32 *world);
-s32 btlScriptUnitIsIncapacitated(void *owner);
+s32 btlScriptUnitIsIncapacitated(void *owner); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 // Reserve a screen-space action slot and mark the owner complete when the UI is already closing.
 u32 btlUiReserveActionSlot(u32 request, u32 *ownerFlags, f32 x, f32 y, f32 z)

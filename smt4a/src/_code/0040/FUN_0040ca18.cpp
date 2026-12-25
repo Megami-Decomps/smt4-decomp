@@ -51,9 +51,9 @@ extern s32 g_btlScriptUnit;
 
 s32 btlAiBestTargetScore(s32 unit);
 BtlUnit* btlUnitGet(s32 unit);
-ActionTarget* FUN_002c7bf4(void* request);
+ActionTarget* dataTable11FindById(void* request); // declcheck: local (kept as drafted until this unit is rewritten)
 s32 FUN_004ea5e8(s32 unit);
-void btlUnitClearMatchingPairs(s32 unit, s32 side, s32 score);
+void btlUnitClearMatchingPairs(s32 unit, s32 side, s32 score); // declcheck: local (kept as drafted until this unit is rewritten)
 s32 FUN_004c86ec(void* request);
 s32 FUN_004c600c(s32 side);
 void FUN_004c9160(s32 id, void* target, s32 arg, s32 flag);
@@ -81,7 +81,7 @@ void FUN_0040ca18(u32 unused, ActionStep* step)
         s32 score = btlAiBestTargetScore(g_btlScriptUnit);
         BtlUnit* unit = btlUnitGet(g_btlScriptUnit);
         if (score != 5) {
-            ActionTarget* record = FUN_002c7bf4(step->request);
+            ActionTarget* record = dataTable11FindById(step->request);
             if (record == NULL) return;
             u32 flags = record->flags;
             if ((flags & 0x20) != 0 && (unit->side->data.statusFlags & 0x10) == 0) return;

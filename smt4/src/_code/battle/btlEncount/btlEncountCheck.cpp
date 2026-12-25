@@ -1,13 +1,13 @@
 #include "battle/btlEncount.h"
 #include "battle/btlMain.h"
 #include "battle/BtlGlobals.h"
+#include "battle/BtlEffectGlobal.h"
 
 extern "C" {
 
 s32 jobIsValid(u32 job);
 
 extern s32 g_btlActionReflect;
-extern s32 g_btlAux;
 extern BtlEncount *g_btlEncount;
 
 /* 0 when the owner job is running with all battle state set up and either the no-encounter flag

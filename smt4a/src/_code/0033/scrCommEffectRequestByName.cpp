@@ -1,8 +1,8 @@
 #include "common.h"
+#include "battle/BtlEffectGlobal.h"
 
 extern "C" {
 
-extern void *g_btlAux; /* the battle auxiliary block */
 
 const char *scrGetArgString(u32 index);
 char *libc_strcpy(char *destination, const char *source);

@@ -58,7 +58,7 @@ extern "C" {
 
 void battleEncounterStepShowAmbushMarkers(BattleLoadState* state, BattleMain* battle);
 s32 pairedEntryTableContains(BattleMain* battle, u16 id);
-void btlQueueKeyedScalarReflectAction(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+void btlQueueKeyedScalarReflectAction(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g); // declcheck: local (kept as drafted until this unit is rewritten)
 void frameTexApplyMode(s32 mode);
 void FUN_00339e38(BattleMain* battle);
 void FUN_0033a01c(BattleMain* battle);

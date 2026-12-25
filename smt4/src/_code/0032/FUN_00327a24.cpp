@@ -5,7 +5,7 @@
 #include "script/ScriptArgs.h"
 extern "C" {
 s32 btlScriptResolveGroupArg(s32 group);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *state);
+BtlEntry *btlMainFindActiveEntry(BtlMainState *state); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Test whether a selected combatant has either alternate pending effect.
 u32 FUN_00327a24(void)

@@ -2,9 +2,9 @@
 #include "battle/btlMain.h"
 #include "battle/btlDebug.h"
 #include <string.h>
+#include "battle/BtlEffectGlobal.h"
 
 extern "C" {
-extern BtlAuxA* g_btlAux;
 
 /* Queues the reflect action of a message-table entry (kind 4 when the effect name has the prefix), flagging the
  * two special death motions. */

@@ -7,10 +7,10 @@
 
 extern "C" {
 
-int FUN_0023c0d0(...);
+int btlUnitChangeTargetHp(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int actionCreateKindSeventeen(...);
 int bgmSwitchCurrent(...);
-int btlQueueSkillReflectActions(...);
+int btlQueueHeal(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int gameMoneyAdd(...);
 int messageBannerSetCountdown(...);
 int messageDismissNumericBanner(...);
@@ -44,10 +44,10 @@ int FUN_0023c5c0(...);
 int btlReflectCreateKind18(...);
 int FUN_0023cd08(...);
 int FUN_0023f4e4(...);
-int btlQueueKeyedScalarReflectAction(...);
+int btlQueueKeyedScalarReflectAction(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlReflectQueueKind34(...);
 int FUN_0027e5e4(...);
-int btlScriptUnitIsIncapacitated(...);
+int btlScriptUnitIsIncapacitated(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_00338060(...);
 int FUN_003445f8(...);
 int btlUiInitializeDisplayChannel(...);
@@ -64,7 +64,7 @@ int transitionClearAxisVectors(...);
 int FUN_003d86a0(...);
 int btlReflectQueuePendingRosterFade(...);
 
-int btlUnitClearMatchingPairs(...);
+int btlUnitClearMatchingPairs(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int asdModelSetUnitSlotColor(...); // declcheck: local (the shared declaration does not compile here or changes this unit)
 int FUN_0023c700(...);
 int FUN_00244fb0(...);
@@ -99,14 +99,14 @@ typedef struct {
 } param_1_stack;
 
 extern int g_btlScriptUnit; /* 0x43427c */
-extern int g_btlAux; /* 0x435d18 */
+extern int g_btlAux; /* 0x435d18 */ // declcheck: local (kept as drafted until this unit is rewritten)
 extern int DAT_004398d4; /* 0x4398d4 */
 extern int g_btlUiBlock; /* 0x439ca8 */
 
 /* Unsupported intrinsic, declaration required: VectorSignedToFloat (CALLOTHER). */
 extern int scrRunOpcodesStub(unsigned int);
 /* Supplied declaration required: FUN_0020ffd8. */
-/* Supplied declaration required: FUN_0023c0d0. */
+/* Supplied declaration required: btlUnitChangeTargetHp. */
 /* Supplied declaration required: actionCreateKindSeventeen. */
 /* Supplied declaration required: btlAppendPendingCommand. */
 /* Supplied declaration required: FUN_0023c1bc. */
@@ -136,7 +136,7 @@ extern int FUN_00256940(int, int, unsigned int);
 /* Supplied declaration required: effectAreAllCompletionChecksReady. */
 /* Supplied declaration required: btlMenuCursorStepReflectAction. */
 /* Supplied declaration required: FUN_0027dbc8. */
-/* Supplied declaration required: btlQueueSkillReflectActions. */
+/* Supplied declaration required: btlQueueHeal. */
 /* Supplied declaration required: FUN_0027e5e4. */
 /* Supplied declaration required: btlUnitGet. */
 /* Supplied declaration required: btlMainFindEntryByListedId. */
@@ -1066,12 +1066,12 @@ LAB_00346258:
           else {
             temp_v9 = 1;
           }
-          btlQueueSkillReflectActions(0,*(unsigned int *)(psVar2 + 4),*puVar9 + (short)unaff_r5[2] * 0x114,0,temp_v9,
+          btlQueueHeal(0,*(unsigned int *)(psVar2 + 4),*puVar9 + (short)unaff_r5[2] * 0x114,0,temp_v9,
                        0xffffffff,0xffffffff,0,0,0,9,0,1);
           btlQueueKeyedScalarReflectAction(0,*(unsigned int *)(psVar2 + 4),0x10001c5,0,1,0,0);
           actionCreateKindSeventeen(0,*(unsigned int *)(psVar2 + 4),(int)*(short *)((int)unaff_r5 + 0x6e),
                        unaff_r5[0x32]);
-          FUN_0023c0d0(g_btlScriptUnit,temp_v4,(int)(short)unaff_r5[2],temp_v9);
+          btlUnitChangeTargetHp(g_btlScriptUnit,temp_v4,(int)(short)unaff_r5[2],temp_v9);
           psVar2[0x14] = 1;
           psVar2[0x15] = 0;
           psVar2[1] = 1;

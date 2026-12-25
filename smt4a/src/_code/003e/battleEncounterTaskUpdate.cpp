@@ -10,12 +10,12 @@
 #include "shard/W6_W6Match8_BattleRosterRecordA.h"
 #include "code/Code0013.h"
 #include "battle/BtlGlobals.h"
+#include "battle/BtlEffectGlobal.h"
 
 extern "C" {
 extern BtlStep *g_btlEvent;
 extern BtlEncounterGlobalsA g_btlEncount;
 extern void *g_btlActionReflect;
-extern void *g_btlAux;
 s32 isEntryUsable(BtlStep *event); // declcheck: local (takes the event step; the shared prototype has the decompiler's s32 *)
 s32 FUN_004d7a70(BtlStep *event, u32 kind, u32 value, u32 flags);
 void frameTexApplyMode(u32 state);

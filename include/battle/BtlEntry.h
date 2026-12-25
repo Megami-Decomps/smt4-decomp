@@ -108,8 +108,8 @@ typedef struct BtlUnitData {
     /* 0x0F6 */ s16 agility;        /* [0x1C2] */
     /* 0x0F8 */ s16 luck;           /* [0x1C4] */
     /* 0x0FA */ u16 statusFlags;    /* [0x1C6] status bits (0x800: inactive, ...), one bit per script group */
-    /* 0x0FC */ u16 primaryFlags;   /* [0x1C8] bit 4: marked (btlTargetSetFlag10) */
-    /* 0x0FE */ u16 alternateFlags; /* [0x1CA] bit 4: marked (btlTargetSetFlag10, FUN_003cefe0) */
+    /* 0x0FC */ u16 statusGained;   /* [0x1C8] bit 4: marked (btlTargetMarkSmirk) */
+    /* 0x0FE */ u16 statusLost; /* [0x1CA] bit 4: marked (btlTargetMarkSmirk, FUN_003cefe0) */
     /* 0x100 */ u16 level;          /* [0x1CC] */
     /* 0x102 */ u8 unk102[0x24];
     /* 0x126 */ u16 values[0x12];   /* [0x1F2] bits 10 and up hold a kind */
@@ -182,7 +182,7 @@ typedef struct BtlEntry {
         /* 0x0C0 */ u32 modifierFlags;  /* cleared with the modifiers */
     };
     /* 0x0C4 */ s32 forcedSlot;         /* 1 + an affinity slot forced on the entry's attacks, 0 when none */
-    /* 0x0C8 */ s32 targetDelay;        /* positive: not selectable yet, as in BtlCombatantEntryA */
+    /* 0x0C8 */ s32 survivalSkill;      /* what just saved the entry (btlSelectSurvivalSkill), 0: nothing */
     /* 0x0CC */ BtlUnitData data;
 } BtlEntry; /* 0x288 bytes */
 

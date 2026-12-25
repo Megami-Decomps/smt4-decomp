@@ -14,7 +14,7 @@ typedef struct Owner {
     /* 0x1CFC */ Unit *unit;
 } Owner;
 
-int btlScriptUnitIsIncapacitated(void);
+int btlScriptUnitIsIncapacitated(void); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Returns the current unit's value, or 0 if there is no unit or btlScriptUnitIsIncapacitated reports it unavailable. */
 int FUN_00227630(Owner *owner)

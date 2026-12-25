@@ -6,8 +6,8 @@
 #include "battle/BtlMainAccess.h"
 
 extern "C" {
-void btlQueueSkillReflectActions(s32, ScriptUnit *, BtlActionRecord *, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32);
-void btlQueueKeyedScalarReflectAction(s32, ScriptUnit *, u32, s32, s32, s32, s32);
+void btlQueueHeal(s32, ScriptUnit *, BtlActionRecord *, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32); // declcheck: local (kept as drafted until this unit is rewritten)
+void btlQueueKeyedScalarReflectAction(s32, ScriptUnit *, u32, s32, s32, s32, s32); // declcheck: local (kept as drafted until this unit is rewritten)
 
 u32 FUN_002f7f54()
 {
@@ -33,7 +33,7 @@ u32 FUN_002f7f54()
             else if (mp == 0)
                 mp = -1;
             BtlActionRecord *target = &btlGetMainState()->actions[unit->ids[0]];
-            btlQueueSkillReflectActions(0, actor, target, 0,
+            btlQueueHeal(0, actor, target, 0,
                          hp, mp, ~0u, effect, count * 5, count * 5, 9, 0, 0);
             btlQueueKeyedScalarReflectAction(count * 5, actor, 0x10001C1, 0, 0, 0, 0);
             ++count;

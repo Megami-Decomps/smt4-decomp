@@ -28,7 +28,7 @@ s32 widgetGetVisibleLength(Widget *widget);
 
 void playerCollectPassiveSkillBits(Dest *dest, int withSource);
 
-s32 FUN_0028299c(Owner *owner);
+s32 btlEffectGetRepeatDelay(Owner *owner);
 
 void FUN_00287188(CampScreen *screen);
 

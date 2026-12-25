@@ -1,0 +1,46 @@
+#include "common.h"
+#include "battle/BtlMainAccess.h"
+#include <string.h>
+
+struct EffectSlot {
+    char name[0x10];  // 0x00
+    s16 id;           // 0x10
+    u8 unk12[4];      // 0x12
+};
+
+struct EffectUnit {
+    u8 unk00[0x58];      // 0x00
+    EffectSlot slots[4]; // 0x58
+};
+
+struct EffectBattleState {
+    u8 unk0000[0x1F54];  // 0x0000
+    EffectUnit *unit;    // 0x1F54
+};
+
+static const char g_noEffectName[] = "NOT_EFT";
+
+extern "C" {
+
+s32 btlScriptUnitHasFlags(void);
+
+/* The frame of the effect's NOT_EFT timing entry, when an attack bounces off; 30 without one. */
+s32 btlEffectGetNotEffectFrame(EffectBattleState *state)
+{
+    btlGetMainState();
+    s32 hasFlags = btlScriptUnitHasFlags();
+    if (hasFlags != 0) {
+        return -1;
+    }
+    s32 result = 30;
+    for (s32 i = 0; i < 4; i++) {
+        EffectSlot *slot = &state->unit->slots[i];
+
+        if (strcmp(g_noEffectName, slot->name) == 0) {
+            return slot->id;
+        }
+    }
+    return result;
+}
+
+} /* extern "C" */

@@ -44,7 +44,7 @@ extern unsigned int DAT_0057125c; /* 0x57125c */
 extern unsigned int DAT_00571288; /* 0x571288 */
 extern unsigned int DAT_0057128c; /* 0x57128c */
 extern unsigned int g_btlActionReflect; /* 0x5712f0 */
-extern int g_btlAux; /* 0x573808 */
+extern int g_btlAux; /* 0x573808 */ // declcheck: local (kept as drafted until this unit is rewritten)
 extern unsigned int g_btlEvent; /* 0x573898 */
 extern unsigned int g_btlUiBlock; /* 0x57a9c8 */
 

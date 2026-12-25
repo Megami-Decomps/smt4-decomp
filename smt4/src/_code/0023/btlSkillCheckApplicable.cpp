@@ -206,9 +206,9 @@ u32 btlSkillCheckApplicable(BtlEntry *entry, const SkillDataRecord *skill, s32 c
         }
     }
     if ((needs & NEED_STAT_ROOM) != 0) {
-        if ((s16)battleGetEntryHalfword(entry->ids[0], 11) != (s16)btlQueueParamLimitForKind(11) &&
-            (s16)battleGetEntryHalfword(entry->ids[0], 10) != (s16)btlQueueParamLimitForKind(10) &&
-            (s16)battleGetEntryHalfword(entry->ids[0], 7) != (s16)btlQueueParamLimitForKind(7)) {
+        if ((s16)battleGetEntryHalfword(entry->ids[0], 11) != (s16)btlGetStatMaximum(11) &&
+            (s16)battleGetEntryHalfword(entry->ids[0], 10) != (s16)btlGetStatMaximum(10) &&
+            (s16)battleGetEntryHalfword(entry->ids[0], 7) != (s16)btlGetStatMaximum(7)) {
             met |= NEED_STAT_ROOM;
         }
     }

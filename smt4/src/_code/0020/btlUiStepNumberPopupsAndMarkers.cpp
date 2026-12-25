@@ -11,10 +11,10 @@
 #include "ui/UiSpriteApi.h"
 #include "ui/UiTexturePlacement.h"
 #include "code/Code0015.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 
-s32 btlScriptUnitIsIncapacitated(BtlMainState *battle);
 void cameraProjectToScreen(f32 *screen, s32 display, u32 camera, const f32 *world);
 void FUN_002963ec(UiSpriteState *sprite, s16 x, s16 y);
 void btlUiStartNumberPopup(u32 unused1, s32 slot, s32 value, u32 unused2, s32 negative, s32 kind, s32 stereo,

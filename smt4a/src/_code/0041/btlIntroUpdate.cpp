@@ -21,7 +21,7 @@ typedef struct BtlIntroTask {
     /* 0x188 */ void *dataEntries;
 } BtlIntroTask;
 
-extern u32 g_btlAux; /* 0x573808 */
+extern u32 g_btlAux; /* 0x573808 */ // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern u32 g_btlActionReflect; /* 0x5712f0 */
 
 extern int dialogIsActive(void);

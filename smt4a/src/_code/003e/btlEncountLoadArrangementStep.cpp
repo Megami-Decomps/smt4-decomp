@@ -69,7 +69,7 @@ void words10CopyHighToLow(void *camera);
 s32 FUN_003e0f94(BattleEncounterQuery *query, EncounterContextA *context);
 void FUN_003e0bb8(BattleEncounterQuery *query, EncounterContextA *context);
 s32 pairedEntryTableContains(EncounterContextA *context, u16 id);
-void btlQueueActionMessage(s32, s32, s32, s32, s32, s32, s32);
+void btlQueueActionMessage(s32, s32, s32, s32, s32, s32, s32); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void frameTexApplyMode(s32 mode);
 
 /* Encounter state 0x16: copies the file's records in, marks the unloaded ones and moves on to state 0x17. */

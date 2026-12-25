@@ -159,7 +159,7 @@ static void reflectCreateKind22(s32 actor, u32 flags, u32 target, u32 parameter,
     action->parameter = parameter;
 }
 
-/* btlReflectCreateKind1c (kind 0x1c: target, value, parameter), inlined by btlQueueSkillReflectActions. */
+/* btlReflectCreateKind1c (kind 0x1c: target, value, parameter), inlined by btlQueueHeal. */
 static void reflectCreateKind1c(s32 id, u32 flags, u32 target, u32 parameter, u32 value)
 {
     ReflectAction *action = btlQueueReflectAction(g_btlActionReflect, (s16)id, 0, flags);

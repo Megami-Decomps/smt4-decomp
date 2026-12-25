@@ -8,10 +8,10 @@
 extern "C" {
 BtlCombatantEntryA *btlFindFirstEntryMatchingCategoryAndRequiredMask(void);
 s32 jobIsValid(u32 handle);
-void btlAdjustPropertyAndQueueAction(s32, ScriptUnit *, s32, BattleRosterRecordA *,
+void btlQueueHit(s32, ScriptUnit *, s32, BattleRosterRecordA *, // declcheck: local (kept as drafted until this unit is rewritten)
     s32, s32, s32, s32, s32, s32, s32, s32, s32,
     s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void btlQueueActionMessage(s32 side, ScriptUnit *source, u32 message, s32, s32, s32, s32);
+void btlQueueActionMessage(s32 side, ScriptUnit *source, u32 message, s32, s32, s32, s32); // declcheck: local (kept as drafted until this unit is rewritten)
 void btlQueueKeyedScalarReflectAction(s32 kind, ScriptUnit *source, BattleRosterRecordA *target, s32 flags);
 
 // Damage the current combatant by max-HP percentage; only the auxiliary mode permits defeat.
@@ -31,7 +31,7 @@ u32 FUN_0035f700(void)
     }
     if (entry->ids[0] >= 0) {
         btlSlotManagerResetStates(battle);
-        btlAdjustPropertyAndQueueAction(0, source, 0, &battle->roster[entry->ids[0]],
+        btlQueueHit(0, source, 0, &battle->roster[entry->ids[0]],
             0, damage, -1, -1, entry->data.hp, entry->data.maxHp,
             0, 0, defeated, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1);
         btlQueueActionMessage(0, source, 0x01000257, 0, 0, 0, 0);

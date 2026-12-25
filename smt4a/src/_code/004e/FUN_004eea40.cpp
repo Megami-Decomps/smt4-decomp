@@ -151,14 +151,14 @@ void FUN_004eea40(int *param_1,unsigned int *param_2)
     case 1:
     case 2:
     case 3:
-      FUN_004e20c0(piStack_30,param_2,uStack_70,uStack_74,iVar6,uStack_64,
+      btlActionApplyToTarget(piStack_30,param_2,uStack_70,uStack_74,iVar6,uStack_64,
                    (int)*(short *)(param_2[9] + 0x6a),(int)*psVar15,(int)asStack_49c[iVar12 * 2 + 1]
                    ,iVar9 + iVar4,iVar23,&iStack_5c);
       break;
     case 5:
       iVar12 = (int)*(short *)(param_2[9] + 0x6a);
       iVar13 = (int)*psVar15;
-      iVar10 = FUN_004f9ae4(DAT_00573808,1);
+      iVar10 = btlEffectGetNumberFrame(DAT_00573808,1);
       iVar10 = iVar10 + iVar9 + iVar4;
       iVar9 = FUN_004f5d2c(DAT_00573808);
       iVar9 = iVar9 * iVar23;
@@ -176,7 +176,7 @@ void FUN_004eea40(int *param_1,unsigned int *param_2)
       iVar13 = *piVar14;
       btlFindEntryBlockByMemberId(iVar13,iVar12);
       if ((iVar13 != 0) && ((*(unsigned short *)(iVar13 + 0x110) & 0x10) == 0)) {
-        FUN_003f2aac(*piVar14,iVar12,0);
+        btlTargetMarkSmirk(*piVar14,iVar12,0);
       }
       iVar13 = *piVar14;
       if (0 < *(int *)(iVar13 + 0x4d6c)) {
@@ -185,7 +185,7 @@ void FUN_004eea40(int *param_1,unsigned int *param_2)
         *(unsigned int *)(iVar13 + 0x45a4) = uVar17;
       }
       FUN_004e0114(piVar14,param_2,iVar9,iVar10,10,0x14);
-      FUN_004e5a40(piVar14,iVar9,1);
+      btlUnitAddTargetResult(piVar14,iVar9,1);
       iVar9 = valueRangeSameSide(iVar12,iVar9);
       uVar17 = param_2[4];
       if (iVar9 != 0) {
@@ -216,10 +216,10 @@ void FUN_004eea40(int *param_1,unsigned int *param_2)
       iVar12 = (int)*psVar15;
       puVar18 = (unsigned int *)*piStack_30;
       btlMainFindEntryByListedId(puVar18,iVar12);
-      iVar9 = FUN_004f6478(DAT_00573808);
+      iVar9 = btlEffectGetNotEffectFrame(DAT_00573808);
       if ((DAT_00571160 & *puVar18) == 0 && (DAT_00571164 & puVar18[1]) == 0) {
         btlReflectQueueTargetEntryAction(iVar9 + iVar13,0,param_2,*(int *)(*piVar14 + 0x1ed4) + iVar12 * 0x1d0,3,0);
-        FUN_004e5a40(piVar14,iVar12,1);
+        btlUnitAddTargetResult(piVar14,iVar12,1);
         uVar17 = param_2[4];
         if ((int)uVar17 < 5) {
           uVar17 = 5;
@@ -294,10 +294,10 @@ void FUN_004eea40(int *param_1,unsigned int *param_2)
       func_0x004fb574(uVar20,param_2,-iVar12);
       FUN_004e0114(piVar14,param_2,iVar9,uVar20,10,0x14);
       if (iVar12 != 0) {
-        FUN_004e5a40(piVar14,iVar9,3);
+        btlUnitAddTargetResult(piVar14,iVar9,3);
       }
       else {
-        FUN_004e5a40(piVar14,iVar9,2);
+        btlUnitAddTargetResult(piVar14,iVar9,2);
       }
       uVar17 = param_2[4];
       if ((int)uVar17 < 0) {
@@ -323,7 +323,7 @@ void FUN_004eea40(int *param_1,unsigned int *param_2)
       param_2[7] = uVar20;
       break;
     case 0x10:
-      iVar12 = FUN_004f9ae4(DAT_00573808,1);
+      iVar12 = btlEffectGetNumberFrame(DAT_00573808,1);
       uVar17 = param_2[4];
       if ((int)uVar17 < 0) {
         uVar17 = 0;
@@ -335,7 +335,7 @@ void FUN_004eea40(int *param_1,unsigned int *param_2)
         uVar17 = uVar20;
       }
       param_2[7] = uVar17;
-      FUN_004fbeac(uVar20,param_2,0,0x1d,0);
+      btlQueueHelpMessage(uVar20,param_2,0,0x1d,0);
       iStack_54 = 1;
       break;
     case 0x11:
@@ -404,7 +404,7 @@ LAB_004ef594:
         if ((*(char *)((int)param_2 + iVar12 + 0x38) != '\0') &&
            ((puVar18 = (unsigned int *)(*(int *)(*piVar14 + 0x1ffc) + iVar12 * 0x408),
             (puVar18[1] & DAT_0057117c) != 0 || (DAT_00571178 & *puVar18) != 0 ||
-            (iVar13 = btlActionTargetSlotScore(piVar14,param_2,iVar12), iVar13 != 0)))) {
+            (iVar13 = btlUnitTargetIsDefeated(piVar14,param_2,iVar12), iVar13 != 0)))) {
           *(unsigned char *)((int)param_2 + iVar12 + 0x38) = 0;
         }
         iVar12 = iVar12 + 1;
@@ -562,7 +562,7 @@ LAB_004ef7f0:
           itemTableGetItemRecord();
           sVar3 = *(short *)(uVar20 + 0x32);
           if (sVar3 != 0) {
-            iVar29 = FUN_002c7bf4(sVar3);
+            iVar29 = dataTable11FindById(sVar3);
             iVar23 = FUN_004f5a40(DAT_00573808);
             if (iVar23 >= 1) {
               if (iVar29 != 0) {
@@ -586,7 +586,7 @@ LAB_004ef7f0:
         }
       }
       else if (*(int *)(*piStack_30 + 0x4bc0) != 0) {
-        iVar29 = FUN_004f6478(DAT_00573808);
+        iVar29 = btlEffectGetNotEffectFrame(DAT_00573808);
         if (iVar29 + iStack_5c >= 1) {
           btlReflectCreateKind15(iVar29 + iStack_5c + iVar4,puVar25,0,param_2[8]);
         }
@@ -596,7 +596,7 @@ LAB_004ef7f0:
       }
     }
     else if (iStack_54 == 0) {
-      iVar29 = FUN_002c7bf4(uStack_74);
+      iVar29 = dataTable11FindById(uStack_74);
       iVar23 = FUN_004f5a40(DAT_00573808);
       if (iVar23 >= 1) {
         if (iVar29 != 0) {
@@ -617,7 +617,7 @@ LAB_004ef7f0:
         }
       }
       if (*(int *)(*piStack_30 + 0x4bc0) != 0) {
-        iVar29 = FUN_004f6478(DAT_00573808);
+        iVar29 = btlEffectGetNotEffectFrame(DAT_00573808);
         if (iVar29 + iStack_5c >= 1) {
           btlReflectCreateKind15(iVar29 + iStack_5c + iVar4,puVar25,uStack_74,param_2[8]);
         }
@@ -822,24 +822,24 @@ LAB_004f054c:
       if ((*(unsigned int *)(uVar17 + 0x3c) & 0x400) != 0) {
         iVar29 = *(int *)(uVar20 + 0xf4) - 1;
         btlSlotManagerResetStates(iVar23);
-        btlAdjustPropertyAndQueueAction(uStack_288,param_2,0,param_2[9],0,iVar29,0xffffffff,0xffffffff,
+        btlQueueHit(uStack_288,param_2,0,param_2[9],0,iVar29,0xffffffff,0xffffffff,
                      *(unsigned int *)(param_2[10] + 0xf4),*(unsigned int *)(param_2[10] + 0xf8),0,0,0,0
                      ,0,0,0,0,0,0xffffffff,1,0,1,0,0,1);
         iVar4 = FUN_0018719c(0x591);
         if ((iVar4 != 0) && ((*param_2 & 0x20000) == 0)) {
-          FUN_004fbeac(uStack_288,param_2,0,0x45,1);
+          btlQueueHelpMessage(uStack_288,param_2,0,0x45,1);
           *param_2 = *param_2 | 0x20000;
         }
       }
       if ((*(unsigned int *)(uVar17 + 0x3c) & 0x200) != 0) {
         iVar29 = *(int *)(param_2[10] + 0xf8);
         btlSlotManagerResetStates(*piStack_30);
-        btlAdjustPropertyAndQueueAction(uStack_288,param_2,0,param_2[9],0,iVar29,0xffffffff,0xffffffff,
+        btlQueueHit(uStack_288,param_2,0,param_2[9],0,iVar29,0xffffffff,0xffffffff,
                      *(unsigned int *)(param_2[10] + 0xf4),*(unsigned int *)(param_2[10] + 0xf8),0,0,0,0
                      ,0,0,0,0,0,0xffffffff,1,0,1,0,0,1);
         btlQueueKeyedScalarReflectAction(uStack_288 + 0x19,param_2,param_2[9],0);
       }
-      FUN_004e5f2c(piStack_30,param_2,(int)*(short *)(param_2[9] + 0x6a),-iVar29);
+      btlUnitChangeTargetHp(piStack_30,param_2,(int)*(short *)(param_2[9] + 0x6a),-iVar29);
       uVar17 = (unsigned int)*(unsigned char *)(uVar17 + 0x22);
       if (uVar17 != 0) {
         puVar25 = (unsigned int *)param_2[8];
@@ -912,7 +912,7 @@ LAB_004f054c:
     }
   }
   if ((uStack_58 & *(unsigned int *)(*piStack_30 + 0x4bc0)) != 0) {
-    FUN_004e5a40(piStack_30,(int)*(short *)(param_2[8] + 0x6e),5);
+    btlUnitAddTargetResult(piStack_30,(int)*(short *)(param_2[8] + 0x6e),5);
   }
   if ((*param_2 & 0x1080) == 0) {
     iVar29 = FUN_003efb18(*piStack_30);

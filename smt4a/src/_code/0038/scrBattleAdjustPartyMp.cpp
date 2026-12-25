@@ -16,8 +16,8 @@ extern "C" {
 extern ResourceFlagMasks g_btlMessageFlagMasks;
 extern u32 g_btlScriptUnit;
 s32 scrGetArg(u32);
-void btlQueueActionMessage(s32, void *, u32, s32, s32, s32, s32);
-void btlAdjustPropertyAndQueueAction(s32, void *, s32, ResourceUnit *, s32, s32, s32, s32, s32, s32,
+void btlQueueActionMessage(s32, void *, u32, s32, s32, s32, s32); // declcheck: local (the shared declaration does not compile here or changes this unit)
+void btlQueueHit(s32, void *, s32, ResourceUnit *, s32, s32, s32, s32, s32, s32, // declcheck: local (the shared declaration does not compile here or changes this unit)
                   s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 // Queue an MP adjustment for each eligible party member.
@@ -38,7 +38,7 @@ u32 scrBattleAdjustPartyMp()
             case 2: amountToApply = amount; break;
             }
             btlSlotManagerResetStates(battle);
-            btlAdjustPropertyAndQueueAction(0, source, 0, &((ResourceUnit *)battle->unk1ED4)[target->ids[0]], 0, -1, amountToApply,
+            btlQueueHit(0, source, 0, &((ResourceUnit *)battle->unk1ED4)[target->ids[0]], 0, -1, amountToApply,
                           -1, target->data.hp, target->data.maxHp, 0, 0, 0, 0, 1, 0,
                           slot << 3, slot << 3, slot << 3, slot << 3, 1, 0, 1, 1, 0, 1);
             btlQueueActionMessage(0, source, 0x1000257, 0, 0, 0, 0);

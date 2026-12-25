@@ -14,8 +14,8 @@ int btlAiBuildTurnOrder(...);
 int itemEffectPlay(...);
 int FUN_004a9c84(...);
 int btlFindEntryValue(...);
-int btlSlotSetStoreValue(unsigned int, int, int);
-int btlAdjustPropertyClamped(...);
+int btlSlotSetStoreValue(unsigned int, int, int); // declcheck: local (kept as drafted until this unit is rewritten)
+int btlAdjustPropertyClamped(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlReflectCreateKind44(...);
 
 /* stack frame of param_1: 11 slot(s), 44 byte(s) */

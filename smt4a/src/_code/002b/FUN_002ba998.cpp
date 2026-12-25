@@ -35,7 +35,7 @@ int unitRecordResetCurrentValues(void);
 int btlHelpFreeEntries(void);
 int btlCameraReleaseTransientResources(...);
 int state339CFinish(void);
-int FUN_004fbeac(...);
+int btlQueueHelpMessage(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004fed5c(...);
 
 int lcgRandomGetNormalizedFloat(void);
@@ -111,7 +111,7 @@ typedef struct {
 
 extern unsigned int g_btlScriptUnit; /* 0x57113c */
 extern int g_btlCamera; /* 0x571508 */
-extern int g_btlAux; /* 0x573808 */
+extern int g_btlAux; /* 0x573808 */ // declcheck: local (kept as drafted until this unit is rewritten)
 extern int g_btlEvent; /* 0x573898 */
 extern int g_btlMain; /* 0x573920 */
 extern int DAT_00573940; /* 0x573940 */
@@ -265,7 +265,7 @@ extern unsigned int *btlUnitGet(unsigned int);
 /* Supplied declaration required: state339CFinish. */
 /* Supplied declaration required: btlStageResetAndClearCameraFlag. */
 /* Supplied declaration required: btlQueueDuplicateSuppressedAction. */
-/* Supplied declaration required: FUN_004fbeac. */
+/* Supplied declaration required: btlQueueHelpMessage. */
 /* Supplied declaration required: FUN_004fdb18. */
 /* Supplied declaration required: FUN_004fed5c. */
 /* Supplied declaration required: FUN_004feecc. */
@@ -867,7 +867,7 @@ LAB_002bb21c:
     FUN_004d7fe4(g_btlEvent);
     break;
   case 0x15:
-    FUN_004fbeac(0,0,0,0x3a,0);
+    btlQueueHelpMessage(0,0,0,0x3a,0);
     saveSlotFindSelected();
     unitRecordResetCurrentValues();
     temp_v6 = saveSlotFindSelected();

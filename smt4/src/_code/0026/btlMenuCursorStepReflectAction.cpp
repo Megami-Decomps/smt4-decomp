@@ -6,13 +6,13 @@
 #include "battle/btlReflect.h"
 #include "common.h"
 #include "battle/BtlMainAccess.h"
+#include "battle/BtlActionResolve.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 
 
-s32 btlScriptUnitIsIncapacitated(BtlMainState* state);
 
-void btlQueueKeyedScalarReflectAction(u32 a, u32 b, u32 event, s32 c, s32 d, s32 e, s32 f);
 
 // Menu cursor step for the given direction `kind`: works out how far the two cursors move
 // (clamped to the row limit), optionally sends the "cannot move" notice, then queues the

@@ -4,7 +4,7 @@
 #include "font/ComWin/ComWin.h"
 
 extern "C" {
-s32 btlScriptUnitIsIncapacitated(u32);
+s32 btlScriptUnitIsIncapacitated(u32); // declcheck: local (kept as drafted until this unit is rewritten)
 }
 
 /* Reset one card's animation channels and select its default sprite animations. */

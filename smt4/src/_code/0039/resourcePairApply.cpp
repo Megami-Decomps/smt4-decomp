@@ -15,7 +15,7 @@ struct ResourcePairEntry {
 extern "C" {
 extern ResourcePairEntry g_btlActionResourceTable[14];
 s32 jyoucyuGetTableEntry(u32 index);
-void btlQueueKeyedScalarReflectAction(u32 param, u32 target, void *resource, s32 slot, s32 arg4, s32 arg5, s32 arg6);
+void btlQueueKeyedScalarReflectAction(u32 param, u32 target, void *resource, s32 slot, s32 arg4, s32 arg5, s32 arg6); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 static __inline ResourcePairEntry *findResourcePair(u32 id)
 {

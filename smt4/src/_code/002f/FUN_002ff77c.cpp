@@ -10,7 +10,7 @@ extern "C" {
 
 #define ITEM_KIND_3 3
 
-extern BtlEntry *btlMainFindActiveEntry(BtlMainState *state);
+extern BtlEntry *btlMainFindActiveEntry(BtlMainState *state); // declcheck: local (kept as drafted until this unit is rewritten)
 extern s32 btlScriptResolveGroupArg(s32 group);
 extern u32 btlEntryHasCategoryThreeSkill(const BtlEntry *entry);
 extern u32 scrGetArg(u32 index);

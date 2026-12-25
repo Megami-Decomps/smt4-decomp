@@ -14,7 +14,7 @@ u32 btlEffectNameHasPrefix(u32 unused, u32 slot);
 extern "C" {
 #endif
 
-void FUN_004fbeac(s32 actor, u32 secondary, u32 value, u32 parameter, s32 cancelMatching);
+void btlQueueHelpMessage(s32 actor, u32 secondary, u32 value, u32 parameter, s32 cancelMatching);
 
 #ifdef __cplusplus
 }

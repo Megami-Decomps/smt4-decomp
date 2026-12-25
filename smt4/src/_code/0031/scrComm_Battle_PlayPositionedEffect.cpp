@@ -13,8 +13,8 @@
 
 extern "C" {
 extern u32 g_btlScriptUnit;
-extern u32 g_btlEvent;
-extern BtlEffectOwner *g_btlAux;
+extern u32 g_btlEvent; // declcheck: local (the shared declaration does not compile here or changes this unit)
+extern BtlEffectOwner *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern const char DAT_00400440[];
 s32 scrGetArg(s32 index);
 s32 isEntryUsable(u32 event); // declcheck: local (the shared declaration in code/Code0027.h does not compile here: argument of type "u32" is incompatible with parameter of type "int *")
@@ -33,7 +33,7 @@ static void spawnSlotTexts(s32 side, u32 first, const BtlEffectSlotBlock *slots,
         const char *text = slots->entries[index].name;
         if (libc_strlen(text) && strcmp(text, DAT_00400440)) {
             u32 kind = slots->entries[index].id;
-            s32 offset = FUN_0028299c((Owner *)g_btlAux) * spacing;
+            s32 offset = btlEffectGetRepeatDelay((Owner *)g_btlAux) * spacing;
             u32 mode = 2;
             if (side < 0)
                 mode = 3;

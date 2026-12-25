@@ -17,17 +17,17 @@ struct ReflectAction {
 };
 
 extern "C" {
-extern s32 g_btlAux;
+extern s32 g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 extern u32 g_btlActionReflect;
 
 s32 btlFindEntryValue(s32 entry, u32 property);
-s32 btlGetPropertyMaximum(u32 property);
+s32 btlGetStatMaximum(u32 property); // declcheck: local (kept as drafted until this unit is rewritten)
 s32 btlPollVersionedEffectTexture(s32 aux);
 s32 chainCountIdUnflagged(u32 chain, ReflectAction *action);
 void btlQueueMessageTableReflectAction(s32 a, ReflectAction *action, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 void btlUiOpenHelpWindow(BtlUiA *block, s32 a, s32 b, u32 effect, u32 skill, s32 c);
 void btlReflectQueueValueAction(s32 a, ReflectAction *action, s32 b, BtlCombatantEntryA *attacker, s32 c);
-void FUN_004fbeac(s32 a, ReflectAction *action, s32 b, s32 c, s32 d);
+void btlQueueHelpMessage(s32 a, ReflectAction *action, s32 b, s32 c, s32 d); // declcheck: local (kept as drafted until this unit is rewritten)
 void effectRequestByName(s32 aux, const char *name);
 
 /* Sets the command of the owner's action slot (FUN_004eb838's setScriptState). */
@@ -41,13 +41,13 @@ static __inline void setScriptState(BtlMainStateA **owner, u8 command)
 static __inline bool targetPropertiesAtMaximum(ReflectAction *action)
 {
     s32 full = true;
-    if (btlFindEntryValue(*(s16 *)(action->target + 0x6A), 7) != btlGetPropertyMaximum(7))
+    if (btlFindEntryValue(*(s16 *)(action->target + 0x6A), 7) != btlGetStatMaximum(7))
         full = false;
-    if (btlFindEntryValue(*(s16 *)(action->target + 0x6A), 8) != btlGetPropertyMaximum(8))
+    if (btlFindEntryValue(*(s16 *)(action->target + 0x6A), 8) != btlGetStatMaximum(8))
         full = false;
-    if (btlFindEntryValue(*(s16 *)(action->target + 0x6A), 9) != btlGetPropertyMaximum(9))
+    if (btlFindEntryValue(*(s16 *)(action->target + 0x6A), 9) != btlGetStatMaximum(9))
         full = false;
-    if (btlFindEntryValue(*(s16 *)(action->target + 0x6A), 10) != btlGetPropertyMaximum(10))
+    if (btlFindEntryValue(*(s16 *)(action->target + 0x6A), 10) != btlGetStatMaximum(10))
         full = false;
     return full;
 }
@@ -80,7 +80,7 @@ u32 FUN_004e7e08(BtlMainStateA **owner, ReflectAction *action)
                 btlReflectQueueValueAction(10, action, 0x40, action->attacker, 0);
             } else {
                 channelRunMagnitudeQueries(*(s16 *)(action->target + 0x6A), 3, 1, 0);
-                FUN_004fbeac(10, action, 0, 0x3F, 0);
+                btlQueueHelpMessage(10, action, 0, 0x3F, 0);
             }
             action->step = 3;
             break;

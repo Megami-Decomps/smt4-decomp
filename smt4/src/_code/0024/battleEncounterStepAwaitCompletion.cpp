@@ -11,7 +11,7 @@
 
 extern "C" {
 extern ReflectContext *g_btlActionReflect;
-extern CountPairTable *g_btlAux;
+extern CountPairTable *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 nodeListCountActiveById(ReflectContext *queue, u32 id); // declcheck: local (code/Code0027_Smt4.h declares it with a List *; this caller passes the reflect queue)
 s32 recordAreAllCountsNonpositive(const CountPairTable *counts);
 u32 stateBlockCall(BtlUi *ui);

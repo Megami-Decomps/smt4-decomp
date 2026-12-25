@@ -18,12 +18,12 @@ struct BattlePendingUnit {
 };
 
 extern "C" {
-extern BtlAuxA *g_btlAux;
+extern BtlAuxA *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern s32 *g_btlEvent;
 u32 isEntryUsable(s32 *);
 u32 FUN_004f5a78(BtlAuxA *);
 void btlAuxQueryCommonUpDownPair(s32, u32);
-u32 btlReflectQueueParameterTargetWithFollowup(s16, u32, BattleRosterRecordA *, u32, u32, s32, s32);
+u32 btlReflectQueueParameterTargetWithFollowup(s16, u32, BattleRosterRecordA *, u32, u32, s32, s32); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void btlEmitMessageTableEntries(s32, u32, BattleMessageTable *, s32, u32, s32);
 s32 chainCountIdUnflagged(ChainOwner *, s32);
 

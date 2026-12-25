@@ -11,6 +11,7 @@
 #include "code/Code0024_Smt4.h"
 #include "ui/UiControl.h"
 #include "AsdSDK/Source/Sys/Gx/AsdGxCommandList.h"
+#include "battle/BtlActionResolve.h"
 
 extern "C" {
 
@@ -18,9 +19,7 @@ u32 btlHasFilteredCommand(BtlMainState *battle);
 u32 btlRollAilmentChance(u32 id, s32 ailment);
 u32 FUN_00246d38(s32 actor, u32 options, BtlActionRecord *target, u32 mask);
 void btlUiRefreshSlotRanks(BtlUi *ui);
-s32 btlAdjustPropertyClamped(s32 id, s32 stat, s32 delta, s32 preview);
 void FUN_00255180(u32 id, s32 index, s32 value);
-s32 mapCategoryToDestinationGroup(u32 category);
 void btlClearEntryStatusModifiers(BtlMainState *battle, s32 mode);
 void FUN_0033b100(BtlMainState *battle, s32 mode);
 void FUN_003ae3cc(BtlUi *ui);
@@ -139,19 +138,19 @@ void btlTurnEnd(BtlMainState *battle)
         if ((entry->data.statusFlags & 0x80) != 0)
             btlAdjustPropertyClamped(id, 22, 1, 0);
         else
-            FUN_00255180(id, 22, mapCategoryToDestinationGroup(22));
+            FUN_00255180(id, 22, btlGetStatMinimum(22));
         if ((entry->data.statusFlags & 0x40) != 0)
             btlAdjustPropertyClamped(id, 23, 1, 0);
         else
-            FUN_00255180(id, 23, mapCategoryToDestinationGroup(23));
+            FUN_00255180(id, 23, btlGetStatMinimum(23));
         if ((entry->data.statusFlags & 0x100) != 0)
             btlAdjustPropertyClamped(id, 24, 1, 0);
         else
-            FUN_00255180(id, 24, mapCategoryToDestinationGroup(24));
+            FUN_00255180(id, 24, btlGetStatMinimum(24));
         if ((entry->data.statusFlags & 8) != 0)
             btlAdjustPropertyClamped(id, 25, 1, 0);
         else
-            FUN_00255180(id, 25, mapCategoryToDestinationGroup(25));
+            FUN_00255180(id, 25, btlGetStatMinimum(25));
     }
 
     /* The support unit's turn: its comment, then state 14 before the turn passes. */

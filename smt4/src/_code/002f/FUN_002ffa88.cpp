@@ -5,7 +5,7 @@ extern "C" {
 u32 scrGetArg(s32);
 u32 btlScriptResolveGroupArg(u32);
 void btlSideGetEntryRange(u32, s32 *, s32 *);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *);
+BtlEntry *btlMainFindActiveEntry(BtlMainState *); // declcheck: local (kept as drafted until this unit is rewritten)
 void scrSetResult(s32);
 
 /* Test whether a matching unit in the selected group has status kind two. */

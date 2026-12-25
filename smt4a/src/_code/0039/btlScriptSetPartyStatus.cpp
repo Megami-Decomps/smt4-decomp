@@ -10,11 +10,11 @@ extern "C" {
 extern BattleMessageFlagMasks g_btlMessageFlagMasks;
 extern u32 g_btlScriptUnit;
 u32 scrGetArg(u32 index);
-void btlReflectQueueTargetEntryAction(s32 mode, s32 flags, void *source, BattleRosterRecordA *target,
+void btlReflectQueueTargetEntryAction(s32 mode, s32 flags, void *source, BattleRosterRecordA *target, // declcheck: local (the shared declaration does not compile here or changes this unit)
                   s32 response, s32 extra);
 void FUN_004fdb18(s32 mode, void *source, BattleRosterRecordA *target, u32 statuses, s32 flags);
 void FUN_004fcffc(s32 mode, void *source, BattleRosterRecordA *target, u32 statuses);
-void btlQueueActionMessage(s32 mode, void *source, u32 message, s32 first,
+void btlQueueActionMessage(s32 mode, void *source, u32 message, s32 first, // declcheck: local (the shared declaration does not compile here or changes this unit)
                   s32 second, s32 third, s32 fourth);
 
 u32 btlScriptSetPartyStatus()

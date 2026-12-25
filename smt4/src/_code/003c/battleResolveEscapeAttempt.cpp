@@ -29,8 +29,8 @@ struct BattleRetreatResourceFields {
 };
 
 extern "C" {
-extern BattleVersionResources *g_btlAux;
-extern BtlEvent *g_btlEvent;
+extern BattleVersionResources *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
+extern BtlEvent *g_btlEvent; // declcheck: local (the shared declaration does not compile here or changes this unit)
 bool FUN_00256940(BtlCamera *, const BtlMainState *, s32);
 void btlReflectQueueKind34(s16, u32);
 u32 btlMenuCursorStepReflectAction(u32, u32, u32, u32, u32);
@@ -46,7 +46,7 @@ void battleResolveEscapeAttempt(BattleRetreatOwner *owner, BattleRetreatAction *
     action->result = 0;
     BtlMainState *script = owner->script;
     if (!(script->battleMask & BTL_ESCAPE_RESTRICTED) && (script->encounter.flags & BTL_ESCAPE_RESTRICTED)) {
-        FUN_00229a3c(0, (u32)action, 0, 5, 0);
+        btlQueueHelpMessage(0, (u32)action, 0, 5, 0);
         return;
     }
     BtlCamera *main = g_btlMain;
@@ -80,12 +80,12 @@ void battleResolveEscapeAttempt(BattleRetreatOwner *owner, BattleRetreatAction *
             FUN_0027e38c(g_btlEvent);
             return;
         }
-        FUN_00229a3c(0, (u32)action, 0, 1, 0);
+        btlQueueHelpMessage(0, (u32)action, 0, 1, 0);
     } else {
         gameCounterAddSaturating(BTL_COUNTER_ESCAPE_FAILED, 1);
         owner->script->core.result = 0;
         owner->script->battleMask |= BTL_ESCAPE_FAILED;
-        FUN_00229a3c(0, (u32)action, 0, 1, 0);
+        btlQueueHelpMessage(0, (u32)action, 0, 1, 0);
     }
 }
 } /* extern "C" */

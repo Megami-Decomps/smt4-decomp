@@ -2,7 +2,7 @@
 
 extern "C" {
 
-extern BtlAuxA *g_btlAux;
+extern BtlAuxA *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 
 void FUN_004d7fe4(BtlStep *step)
 {

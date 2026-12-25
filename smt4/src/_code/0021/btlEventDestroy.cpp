@@ -8,7 +8,7 @@ void asdMemFree(void *block);
 void jobStop(u32 job, s32 arg);
 s32 jobIsValid(u32 job);
 
-extern BtlEvent *g_btlEvent;
+extern BtlEvent *g_btlEvent; // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 /* Destroy callback of the battle event: frees its blocks and stops the owner job. */
 void btlEventDestroy(u32 job)

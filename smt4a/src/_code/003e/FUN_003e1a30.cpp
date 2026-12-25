@@ -20,7 +20,7 @@ typedef char AncientTransitionMasksOffsetsCheck[
 }
 
 extern "C" {
-extern BtlAuxA *g_btlAux;
+extern BtlAuxA *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 extern AncientTransitionMasks g_btlEncount;
 extern const char DAT_00528558[];
 void effectRequestByName(BtlAuxA *effects, const char *name);

@@ -2,11 +2,11 @@
 #include "battle/btlMain.h"
 #include "battle/BtlMainAccess.h"
 #include "script/ScriptArgs.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 u32 btlScriptResolveGroupArg(s32 group);
 void btlSideGetEntryRange(u32 group, s32 *range, s32 *count);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *battle);
 s32 btlSlotsHaveReadyUnit(BtlEntry *entry);
 
 // Script query: whether a ready combatant of the requested ID exists in the group.

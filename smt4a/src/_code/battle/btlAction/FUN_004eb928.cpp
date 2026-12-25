@@ -40,10 +40,10 @@ int FUN_003efb18(...);
 int FUN_003f2594(...);
 int flagValueSub(...);
 int btlUiOpenHelpWindow(...);
-int FUN_004e5f2c(...);
+int btlUnitChangeTargetHp(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlReflectCreateKind25(...);
 int btlQueueKeyedScalarReflectAction(...);
-int btlAdjustPropertyAndQueueAction(...);
+int btlQueueHit(...); // declcheck: local (kept as drafted until this unit is rewritten)
 unsigned int btlReflectQueuePairedParameters(int actor, unsigned int flags, unsigned int value,
                          unsigned int parameter, unsigned int target, unsigned int first,
                          unsigned int second, unsigned int third, unsigned int fourth);
@@ -55,13 +55,13 @@ int btlReflectCreateKind4(...);
 int FUN_004fee24(...);
 
 int itemTableGetItemRecord(void);
-int FUN_002c7bf4(...);
+int dataTable11FindById(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlGetResidentOrFallbackAction(...);
 int FUN_0047f138(...);
-int btlSlotSetStoreValue(...);
-int btlAdjustPropertyClamped(...);
+int btlSlotSetStoreValue(...); // declcheck: local (kept as drafted until this unit is rewritten)
+int btlAdjustPropertyClamped(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlSelectTargetByScoreRank(...);
-int FUN_004fbeac(...);
+int btlQueueHelpMessage(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlReflectCreateKind15(...);
 int FUN_004fd508(...);
 int btlReflectCreateKind34(...);
@@ -79,21 +79,21 @@ int btlPlayMenuConfirmSe(int);
 int messageDismissNumericBanner(...);
 int btlEntryBuildSummary(...);
 int btlMainFindEntryByListedId(...);
-int FUN_003f2aac(...);
+int btlTargetMarkSmirk(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004a92d0(int, int, int);
 int FUN_004a9308(int, int, int, int);
 int btlUiSelectCommandTargetState(int);
 int btlRollHit(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004dd0c4(int *, unsigned int *);
-int FUN_004e20c0(...);
-int FUN_004e5a40(...);
+int btlActionApplyToTarget(...);
+int btlUnitAddTargetResult(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004e6b64(...);
 int FUN_004e8454(int *);
 int FUN_004eaa68(...);
 int btlUnitStartAction(int *, unsigned int *);
 int btlQueueDuplicateSuppressedAction(...);
 int btlReflectQueueSelectionMarks(...);
-int btlReflectQueueTargetEntryAction(...);
+int btlReflectQueueTargetEntryAction(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004feecc(...);
 int FUN_004fb5a8(...);
 
@@ -151,7 +151,7 @@ extern int DAT_005715a0; /* 0x5715a0 */
 extern unsigned int DAT_005715a4; /* 0x5715a4 */
 extern int DAT_005715a8; /* 0x5715a8 */
 extern int DAT_005715ac; /* 0x5715ac */
-extern int g_btlAux; /* 0x573808 */
+extern int g_btlAux; /* 0x573808 */ // declcheck: local (kept as drafted until this unit is rewritten)
 extern int g_btlEvent; /* 0x573898 */
 extern int g_btlUiBlock; /* 0x57a9c8 */
 
@@ -170,7 +170,7 @@ extern unsigned int gameGetSaveSlotData(int);
 /* Supplied declaration required: gameSavedFlagSet. */
 /* Supplied declaration required: infoWinSetText. */
 /* Supplied declaration required: infoWinSetTimer. */
-/* Supplied declaration required: FUN_002c7bf4. */
+/* Supplied declaration required: dataTable11FindById. */
 /* Supplied declaration required: sysMemClear. */
 extern int FUN_0034919c(void);
 /* Supplied declaration required: dataTable41FindById. */
@@ -191,7 +191,7 @@ extern int btlMotionFindSelection(int, unsigned short); // declcheck: local (the
 /* Supplied declaration required: FUN_003f20f0. */
 /* Supplied declaration required: FUN_003f2594. */
 /* Supplied declaration required: FUN_003f2638. */
-/* Supplied declaration required: FUN_003f2aac. */
+/* Supplied declaration required: btlTargetMarkSmirk. */
 /* Supplied declaration required: btlGetResidentOrFallbackAction. */
 /* Supplied declaration required: FUN_0047f138. */
 /* Supplied declaration required: flagValueSub. */
@@ -207,7 +207,7 @@ extern int btlFindEntryValue(int, unsigned int);
 /* Supplied declaration required: btlSlotSetStoreValue. */
 /* Supplied declaration required: btlRollHit. */
 /* Supplied declaration required: btlAdjustPropertyClamped. */
-extern int valueRangeSameSide(int, int);
+extern int valueRangeSameSide(int, int); // declcheck: local (kept as drafted until this unit is rewritten)
 extern int FUN_004c87e0(void);
 /* Supplied declaration required: FUN_004d7a70. */
 /* Supplied declaration required: FUN_004d7fe4. */
@@ -217,13 +217,13 @@ extern int isEntryUsable(int);
 /* Supplied declaration required: FUN_004dd0c4. */
 /* Supplied declaration required: btlSelectTargetByScoreRank. */
 /* Supplied declaration required: btlSelectTargetByRule. */
-/* Supplied declaration required: FUN_004e20c0. */
-/* Supplied declaration required: FUN_004e5a40. */
-/* Supplied declaration required: FUN_004e5f2c. */
+/* Supplied declaration required: btlActionApplyToTarget. */
+/* Supplied declaration required: btlUnitAddTargetResult. */
+/* Supplied declaration required: btlUnitChangeTargetHp. */
 /* Supplied declaration required: btlUnitClearRecordFields. */
 /* Supplied declaration required: FUN_004e6b64. */
 /* Supplied declaration required: btlActionStepUnit. */
-extern int btlActionTargetSlotScore(int *, unsigned int *, int);
+extern int btlUnitTargetIsDefeated(int *, unsigned int *, int); // declcheck: local (kept as drafted until this unit is rewritten)
 /* Supplied declaration required: FUN_004e8454. */
 extern int FUN_004ea0c0(int *, unsigned int *);
 /* Supplied declaration required: FUN_004eaa68. */
@@ -233,24 +233,24 @@ extern int FUN_004ea0c0(int *, unsigned int *);
 extern int btlEffectNameHasPrefix(int, int);
 extern int btlGetMaxSlotMetric(int);
 extern int FUN_004f5a40(int);
-extern int btlUnitGetSkillValue(int);
+extern int btlEffectGetRepeatDelay(int); // declcheck: local (kept as drafted until this unit is rewritten)
 /* Supplied declaration required: btlCameraFinishTransition. */
-extern int FUN_004f6478(int);
+extern int btlEffectGetNotEffectFrame(int); // declcheck: local (kept as drafted until this unit is rewritten)
 /* Supplied declaration required: objRef1F50Release. */
 /* Supplied declaration required: obj4FSlots28Reset. */
 extern int btlGetMaximumNamedValue(int);
 /* Supplied declaration required: btlLoadDefaultNiyariEffect. */
 /* Supplied declaration required: btlStageResetAndClearCameraFlag. */
 /* Supplied declaration required: FUN_004f8fa0. */
-extern int FUN_004f9ae4(int, unsigned int);
+extern int btlEffectGetNumberFrame(int, unsigned int); // declcheck: local (kept as drafted until this unit is rewritten)
 extern int btlLookupEffectValue(int);
 extern unsigned int FUN_004fa030(int);
 /* Supplied declaration required: FUN_004fb4fc. */
 /* Supplied declaration required: btlReflectCreateKind25. */
 /* Supplied declaration required: btlQueueDuplicateSuppressedAction. */
 /* Supplied declaration required: btlQueueKeyedScalarReflectAction. */
-/* Supplied declaration required: FUN_004fbeac. */
-/* Supplied declaration required: btlAdjustPropertyAndQueueAction. */
+/* Supplied declaration required: btlQueueHelpMessage. */
+/* Supplied declaration required: btlQueueHit. */
 /* Supplied declaration required: btlReflectQueueSelectionMarks. */
 /* Supplied declaration required: btlReflectCreateKind15. */
 /* Supplied declaration required: FUN_004fd508. */
@@ -520,19 +520,19 @@ LAB_004ebd00:
       case 1:
       case 2:
       case 3:
-        FUN_004e20c0(piStack_30,puVar25,uStack_70,uStack_74,temp_v7,uStack_64,
+        btlActionApplyToTarget(piStack_30,puVar25,uStack_70,uStack_74,temp_v7,uStack_64,
                      (int)*(short *)(*(int *)(temp_v20 + 0x28) + 0x6a),(int)*psVar17,
                      (int)asStack_49c[temp_v13 * 2 + 1],temp_v10 + temp_v5,temp_v22,&temp_v28);
         break;
       case 5:
         temp_v13 = (int)*(short *)(*(int *)(temp_v20 + 0x28) + 0x6a);
         temp_v11 = (int)*psVar17;
-        temp_v14 = FUN_004f9ae4(g_btlAux,1);
+        temp_v14 = btlEffectGetNumberFrame(g_btlAux,1);
         temp_v10 = temp_v14 + temp_v10 + temp_v5;
-        temp_v14 = btlUnitGetSkillValue(g_btlAux);
+        temp_v14 = btlEffectGetRepeatDelay(g_btlAux);
         temp_v14 = temp_v14 * temp_v22;
         if (*(int *)(temp_v20 + 0x59c) == 1) {
-          temp_v14 = btlUnitGetSkillValue(g_btlAux);
+          temp_v14 = btlEffectGetRepeatDelay(g_btlAux);
           temp_v14 = *(int *)(*(int *)(*piVar16 + 0x1ed4) + temp_v11 * 0x1d0 + 100) + temp_v14;
         }
         temp_v14 = temp_v14 + temp_v10;
@@ -545,7 +545,7 @@ LAB_004ebd00:
         temp_v11 = *piVar16;
         btlFindEntryBlockByMemberId(temp_v11,temp_v13);
         if ((temp_v11 != 0) && ((*(unsigned short *)(temp_v11 + 0x110) & 0x10) == 0)) {
-          FUN_003f2aac(*piVar16,temp_v13,0);
+          btlTargetMarkSmirk(*piVar16,temp_v13,0);
         }
         temp_v11 = *piVar16;
         if (0 < *(int *)(temp_v11 + 0x4d6c)) {
@@ -554,7 +554,7 @@ LAB_004ebd00:
           *(unsigned int *)(temp_v11 + 0x45a4) = temp_v17;
         }
         btlCommandExtendAnimationWindow((BtlActorRef*)piVar16,(BtlCommand*)puVar25,temp_v25,temp_v10,10,0x14);
-        FUN_004e5a40(piVar16,temp_v25,1);
+        btlUnitAddTargetResult(piVar16,temp_v25,1);
         temp_v10 = valueRangeSameSide(temp_v13,temp_v25);
         temp_v13 = *(int *)(temp_v20 + 0x14);
         if (temp_v10 != 0) {
@@ -585,10 +585,10 @@ LAB_004ebd00:
         temp_v13 = (int)*psVar17;
         puVar20 = (unsigned int *)*piStack_30;
         btlMainFindEntryByListedId(puVar20,temp_v13);
-        temp_v10 = FUN_004f6478(g_btlAux);
+        temp_v10 = btlEffectGetNotEffectFrame(g_btlAux);
         if ((DAT_00571160 & *puVar20) == 0 && (DAT_00571164 & puVar20[1]) == 0) {
           btlReflectQueueTargetEntryAction(temp_v10 + temp_v14,0,puVar25,*(int *)(*piVar16 + 0x1ed4) + temp_v13 * 0x1d0,3,0);
-          FUN_004e5a40(piVar16,temp_v13,1);
+          btlUnitAddTargetResult(piVar16,temp_v13,1);
           temp_v10 = *(int *)(temp_v20 + 0x14);
           if (temp_v10 < 5) {
             temp_v10 = 5;
@@ -663,10 +663,10 @@ LAB_004ebd00:
         btlActionReflectSetStateArg(temp_v10,puVar25,-temp_v14);
         btlCommandExtendAnimationWindow((BtlActorRef*)piVar16,(BtlCommand*)puVar25,temp_v13,temp_v10,10,0x14);
         if (temp_v14 != 0) {
-          FUN_004e5a40(piVar16,temp_v13,3);
+          btlUnitAddTargetResult(piVar16,temp_v13,3);
         }
         else {
-          FUN_004e5a40(piVar16,temp_v13,2);
+          btlUnitAddTargetResult(piVar16,temp_v13,2);
         }
         temp_v13 = *(int *)(temp_v20 + 0x14);
         if (temp_v13 < 0) {
@@ -692,7 +692,7 @@ LAB_004ebd00:
         *(int *)(temp_v20 + 0x20) = temp_v14;
         break;
       case 0x10:
-        temp_v13 = FUN_004f9ae4(g_btlAux,1);
+        temp_v13 = btlEffectGetNumberFrame(g_btlAux,1);
         temp_v14 = *(int *)(temp_v20 + 0x14);
         if (temp_v14 < 0) {
           temp_v14 = 0;
@@ -704,7 +704,7 @@ LAB_004ebd00:
           temp_v10 = temp_v13;
         }
         *(int *)(temp_v20 + 0x20) = temp_v10;
-        FUN_004fbeac(temp_v13,puVar25,0,0x1d,0);
+        btlQueueHelpMessage(temp_v13,puVar25,0,0x1d,0);
         iStack_54 = 1;
         break;
       case 0x11:
@@ -728,7 +728,7 @@ LAB_004ebd00:
             temp_v13 = btlGetMaxSlotMetric(g_btlAux);
             if (-1 < temp_v13) {
               temp_v2 = *(short *)(temp_v21 + temp_v10 * 0x16 + 0x6a);
-              temp_v13 = btlUnitGetSkillValue(g_btlAux);
+              temp_v13 = btlEffectGetRepeatDelay(g_btlAux);
               switch(temp_v2) {
               case 0:
               case 1:
@@ -774,7 +774,7 @@ code_r0x004ef594:
           if ((*(char *)((int)puVar25 + temp_v13 + 0x38) != '\0') &&
              ((puVar20 = (unsigned int *)(*(int *)(*piVar16 + 0x1ffc) + temp_v13 * 0x408),
               (puVar20[1] & DAT_0057117c) != 0 || (DAT_00571178 & *puVar20) != 0 ||
-              (temp_v14 = btlActionTargetSlotScore(piVar16,puVar25,temp_v13), temp_v14 != 0)))) {
+              (temp_v14 = btlUnitTargetIsDefeated(piVar16,puVar25,temp_v13), temp_v14 != 0)))) {
             *(unsigned char *)((int)puVar25 + temp_v13 + 0x38) = 0;
           }
           temp_v13 = temp_v13 + 1;
@@ -935,7 +935,7 @@ code_r0x004ef7f0:
             itemTableGetItemRecord();
             temp_v2 = *(short *)(temp_v18 + 0x32);
             if (temp_v2 != 0) {
-              temp_v3 = FUN_002c7bf4(temp_v2);
+              temp_v3 = dataTable11FindById(temp_v2);
               temp_v22 = FUN_004f5a40(g_btlAux);
               if (temp_v22 >= 1) {
                 if (temp_v3 != 0) {
@@ -959,7 +959,7 @@ code_r0x004ef7f0:
           }
         }
         else if (*(int *)(*piStack_30 + 0x4bc0) != 0) {
-          temp_v3 = FUN_004f6478(g_btlAux);
+          temp_v3 = btlEffectGetNotEffectFrame(g_btlAux);
           if (temp_v3 + temp_v28 >= 1) {
             btlReflectCreateKind15(temp_v3 + temp_v28 + temp_v5,puVar29,0,*(unsigned int *)(temp_v20 + 0x24));
           }
@@ -969,7 +969,7 @@ code_r0x004ef7f0:
         }
       }
       else if (iStack_54 == 0) {
-        temp_v3 = FUN_002c7bf4(uStack_74);
+        temp_v3 = dataTable11FindById(uStack_74);
         temp_v22 = FUN_004f5a40(g_btlAux);
         if (temp_v22 >= 1) {
           if (temp_v3 != 0) {
@@ -990,7 +990,7 @@ code_r0x004ef7f0:
           }
         }
         if (*(int *)(*piStack_30 + 0x4bc0) != 0) {
-          temp_v3 = FUN_004f6478(g_btlAux);
+          temp_v3 = btlEffectGetNotEffectFrame(g_btlAux);
           if (temp_v3 + temp_v28 >= 1) {
             btlReflectCreateKind15(temp_v3 + temp_v28 + temp_v5,puVar29,uStack_74,*(unsigned int *)(temp_v20 + 0x24));
           }
@@ -1198,26 +1198,26 @@ code_r0x004f054c:
         if ((*(unsigned int *)(temp_v17 + 0x3c) & 0x400) != 0) {
           temp_v3 = *(int *)(temp_v5 + 0xf4) - 1;
           btlSlotManagerResetStates(temp_v22);
-          btlAdjustPropertyAndQueueAction(uStack_288,puVar25,0,*(unsigned int *)(temp_v20 + 0x28),0,temp_v3,0xffffffff,
+          btlQueueHit(uStack_288,puVar25,0,*(unsigned int *)(temp_v20 + 0x28),0,temp_v3,0xffffffff,
                        0xffffffff,*(unsigned int *)(*(int *)(temp_v20 + 0x2c) + 0xf4),
                        *(unsigned int *)(*(int *)(temp_v20 + 0x2c) + 0xf8),0,0,0,0,0,0,0,0,0,0xffffffff,
                        1,0,1,0,0,1);
           temp_v5 = gameFlagIsSet(0x591);
           if ((temp_v5 != 0) && ((*puVar25 & 0x20000) == 0)) {
-            FUN_004fbeac(uStack_288,puVar25,0,0x45,1);
+            btlQueueHelpMessage(uStack_288,puVar25,0,0x45,1);
             *puVar25 = *puVar25 | 0x20000;
           }
         }
         if ((*(unsigned int *)(temp_v17 + 0x3c) & 0x200) != 0) {
           temp_v3 = *(int *)(*(int *)(temp_v20 + 0x2c) + 0xf8);
           btlSlotManagerResetStates(*piStack_30);
-          btlAdjustPropertyAndQueueAction(uStack_288,puVar25,0,*(unsigned int *)(temp_v20 + 0x28),0,temp_v3,0xffffffff,
+          btlQueueHit(uStack_288,puVar25,0,*(unsigned int *)(temp_v20 + 0x28),0,temp_v3,0xffffffff,
                        0xffffffff,*(unsigned int *)(*(int *)(temp_v20 + 0x2c) + 0xf4),
                        *(unsigned int *)(*(int *)(temp_v20 + 0x2c) + 0xf8),0,0,0,0,0,0,0,0,0,0xffffffff,
                        1,0,1,0,0,1);
           btlQueueKeyedScalarReflectAction(uStack_288 + 0x19,puVar25,*(unsigned int *)(temp_v20 + 0x28),0);
         }
-        FUN_004e5f2c(piStack_30,puVar25,(int)*(short *)(*(int *)(temp_v20 + 0x28) + 0x6a),-temp_v3);
+        btlUnitChangeTargetHp(piStack_30,puVar25,(int)*(short *)(*(int *)(temp_v20 + 0x28) + 0x6a),-temp_v3);
         temp_v17 = (unsigned int)*(unsigned char *)(temp_v17 + 0x22);
         if (temp_v17 != 0) {
           puVar29 = *(unsigned int **)(temp_v20 + 0x24);
@@ -1292,7 +1292,7 @@ code_r0x004f054c:
       }
     }
     if ((uStack_58 & *(unsigned int *)(*piStack_30 + 0x4bc0)) != 0) {
-      FUN_004e5a40(piStack_30,(int)*(short *)(*(int *)(temp_v20 + 0x24) + 0x6e),5);
+      btlUnitAddTargetResult(piStack_30,(int)*(short *)(*(int *)(temp_v20 + 0x24) + 0x6e),5);
     }
     if ((*puVar25 & 0x1080) == 0) {
       temp_v3 = FUN_003efb18(*piStack_30);
@@ -1373,7 +1373,7 @@ code_r0x004f054c:
       btlUiOpenHelpWindow(g_btlUiBlock,(int)*(short *)(*(int *)(temp_v20 + 0x2c) + 0x1be),temp_v29,
                    *(unsigned int *)(*(int *)(temp_v20 + 0x24) + 0x3f8));
       temp_v27 = 0;
-      FUN_004fbeac(0xf,puVar25,0,0x31);
+      btlQueueHelpMessage(0xf,puVar25,0,0x31);
     }
     temp_v3 = FUN_003efb18(*param_1);
     if (temp_v3 == 0) {

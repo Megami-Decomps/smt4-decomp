@@ -132,7 +132,7 @@ extern int btlUiObjCStateIsNotFourteen(int);
 /* Supplied declaration required: btlCommandMenuResolveLayout. */
 /* Supplied declaration required: uiFadeRelease. */
 /* Supplied declaration required: gameReleaseDataReference. */
-extern int btlScriptUnitIsIncapacitated(void);
+extern int btlScriptUnitIsIncapacitated(void); // declcheck: local (kept as drafted until this unit is rewritten)
 /* Supplied declaration required: btlGetMainState. */
 /* Supplied declaration required: btlTalkBustUpSetUnk2F4. */
 /* Supplied declaration required: btlTalkBustUpSetDemonTexture. */

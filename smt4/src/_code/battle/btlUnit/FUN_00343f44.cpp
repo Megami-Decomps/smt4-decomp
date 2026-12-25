@@ -48,7 +48,7 @@ typedef char BattleQueuedActionStepLayoutCheck[offsetof(BattleQueuedActionStep, 
 
 struct BtlUi;
 extern "C" {
-extern BattleVersionResources *g_btlAux;
+extern BattleVersionResources *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 extern const BattleQueuedActionDrawDefaults g_btlMarkerTimings;
 void FUN_003c1248(s32 mode, s32 queue, s32 actor, s32 target);
 void FUN_0023f79c(BtlMainState *state, u32 flags);

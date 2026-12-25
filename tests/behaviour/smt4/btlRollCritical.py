@@ -4,7 +4,7 @@ from roll_state import ATTACKER, CALLS as SHARED, TARGET, call_roll, setup_rolls
 
 ARGS = 6
 RETURNS = True
-CALLS = {**SHARED, 'mapCategoryToDestinationGroup': 1}
+CALLS = {**SHARED, 'btlGetStatMinimum': 1}
 
 
 def setup(m, rng):

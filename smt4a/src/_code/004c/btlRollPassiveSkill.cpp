@@ -1,0 +1,49 @@
+/* NON_MATCHING: retail reads the 64-bit state flags with one ldrd; armcc here splits it into two
+ * ldr and schedules the roll result in r0 instead of r1 */
+#include "battle/BtlMainAccess.h"
+#include "battle/btlMain.h"
+#include "shard/PassiveSkill.h"
+#include "gamedata/SkillDataRecord.h"
+#include "battle/BtlGlobals.h"
+#include "battle/BattleSkillResponseMasks.h"
+
+/* Battle state flag masks: the mask whose bits make passive rolls always succeed at 0xA8. */
+
+struct BtlCombatantEntryA;
+
+extern "C" {
+void source4CCopyHalves(BtlCombatantEntryA *entry, u16 *skillIds);
+s32 lcgRandomRange(s32 max);
+
+/* Rolls the listed unit's passive skills in order and returns the first one whose chance hits
+ * (0 when none does). */
+u16 btlRollPassiveSkill(u32 listedId)
+{
+    BtlMainStateA *state = btlGetMainState();
+    BtlCombatantEntryA *entry = btlMainFindEntryByListedId(state, listedId);
+    u16 skillIds[10] = {0};
+    u16 result;
+    s32 i;
+
+    source4CCopyHalves(entry, skillIds);
+    result = 0;
+    for (i = 0; i < 9; i++) {
+        if (skillIds[i] != 0) {
+            const Table04ExtraRecord *record = dataTable41FindById(skillIds[i]);
+            s32 chance;
+            if (record != NULL && (chance = record->stats.holdChance) != 0) {
+                s32 roll = lcgRandomRange(99);
+                if (state->stateFlags64.bits & g_btlSkillResponseMasks.alwaysProc) {
+                    roll = 0;
+                }
+                if (chance > roll) {
+                    result = skillIds[i];
+                    break;
+                }
+            }
+        }
+    }
+    return result;
+}
+
+} /* extern "C" */

@@ -17,6 +17,7 @@
 #include "gamedata/NkmEnemyLookup.h"
 #include "shard/W6_W6Match1_BattleVersionResources.h"
 #include "AsdSDK/Source/Gfx/Effect/effGeometry.h"
+#include "battle/BtlEffectGlobal.h"
 
 enum {
     SUMMON_STEP_LOAD = 0,
@@ -29,7 +30,6 @@ enum {
 };
 
 extern "C" {
-extern BtlEffectWork *g_btlAux;
 extern BattleMarkerTimings g_btlMarkerTimings;
 extern u32 DAT_00439cf8;
 

@@ -6,6 +6,7 @@
 #include "gamedata/SkillDataRecord.h"
 #include "gamedata/ConsumableRecordA.h"
 #include "battle/BtlGlobals.h"
+#include "battle/BtlEffectGlobal.h"
 
 struct BattleUiOwner { BtlMainStateA *battle; };
 struct BattleUiActionMasks {
@@ -16,7 +17,6 @@ struct BattleUiActionMasks {
 };
 struct BattleUiQueryResult { u32 words[13]; };
 extern "C" {
-extern void *g_btlAux;
 void btlEntryBuildSummary(BattleUiQueryResult *, BtlMainStateA *, BtlCombatantEntryA *);
 void FUN_004f7724(void *, s32, u32, s32);
 void FUN_004f7ea8(void *, s32, u32, s32);

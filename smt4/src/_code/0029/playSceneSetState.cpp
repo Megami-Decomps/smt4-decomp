@@ -27,7 +27,7 @@ typedef struct {
 
 /* Supplied declaration required: flagBitIsSet. */
 /* Supplied declaration required: skillMenuShowEntryHelp. */
-extern int btlScriptUnitIsIncapacitated(void);
+extern int btlScriptUnitIsIncapacitated(void); // declcheck: local (the shared declaration does not compile here or changes this unit)
 /* Supplied declaration required: btlGetMainState. */
 /* Supplied declaration required: FUN_00297b94. */
 extern unsigned int FUN_00297ca4(int, unsigned int);

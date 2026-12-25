@@ -1,7 +1,7 @@
 #include "common.h"
+#include "battle/BtlActionResolve.h"
 
 extern "C" {
-s32 btlAdjustPropertyClamped(u32 target, s32 command, u32 a, u32 b);
 
 static __inline s32 absValue(s32 value)
 {

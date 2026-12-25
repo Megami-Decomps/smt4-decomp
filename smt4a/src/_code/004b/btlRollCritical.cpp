@@ -164,7 +164,7 @@ extern "C" s32 btlRollCritical(u32 skillId, s32 equipmentId, s32 itemId, s32 att
         chance = -1;
     if ((s32)lcgRandomRange(99) <= chance)
         return BTL_CRITICAL_HIT;
-    s32 value = mapCategoryToDestinationGroup(35);
+    s32 value = btlGetStatMinimum(35);
     BtlCombatantEntryA *entry = btlMainFindEntryByListedId(btlGetMainState(), attackerId);
     if (entry != NULL)
         entry->properties[35] = value;

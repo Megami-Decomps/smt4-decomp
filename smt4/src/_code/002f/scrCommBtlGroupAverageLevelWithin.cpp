@@ -3,7 +3,7 @@
 
 extern "C" {
 
-extern BtlEntry *btlMainFindActiveEntry(void);
+extern BtlEntry *btlMainFindActiveEntry(void); // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern s32 scrGetArg(u32 index);
 extern s32 scrSetResult(s32 value);
 extern s32 btlScriptResolveGroupArg(s32 group);

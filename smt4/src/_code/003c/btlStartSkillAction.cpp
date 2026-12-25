@@ -28,12 +28,12 @@ typedef struct BtlAction {
 
 #define BTL_MAIN_FLAG_ACTION_PENDING 0x02000000
 
-extern u32 g_btlEvent; /* 0x435d48 */
+extern u32 g_btlEvent; /* 0x435d48 */ // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 extern int btlUiPanelFadeInWhenReady(BtlUi *ui);
 extern int btlReflectCreateKind24(int, BtlAction *, u32, int);
 extern int FUN_003ddee0(int, BtlAction *, BtlTarget *, int, int, int);
-extern int frameRangeExtend(BtlWork **, BtlAction *, int, int, int, int);
+extern int frameRangeExtend(BtlWork **, BtlAction *, int, int, int, int); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 /* Runs the action: puts the unit into its idle/hit state (1 when hp <= 1, else 0 and a UI call), fires the action's hooks and marks the unit's slot. Returns 0 when blocked by an event. */
 u32 btlStartSkillAction(BtlWork **work, BtlAction *action)

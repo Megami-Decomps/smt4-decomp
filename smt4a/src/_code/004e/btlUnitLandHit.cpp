@@ -13,15 +13,15 @@ extern "C" {
  * Queues an HP change of `record`'s combatant (`damage`, or the script's `adjustment`; -1: none) with its display
  * options. `extraDelay` (-1: none) queues an extra action that many frames in, carrying `extraValue`;
  * `followDelay` (-1: none) delays the follow-up. */
-void btlAdjustPropertyAndQueueAction(s32 frame, u32 unit, s32 arg2, s32 record, s32 arg4, s32 damage, s32 adjustment,
+void btlQueueHit(s32 frame, u32 unit, s32 arg2, s32 record, s32 arg4, s32 damage, s32 adjustment, // declcheck: local (the shared declaration does not compile here or changes this unit)
                                      u32 arg7, u32 hp, u32 maxHp, s32 arg10, u32 arg11, s32 defeated, s32 arg13,
                                      s32 arg14, s32 arg15, s32 duration, s32 arg17, s32 extraDelay, s32 followDelay,
                                      s32 extraValue, s16 arg21, s32 arg22, s32 arg23, s32 arg24, s32 arg25);
 /* Queues a recovery of `record`'s combatant by a percentage of its maximum (the same three options). */
-void btlRecoverHpMpByPercent(s32 frame, u32 unit, s32 arg2, s32 record, u32 arg4, s32 percent, s32 arg6, u32 arg7,
+void btlQueueHeal(s32 frame, u32 unit, s32 arg2, s32 record, u32 arg4, s32 percent, s32 arg6, u32 arg7, // declcheck: local (the shared declaration does not compile here or changes this unit)
                              u32 arg8, s32 extraDelay, s32 followDelay, s32 extraValue, u32 arg12, u32 arg13,
                              s32 arg14);
-void btlQueueActionMessage(s32 actor, u32 options, void *payload, s32 initializeValue, s32 suppressDuplicate,
+void btlQueueActionMessage(s32 actor, u32 options, void *payload, s32 initializeValue, s32 suppressDuplicate, // declcheck: local (the shared declaration does not compile here or changes this unit)
                            u32 parameterBits, s32 firstId);
 
 /* The HP the unit's current target is left with. */
@@ -50,18 +50,18 @@ u8 btlUnitLandHit(BtlMainGlobalsA *owner, BtlUnitA *unit, s32 damage)
         followDelay = 0;
     }
     if (gameFlagIsSet(0x591) && (unit->entry->flags & g_btlAction.entryEnemy) == 0 && damage > 0) {
-        btlAdjustPropertyAndQueueAction(10, (u32)unit, 0, (s32)unit->record, 0, damage, -1, -1, unitTargetHp(unit),
+        btlQueueHit(10, (u32)unit, 0, (s32)unit->record, 0, damage, -1, -1, unitTargetHp(unit),
                                         unit->data->maxHp, 0, 0, 0, 0, 1, 0, 30, 0, extraDelay, followDelay,
                                         extraValue, -1, 1, 0, 1, 1);
         btlQueueActionMessage(10, (u32)unit, (void *)0x1000223, 0, 0, 0, 0);
         if (gameFlagIsSet(0x591) && (unit->flags & 0x20000) != 0) {
-            FUN_004fbeac(30, (u32)unit, 0, 0x45, 1);
+            btlQueueHelpMessage(30, (u32)unit, 0, 0x45, 1);
             unit->flags |= 0x20000;
         }
         return 0;
     }
-    unit->entry->targetDelay = 0;
-    s32 tier = btlSelectActionTier(unit->record->combatant.parameterIndex);
+    unit->entry->survivalSkill = 0;
+    s32 tier = btlSelectSurvivalSkill(unit->record->combatant.parameterIndex);
     if (tier > 0 && damage > 0 && damage >= unitTargetHp(unit)) {
         if (tier == 2) {
             if ((unit->entry->data.statusFlags & 8) == 0) {
@@ -75,8 +75,8 @@ u8 btlUnitLandHit(BtlMainGlobalsA *owner, BtlUnitA *unit, s32 damage)
         btlReflectCreateKind19(30, (u32)unit, unit->entry->selectionIndex, tier);
         battleRecordUnitMaskHistoryEvents(unit->record->combatant.parameterIndex);
     }
-    FUN_004e5f2c(&owner->state, unit, unit->record->combatant.parameterIndex, -damage);
-    if (btlActionTargetSlotScore(owner, unit, unit->record->combatant.parameterIndex) != 0) {
+    btlUnitChangeTargetHp(&owner->state, unit, unit->record->combatant.parameterIndex, -damage);
+    if (btlUnitTargetIsDefeated(owner, unit, unit->record->combatant.parameterIndex) != 0) {
         defeated = 1;
     }
     if (recoveryPercent > 0) {
@@ -87,12 +87,12 @@ u8 btlUnitLandHit(BtlMainGlobalsA *owner, BtlUnitA *unit, s32 damage)
             state->commandFilter.mode = 13;
         }
     }
-    btlAdjustPropertyAndQueueAction(frame, (u32)unit, 0, (s32)unit->record, 0, damage, -1, -1, unitTargetHp(unit),
+    btlQueueHit(frame, (u32)unit, 0, (s32)unit->record, 0, damage, -1, -1, unitTargetHp(unit),
                                     unit->data->maxHp, 0, 0, defeated, 0, 1, 0, 30, 0, extraDelay, followDelay,
                                     extraValue, -1, 1, 0, 1, 1);
     btlQueueActionMessage(frame, (u32)unit, (void *)0x1000223, 0, 0, 0, 0);
     if (recoveryPercent >= 0) {
-        btlRecoverHpMpByPercent(30, (u32)unit, 0, (s32)unit->record, 0, recoveryPercent, -1, -1, 0, extraDelay, followDelay,
+        btlQueueHeal(30, (u32)unit, 0, (s32)unit->record, 0, recoveryPercent, -1, -1, 0, extraDelay, followDelay,
                                 extraValue, 0, 1, 1);
         btlQueueActionMessage(30, (u32)unit, (void *)0x1000267, 0, 1, 0, 0);
     }

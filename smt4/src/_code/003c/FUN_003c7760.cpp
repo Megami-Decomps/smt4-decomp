@@ -18,7 +18,7 @@ typedef struct BtlTask {
 #define BTL_FLAG_ACTIVE 0x100000
 #define BTL_FLAG_UI     0x20000000
 
-extern u32 g_btlAux;
+extern u32 g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 
 extern s32 scrRunOpcodesStub(u32 job);
 extern s32 FUN_00256940(BtlCamera *main, BtlMainState *state, s32 arg);

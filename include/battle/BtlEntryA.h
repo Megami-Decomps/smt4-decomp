@@ -59,8 +59,8 @@ typedef struct BtlUnitDataA {
     /* 0x10C */ s16 luck;           /* [0x270] */
     /* 0x10E */ u8 unk10E[2];
     /* 0x110 */ u16 statusFlags;    /* [0x274] status bits */
-    /* 0x112 */ u16 primaryFlags;   /* [0x276] */
-    /* 0x114 */ u16 alternateFlags; /* [0x278] */
+    /* 0x112 */ u16 statusGained;   /* [0x276] */
+    /* 0x114 */ u16 statusLost; /* [0x278] */
     /* 0x116 */ u16 level;          /* [0x27A] */
     /* 0x118 */ u16 skillIds[8];     /* [0x27C] the unit's skill ids (FUN_0039d804) */
     /* 0x128 */ u16 innateValues[21]; /* [0x28C] a second per-slot table like `values` (kind in bits 10 and up) */
@@ -112,7 +112,7 @@ struct BtlCombatantEntryA {
     /* 0x14E */ u8 unk14E[2];
     /* 0x150 */ u32 modifierFlags;
     /* 0x154 */ s32 weakSlot;     /* a 1-based slot btlGetAffinity compares the attack's slot with, 0 for none */
-    /* 0x158 */ s32 targetDelay;    /* positive: not selectable yet */
+    /* 0x158 */ s32 survivalSkill;  /* what just saved the entry (btlSelectSurvivalSkill), 0: nothing */
     /* 0x15C */ s32 minimumHpPercent; /* floor for the target HP recorded during an action */
     /* 0x160 */ s32 damageTakenBonus; /* percent added to the damage the entry takes */
     /* 0x164 */ BtlUnitDataA data;
@@ -131,7 +131,7 @@ typedef char BtlUnitDataALayoutCheck[
 typedef char BtlCombatantEntryALayoutCheck[
     offsetof(BtlCombatantEntryA, ids) == 8 && offsetof(BtlCombatantEntryA, selectionIndex) == 0x6E &&
     offsetof(BtlCombatantEntryA, properties) == 0x74 && offsetof(BtlCombatantEntryA, modifiers) == 0x13C &&
-    offsetof(BtlCombatantEntryA, targetDelay) == 0x158 && offsetof(BtlCombatantEntryA, minimumHpPercent) == 0x15C &&
+    offsetof(BtlCombatantEntryA, survivalSkill) == 0x158 && offsetof(BtlCombatantEntryA, minimumHpPercent) == 0x15C &&
     offsetof(BtlCombatantEntryA, data) == 0x164 && offsetof(BtlCombatantEntryA, data.hp) == 0x258 &&
     offsetof(BtlCombatantEntryA, data.record) == 0x3F8 && sizeof(BtlCombatantEntryA) == 0x408 &&
     offsetof(BtlCombatantEntryA, listedSlot) == 0x6C && offsetof(BtlCombatantEntryA, modifierFlags) == 0x150 &&

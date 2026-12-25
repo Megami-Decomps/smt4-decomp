@@ -41,16 +41,16 @@ struct BattleSide {
 
 extern "C" {
 
-void btlShowListedActionMessage(s32* battle, ActionContext* ctx, s32 id, s32 value, s32 arg);
-u32 FUN_00227fac(u32 listedId);
-void frameRangeExtend(s32* battle, ActionContext* ctx, s32 id, s32 a, s32 b, s32 c);
-void FUN_0023c0d0(s32* battle, ActionContext* ctx, s32 id, s32 amount);
+void btlShowListedActionMessage(s32* battle, ActionContext* ctx, s32 id, s32 value, s32 arg); // declcheck: local (kept as drafted until this unit is rewritten)
+u32 btlSelectSurvivalSkill(u32 listedId); // declcheck: local (kept as drafted until this unit is rewritten)
+void frameRangeExtend(s32* battle, ActionContext* ctx, s32 id, s32 a, s32 b, s32 c); // declcheck: local (kept as drafted until this unit is rewritten)
+void btlUnitChangeTargetHp(s32* battle, ActionContext* ctx, s32 id, s32 amount); // declcheck: local (kept as drafted until this unit is rewritten)
 void actionCreateKindSeventeen(s32 kind, ActionContext* ctx, s32 arg);
-void btlQueueKeyedScalarReflectAction(s32 a, ActionContext* ctx, s32 b, s32 c, s32 d, s32 e, s32 f);
-void FUN_002551ac(s32 kind, ActionContext* ctx, ActionTarget* target, s32 a, s32 amount, s32 b, s32 c, s32 d, s32 e,
+void btlQueueKeyedScalarReflectAction(s32 a, ActionContext* ctx, s32 b, s32 c, s32 d, s32 e, s32 f); // declcheck: local (kept as drafted until this unit is rewritten)
+void btlQueueHit(s32 kind, ActionContext* ctx, ActionTarget* target, s32 a, s32 amount, s32 b, s32 c, s32 d, s32 e, // declcheck: local (kept as drafted until this unit is rewritten)
                   s32 f, s32 g, u8 h, s32 i, s32 j, s32 k, s32 l, s32 m, s32 n, s32 o, s32 p, s32 q, s32 r, s32 s, s32 t, s32 u);
-void btlQueueSkillReflectActions(s32 kind, ActionContext* ctx, ActionTarget* target, s32 a, u32 value, s32 b, s32 c, s32 d, u32 e, u32 f, u32 g, s32 h, s32 i);
-s32 btlScriptUnitIsIncapacitated(s32 battle);
+void btlQueueHeal(s32 kind, ActionContext* ctx, ActionTarget* target, s32 a, u32 value, s32 b, s32 c, s32 d, u32 e, u32 f, u32 g, s32 h, s32 i); // declcheck: local (kept as drafted until this unit is rewritten)
+s32 btlScriptUnitIsIncapacitated(s32 battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Applies a heal/damage change of `amount` to the target and queues its effects; returns
 // whether the target was left needing a follow-up message.
@@ -59,7 +59,7 @@ u8 FUN_003cfe14(s32* battle, ActionContext* ctx, s32 amount)
     u32 value = 0xffffffff;
     u8 result = 0;
     *reinterpret_cast<u32*>(reinterpret_cast<u8*>(ctx->actor) + 200) = 0;
-    s32 affinity = FUN_00227fac(ctx->target->listedId);
+    s32 affinity = btlSelectSurvivalSkill(ctx->target->listedId);
     if (affinity > 0 && amount > 0 && amount >= (s32)reinterpret_cast<ActionSlotRow*>(reinterpret_cast<u8*>(ctx) + ctx->target->listedId * 10 + 0x9d4)->minPower) {
         if (affinity != 2) {
             if (affinity == 1) value = 1;
@@ -69,10 +69,10 @@ u8 FUN_003cfe14(s32* battle, ActionContext* ctx, s32 amount)
             value = 1;
         }
         actionCreateKindSeventeen(0x1e, ctx, ctx->actor->actionId);
-        FUN_00227d18(ctx->target->listedId);
+        btlMarkSurvivalSkillsUsed(ctx->target->listedId);
     }
-    FUN_0023c0d0(battle, ctx, ctx->target->listedId, -amount);
-    s32 followUp = btlUnitIsDeadAndUncopied((BtlMainState **)battle, (BtlUnit *)ctx, ctx->target->listedId);
+    btlUnitChangeTargetHp(battle, ctx, ctx->target->listedId, -amount);
+    s32 followUp = btlUnitTargetIsDefeated((BtlMainState **)battle, (BtlUnit *)ctx, ctx->target->listedId);
     if (followUp != 0)
         result = 1;
     if ((s32)value > 0) {
@@ -86,12 +86,12 @@ u8 FUN_003cfe14(s32* battle, ActionContext* ctx, s32 amount)
         b = 0xb;
     }
     if (btlScriptUnitIsIncapacitated(*battle) == 0) c = 0;
-    FUN_002551ac(10, ctx, ctx->target, 0, amount, -1, -1,
+    btlQueueHit(10, ctx, ctx->target, 0, amount, -1, -1,
                  reinterpret_cast<ActionSlotRow*>(reinterpret_cast<u8*>(ctx) + ctx->target->listedId * 10 + 0x9d4)->minPower,
                  *reinterpret_cast<s16*>(ctx->source + 0xea), 0, 0, result, 0, 1, 0, 0x1e, 0, a, c, b, -1, 1, 0, 1, 1);
     btlQueueKeyedScalarReflectAction(10, ctx, 0x1000185, 0, 0, 0, 0);
     if ((s32)value >= 0) {
-        btlQueueSkillReflectActions(0x1e, ctx, ctx->target, 0, value, -1, -1, 0, a, c, b, 0, 1);
+        btlQueueHeal(0x1e, ctx, ctx->target, 0, value, -1, -1, 0, a, c, b, 0, 1);
         btlQueueKeyedScalarReflectAction(0x1e, ctx, 0x10001c5, 0, 1, 0, 0);
     }
     if (result != 0) {

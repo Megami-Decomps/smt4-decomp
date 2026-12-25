@@ -7,9 +7,9 @@
 
 extern "C" {
 
-int FUN_003f21ec(void);
+int FUN_003f21ec(void); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_003f24e0(unsigned int *, int);
-int FUN_003f2aac(unsigned int *, int, int);
+int btlTargetMarkSmirk(unsigned int *, int, int); // declcheck: local (kept as drafted until this unit is rewritten)
 int countersAddSaturating(int, int);
 
 /* stack frame of param_3: 1 slot(s), 4 byte(s) */
@@ -35,9 +35,9 @@ extern int gameGetSlotRecord(void);
 /* Supplied declaration required: btlMainFindEntryByListedId. */
 /* Supplied declaration required: FUN_003f21ec. */
 /* Supplied declaration required: FUN_003f24e0. */
-/* Supplied declaration required: FUN_003f2aac. */
+/* Supplied declaration required: btlTargetMarkSmirk. */
 /* Supplied declaration required: countersAddSaturating. */
-extern unsigned int mapCategoryToDestinationGroup(unsigned int);
+extern unsigned int btlGetStatMinimum(unsigned int);
 
 
 void FUN_004c0850(int param_1,int param_2,unsigned short param_3)
@@ -88,7 +88,7 @@ void FUN_004c0850(int param_1,int param_2,unsigned short param_3)
         ((param_3 & 0x100) != 0 || (param_3 & 0x200) != 0)) ||
        (((param_3 & 0x400) != 0 || (param_3 & 8) != 0 ||
         (((param_3 & 0x800) != 0 || (param_3 & 0x1000) != 0) || (param_3 & 0x2000) != 0)))) {
-      FUN_003f2aac(puVar2,param_1,0);
+      btlTargetMarkSmirk(puVar2,param_1,0);
     }
     *(unsigned short *)(puVar3 + 0x9d) = (unsigned short)puVar3[0x9d] | param_3;
     if (puVar3[0xfe] != 0) {
@@ -176,7 +176,7 @@ void FUN_004c0850(int param_1,int param_2,unsigned short param_3)
     *(unsigned short *)(temp_v2 + 0x60) = *(unsigned short *)(temp_v2 + 0x60) & ~param_3;
   }
   if ((param_3 & 0x80) != 0) {
-    temp_v3 = mapCategoryToDestinationGroup(0x1b);
+    temp_v3 = btlGetStatMinimum(0x1b);
     temp_v1 = reinterpret_cast<int>(btlGetMainState());
     btlMainFindEntryByListedId(reinterpret_cast<BtlMainStateA *>(temp_v1), param_1);
     if (temp_v1 != 0) {
@@ -184,7 +184,7 @@ void FUN_004c0850(int param_1,int param_2,unsigned short param_3)
     }
   }
   if ((param_3 & 0x40) != 0) {
-    temp_v3 = mapCategoryToDestinationGroup(0x1c);
+    temp_v3 = btlGetStatMinimum(0x1c);
     temp_v1 = reinterpret_cast<int>(btlGetMainState());
     btlMainFindEntryByListedId(reinterpret_cast<BtlMainStateA *>(temp_v1), param_1);
     if (temp_v1 != 0) {
@@ -192,7 +192,7 @@ void FUN_004c0850(int param_1,int param_2,unsigned short param_3)
     }
   }
   if ((param_3 & 0x100) != 0) {
-    temp_v3 = mapCategoryToDestinationGroup(0x1d);
+    temp_v3 = btlGetStatMinimum(0x1d);
     temp_v1 = reinterpret_cast<int>(btlGetMainState());
     btlMainFindEntryByListedId(reinterpret_cast<BtlMainStateA *>(temp_v1), param_1);
     if (temp_v1 != 0) {
@@ -200,7 +200,7 @@ void FUN_004c0850(int param_1,int param_2,unsigned short param_3)
     }
   }
   if ((param_3 & 8) != 0) {
-    temp_v3 = mapCategoryToDestinationGroup(0x1e);
+    temp_v3 = btlGetStatMinimum(0x1e);
     temp_v1 = reinterpret_cast<int>(btlGetMainState());
     btlMainFindEntryByListedId(reinterpret_cast<BtlMainStateA *>(temp_v1), param_1);
     if (temp_v1 != 0) {
@@ -208,7 +208,7 @@ void FUN_004c0850(int param_1,int param_2,unsigned short param_3)
     }
   }
   if ((param_3 & 0x800) != 0) {
-    temp_v3 = mapCategoryToDestinationGroup(0x1f);
+    temp_v3 = btlGetStatMinimum(0x1f);
     temp_v1 = reinterpret_cast<int>(btlGetMainState());
     btlMainFindEntryByListedId(reinterpret_cast<BtlMainStateA *>(temp_v1), param_1);
     if (temp_v1 != 0) {
@@ -216,7 +216,7 @@ void FUN_004c0850(int param_1,int param_2,unsigned short param_3)
     }
   }
   if ((param_3 & 0x1000) != 0) {
-    temp_v3 = mapCategoryToDestinationGroup(0x20);
+    temp_v3 = btlGetStatMinimum(0x20);
     temp_v1 = reinterpret_cast<int>(btlGetMainState());
     btlMainFindEntryByListedId(reinterpret_cast<BtlMainStateA *>(temp_v1), param_1);
     if (temp_v1 != 0) {
@@ -224,7 +224,7 @@ void FUN_004c0850(int param_1,int param_2,unsigned short param_3)
     }
   }
   if ((param_3 & 0x2000) != 0) {
-    temp_v3 = mapCategoryToDestinationGroup(0x21);
+    temp_v3 = btlGetStatMinimum(0x21);
     temp_v1 = reinterpret_cast<int>(btlGetMainState());
     btlMainFindEntryByListedId(reinterpret_cast<BtlMainStateA *>(temp_v1), param_1);
     if (temp_v1 != 0) {
@@ -232,7 +232,7 @@ void FUN_004c0850(int param_1,int param_2,unsigned short param_3)
     }
   }
   if ((param_3 & 0x10) != 0) {
-    temp_v3 = mapCategoryToDestinationGroup(0x22);
+    temp_v3 = btlGetStatMinimum(0x22);
     temp_v1 = reinterpret_cast<int>(btlGetMainState());
     btlMainFindEntryByListedId(reinterpret_cast<BtlMainStateA *>(temp_v1), param_1);
     if (temp_v1 != 0) {

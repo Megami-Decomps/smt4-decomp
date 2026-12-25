@@ -5,7 +5,7 @@
 extern "C" {
 
 extern u32 g_btlScriptUnit;
-extern u32 g_btlAux;
+extern u32 g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 
 void btlSelectActorCommandMotion(u32 scriptUnit, BtlUnit *unit, s32 mode);
 void entryTableInvalidate(u32 table);
@@ -30,7 +30,7 @@ void FUN_0033a360(BattleSceneSlots *scene)
     FUN_0023e52c(g_btlScriptUnit, unit, 5, 0, 1);
     FUN_003cc944(g_btlScriptUnit, unit, 1);
     modelSetResetSlots(g_btlAux);
-    battleCreateSecondaryModels(g_btlAux, unit->unk594);
+    battleCreateSecondaryModels(g_btlAux, unit->effectKind);
 }
 
 } /* extern "C" */

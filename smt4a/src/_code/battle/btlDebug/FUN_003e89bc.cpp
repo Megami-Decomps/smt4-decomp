@@ -11,14 +11,14 @@ struct BattleDebugLayout { BattleDebugSpacing normal, alternate; s32 origin; };
 struct BattleDebugAux;
 }
 extern "C" {
-extern BattleDebugAux *g_btlAux;
+extern BattleDebugAux *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 extern BattleDebugLayout g_btlMarkerTimings;
 s32 FUN_00221b34(const void *first, const void *second);
 void qsort(void *array, u32 count, u32 stride, s32 (*compare)(const void *, const void *));
 void nameEntriesRegisterVerNames(void *work);
 void FUN_004cae0c(void *context, void *state, s32 pending, u32 target);
 void btlReflectQueueKind44(s32 x, s32 y, BattleRosterRecordA *record, u32 alpha, s32 height, s32 mode);
-void FUN_004fe764(s32 x, s32 y, BattleRosterRecordA *record, u32 icon, s32 layer);
+void btlReflectInitKind10(s32 x, s32 y, BattleRosterRecordA *record, u32 icon, s32 layer); // declcheck: local (kept as drafted until this unit is rewritten)
 void btlCameraStartMove(BtlCameraA *camera, s32 frames);
 
 /* Sort active enemy records and place their debug labels/icons in the selected spacing scheme. */
@@ -50,7 +50,7 @@ void FUN_003e89bc(BtlMainStateA *battle)
             FUN_004cae0c(battle, record, 0, 0);
             btlReflectQueueKind44(position * step + offset + origin, 0, record, 255, height, 0);
             u32 icon = (record->render.flags & 0x10) != 0 ? 7 : 6;
-            FUN_004fe764(position * step + origin, 0, record, icon, 13);
+            btlReflectInitKind10(position * step + origin, 0, record, icon, 13);
             position++;
             if (!first)
                 first = true;

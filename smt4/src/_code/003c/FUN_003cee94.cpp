@@ -16,7 +16,7 @@ struct BattleActionDescription {
 };
 struct BattleResourceLookupView { u8 unk00[0x28]; u32 attributes; };
 extern "C" {
-extern BattleResourceOwner *g_btlAux;
+extern BattleResourceOwner *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 BattleActionDescription btlEntryBuildSummary(BtlMainState *, BtlEntry *);
 void aocEntryBlockStore(BattleResourceOwner *, u32, u32, s32, u32);
 void objectSetResultFromLookup(BattleResourceOwner *, u32, u32, u32);

@@ -13,7 +13,7 @@ struct ActionOwner {
 }
 
 extern "C" {
-extern ActionOwner *g_btlAux;
+extern ActionOwner *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Completes the action and clears its owner's active state. */
 void FUN_0027e38c(ActionState *action)

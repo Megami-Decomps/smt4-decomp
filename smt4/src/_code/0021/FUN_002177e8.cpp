@@ -9,7 +9,7 @@
 
 extern "C" {
 void btlSlotManagerResetAll(BtlMainState *battle);
-void FUN_002551ac(s32 channel, ScriptUnit *unit, BtlActionRecord *record, s32 kind,
+void btlQueueHit(s32 channel, ScriptUnit *unit, BtlActionRecord *record, s32 kind, // declcheck: local (kept as drafted until this unit is rewritten)
                   s32 maximum, s32 source, s32 target, s32 current, s32 previousMaximum,
                   s32 a10, s32 a11, s32 a12, s32 a13, s32 a14, s32 a15, s32 a16,
                   s32 a17, s32 a18, s32 a19, s32 a20, s32 a21, s32 a22,
@@ -17,7 +17,7 @@ void FUN_002551ac(s32 channel, ScriptUnit *unit, BtlActionRecord *record, s32 ki
 void btlQueueReflectEntryAction(s32 action, ScriptUnit *unit, BtlActionRecord *record, s32 flags);
 void objectFlagSetBit(BtlEquip *record, u32 bit);
 void btlQueueUniqueScalarAction(s32 channel, ScriptUnit *unit, s32 action, f32 duration);
-void btlQueueKeyedScalarReflectAction(s32 channel, ScriptUnit *unit, u32 resource, s32 a4, s32 a5, s32 a6, s32 a7);
+void btlQueueKeyedScalarReflectAction(s32 channel, ScriptUnit *unit, u32 resource, s32 a4, s32 a5, s32 a6, s32 a7); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_003ddbcc(s32 channel, ScriptUnit *unit, s32 a3, s32 a4, s32 a5, s32 frames, s32 a7);
 
 // Defeat a battle or reserve unit and queue its sound and visual action sequence.
@@ -29,7 +29,7 @@ u32 FUN_002177e8(void)
         BtlActionRecord *record = &btlGetMainState()->actions[id];
         BtlEntry *entry = btlMainFindEntryByListedId(btlGetMainState(), id);
         btlSlotManagerResetAll(btlGetMainState());
-        FUN_002551ac(0, unit, record, 0, entry->data.maxHp, -1, -1, entry->data.hp,
+        btlQueueHit(0, unit, record, 0, entry->data.maxHp, -1, -1, entry->data.hp,
                       entry->data.maxHp, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1);
         btlQueueReflectEntryAction(0x19, unit, record, 0);
     } else {

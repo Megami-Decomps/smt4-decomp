@@ -1,12 +1,12 @@
 #include "battle/BtlMainAccess.h"
 #include "common.h"
+#include "battle/BtlMainQueries.h"
 
 struct BtlMainState;
 struct BtlEntry;
 
 extern "C" {
 s32 scrGetArg(u32 index);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *state);
 void scrSetResult(s32 value);
 
 /* Script command: sets the result to whether the battle's active entry count (1 when

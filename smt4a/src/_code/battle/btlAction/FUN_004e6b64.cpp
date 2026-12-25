@@ -45,7 +45,7 @@ extern u64 DAT_00571188;
 extern u64 DAT_00571260;
 
 void btlEntryBuildSummary(BattleActionInfo *info, BtlMainStateA *battle, u64 *unitFlags);
-s32 btlActionTargetSlotScore(EnemyAiContext *context, EnemyTurnWork *work, s32 target);
+s32 btlUnitTargetIsDefeated(EnemyAiContext *context, EnemyTurnWork *work, s32 target); // declcheck: local (kept as drafted until this unit is rewritten)
 s32 btlSelectTargetByScoreRank(EnemyAiContext *context, EnemyTurnWork *work, TargetCandidate *candidates, s32 count);
 
 /* Marks a candidate slot unused. */
@@ -93,7 +93,7 @@ void FUN_004e6b64(EnemyAiContext *context, EnemyTurnWork *work, TargetCandidate 
     for (s32 target = 0; target < 0x6D; target++) {
         if (work->allowed[target]) {
             BtlCombatantEntryA *unit = &context->battle->entries[target];
-            if ((unit->flags & g_btlAction.entryBlocked) || btlActionTargetSlotScore(context, work, target))
+            if ((unit->flags & g_btlAction.entryBlocked) || btlUnitTargetIsDefeated(context, work, target))
                 work->allowed[target] = 0;
         }
     }

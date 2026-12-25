@@ -24,7 +24,7 @@ int partyAddMoneyClamped(...);
 int FUN_004c8c10(...);
 int asdModelStartReferencedAnimation(...);
 int FUN_004d888c(...);
-int FUN_004e5f2c(...);
+int btlUnitChangeTargetHp(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004f56cc(...);
 int btlReflectCreateKind19(...);
 
@@ -50,8 +50,8 @@ int FUN_004f5fb8(...);
 int resourceEnsureCachedObject(...);
 int btlResetMatchingBoundObjects(...);
 int keyedValueFindPair(...);
-int btlQueueActionMessage(...);
-int btlRecoverHpMpByPercent(...);
+int btlQueueActionMessage(...); // declcheck: local (kept as drafted until this unit is rewritten)
+int btlQueueHeal(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004fd508(...);
 int btlReflectQueuePendingRosterFade(...);
 int btlReflectQueueTransitionPair(...);
@@ -167,7 +167,7 @@ extern unsigned int uRam005713a4; /* 0x5713a4 */
 extern unsigned int uRam005713a8; /* 0x5713a8 */
 extern unsigned int uRam005713ac; /* 0x5713ac */
 extern int g_btlCamera; /* 0x571508 */
-extern int g_btlAux; /* 0x573808 */
+extern int g_btlAux; /* 0x573808 */ // declcheck: local (kept as drafted until this unit is rewritten)
 extern int g_btlPartnerAttack; /* 0x573c50 */
 extern int g_btlUiBlock; /* 0x57a9c8 */
 
@@ -254,7 +254,7 @@ extern int holderObjectCall(unsigned int);
 /* Supplied declaration required: asdModelStartReferencedAnimation. */
 extern int animationIsReferencedClipComplete(unsigned int);
 /* Supplied declaration required: FUN_004d888c. */
-/* Supplied declaration required: FUN_004e5f2c. */
+/* Supplied declaration required: btlUnitChangeTargetHp. */
 /* Supplied declaration required: btlUnitGet. */
 /* Supplied declaration required: uiStartRangeAnimationFromTable. */
 /* Supplied declaration required: btlCameraSetFormationSlot. */
@@ -285,7 +285,7 @@ extern int FUN_004fa7bc(int);
 /* Supplied declaration required: btlQueueActionMessage. */
 /* Supplied declaration required: FUN_004fb4fc. */
 /* Supplied declaration required: btlQueueDuplicateSuppressedAction. */
-/* Supplied declaration required: btlRecoverHpMpByPercent. */
+/* Supplied declaration required: btlQueueHeal. */
 /* Supplied declaration required: btlReflectCreateKind19. */
 /* Supplied declaration required: FUN_004fd508. */
 /* Supplied declaration required: btlReflectQueuePendingRosterFade. */
@@ -1278,13 +1278,13 @@ LAB_0040f684:
           else {
             temp_v12 = 1;
           }
-          btlRecoverHpMpByPercent(0,*(unsigned int *)(psVar2 + 4),0,
+          btlQueueHeal(0,*(unsigned int *)(psVar2 + 4),0,
                        *(int *)(temp_v3 + 0x1ed4) + (short)puVar6[2] * 0x1d0,0,temp_v12,0xffffffff,
                        0xffffffff,0,0,0,9,0,1,1);
           btlQueueActionMessage(0,*(unsigned int *)(psVar2 + 4),0x1000267,0,1,0,0);
           btlReflectCreateKind19(0,*(unsigned int *)(psVar2 + 4),(int)*(short *)((int)puVar6 + 0x6e),
                        puVar6[0x56]);
-          FUN_004e5f2c(g_btlScriptUnit,temp_v8);
+          btlUnitChangeTargetHp(g_btlScriptUnit,temp_v8);
           psVar2[0x14] = 1;
           psVar2[0x15] = 0;
           psVar2[1] = 1;

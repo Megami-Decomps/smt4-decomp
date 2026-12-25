@@ -2,11 +2,11 @@
 #include "battle/btlMain.h"
 #include "battle/BtlMainAccess.h"
 #include "script/ScriptArgs.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 s32 btlScriptResolveGroupArg(s32 group);
 void btlSideGetEntryRange(s32 group, s32 *first, s32 *count);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *state);
 }
 
 static inline bool hasAlternateEffectCounter(const BtlEntry *entry)

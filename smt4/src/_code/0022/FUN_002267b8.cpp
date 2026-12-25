@@ -4,7 +4,7 @@
 #include "battle/btlReflect.h"
 
 extern "C" {
-s32 btlScriptUnitIsIncapacitated(BtlMainState *battle);
+s32 btlScriptUnitIsIncapacitated(BtlMainState *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_0023c1bc(s32 side, u32 options, u32 actor);
 
 

@@ -7,7 +7,7 @@
 
 extern "C" {
 
-int btlQueueActionMessage(...);
+int btlQueueActionMessage(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int VectorSignedToFloat(...);
 
 /* stack frame of param_5: 4 slot(s), 16 byte(s) */

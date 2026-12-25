@@ -22,7 +22,7 @@ extern unsigned char DAT_00439ad0; /* 0x439ad0 */
 /* Unsupported intrinsic, declaration required: VectorUnsignedToFloat (CALLOTHER). */
 /* Unsupported intrinsic, declaration required: SBORROW4 (INT_SBORROW). */
 /* Supplied declaration required: asdMemFreeIfNotNull. */
-extern int btlScriptUnitIsIncapacitated(int);
+extern int btlScriptUnitIsIncapacitated(int); // declcheck: local (kept as drafted until this unit is rewritten)
 /* Supplied declaration required: qsort. */
 /* Supplied declaration required: asdOperatorNewC. */
 

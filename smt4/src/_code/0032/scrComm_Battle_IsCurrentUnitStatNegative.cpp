@@ -4,7 +4,7 @@
 
 extern "C" {
 
-extern u8 *btlMainFindActiveEntry(void);
+extern u8 *btlMainFindActiveEntry(void); // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern int scrGetArg(int index);
 
 /* Script command: tests the status counter selected by argument 0 (0 -> slot 7, 1 -> slot 10, 2 -> slot 11) of the current unit. */

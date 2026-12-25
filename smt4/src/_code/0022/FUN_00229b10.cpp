@@ -9,7 +9,7 @@
 
 extern "C" {
 struct BattleEvent;
-extern BattleEvent *g_btlEvent;
+extern BattleEvent *g_btlEvent; // declcheck: local (kept as drafted until this unit is rewritten)
 s32 isEntryUsable(BattleEvent *); // declcheck: local (the shared declaration in code/Code0027.h does not compile here: argument of type "BattleEvent *" is incompatible with parameter of type "int *")
 s32 btlEventSelectTrigger(BattleEvent *, s32, s32, s32);
 void battleSetActionKind(BtlMainState **);

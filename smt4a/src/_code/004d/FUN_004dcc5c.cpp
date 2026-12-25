@@ -7,7 +7,7 @@
 #include "battle/BtlGlobals.h"
 extern "C" {
 void btlQueueMessageTableReflectAction(s32 delay, u32 group, s32 first, s32 last, s32 kind, s32 mode, s32 duration, s32 flags);
-void btlRecoverHpMpByPercent(s32 kind, u32 group, s32 mode, BattleRosterRecordA *record, s32 flags, s32 hp, s32 mp, u32 mask, s32 extra, s32 firstDelay, s32 lastDelay, s32 duration, s32 enabled, s32 variant, s32 finish);
+void btlQueueHeal(s32 kind, u32 group, s32 mode, BattleRosterRecordA *record, s32 flags, s32 hp, s32 mp, u32 mask, s32 extra, s32 firstDelay, s32 lastDelay, s32 duration, s32 enabled, s32 variant, s32 finish); // declcheck: local (kept as drafted until this unit is rewritten)
 
 void FUN_004dcc5c(BtlMainStateA *const *owner, u32 group)
 {
@@ -29,10 +29,10 @@ void FUN_004dcc5c(BtlMainStateA *const *owner, u32 group)
                 mp = 1;
             s32 delay = restored * 5;
             btlQueueMessageTableReflectAction(delay, group, entry->ids[0], entry->ids[0], 8, 0, 5, 0);
-            btlRecoverHpMpByPercent(5, group, 0, &(*owner)->roster[entry->ids[0]], 0, hp, mp, 0xFFFFFFFF, 0, delay, delay, 9, 1, 0, 1);
+            btlQueueHeal(5, group, 0, &(*owner)->roster[entry->ids[0]], 0, hp, mp, 0xFFFFFFFF, 0, delay, delay, 9, 1, 0, 1);
             ++restored;
         }
     }
-    FUN_004fbeac(0, group, 0, 30, 0);
+    btlQueueHelpMessage(0, group, 0, 30, 0);
 }
 }

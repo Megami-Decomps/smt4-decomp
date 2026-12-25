@@ -18,12 +18,12 @@ int stateFinishIfPresent(int);
 int FUN_003f1b3c(int, unsigned int, unsigned int, unsigned int *, int *);
 int FUN_0047f4cc(int);
 int FUN_004aa878(void);
-int btlSlotSetStoreValue(...);
-int btlAdjustPropertyClamped(...);
+int btlSlotSetStoreValue(...); // declcheck: local (kept as drafted until this unit is rewritten)
+int btlAdjustPropertyClamped(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004c9160(...);
 int btlRosterMotionSyncStatus(void);
 int FUN_004e5830(int *, unsigned int *, unsigned int);
-int btlActionTargetSlotScore(...);
+int btlUnitTargetIsDefeated(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004fcffc(...);
 int FUN_004fdb18(...);
 int btlReflectQueuePendingRosterFade(int, unsigned int *, int);
@@ -70,7 +70,7 @@ extern int dialogIsActive(void);
 /* Supplied declaration required: infoWinSetText. */
 /* Supplied declaration required: uiNavigatorStart. */
 /* Supplied declaration required: stateFinishIfPresent. */
-extern int btlStateHasSelectionGateFlag(int);
+extern int btlStateHasSelectionGateFlag(int); // declcheck: local (kept as drafted until this unit is rewritten)
 extern unsigned int contentGetFirstFlaggedValue(void);
 /* Supplied declaration required: btlMainFindEntryByListedId. */
 /* Supplied declaration required: FUN_003f1b3c. */
@@ -85,7 +85,7 @@ extern int FUN_004c8a9c(void);
 /* Supplied declaration required: btlRosterMotionSyncStatus. */
 /* Supplied declaration required: FUN_004e5830. */
 /* Supplied declaration required: btlUnitLandHit. */
-/* Supplied declaration required: btlActionTargetSlotScore. */
+/* Supplied declaration required: btlUnitTargetIsDefeated. */
 /* Supplied declaration required: btlReflectQueueSelectionMarks. */
 /* Supplied declaration required: FUN_004fcffc. */
 /* Supplied declaration required: FUN_004fdb18. */
@@ -125,7 +125,7 @@ unsigned int FUN_004e05d4(int *param_1,unsigned int *param_2)
     temp_v2 = 0;
     do {
       if (((*(unsigned int *)(*(int *)(*param_1 + 0x1ed4) + temp_v2 * 0x1d0 + 0x50) & 1) != 0) &&
-         (temp_v3 = btlActionTargetSlotScore(param_1,param_2,temp_v2), temp_v3 == 0)) {
+         (temp_v3 = btlUnitTargetIsDefeated(param_1,param_2,temp_v2), temp_v3 == 0)) {
         temp_v3 = *param_1;
         btlMainFindEntryByListedId((BtlMainStateA *)temp_v3,temp_v2);
         if ((*(short *)(temp_v3 + 0x276) != 0) &&
@@ -244,7 +244,7 @@ unsigned int FUN_004e05d4(int *param_1,unsigned int *param_2)
   if (temp_v4 < temp_v7) {
     do {
       if (((*(unsigned int *)(*(int *)(*param_1 + 0x1ed4) + temp_v4 * 0x1d0 + 0x50) & 1) != 0) &&
-         (temp_v2 = btlActionTargetSlotScore(param_1,param_2,temp_v4), temp_v2 == 0)) goto LAB_004e0ac0;
+         (temp_v2 = btlUnitTargetIsDefeated(param_1,param_2,temp_v4), temp_v2 == 0)) goto LAB_004e0ac0;
       temp_v4 = temp_v4 + 1;
     } while ((int)temp_v4 < (int)temp_v7);
   }
@@ -262,7 +262,7 @@ LAB_004e0ac0:
     temp_v10 = 0;
     do {
       if (((*(unsigned int *)(*(int *)(*param_1 + 0x1ed4) + temp_v2 * 0x1d0 + 0x50) & 1) != 0) &&
-         (temp_v3 = btlActionTargetSlotScore(param_1,param_2,temp_v2), temp_v3 == 0)) {
+         (temp_v3 = btlUnitTargetIsDefeated(param_1,param_2,temp_v2), temp_v3 == 0)) {
         puVar7 = (unsigned int *)*param_1;
         btlMainFindEntryByListedId((BtlMainStateA *)puVar7,temp_v2);
         temp_v12 = puVar7;
@@ -295,7 +295,7 @@ LAB_004e0ac0:
       temp_v2 = temp_v2 + 1;
     } while (temp_v2 < 0x6d);
   }
-  temp_v2 = btlActionTargetSlotScore(param_1,param_2,(int)*(short *)(param_2[9] + 0x6a));
+  temp_v2 = btlUnitTargetIsDefeated(param_1,param_2,(int)*(short *)(param_2[9] + 0x6a));
   if (((temp_v2 == 0) && ((*param_2 & 4) == 0)) && (temp_v2 = btlStateHasSelectionGateFlag(*param_1), temp_v2 == 0)) {
     temp_v4 = *(unsigned int *)(*param_1 + 0x45a0);
     temp_v7 = *(unsigned int *)(*param_1 + 0x45a4);
@@ -309,7 +309,7 @@ LAB_004e0ac0:
         }
       }
       else {
-        temp_v5 = mapCategoryToDestinationGroup(0x1b);
+        temp_v5 = btlGetStatMinimum(0x1b);
         btlSlotSetStoreValue(temp_v2,0x1b,temp_v5);
       }
       if ((*(unsigned short *)(param_2[10] + 0x110) & 0x40) != 0) {
@@ -320,7 +320,7 @@ LAB_004e0ac0:
         }
       }
       else {
-        temp_v5 = mapCategoryToDestinationGroup(0x1c);
+        temp_v5 = btlGetStatMinimum(0x1c);
         btlSlotSetStoreValue(temp_v2,0x1c,temp_v5);
       }
       if ((*(unsigned short *)(param_2[10] + 0x110) & 0x100) != 0) {
@@ -331,7 +331,7 @@ LAB_004e0ac0:
         }
       }
       else {
-        temp_v5 = mapCategoryToDestinationGroup(0x1d);
+        temp_v5 = btlGetStatMinimum(0x1d);
         btlSlotSetStoreValue(temp_v2,0x1d,temp_v5);
       }
       if ((*(unsigned short *)(param_2[10] + 0x110) & 8) != 0) {
@@ -342,7 +342,7 @@ LAB_004e0ac0:
         }
       }
       else {
-        temp_v5 = mapCategoryToDestinationGroup(0x1e);
+        temp_v5 = btlGetStatMinimum(0x1e);
         btlSlotSetStoreValue(temp_v2,0x1e,temp_v5);
       }
       if ((*(unsigned short *)(param_2[10] + 0x110) & 0x800) != 0) {
@@ -353,11 +353,11 @@ LAB_004e0ac0:
         }
       }
       else {
-        temp_v5 = mapCategoryToDestinationGroup(0x1f);
+        temp_v5 = btlGetStatMinimum(0x1f);
         btlSlotSetStoreValue(temp_v2,0x1f,temp_v5);
       }
       if ((*(unsigned short *)(param_2[10] + 0x110) & 0x1000) == 0) {
-        temp_v5 = mapCategoryToDestinationGroup(0x20);
+        temp_v5 = btlGetStatMinimum(0x20);
         btlSlotSetStoreValue(temp_v2,0x20,temp_v5);
       }
       if ((*(unsigned short *)(param_2[10] + 0x110) & 0x2000) != 0) {
@@ -368,12 +368,12 @@ LAB_004e0ac0:
         }
       }
       else {
-        temp_v5 = mapCategoryToDestinationGroup(0x21);
+        temp_v5 = btlGetStatMinimum(0x21);
         btlSlotSetStoreValue(temp_v2,0x21,temp_v5);
       }
     }
   }
-  temp_v2 = btlActionTargetSlotScore(param_1,param_2,(int)*(short *)(param_2[9] + 0x6a));
+  temp_v2 = btlUnitTargetIsDefeated(param_1,param_2,(int)*(short *)(param_2[9] + 0x6a));
   if ((temp_v2 == 0) && ((*(unsigned short *)(param_2[10] + 0x110) & 0x20) != 0)) {
     if (*(short *)(param_2[9] + 0x6a) < 4) {
       temp_v4 = 4;
@@ -387,7 +387,7 @@ LAB_004e0ac0:
     if (temp_v4 < temp_v7) {
       do {
         if (((*(unsigned int *)(*(int *)(*param_1 + 0x1ed4) + temp_v4 * 0x1d0 + 0x50) & 1) != 0) &&
-           (temp_v2 = btlActionTargetSlotScore(param_1,param_2,temp_v4), temp_v2 == 0)) {
+           (temp_v2 = btlUnitTargetIsDefeated(param_1,param_2,temp_v4), temp_v2 == 0)) {
           if (*(int *)(*param_1 + 0xa8) == 0) {
             temp_v7 = *(unsigned int *)param_2[8];
             temp_v4 = ((unsigned int *)param_2[8])[1];

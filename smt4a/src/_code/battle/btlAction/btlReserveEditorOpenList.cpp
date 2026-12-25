@@ -1,6 +1,7 @@
 #include "AsdSDK/Source/Util/AsdListBox.h"
 #include "battle/ReserveEditor.h"
 #include "battle/btlMain.h"
+#include "battle/BtlEffectGlobal.h"
 
 extern "C" {
 s32 jobIsValid(u32 job);
@@ -16,7 +17,6 @@ s32 FUN_004d8688(u32 kind);
 
 extern const AsdListBoxEntry DAT_00572f60[];
 extern s32 DAT_00571140;
-extern BtlAuxA *g_btlAux;
 
 /* Opens the reserve-unit debug list: position, scale and yaw controls for the marked record. */
 void btlReserveEditorOpenList(ReserveEditorWork *work, BtlMainStateA *battle)

@@ -3,6 +3,7 @@
 #include "battle/btlMain.h"
 #include "battle/btlAction.h"
 #include "battle/BtlEntryLookup.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 
@@ -23,7 +24,6 @@ typedef struct BtlScene {
 
 void FUN_003be7d0(BtlEntry *entry);
 void FUN_00336b98(BtlMainState *state, s32 partnerId);
-s32 btlScriptUnitIsIncapacitated(BtlMainState *state);
 void btlQueueReflectEntryAction(s32 messageId, BtlScene *scene, BtlActionRecord *action, s32 arg);
 
 /* Shows the action message of a listed combatant that is still in the battle. */

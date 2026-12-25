@@ -2,11 +2,11 @@
 
 extern "C" {
 
-extern void FUN_004fe764(s16 a, u32 b, u32 c, u32 d, u32 e);
+extern void btlReflectInitKind10(s16 a, u32 b, u32 c, u32 d, u32 e); // declcheck: local (kept as drafted until this unit is rewritten)
 
 void FUN_003f1114(void)
 {
-    FUN_004fe764(0, 0, 0, 8, 0xF);
+    btlReflectInitKind10(0, 0, 0, 8, 0xF);
 }
 
 } /* extern "C" */

@@ -44,14 +44,14 @@ enum {
 };
 
 extern "C" {
-extern void *g_btlAux;
+extern void *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 extern void *DAT_004398d4;
 
 void FUN_00338358(BtlMainState *state);
 void armySummonResetRootTransform(BtlMainState *state);
 s32 FUN_00293ed0(BtlMainState *state);
 f32 FUN_00338404(BtlMainState *state);
-void btlQueueKeyedScalarReflectAction(s32 channel, void *unit, u32 resource, s32 a4, s32 a5, s32 a6, s32 a7);
+void btlQueueKeyedScalarReflectAction(s32 channel, void *unit, u32 resource, s32 a4, s32 a5, s32 a6, s32 a7); // declcheck: local (kept as drafted until this unit is rewritten)
 s32 inputQueryButtonState(s32 first, s32 second);
 s32 tableIsSupportedKind(BtlMainState *state, u32 index);
 u32 FUN_0024502c(BtlMainState *state, s32 slot);

@@ -75,7 +75,7 @@ int FUN_004d7fe4(void);
 int state4DStart(int);
 unsigned int hasFlag80Or1000(unsigned int, unsigned int *);
 int btlUnitGet(...);
-int btlRecoverHpMpByPercent(...);
+int btlQueueHeal(...); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* stack frame of void: 12 slot(s), 48 byte(s) */
 typedef struct {
@@ -266,7 +266,7 @@ extern int isEntryUsable(int);
 /* Supplied declaration required: obj4FSlots28Reset. */
 /* Supplied declaration required: FUN_004f8fa0. */
 /* Supplied declaration required: FUN_004fa01c. */
-/* Supplied declaration required: btlRecoverHpMpByPercent. */
+/* Supplied declaration required: btlQueueHeal. */
 /* Supplied declaration required: FUN_0050d7ac. */
 /* Supplied declaration required: __hardfp_atan2f. */
 /* Supplied declaration required: nn_math_ARMv6_MTX34CopyAsm. */
@@ -569,7 +569,7 @@ joined_r0x0024c078:
           temp_v17 = 0;
           temp_v19 = 0xffffffff;
           temp_v23 = temp_v22;
-          btlRecoverHpMpByPercent(0,0,0,*(int *)(temp_v2 + 0x1ed4) + (short)puVar16[2] * 0x1d0);
+          btlQueueHeal(0,0,0,*(int *)(temp_v2 + 0x1ed4) + (short)puVar16[2] * 0x1d0);
         }
         temp_v10 = temp_v10 + 1;
       } while (temp_v10 < 4);

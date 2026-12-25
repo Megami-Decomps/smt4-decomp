@@ -7,6 +7,7 @@
 #include "gamedata/FlagBitTests.h"
 #include "AsdSDK/AsdMemUtil.h"
 #include "runtime/String.h"
+#include "battle/BtlActionResolve.h"
 
 /* More BtlEntry.flagMask bits the removal reads (the others are in battle/BtlEntryFlags.h). */
 enum {
@@ -24,7 +25,6 @@ void keyedAccumulatorAdd(BtlMainState *state, u32 key, s32 amount);
 s32 recordClampCurrentCount(BtlUnitLink *record, s32 value);
 void objectFlagsClear(BtlUnitLink *object, u16 mask);
 void FUN_003ae2d0(BtlUi *ui, s32 slot, s32 partySlot, s32 immediate);
-void btlQueueKeyedScalarReflectAction(s32 a, s32 b, u32 resource, s32 a4, s32 a5, s32 a6, s32 a7);
 void __aeabi_memset4(void *block, u32 size, s32 value);
 
 /* Removes entry `index` from the battle: clears the action records that name it, hands back or retires

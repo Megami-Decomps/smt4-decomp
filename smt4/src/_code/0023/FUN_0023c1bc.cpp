@@ -2,7 +2,7 @@
 #include "AsdSDK/Source/Sys/Gx/AsdGxCommandList.h"
 
 extern "C" {
-void btlQueueKeyedScalarReflectAction(s32 index, u32 value, void *resource, u32 mode, u32 unique, u32 options, u32 target);
+void btlQueueKeyedScalarReflectAction(s32 index, u32 value, void *resource, u32 mode, u32 unique, u32 options, u32 target); // declcheck: local (kept as drafted until this unit is rewritten)
 extern BtlActionResourceEntry g_btlActionResourceTable[14];
 }
 

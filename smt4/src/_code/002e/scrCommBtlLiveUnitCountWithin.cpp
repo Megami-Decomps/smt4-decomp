@@ -1,10 +1,10 @@
 #include "battle/BtlMainAccess.h"
 #include "shard/W4_W4Match2_BtlUnits.h"
 #include "script/ScriptArgs.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 
-extern BtlEntry *btlMainFindActiveEntry(BtlMainState *state);
 extern s32 btlScriptResolveGroupArg(s32 group);
 extern void btlSideGetEntryRange(u32 group, s32 *first, s32 *count);
 

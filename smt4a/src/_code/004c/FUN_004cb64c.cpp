@@ -45,7 +45,7 @@ struct BtlIdTable {
 
 extern "C" {
 
-extern void *g_btlAux;
+extern void *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 
 s32 idSetFindSubjectIndex(BtlSlotBattle *battle, BtlSpawnEntry *entry);
 BtlIdTable *btlFindEntryBlockByMemberId(BtlSlotBattle *battle, s32 index);

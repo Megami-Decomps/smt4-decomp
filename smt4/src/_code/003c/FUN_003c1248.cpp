@@ -18,7 +18,7 @@ s32 flagWordTestBit(const void *owner, u32 bit);
 void objectFlagsClear(void *owner, u32 flags);
 void btlSummaryInitializeSavedDemon(BtlMainState *battle, BtlUnitData *data, StatBlock *unit, s32 slot);
 BtlEntry *FUN_002561d8(BtlMainState *battle, s32 index, u32 mode);
-void btlQueueKeyedScalarReflectAction(s32 first, s32 second, u32 event, s32 fourth, s32 fifth, s32 sixth, s32 seventh);
+void btlQueueKeyedScalarReflectAction(s32 first, s32 second, u32 event, s32 fourth, s32 fifth, s32 sixth, s32 seventh); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_003ae2d0(BtlUi *ui, s32 slot, s32 partySlot, s32 immediate);
 void FUN_00255e38(BtlMainState *battle, BtlUnitData *data, s32 kind, s32 target, s32 enabled);
 

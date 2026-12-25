@@ -73,9 +73,9 @@ static __inline bool statusHasAilment(u32 status)
 
 extern "C" {
 
-void btlTargetSetFlag10(BtlStateRecords *state, s32 id, s32 value);
+void btlTargetMarkSmirk(BtlStateRecords *state, s32 id, s32 value); // declcheck: local (kept as drafted until this unit is rewritten)
 BtlStatusEntry *btlMainFindEntryByListedId(BtlStateRecords *state, s32 id);
-u16 mapCategoryToDestinationGroup(s32 kind);
+u16 btlGetStatMinimum(s32 kind); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_0033b1ac(BtlStateRecords *state, s32 value);
 
 /* Sets (set != 0) or clears the status bits `status` on the entry with the listed id, mirroring them
@@ -104,7 +104,7 @@ void FUN_003bcdb0(s32 id, s32 set, u32 status)
         if ((entry->flags & ENTRY_FLAG_DOWN) == 0) {
             if (set != 0) {
                 if (statusHasAilment(status)) {
-                    btlTargetSetFlag10(state, id, 0);
+                    btlTargetMarkSmirk(state, id, 0);
                 }
                 entry->lower.status = entry->lower.status | (u16)status;
                 if (entry->linkedA != NULL) {
@@ -138,7 +138,7 @@ void FUN_003bcdb0(s32 id, s32 set, u32 status)
                     entry->linkedC->ailments = entry->linkedC->ailments & ~status;
                 }
                 if ((status & STATUS_BIT_B) != 0) {
-                    u16 value = mapCategoryToDestinationGroup(22);
+                    u16 value = btlGetStatMinimum(22);
                     BtlStateRecords *other = reinterpret_cast<BtlStateRecords *>(btlGetMainState());
                     BtlStatusEntry *target = btlMainFindEntryByListedId(other, id);
 
@@ -147,7 +147,7 @@ void FUN_003bcdb0(s32 id, s32 set, u32 status)
                     }
                 }
                 if ((status & STATUS_BIT_A) != 0) {
-                    u16 value = mapCategoryToDestinationGroup(23);
+                    u16 value = btlGetStatMinimum(23);
                     BtlStateRecords *other = reinterpret_cast<BtlStateRecords *>(btlGetMainState());
                     BtlStatusEntry *target = btlMainFindEntryByListedId(other, id);
 
@@ -156,7 +156,7 @@ void FUN_003bcdb0(s32 id, s32 set, u32 status)
                     }
                 }
                 if ((status & STATUS_BIT_C) != 0) {
-                    u16 value = mapCategoryToDestinationGroup(24);
+                    u16 value = btlGetStatMinimum(24);
                     BtlStateRecords *other = reinterpret_cast<BtlStateRecords *>(btlGetMainState());
                     BtlStatusEntry *target = btlMainFindEntryByListedId(other, id);
 
@@ -165,7 +165,7 @@ void FUN_003bcdb0(s32 id, s32 set, u32 status)
                     }
                 }
                 if ((status & STATUS_BIT_D) != 0) {
-                    u16 value = mapCategoryToDestinationGroup(25);
+                    u16 value = btlGetStatMinimum(25);
                     BtlStateRecords *other = reinterpret_cast<BtlStateRecords *>(btlGetMainState());
                     BtlStatusEntry *target = btlMainFindEntryByListedId(other, id);
 

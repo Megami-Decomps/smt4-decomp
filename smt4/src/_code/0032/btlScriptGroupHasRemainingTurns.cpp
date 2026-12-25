@@ -1,6 +1,7 @@
 #include "battle/BtlEntry.h"
 #include "battle/btlMain.h"
 #include "battle/BtlMainAccess.h"
+#include "battle/BtlMainQueries.h"
 
 // This query's signed counter is within the entry's still-unnamed status padding.
 struct GroupTurnEntryView { u8 unk000[0x96]; s16 remaining; };
@@ -8,7 +9,6 @@ extern "C" {
 u32 scrGetArg(u32 index);
 u32 btlScriptResolveGroupArg(u32 group);
 void btlSideGetEntryRange(u32 group, s32 *range, s32 *count);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *battle);
 void scrSetResult(s32 result);
 
 // Report whether the group or its active entry has a positive remaining turn counter.

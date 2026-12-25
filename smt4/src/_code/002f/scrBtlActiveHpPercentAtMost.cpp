@@ -6,7 +6,7 @@ extern "C" {
 
 
 extern s32 scrGetArg(u32 index);
-extern BtlActiveEntry *btlMainFindActiveEntry(BtlMainState *state);
+extern BtlActiveEntry *btlMainFindActiveEntry(BtlMainState *state); // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern void scrSetResult(s32 value);
 
 /* Script command: 1 when the active entry's HP percentage is at most the argument, else 0. */

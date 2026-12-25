@@ -7,7 +7,7 @@
 extern "C" {
 
 int FUN_004a9308(...);
-int btlAdjustPropertyClamped(...);
+int btlAdjustPropertyClamped(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004c9160(...);
 int btlAiChooseSkillOrAttack(...);
 int FUN_004e5c10(...);

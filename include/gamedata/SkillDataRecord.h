@@ -306,6 +306,10 @@ struct Table04ExtraRecord {
             /* 0x36 */ s16 triggerChance;
         } trigger;
         struct {
+            u8 unk22[0xB];
+            /* 0x2D */ u8 damagePercent;   /* scales the damage of a counter, 0: unchanged */
+        } counter;
+        struct {
             u8 unk22[0xC];
             /* 0x2E */ u8 ailmentResist;   /* percent taken off the chance of ailments on the holder */
             u8 unk2F;

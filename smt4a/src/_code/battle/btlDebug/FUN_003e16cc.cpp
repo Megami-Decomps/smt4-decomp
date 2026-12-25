@@ -50,7 +50,7 @@ struct SideRecord {
 extern "C" {
 
 extern s32 g_btlCamera;
-extern u8* g_btlAux;
+extern u8* g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 extern BtlRefreshLayout g_btlMarkerTimings;
 extern BtlEncounterGlobalsA g_btlEncount;
 
@@ -62,8 +62,8 @@ void nameEntriesRegisterVerNames(void *work);
 s32 FUN_004f8264(u8* aux);
 void FUN_004cae0c(void *context, void *state, s32 pending, u32 target);
 void btlReflectQueueKind44(s32 offset, StateObject* object, BattleUnitEntry* unit, s32 a, s32 b, s32 c);
-void FUN_004fe764(s32 offset, StateObject* object, BattleUnitEntry* unit, u32 kind, s32 arg);
-void btlQueueActionMessage(s32 offset, StateObject* object, s32 id, s32 a, s32 b, s32 c, s32 d);
+void btlReflectInitKind10(s32 offset, StateObject* object, BattleUnitEntry* unit, u32 kind, s32 arg); // declcheck: local (kept as drafted until this unit is rewritten)
+void btlQueueActionMessage(s32 offset, StateObject* object, s32 id, s32 a, s32 b, s32 c, s32 d); // declcheck: local (kept as drafted until this unit is rewritten)
 void btlCameraStartMove(s32 camera, s32 arg);
 void FUN_003ed6e8(BattleState* state);
 void btlAiBuildTurnOrder(BattleState* state);
@@ -112,7 +112,7 @@ s32 FUN_003e16cc(StateObject* object, BattleState* state)
                     }
                     FUN_004cae0c(state, unit, 0, 0);
                     btlReflectQueueKind44(start + base + shown * stride, object, unit, 0xff, extra, 0);
-                    FUN_004fe764(start + shown * stride, object, unit, (unit->flags & 0x10) != 0 ? 7 : 6, 0xd);
+                    btlReflectInitKind10(start + shown * stride, object, unit, (unit->flags & 0x10) != 0 ? 7 : 6, 0xd);
                     if (!announced) {
                         btlQueueActionMessage(shown * stride, object, 0x1000276, 0, 0, 0, 0);
                         announced = true;

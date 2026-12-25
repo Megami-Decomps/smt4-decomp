@@ -20,7 +20,7 @@ void FUN_00394b0c(void);
 extern "C" {
 #endif
 
-void FUN_00227d18(u32 id);
+void btlMarkSurvivalSkillsUsed(u32 id);
 
 #ifdef __cplusplus
 }

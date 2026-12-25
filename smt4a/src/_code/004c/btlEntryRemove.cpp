@@ -16,6 +16,7 @@
 #include "util/BitsAndBytes_VariantF_Shard004B.h"
 #include "util/BitsAndBytes_Shard004B.h"
 #include "AsdSDK/AsdMemUtil.h"
+#include "battle/BtlActionResolve.h"
 
 extern "C" {
 
@@ -31,7 +32,6 @@ void countersAddSaturating(s32 index, u32 value);
 void btlSelectMode4D74(BtlMainStateA *state);
 s32 recordSetClampedCurrent(SlotRecordA *record, s32 value);
 void FUN_004a9c24(BtlUiA *ui, s32 slot, s32 partySlot, s32 immediate);
-void btlQueueActionMessage(s32 actor, u32 options, u32 resource, s32 a4, s32 a5, s32 a6, s32 a7);
 void FUN_0047f288(void);
 void __aeabi_memset4(void *block, u32 size, s32 value);
 

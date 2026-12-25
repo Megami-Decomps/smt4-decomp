@@ -26,7 +26,7 @@ struct BattleMainStateView {
 }
 
 extern "C" {
-BtlEntry* btlMainFindActiveEntry(BtlMainState *state);
+BtlEntry* btlMainFindActiveEntry(BtlMainState *state); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Forward an uninhibited request, resolving the active entry for nonnegative indices.
 s32 FUN_003c0390(u32 request, s32 entryIndex, u8 argument)

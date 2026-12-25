@@ -27,7 +27,7 @@ extern "C" {
 
 extern u32 g_btlScriptUnit;
 BtlSlotUnit *btlUnitGet(u32 id);
-void FUN_004fe764(s32, s32, BtlSlotModel *model, s32, s32);
+void btlReflectInitKind10(s32, s32, BtlSlotModel *model, s32, s32); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* When the script unit has no filled slot, plays effect 8/5 on the entry's model. */
 void FUN_003eeb4c(BtlSlotContext *ctx, s32 entry)
@@ -39,7 +39,7 @@ void FUN_003eeb4c(BtlSlotContext *ctx, s32 entry)
         model = ctx->entries[entry].modelIndex;
         if (model >= 0) {
             BtlSlotModel *target = &ctx->models[model];
-            FUN_004fe764(0, 0, target, 8, 5);
+            btlReflectInitKind10(0, 0, target, 8, 5);
         }
     }
 }

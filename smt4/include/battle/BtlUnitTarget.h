@@ -10,7 +10,7 @@ struct BtlUnit;
 extern "C" {
 
 void btlEntryValuesCopy(BtlMainState **state, BtlUnit *unit);
-u32 btlUnitIsDeadAndUncopied(BtlMainState **state, BtlUnit *unit, s32 listedId);
+u32 btlUnitTargetIsDefeated(BtlMainState **state, BtlUnit *unit, s32 listedId);
 
 }
 

@@ -42,6 +42,8 @@ CODE_SIZE, HEAP_SIZE, STACK_SIZE = 0x400000, 0x200000, 0x40000
 RETURN = STUBS + 0xF000
 STEP_LIMIT = 2_000_000
 STOP = object()
+COPIES = ('__aeabi_memcpy', '__aeabi_memcpy4', '__aeabi_memcpy8')
+FIXED_COPY = '__ARM_common_memcpy4_'    # followed by the number of bytes
 DIVISIONS = ('__aeabi_idiv', '__aeabi_idivmod', '__aeabi_uidiv', '__aeabi_uidivmod')
 
 
@@ -50,7 +52,7 @@ class Machine:
 
     STOP = STOP
 
-    def __init__(self, path, function, scenario):
+    def __init__(self, path, function, scenario, link_address=0):
         from elftools.elf.elffile import ELFFile
         import unicorn
         from unicorn import arm_const as arm
@@ -71,6 +73,7 @@ class Machine:
         self.fixed = self.heap
         with open(path, 'rb') as handle:
             self._load(ELFFile(handle), function)
+        self._move_tables(link_address)
         uc.hook_add(unicorn.UC_HOOK_CODE, self._stub, begin=STUBS, end=STUBS + 0xEFFF)
         uc.hook_add(unicorn.UC_HOOK_CODE, lambda _, pc, size, __: self.ran.add(pc), begin=CODE,
                     end=CODE + CODE_SIZE - 1)
@@ -120,6 +123,17 @@ class Machine:
                 else:
                     raise SystemExit(f'relocation type {kind} is not supported')
 
+    def _move_tables(self, link_address):
+        """Moves the switch tables (`ldrcc pc, [pc, rN, lsl #2]`) that the split left with the addresses of the game
+        itself instead of relocations."""
+        for at in range(self.entry, self.entry + self.size, 4):
+            if self.r32(at) & 0xFFFFFFF0 == 0x379FF100 and at not in self.literals:
+                place = at + 8
+                while link_address <= self.r32(place) < link_address + self.size and link_address:
+                    self.w32(place, self.r32(place) - link_address + self.entry)
+                    self.literals.add(place)
+                    place += 4
+
     def alloc(self, size):
         at, self.heap = self.heap, (self.heap + size + 0x1F) & ~0x1F
         return at
@@ -161,6 +175,11 @@ class Machine:
         calls = self.scenario.CALLS
         if name in DIVISIONS:       # the compiler's own helpers, not calls of the source
             self._divide(name)
+            uc.reg_write(arm.UC_ARM_REG_PC, uc.reg_read(arm.UC_ARM_REG_LR))
+            return
+        if name in COPIES or name.startswith(FIXED_COPY):
+            to, source, count = self._args(3)
+            self.write(to, self.read(source, count if name in COPIES else int(name[len(FIXED_COPY):])))
             uc.reg_write(arm.UC_ARM_REG_PC, uc.reg_read(arm.UC_ARM_REG_LR))
             return
         if name not in calls:
@@ -247,7 +266,8 @@ def main():
     spec.loader.exec_module(scenario)
     units = json.loads((ROOT / options.game / 'config/project.json').read_text())['units']
     unit = next(u for u in units if u['function'] == options.function)
-    machines = [Machine(ROOT / options.game / unit[key], options.function, scenario) for key in ('target', 'object')]
+    machines = [Machine(ROOT / options.game / unit[key], options.function, scenario, int(unit['address'], 0))
+                for key in ('target', 'object')]
     faults = 0
     for seed in range(options.seed, options.seed + options.runs):
         retail, built = (machine.run(seed) for machine in machines)

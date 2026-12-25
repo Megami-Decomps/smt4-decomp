@@ -4,7 +4,7 @@
 #include "battle/BattleHelpers.h"
 
 extern "C" {
-BtlEntry *btlMainFindActiveEntry(BtlMainState *battle);
+BtlEntry *btlMainFindActiveEntry(BtlMainState *battle); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Report whether a group member or the active entry has a value of encoded kind zero or two.
 u32 FUN_002f7528(void)

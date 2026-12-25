@@ -33,7 +33,7 @@ struct BattleState {
 extern "C" {
 
 extern u32 g_btlActionReflect;
-extern u32 g_btlAux;
+extern u32 g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* The encounter block at g_btlEncount (0x573828): the side masks sit at fixed offsets in it. */
 struct BtlEncount {

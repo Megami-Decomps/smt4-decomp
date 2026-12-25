@@ -6,10 +6,10 @@
 extern "C" {
 u32 ailmentGetAffinitySlot(u32 status); // declcheck: local (kept as drafted until this unit is rewritten)
 u32 btlSkillHitFlags(s32 side, u32 status, s32 kind, u32 mask); // declcheck: local (kept as drafted until this unit is rewritten)
-void btlReflectQueueTargetEntryAction(s32 side, s32 actor, ScriptUnit *source, BtlActionRecord *action, s32 kind);
+void btlReflectQueueTargetEntryAction(s32 side, s32 actor, ScriptUnit *source, BtlActionRecord *action, s32 kind); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_00246e24(s32 side, ScriptUnit *source, BtlActionRecord *action, u32 mask, s32 enabled);
 void FUN_00246d38(s32 side, ScriptUnit *source, BtlActionRecord *action, u32 mask);
-void btlQueueKeyedScalarReflectAction(s32 side, ScriptUnit *source, u32 message, s32 value, s32 option, s32 extra, s32 flags);
+void btlQueueKeyedScalarReflectAction(s32 side, ScriptUnit *source, u32 message, s32 value, s32 option, s32 extra, s32 flags); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Add or remove one status; optionally handle status immunity before applying it.
 u32 FUN_003003b0(void)

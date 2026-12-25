@@ -8,12 +8,12 @@
 
 /* The effect names the battle recognises (g_btlEffect). */
 struct BtlEffectNames {
-    /* 0x00 */ const char *numberedPrefix; /* "<prefix>NN" selects a numbered effect */
+    /* 0x00 */ const char *numberedPrefix; /* FILTER: "<prefix>NN" selects a numbered effect */
     /* 0x04 */ const char *deadName;        /* DEAD, used as the fallback */
     /* 0x08 */ const char *deadLegionName;  /* DEAD_LEGION, preferred when requested */
-    /* 0x0C */ const char *ignoredPrefix;
-    /* 0x10 */ const char *ignoredName;
-    /* 0x14 */ const char *ignoredNameB;
+    /* 0x0C */ const char *ignoredPrefix;   /* PANEL: when the status panel flashes */
+    /* 0x10 */ const char *ignoredName;     /* BADSTATUS: when an ailment shows */
+    /* 0x14 */ const char *ignoredNameB;    /* TONE */
 };
 
 /* A named death-effect entry: the two IDs are used to start the effect in Apocalypse. */
@@ -29,11 +29,15 @@ struct BtlEffectRequest {
     /* 0x000 */ u8 unk000[0x58];
     /* 0x058 */ char names[8][0x16];
     /* 0x108 */ BtlDeathEffectEntry deathEffects[4];
+    /* 0x160 */ u8 unk160[0x30];
+    /* 0x190 */ s16 numberFrame;   /* the damage number shows, -1: no number */
+    /* 0x192 */ s16 hitFrame;      /* the target reacts, -1: it does not */
+    /* 0x194 */ s16 repeatDelay;   /* frames between the hits or the targets of one action */
 };
 
 typedef char BtlEffectRequestLayoutCheck[sizeof(BtlDeathEffectEntry) == 0x16 &&
     offsetof(BtlDeathEffectEntry, primaryId) == 0x12 &&
-    offsetof(BtlEffectRequest, deathEffects) == 0x108 ? 1 : -1];
+    offsetof(BtlEffectRequest, deathEffects) == 0x108 && offsetof(BtlEffectRequest, numberFrame) == 0x190 ? 1 : -1];
 
 /* A loaded effect file of the battle's effect work. */
 struct BtlEffectFileSlot {

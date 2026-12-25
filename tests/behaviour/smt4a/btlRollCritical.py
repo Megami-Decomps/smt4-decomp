@@ -5,7 +5,7 @@ from roll_state import ATTACKER, CALLS as SHARED, DATA, TARGET, call_roll, setup
 ARGS = 7
 RETURNS = True
 CALLS = {**SHARED,
-         'mapCategoryToDestinationGroup': 1, 'counterIncrementSaturating': 3}
+         'btlGetStatMinimum': 1, 'counterIncrementSaturating': 3}
 
 
 def setup(m, rng):

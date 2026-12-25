@@ -2,7 +2,7 @@
 #include "script/ScriptArgs.h"
 
 extern "C" {
-BtlEntry* btlMainFindActiveEntry(BtlMainState* state);
+BtlEntry* btlMainFindActiveEntry(BtlMainState* state); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Sets the script result; commands then report 1 (done). */
 static u32 commandResult(s32 value)

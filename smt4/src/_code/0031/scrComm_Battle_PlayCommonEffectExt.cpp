@@ -9,8 +9,8 @@
 #include "battle/BattleUnitSlot.h"
 
 extern "C" {
-extern BtlEvent *g_btlEvent;
-extern BtlEffectOwner *g_btlAux;
+extern BtlEvent *g_btlEvent; // declcheck: local (the shared declaration does not compile here or changes this unit)
+extern BtlEffectOwner *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern u32 g_btlScriptUnit;
 s32 scrGetArg(s32 index);
 s32 isEntryUsable(BtlEvent *event); // declcheck: local (the shared declaration in code/Code0027.h does not compile here: argument of type "BtlEvent *" is incompatible with parameter of type "int *")

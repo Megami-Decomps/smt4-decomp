@@ -19,10 +19,10 @@ struct BattleCameraAngle {
 };
 
 extern "C" {
-extern BtlAuxA *g_btlAux;
+extern BtlAuxA *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern BattleCameraAngle *g_btlCamera;
 MapVector btlApplyDirectionBucketEffect(BtlAuxA *, u32 kind, s32 x, s32 y);
-void btlQueueActionMessage(u32 unused, u32 handle, u32 flags, s32 a, s32 b, s32 direction, s32 c);
+void btlQueueActionMessage(u32 unused, u32 handle, u32 flags, s32 a, s32 b, s32 direction, s32 c); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 // Choose one of five facing buckets using fixed or camera-relative angle thresholds.
 void btlApplyDirectionBucket(u32 unused, BattleDirectionEntry *entry)

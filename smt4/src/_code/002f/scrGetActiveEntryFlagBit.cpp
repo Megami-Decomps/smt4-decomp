@@ -9,7 +9,7 @@ typedef struct Record {
 } Record;
 
 int scrSetResult(int value);
-Record *btlMainFindActiveEntry(void);
+Record *btlMainFindActiveEntry(void); // declcheck: local (the shared declaration does not compile here or changes this unit)
 u32 scrGetArg(int index);
 
 /* Script command: passes to scrSetResult whether flag bit (script argument 0) is set in the current record's flags. */

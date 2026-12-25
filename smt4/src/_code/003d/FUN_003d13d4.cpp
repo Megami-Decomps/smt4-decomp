@@ -41,7 +41,7 @@ u8 *gameGetSlotTable(void);
 s32 partyHasEligibleMember(BattleSideInfo *side);
 void btlReflectQueueSelectionMarks(s32 offset, ActionWork *work, BattleUnit *unit);
 void FUN_0024b888(s32 offset, ActionWork *work, s32 down, s32 pick, f32 scale, s32 zero);
-void frameRangeExtend(BattleContext *context, ActionWork *work, s32 skill, s32 base, s32 a, s32 b);
+void frameRangeExtend(BattleContext *context, ActionWork *work, s32 skill, s32 base, s32 a, s32 b); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Sets up the target markers of an enemy action: marks the `count` targets the action covers (the
  * allowed units, or the party members for a party action), resolves which one is the selected pick

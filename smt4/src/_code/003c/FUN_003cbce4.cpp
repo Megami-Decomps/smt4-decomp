@@ -33,16 +33,16 @@ struct ReflectTarget {
 
 extern "C" {
 extern u32 g_btlActionReflect;
-extern void *g_btlAux;
-extern void *g_btlEvent;
+extern void *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
+extern void *g_btlEvent; // declcheck: local (kept as drafted until this unit is rewritten)
 s32 nodeListCountActiveById(u32 list, ReflectTarget *target);
 s32 isEntryUsable(void *event); // declcheck: local (the shared declaration in code/Code0027.h does not compile here: argument of type "void *" is incompatible with parameter of type "int *")
 void battleResetCounterAndFlag(void *owner);
 void btlReflectInitKind9(s32 layer, ReflectTarget *target, u32 context, u32 kind, u32 mode);
 void *btlEnemyGroupColorTransitionStep(ReflectActor *actor, ReflectTarget *target, s32 alternate);
 void btlCameraRunTimedCues(ReflectActor *actor, ReflectTarget *target, s32 alternate);
-void FUN_00229a3c(s32 a, ReflectTarget *target, s32 b, s32 c, s32 d);
-void frameRangeExtend(ReflectActor *actor, ReflectTarget *target, s32 id, s32 a, s32 b, s32 c);
+void btlQueueHelpMessage(s32 a, ReflectTarget *target, s32 b, s32 c, s32 d); // declcheck: local (kept as drafted until this unit is rewritten)
+void frameRangeExtend(ReflectActor *actor, ReflectTarget *target, s32 id, s32 a, s32 b, s32 c); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Drive one tick of the reflect action; true once it has switched the combatant's action kind. */
 u32 FUN_003cbce4(ReflectActor *actor, ReflectTarget *target)
@@ -64,7 +64,7 @@ u32 FUN_003cbce4(ReflectActor *actor, ReflectTarget *target)
             btlReflectInitKind9(0, target, actor->unit->reflectContext, 9, 11);
         }
         if (target->step == 0x25) {
-            FUN_00229a3c(0, target, 0, 2, 0);
+            btlQueueHelpMessage(0, target, 0, 2, 0);
         }
         target->step = target->step + 1;
         if (nodeListCountActiveById(g_btlActionReflect, target) > 0) {

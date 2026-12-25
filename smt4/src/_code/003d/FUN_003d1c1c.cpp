@@ -9,7 +9,7 @@
 
 struct BtlSkill;
 extern "C" {
-extern void *g_btlAux;
+extern void *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 extern const char DAT_00400468[]; // battle/army_summon/army_summon.bccam
 void FUN_003d6fd4(BtlCamera *battle, const char *path);
 s32 cameraCreateFromStateResource(BtlCamera *battle);

@@ -43,13 +43,15 @@ struct BattleEntrySummaryA {
     /* 0x00 */ BattleEntrySummary base;
     /* 0x22 */ u8 unk22[2];
     /* 0x24 */ s32 unk24;          /* 1: 1.5 times, 2: 5 times the damage while the target's motionState is set; nonzero: btlGetAffinity replaces the target's affinity flags with 0x800000 */
-    /* 0x28 */ u8 unk28[4];
+    /* 0x28 */ u8 unk28;
+    /* 0x29 */ u8 needsSmirk;       /* nonzero: its stat changes need a smirk or a demon with a good affinity */
+    /* 0x2A */ u8 unk2A[2];
     /* 0x2C */ u8 smirkEffect;     /* nonzero: stronger while the user has BTL_STATUS_SMIRK */
     /* 0x2D */ u8 unk2D;
     /* 0x2E */ u16 powerPerAilment; /* added to the power for each ailment of the target */
     /* 0x30 */ u16 ailmentPercent; /* scales the damage to a target with an ailment; 0: unchanged */
     /* 0x32 */ u8 usesLevel;       /* nonzero: damage from the user's level alone, not the stats */
-    /* 0x33 */ u8 unk33;
+    /* 0x33 */ u8 notAnswered;      /* nonzero: no counter answers it */
 };
 typedef char BattleEntrySummaryASizeCheck[sizeof(BattleEntrySummaryA) == 0x34 &&
     offsetof(BattleEntrySummaryA, smirkEffect) == 0x2C && offsetof(BattleEntrySummaryA, powerPerAilment) == 0x2E &&

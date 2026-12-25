@@ -1,10 +1,10 @@
 #include "battle/BtlEntry.h"
 #include "battle/btlMain.h"
 #include "battle/BtlMainAccess.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 
-extern BtlEntry *btlMainFindActiveEntry(BtlMainState *battle);
 extern u32 scrGetArg(u32 index);
 extern s32 scrSetResult(s32 value);
 extern s32 btlScriptResolveGroupArg(s32 group);

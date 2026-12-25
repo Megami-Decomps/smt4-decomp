@@ -48,7 +48,7 @@ typedef struct BtlModelOwner {
 
 void FUN_004a9308(BtlUiA *block, u16 entry, s32 flag, s32 arg);
 void FUN_004fd508(s32 delay, BtlCommand *command, s32 mode, BtlSkill *skill, s32 flag);
-void FUN_004fbeac(s32 delay, BtlCommand *command, s32 mode, s32 kind, s32 flag);
+void btlQueueHelpMessage(s32 delay, BtlCommand *command, s32 mode, s32 kind, s32 flag); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_004c9160(s32 effect, BtlInputUnit *unit, s32 a, s32 b);
 s32 FUN_003e7adc(BtlInputUnit *unit);
 BtlModelOwner *btlFindFirstEntryMatchingCategoryAndRequiredMask(BtlInputUnit *unit);
@@ -73,7 +73,7 @@ void FUN_004ecee8(BtlActorRef *ref, BtlCommand *command)
     if ((command->unit->input & (g_btlAction.entryPlayer | g_btlAction.entryDemon)) != 0 && FUN_003e7adc(ref->unit) == 0 &&
         (command->flags & 0x200000) != 0 &&
         (command->target->kind == 9 || command->target->kind == 10 || command->target->kind == 13)) {
-        FUN_004fbeac(delay, command, 0, 0x47, 0);
+        btlQueueHelpMessage(delay, command, 0, 0x47, 0);
         return;
     }
     switch (command->target->kind) {

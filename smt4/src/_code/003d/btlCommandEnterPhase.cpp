@@ -21,14 +21,14 @@
 #include "code/Code0022_Smt4.h"
 
 extern "C" {
-extern void *g_btlEvent;
-extern VersionedTextureOwner *g_btlAux;
+extern void *g_btlEvent; // declcheck: local (the shared declaration does not compile here or changes this unit)
+extern VersionedTextureOwner *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 void btlAiScriptCall(u32 argument);
 void FUN_00227b14(void *ui, u32 windowId, u32 kind, u32 mode);
 void FUN_00229098(BtlMainState **block);
 u8 buttonHelpGetStatus(void);
-s32 btlScriptUnitIsIncapacitated(BtlMainState *state);
+s32 btlScriptUnitIsIncapacitated(BtlMainState *state); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void battleSelectButtonHelpPreset(u32 preset);
 void FUN_002569ac(BtlMainState **block, s32 bank);
 u32 isEntryUsable(void *event); // declcheck: local (the shared declaration in code/Code0027.h does not compile here: argument of type "void *" is incompatible with parameter of type "int *")
@@ -46,7 +46,7 @@ u32 btlResolveCommandEvent(BtlMainState **block, CommandState *work);
 void btlMenuCursorStepReflectAction(s32 chance, CommandState *work, s32 a, BtlActionRecord *record, s32 b);
 s32 questGetCurrentRecordHalf4(void);
 u32 btlReflectCreateKind10(s32 a, CommandState *work, s32 value, s32 b);
-void frameRangeExtend(BtlMainState **block, CommandState *work, s32 id, s32 a, s32 b, s32 c);
+void frameRangeExtend(BtlMainState **block, CommandState *work, s32 id, s32 a, s32 b, s32 c); // declcheck: local (the shared declaration does not compile here or changes this unit)
 u32 battleResolveEscapeAttempt(BtlMainState **block, CommandState *work);
 s32 btlEventSelectTrigger(void *event, s32 trigger, s32 unit, s32 a);
 u32 FUN_003dbb40(void *object);

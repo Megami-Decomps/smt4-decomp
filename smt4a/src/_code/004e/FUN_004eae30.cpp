@@ -14,7 +14,7 @@ int btlMainFindEntryByListedId(...);
 int btlEntryPiercesElement(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlFindEntryValue(...);
 int kindIdStore(...); // declcheck: local (kept as drafted until this unit is rewritten)
-int btlCombatantGetSummaryValues(...);
+int btlCombatantGetSummaryValues(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlGetAffinity(...); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* stack frame of param_4: 13 slot(s), 52 byte(s) */

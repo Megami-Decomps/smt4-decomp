@@ -1,4 +1,4 @@
-/* NON_MATCHING: 6 lines. The kind-4 resistance stays in r2 across btlGetPropertyMaximum in retail;
+/* NON_MATCHING: 6 lines. The kind-4 resistance stays in r2 across btlGetStatMaximum in retail;
  * this build saves it in r5. The callee leaves r2 untouched (also used as a multifile partner by
  * btlAdjustPropertyClamped), but compiling with it here changes the earlier forced-roll mask test. */
 #include "runtime/Stdio.h"
@@ -67,7 +67,7 @@ u32 btlRollAilment(u32 id, s32 kind)
         return (s32)resistance > 0;
     if (kind == 4) {
         s32 currentResistance = resistanceOf(id, property);
-        s32 maximum = btlGetPropertyMaximum(property);
+        s32 maximum = btlGetStatMaximum(property);
         if (currentResistance == maximum)
             return 1;
         return 0;

@@ -32,12 +32,12 @@ typedef char CommandStartViewOffsets[
     offsetof(CommandStartView, retreating) == 0x49c8 ? 1 : -1];
 
 extern "C" {
-extern void *g_btlAux;
+extern void *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 void btlSlotManagerResetAll(BtlMainState *state);
-u16 mapCategoryToDestinationGroup(s32 kind);
+u16 btlGetStatMinimum(s32 kind); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void memClearTwo200(void *object);
-s32 btlScriptUnitIsIncapacitated(BtlMainState *state);
+s32 btlScriptUnitIsIncapacitated(BtlMainState *state); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 btlUiIsSceneTransitionReady(BtlUi *ui);
 s32 btlSceneIsReady(BtlUi *ui);
 void btlMenuCursorStepReflectAction(s32 chance, CommandState *work, s32 a, BtlActionRecord *record, s32 b);
@@ -50,7 +50,7 @@ void FUN_00246d38(s32 a, s32 b, BtlActionRecord *record, u32 mask);
 void FUN_00255180(s32 unit, s32 kind, s32 value);
 void FUN_003c0484(BtlEntry *entry, u32 mask, s32 context);
 void FUN_002569ac(BtlMainState **block, s32 bank);
-void btlAdjustPropertyClamped(s32 id, s32 stat, s32 delta, s32 preview);
+void btlAdjustPropertyClamped(s32 id, s32 stat, s32 delta, s32 preview); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 btlClearActionMarksAndSelectTarget(BtlMainState **block, CommandState *work, s32 target);
 void FUN_00229b10(BtlMainState **block, CommandState *work);
 
@@ -80,11 +80,11 @@ u32 btlCommandStart(BtlMainState **block, CommandState *work)
     btlSlotManagerResetAll(*block);
     for (s32 index = 0; index < 109; ++index) {
         BtlEntry *entry = &(*block)->entries[index];
-        entry->stat[2] = mapCategoryToDestinationGroup(2);
+        entry->stat[2] = btlGetStatMinimum(2);
         entry->flagMask &= ~0x60000000;
         /* The unsigned literal also clears the mask's high word. */
         entry->flagMask &= ~0x80000000;
-        entry->targetDelay = 0;
+        entry->survivalSkill = 0;
     }
     memClearTwo200(g_btlAux);
     work->selection->kind = 0;
@@ -93,8 +93,8 @@ u32 btlCommandStart(BtlMainState **block, CommandState *work)
     work->trailer = 0;
     for (s32 index = 0; index < 109; ++index) {
         BtlUnitData *data = &(*block)->entries[index].data;
-        data->primaryFlags = 0;
-        data->alternateFlags = 0;
+        data->statusGained = 0;
+        data->statusLost = 0;
     }
     if (((*block)->battleMask & 0x40) != 0) {
         work->flags |= 0x80;
@@ -191,13 +191,13 @@ u32 btlCommandStart(BtlMainState **block, CommandState *work)
     if (responses != 0)
         FUN_00246d38(0, 0, work->record, responses);
     if ((work->selection->responseFlags & 0x80) == 0)
-        FUN_00255180(unitId, 22, mapCategoryToDestinationGroup(22));
+        FUN_00255180(unitId, 22, btlGetStatMinimum(22));
     if ((work->selection->responseFlags & 0x40) == 0)
-        FUN_00255180(unitId, 23, mapCategoryToDestinationGroup(23));
+        FUN_00255180(unitId, 23, btlGetStatMinimum(23));
     if ((work->selection->responseFlags & 0x100) == 0)
-        FUN_00255180(unitId, 24, mapCategoryToDestinationGroup(24));
+        FUN_00255180(unitId, 24, btlGetStatMinimum(24));
     if ((work->selection->responseFlags & 8) == 0)
-        FUN_00255180(unitId, 25, mapCategoryToDestinationGroup(25));
+        FUN_00255180(unitId, 25, btlGetStatMinimum(25));
     if ((work->selection->responseFlags & ~responses & 0x1c0) != 0 || (work->entry->flags & 0x60000) != 0) {
         setPendingAction(block, 4);
         return 1;

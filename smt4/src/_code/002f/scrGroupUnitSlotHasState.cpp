@@ -6,7 +6,7 @@ extern "C" {
 
 int btlSideGetEntryRange(u32 a, int *first, int *count);
 
-extern BtlEntry *btlMainFindActiveEntry(void);
+extern BtlEntry *btlMainFindActiveEntry(void); // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern s32 btlScriptResolveGroupArg(s32 group);
 
 /* Script command: result 1 when a living, visible unit in the current group (or the extra unit) has state 3 in the status slot given by argument 0. */

@@ -6,6 +6,7 @@
 #include "battle/btlMain.h"
 #include "battle/BtlMainAccess.h"
 #include "battle/BtlGlobals.h"
+#include "battle/BtlActionResolve.h"
 
 namespace {
 struct ActionBinding {
@@ -45,7 +46,6 @@ void FUN_0034d504(void* animation);
 void animationSelectFirstPart(void* animation);
 void FUN_0024057c(BtlMainState*, ColorFadeWork*, s32 duration, u32 alpha);
 void FUN_00226fc0(ActionController*);
-void btlQueueKeyedScalarReflectAction(u32, u32, u32 effect, u32, u32, u32, u32);
 
 void battleActionFinishPlacement(ActionController* controller)
 {

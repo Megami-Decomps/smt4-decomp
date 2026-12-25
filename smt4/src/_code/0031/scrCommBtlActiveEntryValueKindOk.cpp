@@ -2,10 +2,10 @@
 #include "battle/btlMain.h"
 #include "battle/BtlMainAccess.h"
 #include "script/ScriptArgs.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 
-BtlEntry *btlMainFindActiveEntry(BtlMainState *state);
 
 // Script command: whether the active battle entry's value `arg` has no kind or the kind 2 (1/0).
 u32 scrCommBtlActiveEntryValueKindOk(void)

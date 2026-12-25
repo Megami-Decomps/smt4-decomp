@@ -5,7 +5,7 @@
 extern "C" {
 
 extern BtlPartnerAttackA *g_btlPartnerAttack;
-extern u8 btlStateHasSelectionGateFlag(void *state);
+extern u8 btlStateHasSelectionGateFlag(void *state); // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern void scrSetResult(u32 value);
 
 /* Script command: result is the script object's value at +0x18 while btlStateHasSelectionGateFlag accepts the battle state, else 2. */

@@ -16,7 +16,7 @@ typedef struct ActiveEntry {
 } ActiveEntry;
 
 extern int scrGetArg(s32 index);
-extern ActiveEntry *btlMainFindActiveEntry(void);
+extern ActiveEntry *btlMainFindActiveEntry(void); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 static __inline int statsPercentage(const ActiveEntryStats *stats)
 {

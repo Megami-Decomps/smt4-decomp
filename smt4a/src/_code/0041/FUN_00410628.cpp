@@ -31,7 +31,7 @@ void FUN_004f1edc(BtlCameraA *camera);
 int cameraBeginScalarTransition(...);
 int FUN_004f41b0(...);
 int FUN_004f5238(...);
-int btlQueueActionMessage(...);
+int btlQueueActionMessage(...); // declcheck: local (kept as drafted until this unit is rewritten)
 void btlReflectCreateKind43(int, unsigned int, unsigned int, unsigned int, unsigned int);
 int btlReflectCreateKind42(unsigned int, int, unsigned int, int **);
 int __ARM_common_memset4_12(...);

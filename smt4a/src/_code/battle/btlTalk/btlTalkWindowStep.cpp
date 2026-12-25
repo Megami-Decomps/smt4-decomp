@@ -56,7 +56,7 @@ struct SideRecord {
 
 extern "C" {
 
-extern u8* g_btlAux;
+extern u8* g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern BtlTalkData g_btlTalk;
 extern const char* g_btlTalkToneNames[116];
 extern s32 g_btlCamera;

@@ -9498,3 +9498,31 @@
 0034a304 skillSumAffinityBonuses inferred sums a skill's bonuses of one kind for a signed skill affinity
 002efc44 skillSumRankBonuses inferred counterpart of IV's
 0019f240 playerGetSkillRank inferred counterpart of IV's: reads the player's skillRanks
+004e20c0 btlActionApplyToTarget inferred applies one action to one target after btlRollHit: repel/drain/null, critical, damage, ailments, survival, drains, counters and the press-turn result
+004fc094 btlQueueHit inferred queues the display and the HP, MP and ailment change of one hit on a target (every caller passes a damage amount)
+004fb798 btlQueueHeal inferred queues the display and the HP, MP and cure change of a heal (callers pass amounts, -1 for none, and the cured ailments)
+004e5a40 btlUnitAddTargetResult inferred adds a (target, result) pair to the acting unit's list; btlUnitClearMatchingPairs removes it
+004c63f0 btlSelectSurvivalSkill inferred picks the strongest unused passive skill that survives a defeating blow (1 or 2) and marks it used
+004e5f2c btlUnitChangeTargetHp inferred changes the HP the acting unit tracks for a target while its hits are queued
+004fbeac btlQueueHelpMessage inferred queues the action that shows a battle help message
+003f2aac btlTargetMarkSmirk inferred sets the smirk bit (0x10) of the statuses a target gains or loses at the end of the turn (btlCommandTurnEnd)
+004f9a20 btlEffectGetAilmentFrame inferred frame of the effect's BADSTATUS timing entry
+004f7a58 btlEffectGetDeathFrame inferred frame of the effect's DEAD or DEAD_LEGION timing entry
+004f8054 btlEffectGetPanelFrame inferred frame of the effect's PANEL timing entry
+004f5d64 btlEffectGetPanelId inferred id of the effect's PANEL timing entry
+004f8f44 btlEffectGetHitFrame inferred frame of the effect record at which the hit reaction starts (+0x192)
+004f9ae4 btlEffectGetNumberFrame inferred frame of the effect record at which the damage number shows (+0x190)
+004f5d2c btlEffectGetRepeatDelay inferred frames between the hits or targets of one action (+0x194)
+004f6478 btlEffectGetNotEffectFrame inferred frame of the effect's NOT_EFT timing entry, shown when the attack is repelled or drained; 30 when none
+004e83ac btlUnitTargetIsDefeated inferred the tracked HP of a target are gone and no survival skill saved it
+004d7a60 btlEventSelectDefeatTrigger inferred calls FUN_004d7a70 (the twin of btlEventSelectTrigger) with type 5 for a defeated combatant
+004c53fc btlGetStatMinimum inferred the minimum of a combatant's stat or counter; btlAdjustPropertyClamped keeps the value within the two
+004c52ec btlGetStatMaximum inferred the maximum of a combatant's stat or counter; btlAdjustPropertyClamped keeps the value within the two
+002c7bf4 dataTable11FindById inferred the record of data table 0x11 for a skill: what applying it changes about the results noted for its target
+004fe764 btlReflectInitKind10 inferred queues reflect action 10: shows a repelled or drained attack on its target
+004fd1b8 btlReflectInitKind22 inferred queues reflect action 22, the skill form of btlReflectInitKind23
+004fec2c btlQueueNamedHelpMessage inferred the help message of btlQueueHelpMessage with a text to fill in
+004c14c8 btlRollPassiveSkill inferred the skill the target counters with; IV's function of that name
+004c5ec0 btlRollFollowUpSkill inferred the skill an ally of the target answers an attack with
+004c65e8 btlGetAttackAnswerSkill inferred skill 0x105 for a target whose flags let it answer any normal attack
+004c5848 btlHasWeaknessAnswer inferred a passive skill answers a hit on a weakness (btlActionApplyToTarget)

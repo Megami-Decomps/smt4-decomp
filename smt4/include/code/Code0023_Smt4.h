@@ -19,7 +19,7 @@ void releaseEntriesA(Obj *obj);
 
 int selectOwnerGetSelected(Obj *obj);
 
-u32 FUN_0023c0d0(StateRef *ref, CounterBlock *block, s32 index, s32 delta);
+u32 btlUnitChangeTargetHp(StateRef *ref, CounterBlock *block, s32 index, s32 delta);
 
 void textureContentRelease(TextureContent *content);
 

@@ -2,7 +2,7 @@
 #include "battle/btlMain.h"
 
 extern "C" {
-extern BtlAuxA *g_btlAux;
+extern BtlAuxA *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 void FUN_004f741c(BtlAuxA *aux);
 u32 btlAuxAreResourcesReady(BtlAuxA *aux);
 void FUN_004f89e8(BtlAuxA *aux);

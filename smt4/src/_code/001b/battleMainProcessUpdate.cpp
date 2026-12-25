@@ -155,7 +155,7 @@ s32 poolFieldClearIfAccepted(void *ui);
 s32 battleUiIsFadeAndFieldReady(void *ui);
 s32 btlUiIsWidgetOutsideClosingState(void *ui);
 s32 btlUiIsIdle(void *ui);
-void btlQueueSkillReflectActions(u32 first, u32 second, BattleTaskActor *actor, u32 flags, BattleTaskEffect effect);
+void btlQueueHeal(u32 first, u32 second, BattleTaskActor *actor, u32 flags, BattleTaskEffect effect); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void btlAiScriptIsFinished(void *script);
 s32 btlHasFilteredCommand(BattleTaskContext *work);
 s32 btlUiIsIdleForCommand(void *ui);
@@ -526,7 +526,7 @@ extern "C" s32 battleMainProcessUpdate()
                     BattleTaskEffect effect = {
                         reserve->hp ? reserve->hp : -1, -1, -1, 0, index * 5, index * 5, 9, 1, 0
                     };
-                    btlQueueSkillReflectActions(0, 0, &work->actors[reserve->actor], 0, effect);
+                    btlQueueHeal(0, 0, &work->actors[reserve->actor], 0, effect);
                 }
             }
         }

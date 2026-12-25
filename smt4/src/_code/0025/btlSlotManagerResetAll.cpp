@@ -1,5 +1,6 @@
 /* NON_MATCHING: only the registers of the two loop-invariant table addresses differ (states in r3 and records in ip in retail, swapped here). */
 #include "common.h"
+#include "battle/BtlActionResolve.h"
 
 extern "C" {
 
@@ -34,7 +35,6 @@ struct SlotManager {
     /* 0x1FC0 */ SlotRecord *records;
 };
 
-s32 mapCategoryToDestinationGroup(u32 kind);
 
 static __inline void vec3Clear(Vec3 *v)
 {
@@ -51,7 +51,7 @@ static __inline void slotStateReset(SlotState *state)
 /* Gives every slot the default id and clears its velocity. */
 void btlSlotManagerResetAll(SlotManager *manager)
 {
-    s16 id = mapCategoryToDestinationGroup(1);
+    s16 id = btlGetStatMinimum(1);
 
     for (s32 i = 0; i < SLOT_COUNT; i++) {
         SlotRecord *record = &manager->records[i];

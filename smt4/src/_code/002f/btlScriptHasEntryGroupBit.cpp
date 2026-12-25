@@ -1,13 +1,13 @@
 #include "battle/BtlEntry.h"
 #include "battle/btlMain.h"
 #include "battle/BtlMainAccess.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 u32 scrGetArg(s32 argument);
 void scrSetResult(s32 result);
 u32 btlScriptResolveGroupArg(u32 group);
 void btlSideGetEntryRange(u32 group, s32 *first, s32 *count);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *battle);
 
 /* Test a requested entry ID's group bit, including the special active entry. */
 u32 btlScriptHasEntryGroupBit(void)

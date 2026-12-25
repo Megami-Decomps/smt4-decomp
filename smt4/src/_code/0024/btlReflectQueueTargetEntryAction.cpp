@@ -2,11 +2,11 @@
 #include "battle/btlReflect.h"
 #include "battle/btlAction.h"
 #include "battle/btlMain.h"
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
 
 s16 battleGetEntryHalfword(s32 memberId, u32 field);
-s32 btlScriptUnitIsIncapacitated(BtlMainState *battle);
 
 /* Queues a reflected action with the target's zero-based entry id. */
 ReflectAction *btlReflectQueueTargetEntryAction(s32 actor, s32 secondary, u32 options, BtlActionRecord *target, s32 value)

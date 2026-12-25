@@ -7,7 +7,7 @@
 extern "C" {
 
 s32 btlScriptResolveGroupArg(s32 group);
-BtlEntry *btlMainFindActiveEntry(BtlMainState *state);
+BtlEntry *btlMainFindActiveEntry(BtlMainState *state); // declcheck: local (kept as drafted until this unit is rewritten)
 
 // Test group entries at or above an HP threshold, and the active entry at or below it.
 u32 FUN_002f0a0c()

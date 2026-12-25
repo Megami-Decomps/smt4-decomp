@@ -13,13 +13,13 @@ struct ScriptEffectAux {
 extern "C" {
 extern u32 g_btlScriptUnit;
 extern void *g_btlEvent;
-extern ScriptEffectAux *g_btlAux;
+extern ScriptEffectAux *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 scrGetArg(u32);
 s32 isEntryUsable(void *);
 s32 FUN_004f5a78(ScriptEffectAux *);
 
 void btlAuxQueryCommonUpDownPair(s32, s32);
-void btlReflectQueueParameterTargetWithFollowup(s32, s32, BattleRosterRecordA *, u32, s32, s32, s32);
+void btlReflectQueueParameterTargetWithFollowup(s32, s32, BattleRosterRecordA *, u32, s32, s32, s32); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void btlEmitMessageTableEntries(s32, ScriptEffectUnit *, void *, s32, s32, s32);
 s32 chainCountIdUnflagged(ReflectContext *, u32);
 

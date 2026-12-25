@@ -8,6 +8,7 @@
 #include "battle/BtlUiGlobal.h"
 #include "battle/BtlEntryA.h"
 #include "shard/W6_W6Match8_BattleRosterRecordA.h"
+#include "battle/BtlActionResolve.h"
 
 struct BattleSlotCore { u8 data[0x2ac]; };
 struct BattleSlotVisual;
@@ -36,7 +37,6 @@ u16 recordGetScaledMaximum(RecoverableSlot *);
 void bitsAt60Clear(RecoverableSlot *, u32);
 void btlInitializeDemonUnitState(BattleSlotState *, BattleSlotCore *, RecoverableSlot *, u32);
 BattleSlotVisual *FUN_003e83b4(BattleSlotState *, s32, u32);
-void btlQueueActionMessage(s32, s32, u32, s32, s32, s32, s32);
 void FUN_004a9c24(BtlUiA *ui, s32, s32, s32);
 void FUN_004ca63c(BattleSlotState *, BattleSlotCore *, s32, s32, s32);
 

@@ -1,9 +1,9 @@
 #include "battle/BtlMainAccess.h"
 #include "battle/LabelValues.h"
 #include <string.h>
+#include "battle/BtlMainQueries.h"
 
 extern "C" {
-s32 btlScriptUnitIsIncapacitated(void *state);
 u32 libc_strlen(const char *);
 
 /* Returns the largest nonnegative value attached to a nonempty, nonzero battle label. */

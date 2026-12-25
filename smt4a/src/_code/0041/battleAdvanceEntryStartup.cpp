@@ -16,7 +16,7 @@ typedef char EntryStartupStepOffsets[offsetof(EntryStartupStep, state) == 8 &&
     offsetof(EntryStartupStep, phase) == 0x10 && sizeof(StageHeightRecord) == 0x1C ? 1 : -1];
 }
 extern "C" {
-extern BtlAuxA *g_btlAux;
+extern BtlAuxA *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern StageHeightRecord DAT_00529780[];
 s32 pairedAvailabilityGetState(u32 slot);
 s32 screenFaderIsSettled(u32 slot);

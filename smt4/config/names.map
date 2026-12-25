@@ -1176,7 +1176,7 @@
 003b9b48 aocBootStep
 00293f98 aocHandleButtons
 003339b4 aocGetEntryData
-00227e4c btlEffectFindSlotId
+00227e4c btlEffectGetPanelId
 002c9fd0 btlEffectDestroy
 003367c4 btlEncountTryFinish
 0021a508 effPolyFlashUpdate
@@ -2836,7 +2836,7 @@
 002c084c asdTextureHolderLoad
 003dd9d4 btlReflectCreateKind1c
 0010baa0 asdTextRegisterSlot
-0022a8c8 btlTargetSetFlag10
+0022a8c8 btlTargetMarkSmirk
 0023eb7c gameSlotFindByCategory
 002953b8 gameSavedFlagSet
 003818c8 slotGroupFindFree
@@ -4689,7 +4689,7 @@
 00359984 cecdDispatchBackendCall2
 00215b5c statusReplaceSkills
 00253f94 recordGetPercentageScaledBase
-00227dbc btlFindEffectValueByNamePrefix
+00227dbc btlEffectGetPanelFrame
 001d2ac8 btlEntryHasCategoryThreeSkill
 001216cc soundArchiveLoadInfoBlock
 00121774 soundArchiveLoadStringBlock
@@ -5425,7 +5425,7 @@
 00221c10 effectColorOverrideBeginFadeToGray
 002220ac scrCommStartAndWaitJob
 00227200 jobSetWork7C
-00227d70 resolveBattleValue
+00227d70 btlEffectGetDeathFrame
 002305e8 placeWinSetValue
 002319c0 setFullScreenRect
 002333f0 selectOwnerGetSelected
@@ -5687,7 +5687,7 @@
 00227280 easeEvaluate
 00227668 btlEffectOwnerGetBestSlotValue
 00227ecc btlEffectFindNamedEntry
-00229914 btlUnitIsDeadAndUncopied
+00229914 btlUnitTargetIsDefeated
 0022a5d8 btlSubmitAction
 0022af9c infoWinSetShown
 0022b29c contentMenuRebuildGroup
@@ -5706,7 +5706,7 @@
 00234cd8 moverRetargetToSlot
 0023a170 vtableRunIfPresent
 0023cef0 playerModelPartCompatibleWithBody
-0023dcfc btlQueueParamLimitForKind
+0023dcfc btlGetStatMaximum
 0023e330 aocPackageHasVoiceContent
 0023e3a4 aocPackageHasTextureContent
 0023f2e4 playerModelLoadSlot
@@ -5720,7 +5720,7 @@
 00244e1c spatialEffectTaskCreate
 0024505c effGeomBuildGridMesh
 00245a7c btlSupportVoiceChoose
-00245cc0 mapCategoryToDestinationGroup
+00245cc0 btlGetStatMinimum
 00246644 filterCreateByKind
 00246708 textureCacheGetDirection
 00247af8 saveLoadThreadRequestInit
@@ -5770,7 +5770,7 @@
 0027d0ec mapAmbientAudioUpdate
 0027d8b4 mapSetActiveEntryId
 0027db24 gameSaveSetBattleResultCode
-0027df30 btlQueueSkillReflectActions
+0027df30 btlQueueHeal
 0027e974 _ZN7AocMenuD1Ev
 0027ee9c inputConfirmPressed
 0027f3dc arraySortQsort
@@ -6727,3 +6727,18 @@
 003bd2e0 btlRollAilments
 002463e8 ailmentGetAffinitySlot
 00255de0 randomBetween
+003ccaac btlActionApplyToTarget
+002551ac btlQueueHit
+00228930 btlUnitAddTargetResult
+00227fac btlSelectSurvivalSkill
+0023c0d0 btlUnitChangeTargetHp
+003bcda0 btlScaleWeakness
+003d0ac8 btlQueueAllyFollowUps
+00227d18 btlMarkSurvivalSkillsUsed
+00229a3c btlQueueHelpMessage
+003dcad0 btlEffectGetAilmentFrame
+002280b0 btlEffectGetHitFrame
+0022810c btlEffectGetNumberFrame
+0028299c btlEffectGetRepeatDelay
+002281a4 btlEffectGetNotEffectFrame
+0027e3e8 btlEventSelectDefeatTrigger

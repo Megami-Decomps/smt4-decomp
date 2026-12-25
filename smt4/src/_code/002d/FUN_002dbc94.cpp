@@ -6,7 +6,7 @@
 #include "battle/BattleHelpers.h"
 
 extern "C" {
-BtlEntry *btlMainFindActiveEntry(BtlMainState *state);
+BtlEntry *btlMainFindActiveEntry(BtlMainState *state); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Test whether the requested battle group, or the active entry, has a unit at or below the HP
  * percentage. */

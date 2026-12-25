@@ -86,7 +86,7 @@ int FUN_002cc9e0(...);
 int uiScrollHandleActionsOrTouch(...);
 int btlPlayMenuConfirmSe(...);
 int gameDataFlagTestBit(...);
-int btlQueueActionMessage(int, int, int, int);
+int btlQueueActionMessage(int, int, int, int); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* stack frame of param_1: 15 slot(s), 54 byte(s) */
 typedef struct {
@@ -107,7 +107,7 @@ typedef struct {
     unsigned int sp88; /* 0x88: local_88 */
 } param_1_stack;
 
-extern int g_btlAux; /* 0x573808 */
+extern int g_btlAux; /* 0x573808 */ // declcheck: local (kept as drafted until this unit is rewritten)
 extern signed char g_btlCommandMenuData; /* 0x573b88 */
 extern signed char DAT_00573b89; /* 0x573b89 */
 extern int DAT_00573b8c; /* 0x573b8c */
@@ -234,7 +234,7 @@ extern int FUN_0047fbb4(unsigned int);
 /* Supplied declaration required: skillGetAdjustedCost. */
 /* Supplied declaration required: bitsAt60Test. */
 extern int btlFindEntryValue(int, unsigned int);
-extern int btlGetPropertyMaximum(unsigned int);
+extern int btlGetStatMaximum(unsigned int); // declcheck: local (kept as drafted until this unit is rewritten)
 extern int FUN_004c87e0(void);
 /* Supplied declaration required: FUN_004c8e30. */
 /* Supplied declaration required: nameEntriesRegisterVerNames. */
@@ -2485,7 +2485,7 @@ LAB_0022129c:
           }
         }
         if ((temp_v5 & 0x10) != 0) {
-          temp_v7 = btlGetPropertyMaximum(0x22);
+          temp_v7 = btlGetStatMaximum(0x22);
           temp_v9 = btlFindEntryValue(temp_v4,0x22);
           if ((temp_v9 == temp_v7) || (temp_v9 < *temp_v34 + (temp_v7 - 1))) {
             *(unsigned short *)(temp_v29 + 0x3e44) = 0;

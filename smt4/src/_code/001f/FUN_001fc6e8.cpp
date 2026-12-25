@@ -43,10 +43,10 @@ int FUN_0021ae40(...);
 int btlUiRefreshSlotRanks(...);
 int pickerAdvance(...);
 int battleInitializeTurnOrder(...);
-int btlAdjustPropertyClamped(...);
+int btlAdjustPropertyClamped(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int battleGetEntryHalfword(...);
 int FUN_00255180(...);
-int FUN_002551ac(...);
+int btlQueueHit(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int bgmStopNoForce(...);
 int FUN_0027dbc8(...);
 int btlHasFilteredCommand(void);
@@ -109,7 +109,7 @@ typedef struct {
 } param_1_stack;
 
 extern unsigned int g_btlScriptUnit; /* 0x43427c */
-extern int g_btlAux; /* 0x435d18 */
+extern int g_btlAux; /* 0x435d18 */ // declcheck: local (kept as drafted until this unit is rewritten)
 extern unsigned int *g_btlEvent; /* 0x435d48 */
 extern int g_btlMainState; /* 0x435d90 */
 extern unsigned int DAT_004398d4; /* 0x4398d4 */
@@ -141,7 +141,7 @@ extern int gameDataEntryGetLevel(short);
 /* Supplied declaration required: btlAdjustPropertyClamped. */
 /* Supplied declaration required: battleGetEntryHalfword. */
 /* Supplied declaration required: FUN_00255180. */
-/* Supplied declaration required: FUN_002551ac. */
+/* Supplied declaration required: btlQueueHit. */
 extern int randomBetween(unsigned int, unsigned int);
 /* Supplied declaration required: FUN_00255e38. */
 /* Supplied declaration required: FUN_002560a4. */
@@ -446,7 +446,7 @@ void FUN_001fc6e8(unsigned int param_1)
           uStack_294 = 1;
           temp_v17 = (int)(short)puVar9[0x6d];
           temp_v16 = 0xffffffff;
-          FUN_002551ac(0,0,temp_v32,0,(temp_v18 * temp_v12) / 100,0xffffffff);
+          btlQueueHit(0,0,temp_v32,0,(temp_v18 * temp_v12) / 100,0xffffffff);
         }
         temp_v3 = temp_v3 + 1;
       } while (temp_v3 < 0x36);

@@ -7,7 +7,7 @@ typedef struct Obj33C8 {
     /* 0x339C */ u32 flags;
 } Obj33C8;
 
-extern Obj33C8 *g_btlAux;
+extern Obj33C8 *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 extern s32 scrGetArg(s32 index);
 extern s32 obj33C8IsEnabled(Obj33C8 *object);

@@ -1,7 +1,7 @@
 #include "battle/BtlMainAccess.h"
 #include "battle/btlEffect.h"
 extern "C" {
-s32 btlScriptUnitIsIncapacitated(void*);
+s32 btlScriptUnitIsIncapacitated(void*); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 // Returns the largest nonnegative selection metric, or its fallback when none is positive (the minimum is tracked but unused).
 s32 btlEffectOwnerGetBestSlotValue(BtlEffectOwner* owner)

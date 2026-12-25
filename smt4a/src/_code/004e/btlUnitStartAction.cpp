@@ -16,6 +16,7 @@
 #include "gamedata/SkillDataLookup.h"
 #include "util/Random.h"
 #include "AsdSDK/AsdMemUtil.h"
+#include "battle/BtlEffectGlobal.h"
 
 struct EntrySentinelTable;
 struct EntryTable;
@@ -24,7 +25,6 @@ struct BtlStateB;
 
 extern "C" {
 
-extern void *g_btlAux;
 
 s32 FUN_003e7adc(BtlMainStateA *state);
 void FUN_004e69e8(BtlMainStateA **owner, BtlUnitA *unit, s32 forced);
@@ -53,10 +53,10 @@ void btlUnitStartAction(BtlMainGlobalsA *globals, BtlUnitA *unit)
     unit->unk574 = 0;
     unit->unk00C = 0;
     unit->unk584 = 0;
-    unit->unk588 = 0;
-    unit->unk58C = 0;
+    unit->hpDealt = 0;
+    unit->mpDealt = 0;
     unit->unk56C = 0;
-    unit->unk01C = 0;
+    unit->lastFrame = 0;
 
     /* An entry under this mask may act at random: half the time its command becomes skill 0x8F with no targets. */
     if (battleMaskIntersects(unit->entry->flags, g_btlAction.entryDemon) && FUN_003e7adc(globals->state) == 0 &&
@@ -67,7 +67,7 @@ void btlUnitStartAction(BtlMainGlobalsA *globals, BtlUnitA *unit)
             unit->data->actionArg = 0x8F;
             unit->flags |= 0x100000;
             sysMemClear(unit->targets, sizeof(unit->targets));
-            FUN_004fbeac(0, 0, 0, 0x48, 0);
+            btlQueueHelpMessage(0, 0, 0, 0x48, 0);
         }
     }
 
@@ -75,7 +75,7 @@ void btlUnitStartAction(BtlMainGlobalsA *globals, BtlUnitA *unit)
         unit->pairs[i].entry = -1;
         unit->pairs[i].value = 0;
     }
-    unit->unk59C = 0;
+    unit->enemyFell = 0;
     btlUnitClearRecordFields(globals, globals->state->unitRecord.currentSlot);
 
     /* Every listed entry's HP and maximum as the action begins. */

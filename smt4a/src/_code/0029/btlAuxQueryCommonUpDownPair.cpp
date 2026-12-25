@@ -5,7 +5,7 @@ extern "C" {
 
 struct BtlAux;
 
-extern BtlAux *g_btlAux;
+extern BtlAux *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern const char DAT_00527f7c[]; /* "commonDw" */
 extern const char DAT_00527f88[]; /* "commonUp" */
 

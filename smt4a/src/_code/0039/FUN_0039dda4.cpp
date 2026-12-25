@@ -6,7 +6,7 @@
 extern "C" {
 s32 scrGetArg(s32 index);
 extern u32 g_btlScriptUnit;
-void btlQueueActionMessage(s32 kind, u32 unit, u32 effect, s32, s32, s32, s32);
+void btlQueueActionMessage(s32 kind, u32 unit, u32 effect, s32, s32, s32, s32); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_004fcffc(s32 kind, u32 unit, BattleRosterRecordA *record, u32 mask);
 void FUN_004fdb18(s32 kind, u32 unit, BattleRosterRecordA *record, u32 mask, s32 enabled);
 

@@ -65792,13 +65792,13 @@
       "target_path": "orig/target/_code/0022/btlShowListedActionMessage.o"
     },
     {
-      "base_path": "build/obj/_code/0022/FUN_00227d18.o",
+      "base_path": "build/obj/_code/0022/btlMarkSurvivalSkillsUsed.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00227d18",
+            "name": "btlMarkSurvivalSkillsUsed",
             "size": 88,
             "vram": "0x227d18"
           }
@@ -65806,19 +65806,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/FUN_00227d18.cpp"
+        "source_path": "src/_code/0022/btlMarkSurvivalSkillsUsed.cpp"
       },
-      "name": "_code/0022/FUN_00227d18",
-      "target_path": "orig/target/_code/0022/FUN_00227d18.o"
+      "name": "_code/0022/btlMarkSurvivalSkillsUsed",
+      "target_path": "orig/target/_code/0022/btlMarkSurvivalSkillsUsed.o"
     },
     {
-      "base_path": "build/obj/_code/0022/resolveBattleValue.o",
+      "base_path": "build/obj/_code/0022/btlEffectGetDeathFrame.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "resolveBattleValue",
+            "name": "btlEffectGetDeathFrame",
             "size": 76,
             "vram": "0x227d70"
           }
@@ -65826,19 +65826,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/resolveBattleValue.cpp"
+        "source_path": "src/_code/0022/btlEffectGetDeathFrame.cpp"
       },
-      "name": "_code/0022/resolveBattleValue",
-      "target_path": "orig/target/_code/0022/resolveBattleValue.o"
+      "name": "_code/0022/btlEffectGetDeathFrame",
+      "target_path": "orig/target/_code/0022/btlEffectGetDeathFrame.o"
     },
     {
-      "base_path": "build/obj/_code/0022/btlFindEffectValueByNamePrefix.o",
+      "base_path": "build/obj/_code/0022/btlEffectGetPanelFrame.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlFindEffectValueByNamePrefix",
+            "name": "btlEffectGetPanelFrame",
             "size": 140,
             "vram": "0x227dbc"
           }
@@ -65846,19 +65846,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/btlFindEffectValueByNamePrefix.cpp"
+        "source_path": "src/_code/0022/btlEffectGetPanelFrame.cpp"
       },
-      "name": "_code/0022/btlFindEffectValueByNamePrefix",
-      "target_path": "orig/target/_code/0022/btlFindEffectValueByNamePrefix.o"
+      "name": "_code/0022/btlEffectGetPanelFrame",
+      "target_path": "orig/target/_code/0022/btlEffectGetPanelFrame.o"
     },
     {
-      "base_path": "build/obj/_code/0022/btlEffectFindSlotId.o",
+      "base_path": "build/obj/_code/0022/btlEffectGetPanelId.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlEffectFindSlotId",
+            "name": "btlEffectGetPanelId",
             "size": 124,
             "vram": "0x227e4c"
           }
@@ -65866,10 +65866,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/btlEffectFindSlotId.cpp"
+        "source_path": "src/_code/0022/btlEffectGetPanelId.cpp"
       },
-      "name": "_code/0022/btlEffectFindSlotId",
-      "target_path": "orig/target/_code/0022/btlEffectFindSlotId.o"
+      "name": "_code/0022/btlEffectGetPanelId",
+      "target_path": "orig/target/_code/0022/btlEffectGetPanelId.o"
     },
     {
       "base_path": "build/obj/_code/0022/btlEffectFindNamedEntry.o",
@@ -65892,13 +65892,13 @@
       "target_path": "orig/target/_code/0022/btlEffectFindNamedEntry.o"
     },
     {
-      "base_path": "build/obj/_code/0022/FUN_00227fac.o",
+      "base_path": "build/obj/_code/0022/btlSelectSurvivalSkill.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00227fac",
+            "name": "btlSelectSurvivalSkill",
             "size": 260,
             "vram": "0x227fac"
           }
@@ -65906,19 +65906,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/FUN_00227fac.cpp"
+        "source_path": "src/_code/0022/btlSelectSurvivalSkill.cpp"
       },
-      "name": "_code/0022/FUN_00227fac",
-      "target_path": "orig/target/_code/0022/FUN_00227fac.o"
+      "name": "_code/0022/btlSelectSurvivalSkill",
+      "target_path": "orig/target/_code/0022/btlSelectSurvivalSkill.o"
     },
     {
-      "base_path": "build/obj/_code/0022/FUN_002280b0.o",
+      "base_path": "build/obj/_code/0022/btlEffectGetHitFrame.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_002280b0",
+            "name": "btlEffectGetHitFrame",
             "size": 92,
             "vram": "0x2280b0"
           }
@@ -65926,19 +65926,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/FUN_002280b0.cpp"
+        "source_path": "src/_code/0022/btlEffectGetHitFrame.cpp"
       },
-      "name": "_code/0022/FUN_002280b0",
-      "target_path": "orig/target/_code/0022/FUN_002280b0.o"
+      "name": "_code/0022/btlEffectGetHitFrame",
+      "target_path": "orig/target/_code/0022/btlEffectGetHitFrame.o"
     },
     {
-      "base_path": "build/obj/_code/0022/FUN_0022810c.o",
+      "base_path": "build/obj/_code/0022/btlEffectGetNumberFrame.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0022810c",
+            "name": "btlEffectGetNumberFrame",
             "size": 152,
             "vram": "0x22810c"
           }
@@ -65946,19 +65946,19 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/FUN_0022810c.cpp"
+        "source_path": "src/_code/0022/btlEffectGetNumberFrame.cpp"
       },
-      "name": "_code/0022/FUN_0022810c",
-      "target_path": "orig/target/_code/0022/FUN_0022810c.o"
+      "name": "_code/0022/btlEffectGetNumberFrame",
+      "target_path": "orig/target/_code/0022/btlEffectGetNumberFrame.o"
     },
     {
-      "base_path": "build/obj/_code/0022/FUN_002281a4.o",
+      "base_path": "build/obj/_code/0022/btlEffectGetNotEffectFrame.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_002281a4",
+            "name": "btlEffectGetNotEffectFrame",
             "size": 120,
             "vram": "0x2281a4"
           }
@@ -65966,10 +65966,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/FUN_002281a4.cpp"
+        "source_path": "src/_code/0022/btlEffectGetNotEffectFrame.cpp"
       },
-      "name": "_code/0022/FUN_002281a4",
-      "target_path": "orig/target/_code/0022/FUN_002281a4.o"
+      "name": "_code/0022/btlEffectGetNotEffectFrame",
+      "target_path": "orig/target/_code/0022/btlEffectGetNotEffectFrame.o"
     },
     {
       "base_path": "build/obj/_code/0022/btlRollHit.o",
@@ -66012,13 +66012,13 @@
       "target_path": "orig/target/_code/0022/btlRollSmirk.o"
     },
     {
-      "base_path": "build/obj/_code/0022/FUN_00228930.o",
+      "base_path": "build/obj/_code/0022/btlUnitAddTargetResult.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00228930",
+            "name": "btlUnitAddTargetResult",
             "size": 80,
             "vram": "0x228930"
           }
@@ -66026,10 +66026,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/FUN_00228930.cpp"
+        "source_path": "src/_code/0022/btlUnitAddTargetResult.cpp"
       },
-      "name": "_code/0022/FUN_00228930",
-      "target_path": "orig/target/_code/0022/FUN_00228930.o"
+      "name": "_code/0022/btlUnitAddTargetResult",
+      "target_path": "orig/target/_code/0022/btlUnitAddTargetResult.o"
     },
     {
       "base_path": "build/obj/_code/0022/mathScaleThreeHalves.o",
@@ -66193,13 +66193,13 @@
       "target_path": "orig/target/_code/battle/btlHelp/btlNodeListAnyReady.o"
     },
     {
-      "base_path": "build/obj/_code/0022/btlUnitIsDeadAndUncopied.o",
+      "base_path": "build/obj/_code/0022/btlUnitTargetIsDefeated.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlUnitIsDeadAndUncopied",
+            "name": "btlUnitTargetIsDefeated",
             "size": 132,
             "vram": "0x229914"
           }
@@ -66207,10 +66207,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/btlUnitIsDeadAndUncopied.cpp"
+        "source_path": "src/_code/0022/btlUnitTargetIsDefeated.cpp"
       },
-      "name": "_code/0022/btlUnitIsDeadAndUncopied",
-      "target_path": "orig/target/_code/0022/btlUnitIsDeadAndUncopied.o"
+      "name": "_code/0022/btlUnitTargetIsDefeated",
+      "target_path": "orig/target/_code/0022/btlUnitTargetIsDefeated.o"
     },
     {
       "base_path": "build/obj/_code/0022/btlMarkLowestHpUnit.o",
@@ -66253,13 +66253,13 @@
       "target_path": "orig/target/_code/0022/FUN_00229a24.o"
     },
     {
-      "base_path": "build/obj/_code/0022/FUN_00229a3c.o",
+      "base_path": "build/obj/_code/0022/btlQueueHelpMessage.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_00229a3c",
+            "name": "btlQueueHelpMessage",
             "size": 148,
             "vram": "0x229a3c"
           }
@@ -66267,10 +66267,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/FUN_00229a3c.cpp"
+        "source_path": "src/_code/0022/btlQueueHelpMessage.cpp"
       },
-      "name": "_code/0022/FUN_00229a3c",
-      "target_path": "orig/target/_code/0022/FUN_00229a3c.o"
+      "name": "_code/0022/btlQueueHelpMessage",
+      "target_path": "orig/target/_code/0022/btlQueueHelpMessage.o"
     },
     {
       "base_path": "build/obj/_code/0022/battleSetActionKind.o",
@@ -66754,13 +66754,13 @@
       "target_path": "orig/target/_code/0022/btlGetStatStepRate.o"
     },
     {
-      "base_path": "build/obj/_code/0022/btlTargetSetFlag10.o",
+      "base_path": "build/obj/_code/0022/btlTargetMarkSmirk.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlTargetSetFlag10",
+            "name": "btlTargetMarkSmirk",
             "size": 76,
             "vram": "0x22a8c8"
           }
@@ -66768,10 +66768,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0022/btlTargetSetFlag10.cpp"
+        "source_path": "src/_code/0022/btlTargetMarkSmirk.cpp"
       },
-      "name": "_code/0022/btlTargetSetFlag10",
-      "target_path": "orig/target/_code/0022/btlTargetSetFlag10.o"
+      "name": "_code/0022/btlTargetMarkSmirk",
+      "target_path": "orig/target/_code/0022/btlTargetMarkSmirk.o"
     },
     {
       "base_path": "build/obj/_code/0022/btlGetPassiveAffinityOverride.o",
@@ -73482,13 +73482,13 @@
       "target_path": "orig/target/_code/0023/enemyGrRendererBuildCommands.o"
     },
     {
-      "base_path": "build/obj/_code/0023/FUN_0023c0d0.o",
+      "base_path": "build/obj/_code/0023/btlUnitChangeTargetHp.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0023c0d0",
+            "name": "btlUnitChangeTargetHp",
             "size": 72,
             "vram": "0x23c0d0"
           }
@@ -73496,10 +73496,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0023/FUN_0023c0d0.cpp"
+        "source_path": "src/_code/0023/btlUnitChangeTargetHp.cpp"
       },
-      "name": "_code/0023/FUN_0023c0d0",
-      "target_path": "orig/target/_code/0023/FUN_0023c0d0.o"
+      "name": "_code/0023/btlUnitChangeTargetHp",
+      "target_path": "orig/target/_code/0023/btlUnitChangeTargetHp.o"
     },
     {
       "base_path": "build/obj/_code/0023/actionCreateKindSeventeen.o",
@@ -74283,13 +74283,13 @@
       "target_path": "orig/target/_code/0023/questCurrentIsFlagged.o"
     },
     {
-      "base_path": "build/obj/_code/0023/btlQueueParamLimitForKind.o",
+      "base_path": "build/obj/_code/0023/btlGetStatMaximum.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlQueueParamLimitForKind",
+            "name": "btlGetStatMaximum",
             "size": 188,
             "vram": "0x23dcfc"
           }
@@ -74297,10 +74297,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0023/btlQueueParamLimitForKind.cpp"
+        "source_path": "src/_code/0023/btlGetStatMaximum.cpp"
       },
-      "name": "_code/0023/btlQueueParamLimitForKind",
-      "target_path": "orig/target/_code/0023/btlQueueParamLimitForKind.o"
+      "name": "_code/0023/btlGetStatMaximum",
+      "target_path": "orig/target/_code/0023/btlGetStatMaximum.o"
     },
     {
       "base_path": "build/obj/_code/0023/FUN_0023ddbc.o",
@@ -76576,13 +76576,13 @@
       "target_path": "orig/target/_code/0024/FUN_00245c78.o"
     },
     {
-      "base_path": "build/obj/_code/0024/mapCategoryToDestinationGroup.o",
+      "base_path": "build/obj/_code/0024/btlGetStatMinimum.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "mapCategoryToDestinationGroup",
+            "name": "btlGetStatMinimum",
             "size": 76,
             "vram": "0x245cc0"
           }
@@ -76590,10 +76590,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0024/mapCategoryToDestinationGroup.cpp"
+        "source_path": "src/_code/0024/btlGetStatMinimum.cpp"
       },
-      "name": "_code/0024/mapCategoryToDestinationGroup",
-      "target_path": "orig/target/_code/0024/mapCategoryToDestinationGroup.o"
+      "name": "_code/0024/btlGetStatMinimum",
+      "target_path": "orig/target/_code/0024/btlGetStatMinimum.o"
     },
     {
       "base_path": "build/obj/_code/0024/btlRollAilmentChance.o",
@@ -81955,13 +81955,13 @@
       "target_path": "orig/target/_code/0025/FUN_00255180.o"
     },
     {
-      "base_path": "build/obj/_code/battle/btlUnit/FUN_002551ac.o",
+      "base_path": "build/obj/_code/battle/btlUnit/btlQueueHit.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_002551ac",
+            "name": "btlQueueHit",
             "size": 3124,
             "vram": "0x2551ac"
           }
@@ -81970,10 +81970,10 @@
           "_code",
           "battle/btlUnit"
         ],
-        "source_path": "src/_code/battle/btlUnit/FUN_002551ac.cpp"
+        "source_path": "src/_code/battle/btlUnit/btlQueueHit.cpp"
       },
-      "name": "_code/battle/btlUnit/FUN_002551ac",
-      "target_path": "orig/target/_code/battle/btlUnit/FUN_002551ac.o"
+      "name": "_code/battle/btlUnit/btlQueueHit",
+      "target_path": "orig/target/_code/battle/btlUnit/btlQueueHit.o"
     },
     {
       "base_path": "build/obj/_code/0025/randomBetween.o",
@@ -91344,13 +91344,13 @@
       "target_path": "orig/target/_code/0027/btlHasFilteredCommand.o"
     },
     {
-      "base_path": "build/obj/_code/0027/btlQueueSkillReflectActions.o",
+      "base_path": "build/obj/_code/0027/btlQueueHeal.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "btlQueueSkillReflectActions",
+            "name": "btlQueueHeal",
             "size": 984,
             "vram": "0x27df30"
           }
@@ -91358,10 +91358,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0027/btlQueueSkillReflectActions.cpp"
+        "source_path": "src/_code/0027/btlQueueHeal.cpp"
       },
-      "name": "_code/0027/btlQueueSkillReflectActions",
-      "target_path": "orig/target/_code/0027/btlQueueSkillReflectActions.o"
+      "name": "_code/0027/btlQueueHeal",
+      "target_path": "orig/target/_code/0027/btlQueueHeal.o"
     },
     {
       "base_path": "build/obj/_code/0027/battleUiIsFadeAndFieldReady.o",
@@ -91444,13 +91444,13 @@
       "target_path": "orig/target/_code/0027/isEntryUsable.o"
     },
     {
-      "base_path": "build/obj/_code/0027/FUN_0027e3e8.o",
+      "base_path": "build/obj/_code/0027/btlEventSelectDefeatTrigger.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0027e3e8",
+            "name": "btlEventSelectDefeatTrigger",
             "size": 16,
             "vram": "0x27e3e8"
           }
@@ -91458,10 +91458,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0027/FUN_0027e3e8.cpp"
+        "source_path": "src/_code/0027/btlEventSelectDefeatTrigger.cpp"
       },
-      "name": "_code/0027/FUN_0027e3e8",
-      "target_path": "orig/target/_code/0027/FUN_0027e3e8.o"
+      "name": "_code/0027/btlEventSelectDefeatTrigger",
+      "target_path": "orig/target/_code/0027/btlEventSelectDefeatTrigger.o"
     },
     {
       "base_path": "build/obj/_code/0027/btlEventSelectTrigger.o",
@@ -92751,13 +92751,13 @@
       "target_path": "orig/target/_code/0028/btlMainFindEntryByListedId.o"
     },
     {
-      "base_path": "build/obj/_code/0028/FUN_0028299c.o",
+      "base_path": "build/obj/_code/0028/btlEffectGetRepeatDelay.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_0028299c",
+            "name": "btlEffectGetRepeatDelay",
             "size": 56,
             "vram": "0x28299c"
           }
@@ -92765,10 +92765,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/0028/FUN_0028299c.cpp"
+        "source_path": "src/_code/0028/btlEffectGetRepeatDelay.cpp"
       },
-      "name": "_code/0028/FUN_0028299c",
-      "target_path": "orig/target/_code/0028/FUN_0028299c.o"
+      "name": "_code/0028/btlEffectGetRepeatDelay",
+      "target_path": "orig/target/_code/0028/btlEffectGetRepeatDelay.o"
     },
     {
       "base_path": "build/obj/_code/0028/appCheckPurchaseRequirements.o",
@@ -201668,13 +201668,13 @@
       "target_path": "orig/target/_code/003b/btlGetApplicableAilmentMask.o"
     },
     {
-      "base_path": "build/obj/_code/003b/FUN_003bcda0.o",
+      "base_path": "build/obj/_code/003b/btlScaleWeakness.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003bcda0",
+            "name": "btlScaleWeakness",
             "size": 12,
             "vram": "0x3bcda0"
           }
@@ -201682,10 +201682,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003b/FUN_003bcda0.cpp"
+        "source_path": "src/_code/003b/btlScaleWeakness.cpp"
       },
-      "name": "_code/003b/FUN_003bcda0",
-      "target_path": "orig/target/_code/003b/FUN_003bcda0.o"
+      "name": "_code/003b/btlScaleWeakness",
+      "target_path": "orig/target/_code/003b/btlScaleWeakness.o"
     },
     {
       "base_path": "build/obj/_code/003b/FUN_003bcdb0.o",
@@ -204964,13 +204964,13 @@
       "target_path": "orig/target/_code/003c/FUN_003cc944.o"
     },
     {
-      "base_path": "build/obj/_code/003c/FUN_003ccaac.o",
+      "base_path": "build/obj/_code/003c/btlActionApplyToTarget.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003ccaac",
+            "name": "btlActionApplyToTarget",
             "size": 9184,
             "vram": "0x3ccaac"
           }
@@ -204978,10 +204978,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003c/FUN_003ccaac.cpp"
+        "source_path": "src/_code/003c/btlActionApplyToTarget.cpp"
       },
-      "name": "_code/003c/FUN_003ccaac",
-      "target_path": "orig/target/_code/003c/FUN_003ccaac.o"
+      "name": "_code/003c/btlActionApplyToTarget",
+      "target_path": "orig/target/_code/003c/btlActionApplyToTarget.o"
     },
     {
       "base_path": "build/obj/_code/003c/FUN_003cee94.o",
@@ -205324,13 +205324,13 @@
       "target_path": "orig/target/_code/003d/btlAiSelectCommand.o"
     },
     {
-      "base_path": "build/obj/_code/003d/FUN_003d0ac8.o",
+      "base_path": "build/obj/_code/003d/btlQueueAllyFollowUps.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003d0ac8",
+            "name": "btlQueueAllyFollowUps",
             "size": 288,
             "vram": "0x3d0ac8"
           }
@@ -205338,10 +205338,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003d/FUN_003d0ac8.cpp"
+        "source_path": "src/_code/003d/btlQueueAllyFollowUps.cpp"
       },
-      "name": "_code/003d/FUN_003d0ac8",
-      "target_path": "orig/target/_code/003d/FUN_003d0ac8.o"
+      "name": "_code/003d/btlQueueAllyFollowUps",
+      "target_path": "orig/target/_code/003d/btlQueueAllyFollowUps.o"
     },
     {
       "base_path": "build/obj/_code/003d/btlActionClassifyTargetSide.o",
@@ -207647,13 +207647,13 @@
       "target_path": "orig/target/_code/003d/btlEffectModelJobStart.o"
     },
     {
-      "base_path": "build/obj/_code/003d/FUN_003dcad0.o",
+      "base_path": "build/obj/_code/003d/btlEffectGetAilmentFrame.o",
       "metadata": {
         "auto_generated": false,
         "complete": false,
         "functions": [
           {
-            "name": "FUN_003dcad0",
+            "name": "btlEffectGetAilmentFrame",
             "size": 192,
             "vram": "0x3dcad0"
           }
@@ -207661,10 +207661,10 @@
         "progress_categories": [
           "_code"
         ],
-        "source_path": "src/_code/003d/FUN_003dcad0.cpp"
+        "source_path": "src/_code/003d/btlEffectGetAilmentFrame.cpp"
       },
-      "name": "_code/003d/FUN_003dcad0",
-      "target_path": "orig/target/_code/003d/FUN_003dcad0.o"
+      "name": "_code/003d/btlEffectGetAilmentFrame",
+      "target_path": "orig/target/_code/003d/btlEffectGetAilmentFrame.o"
     },
     {
       "base_path": "build/obj/_code/003d/btlAuxAreResourcesReady.o",

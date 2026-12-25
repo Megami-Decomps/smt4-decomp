@@ -7,8 +7,8 @@
 extern "C" {
 extern u32 g_btlScriptUnit;
 s32 scrGetArg(u32 index);
-void btlRecoverHpMpByPercent(s32, void *, s32, u32, s32, s32, s32, s32, u32, s32, s32, s32, s32, s32, s32);
-void btlQueueActionMessage(s32, void *, u32, s32, s32, s32, s32);
+void btlQueueHeal(s32, void *, s32, u32, s32, s32, s32, s32, u32, s32, s32, s32, s32, s32, s32); // declcheck: local (the shared declaration does not compile here or changes this unit)
+void btlQueueActionMessage(s32, void *, u32, s32, s32, s32, s32); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 // Queue HP/MP recovery from script percentages, respecting the one-point status limit.
 u32 btlScriptRecoverHpMpPercent()
@@ -34,7 +34,7 @@ u32 btlScriptRecoverHpMpPercent()
     } else if (mp == 0) {
         mp = -1;
     }
-    btlRecoverHpMpByPercent(0, unit, 0, btlGetMainState()->unk1ED4, 0, hp, mp, -1,
+    btlQueueHeal(0, unit, 0, btlGetMainState()->unk1ED4, 0, hp, mp, -1,
                  effectFlags, 0, 0, 9, 0, 0, 1);
     btlQueueActionMessage(0, unit, 0x1000263, 0, 0, 0, 0);
     return 1;

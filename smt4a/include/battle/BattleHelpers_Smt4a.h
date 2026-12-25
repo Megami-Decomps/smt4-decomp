@@ -8,7 +8,7 @@ struct BtlTalkA;
 struct BtlStageWork;
 extern "C" {
 
-s32 btlGetPropertyMaximum(u32 property);
+s32 btlGetStatMaximum(u32 property);
 
 /* Tests the combatant's current action(s) for the given skill or action category. */
 u32 btlCombatantHasSkillAction(const BtlCombatantEntryA *entry, s32 skill);

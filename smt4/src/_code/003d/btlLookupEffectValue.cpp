@@ -25,7 +25,7 @@ extern "C" {
 
 extern const char *g_btlEffect; /* name of the effect being played */
 
-s32 btlScriptUnitIsIncapacitated(void *state);
+s32 btlScriptUnitIsIncapacitated(void *state); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 btlEffectOwnerGetBestSlotValue(BtlNamedValueOwner *owner);
 u32 libc_strlen(const char *text);
 s32 libc_strncmp(const char *a, const char *b, u32 size);

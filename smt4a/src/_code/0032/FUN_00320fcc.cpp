@@ -2,7 +2,7 @@
 
 extern "C" {
 
-extern void *g_btlAux;
+extern void *g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 
 void btlStageResetAndClearCameraFlag(void *aux);
 

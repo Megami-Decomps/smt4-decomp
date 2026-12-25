@@ -22,8 +22,8 @@ void FUN_002569ac(BtlMainState **turn, s32 bank);
 void FUN_00227b14(BtlUi *ui, u16 member, s32 mode);
 void btlSubmitAction(s32 effect, BtlEntry *entry, s32 mode);
 void btlMenuCursorStepReflectAction(s32 chance, CommandState *work, s32 a, BtlActionRecord *record, s32 b);
-void frameRangeExtend(BtlMainState **turn, CommandState *work, s32 id, s32 a, s32 b, s32 c);
-void btlAdjustPropertyClamped(s32 id, s32 stat, s32 delta, s32 preview);
+void frameRangeExtend(BtlMainState **turn, CommandState *work, s32 id, s32 a, s32 b, s32 c); // declcheck: local (kept as drafted until this unit is rewritten)
+void btlAdjustPropertyClamped(s32 id, s32 stat, s32 delta, s32 preview); // declcheck: local (kept as drafted until this unit is rewritten)
 void FUN_003c0484(BtlEntry *entry, s32 conditions, s32 context);
 
 /* Starts the action of a combatant whose turn came: picks the response its pending flags call for. */

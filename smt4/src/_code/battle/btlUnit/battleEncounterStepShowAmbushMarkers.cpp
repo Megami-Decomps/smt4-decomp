@@ -21,7 +21,7 @@
 
 extern "C" {
 
-extern BtlEffectWork *g_btlAux;
+extern BtlEffectWork *g_btlAux; // declcheck: local (the shared declaration does not compile here or changes this unit)
 extern BattleMarkerTimings g_btlMarkerTimings;
 
 void btlCameraStartMove(BtlCamera *camera, s32 frames);
@@ -32,7 +32,7 @@ u32 battleEncounterStepAwaitCompletion(BattleEncounterQuery *query, BtlMainState
 s32 FUN_0019d7d4(const void *left, const void *right);
 s32 pairedEntryTableContains(BtlMainState *battle, u16 id);
 void FUN_0024057c(BtlMainState *battle, BtlActionRecord *record, s32 duration, u32 alpha);
-void btlQueueKeyedScalarReflectAction(s32 actor, u32 options, u32 key, s32 mode, s32 checkDuplicates,
+void btlQueueKeyedScalarReflectAction(s32 actor, u32 options, u32 key, s32 mode, s32 checkDuplicates, // declcheck: local (the shared declaration does not compile here or changes this unit)
                                       u32 parameter, s32 first);
 
 } /* extern "C" */

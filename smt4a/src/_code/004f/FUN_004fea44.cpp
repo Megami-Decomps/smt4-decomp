@@ -17,7 +17,7 @@ struct ReflectMotionOffsets {
 typedef char ReflectMotionOffsetCheck[
     offsetof(ReflectMotionOffsets, offset) == 0x34 ? 1 : -1];
 
-extern u32 g_btlAux;
+extern u32 g_btlAux; // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Starts the action-reflect record for motion `name` (state 4 when btlEffectNameHasPrefix accepts it), flagging the death motions. */
 ReflectAction *FUN_004fea44(s32 id, u32 target, u32 value48, u32 value28, const char *name, u32 value50,

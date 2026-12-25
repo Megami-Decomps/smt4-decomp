@@ -42,8 +42,8 @@ void FUN_003cefe0(BtlMainState **owner, u32 action, u32 parameter)
         BtlActionRecord *record = &(*owner)->actions[candidates[randRange(static_cast<u16>(count - 1))]];
         FUN_00246e24(parameter, action, record, 0x200, 1);
         BtlEntry *entry = btlMainFindEntryByListedId(*owner, record->memberId);
-        entry->data.primaryFlags = 0;
-        entry->data.alternateFlags |= 0x10;
+        entry->data.statusGained = 0;
+        entry->data.statusLost |= 0x10;
         btlSubmitAction(0x1C, entry, 1);
     }
     asdMemFreeIfNotNull(candidates);

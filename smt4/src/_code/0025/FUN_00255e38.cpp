@@ -72,7 +72,7 @@ void __aeabi_memcpy4(void *dest, const void *src, s32 size);
 void *gameGetPlayerData(void);
 u8 *gameGetSlotTable(void);
 s32 FUN_003be758(UnitSlot *slot);
-void btlAdjustPropertyClamped(s32 index, s32 mode, s32 arg, s32 zero);
+void btlAdjustPropertyClamped(s32 index, s32 mode, s32 arg, s32 zero); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Spawns a unit slot of the given kind (0: party record, 1: table unit, 2: slot-table unit) from `record` at `index`. */
 void FUN_00255e38(SlotWorld *world, UnitRecordIn *record, s32 kind, s32 index, s32 extra)

@@ -6,6 +6,7 @@
 #include "AsdSDK/Source/Sys/Gx/AsdGxCommandList.h"
 #include <string.h>
 #include "battle/BtlGlobals.h"
+#include "battle/BtlActionResolve.h"
 
 /* An entry of the battle effect name table (0x24 bytes): the effect's file name and up to two sub-effects. */
 struct BtlEffectEntry {
@@ -25,7 +26,6 @@ extern "C" {
 
 extern BtlEffectEntry g_btlEffectSetTable[];
 
-void btlQueueKeyedScalarReflectAction(u32 handle, s32 owner, s32 count, s32 a, s32 b, s32 side, s32 c);
 
 /* Finds the effect table entry whose file name ("<name>.eft") is `effectName` (Apocalypse's twin FUN_0047ed10
  * searches its effect set table the same way). The buffer is cleared before the loop and again for each name. */

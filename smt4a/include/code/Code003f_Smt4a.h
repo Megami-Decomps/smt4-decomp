@@ -8,7 +8,8 @@ struct IdRecord;
 struct RecordOwner;
 extern "C" {
 
-void FUN_003f2aac(u32 unused0, u32 unused1, s32 first);
+/* The statuses the combatant gains (`gains`) or else loses when the turn ends: marks the smirk. */
+void btlTargetMarkSmirk(BtlMainStateA *battle, s32 listedId, s32 gains);
 
 s32 pairedEntryTableContains(BtlMainStateA *table, s32 value);
 

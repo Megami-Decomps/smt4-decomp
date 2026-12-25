@@ -29,7 +29,7 @@ int FUN_004fa15c(int);
 void btlUpdateAttackAnimation(BtlAuxA *);
 int FUN_004fa414(...);
 int FUN_004fa64c(int);
-int btlQueueActionMessage(...);
+int btlQueueActionMessage(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int ownerSlotSetText(...);
 int __aeabi_memcpy4(float *, int, int);
 

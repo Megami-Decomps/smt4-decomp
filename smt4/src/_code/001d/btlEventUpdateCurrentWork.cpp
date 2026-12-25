@@ -1,9 +1,9 @@
 #include "common.h"
 #include "shard/JobWork.h"
+#include "battle/BtlActionResolve.h"
 
 extern "C" {
 
-extern void *g_btlEvent;
 extern s32 battleEventProcessUpdate(void *event, void *work);
 
 /* Sends the current job work to the active battle event. */

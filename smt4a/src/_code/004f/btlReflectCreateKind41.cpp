@@ -4,7 +4,7 @@ struct BattleUnit;
 
 extern "C" {
 
-s32 btlStateHasSelectionGateFlag(const BattleUnit* unit);
+s32 btlStateHasSelectionGateFlag(const BattleUnit* unit); // declcheck: local (the shared declaration does not compile here or changes this unit)
 
 // Create a type-0x41 reflected action and attach its value when battle masks permit.
 ReflectAction* btlReflectCreateKind41(s32 id, u32 flags, u32 value)

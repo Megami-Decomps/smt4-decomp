@@ -5,6 +5,7 @@
 #include "shard/W4_W4Match2_BtlUnits.h"
 #include "battle/BtlUiGlobal.h"
 #include "script/ScriptEntry.h"
+#include "battle/BtlEffectGlobal.h"
 
 struct BattleStepContext {
     u8 unk0000[0x1fc0];
@@ -35,7 +36,6 @@ struct BattleEventStep {
 };
 
 extern "C" {
-extern void *g_btlAux;
 extern void *g_btlActionReflect;
 
 

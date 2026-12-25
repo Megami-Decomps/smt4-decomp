@@ -123,7 +123,8 @@ typedef char BtlActionGlobalsLayoutCheck[
 typedef struct BtlActionGlobalsA {
     /* 0x00 */ u32 unk00;
     /* 0x04 */ BtlActionSlotA *slots;   /* heap block of twelve slots; also g_btlScriptUnit */
-    /* 0x08 */ u8 unk08[8];
+    /* 0x08 */ s32 motionDelay;         /* positive: replaces the delay of the motion an action plays */
+    /* 0x0C */ u8 unk0C[4];
     /* 0x10 */ u64 entryActive;         /* 0x001 */
     /* 0x18 */ u64 entryPlayer;         /* 0x002 */
     /* 0x20 */ u64 entryFlag4;          /* 0x004 */
@@ -136,26 +137,48 @@ typedef struct BtlActionGlobalsA {
     /* 0x58 */ u64 entryTargetable;     /* 0x400; also g_btlTargetableMask */
     /* 0x60 */ u8 unk60[0x18];
     /* 0x78 */ u64 entryUntargetable;   /* 0x400000: ruled out as a target */
-    /* 0x80 */ u8 unk80[0x58];
+    /* 0x80 */ u8 unk80[0x10];
+    /* 0x90 */ u64 entryWeakened;       /* 0x40000000: weakSlot counts until the next hit */
+    /* 0x98 */ u64 entryRepels;         /* 0x80000000: a repelled attack is announced */
+    /* 0xA0 */ u64 entryHitThisTurn;    /* 1 << 32 */
+    /* 0xA8 */ u8 unkA8[0x10];
+    /* 0xB8 */ u64 entryCannotFall;     /* 8 << 32 */
+    /* 0xC0 */ u8 unkC0[8];
+    /* 0xC8 */ u64 entryAnswersHit;     /* 0x20 << 32: property 40 answers the first hit */
+    /* 0xD0 */ u64 entryAnsweredHit;    /* 0x40 << 32: and has done so */
     /* 0xD8 */ u64 aiActMask;       /* battle state bits that let the AI script act (btlAiScriptDriveCommand) */
     /* 0xE0 */ u64 cameraExcludedMask;  /* battle state bits that suppress the action camera (FUN_004e69e8) */
     /* 0xE8 */ u8 unkE8[8];
     /* 0xF0 */ u64 cameraExcludedMaskB; /* more battle state bits that suppress it */
     /* 0xF8 */ u64 helpModeMask;    /* battle state bits that pick the targetable-combatant help subject (FUN_004ecd7c) */
-    /* 0x100 */ u8 unk100[0x18];
+    /* 0x100 */ u8 unk100[8];
+    /* 0x108 */ u64 stateFlag1000;
+    /* 0x110 */ u64 enemyStoppedAttack; /* set when an enemy repels or drains an attack */
     /* 0x118 */ u64 menuCloseMask;  /* battle state bits that close the command menu (btlUnitStepCommandMenu) */
     /* 0x120 */ u8 unk120[8];
     /* 0x128 */ u64 interruptMask; /* actor flag bits that block the skill start */
-    /* 0x130 */ u8 unk130[0x50];
+    /* 0x130 */ u64 enemiesTakeOne;  /* debug: every damage to an enemy is 1 */
+    /* 0x138 */ u8 unk138[0x10];
+    /* 0x148 */ u64 survived;        /* a passive skill saved a combatant */
+    /* 0x150 */ u64 enemyStoppedAttackB; /* set together with enemyStoppedAttack */
+    /* 0x158 */ u8 unk158[0x10];
+    /* 0x168 */ u64 aiTargetFell;    /* the result of the AI's targeted action */
+    /* 0x170 */ u64 aiTargetStands;
+    /* 0x178 */ u8 unk178[8];
     /* 0x180 */ u64 aiMenuMask;     /* battle state bits that make the AI open a menu command */
     /* 0x188 */ u64 aiTargetMask;   /* battle state bits that make the AI pick a target command */
     /* 0x190 */ u64 targetHpUpdateBlockedMask; /* battle states that suppress action HP changes */
-    /* 0x198 */ u8 unk198[0x20];
+    /* 0x198 */ u64 maximumDamage;   /* editor: every amount is 99999 */
+    /* 0x1A0 */ u8 unk1A0[0x10];
+    /* 0x1B0 */ u64 alwaysSmirk;     /* editor */
 } BtlActionGlobalsA;
 
 typedef char BtlActionGlobalsALayoutCheck[offsetof(BtlActionGlobalsA, entryActive) == 0x10 &&
     offsetof(BtlActionGlobalsA, entryUntargetable) == 0x78 &&
-    offsetof(BtlActionGlobalsA, targetHpUpdateBlockedMask) == 0x190 && sizeof(BtlActionGlobalsA) == 0x1B8 ? 1 : -1];
+    offsetof(BtlActionGlobalsA, targetHpUpdateBlockedMask) == 0x190 &&
+    offsetof(BtlActionGlobalsA, entryCannotFall) == 0xB8 && offsetof(BtlActionGlobalsA, survived) == 0x148 &&
+    offsetof(BtlActionGlobalsA, aiTargetFell) == 0x168 && offsetof(BtlActionGlobalsA, alwaysSmirk) == 0x1B0 &&
+    sizeof(BtlActionGlobalsA) == 0x1B8 ? 1 : -1];
 typedef char BtlActionFlagOffsetCheck[
     offsetof(BtlActionGlobalsA, entryFlag80) == 0x48 &&
     offsetof(BtlActionGlobalsA, entryTargetable) == 0x58 &&

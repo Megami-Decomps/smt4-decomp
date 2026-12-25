@@ -36,7 +36,7 @@ struct BtlCommand {
     /* 0x1230 */ u32 phase;
 };
 
-extern u32 g_btlAux;   /* 0x573808 */
+extern u32 g_btlAux;   /* 0x573808 */ // declcheck: local (kept as drafted until this unit is rewritten)
 extern u32 g_btlEvent; /* 0x573898 */
 extern u32 g_btlActionReflect; /* 0x5712f0 */
 
@@ -45,8 +45,8 @@ s32 isEntryUsable(u32 event);
 s32 btlEnemyGroupColorTransitionStep(BtlActorRef *ref, BtlCommand *command, s32 mode);
 void btlCameraRunTimedCues(BtlActorRef *ref, BtlCommand *command, s32 mode);
 void btlStageResetAndClearCameraFlag(u32 block);
-void FUN_004fbeac(s32, BtlCommand *, s32, s32, s32);
-void FUN_004fe764(s32, BtlCommand *, u32, s32, s32);
+void btlQueueHelpMessage(s32, BtlCommand *, s32, s32, s32); // declcheck: local (kept as drafted until this unit is rewritten)
+void btlReflectInitKind10(s32, BtlCommand *, u32, s32, s32); // declcheck: local (kept as drafted until this unit is rewritten)
 
 /* Steps the actor's skill start: runs the pre/post handlers and marks the actor's script record state. */
 u32 FUN_004e1354(BtlActorRef *ref, BtlCommand *command)
@@ -66,10 +66,10 @@ u32 FUN_004e1354(BtlActorRef *ref, BtlCommand *command)
         btlCameraRunTimedCues(ref, command, 0);
         handled = btlEnemyGroupColorTransitionStep(ref, command, 0);
         if (command->frame == 0x20) {
-            FUN_004fe764(0, command, ref->actor->unk1ED4, 9, 0xb);
+            btlReflectInitKind10(0, command, ref->actor->unk1ED4, 9, 0xb);
         }
         if (command->frame == 0x25) {
-            FUN_004fbeac(0, command, 0, 2, 0);
+            btlQueueHelpMessage(0, command, 0, 2, 0);
         }
         command->frame++;
         if (chainCountIdUnflagged(g_btlActionReflect, command) > 0) {

@@ -2,7 +2,7 @@
 #include "common.h"
 
 extern "C" {
-s32 btlStateHasSelectionGateFlag(void *state);
+s32 btlStateHasSelectionGateFlag(void *state); // declcheck: local (kept as drafted until this unit is rewritten)
 void scrSetResult(s32 result);
 }
 

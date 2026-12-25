@@ -7,7 +7,7 @@
 #include "battle/btlHelp.h"
 
 extern "C" {
-void btlQueueSkillReflectActions(s32, u32, BtlActionRecord *, s32, s32, s32, u32, s32, s32, s32, s32, s32, s32);
+void btlQueueHeal(s32, u32, BtlActionRecord *, s32, s32, s32, u32, s32, s32, s32, s32, s32, s32); // declcheck: local (the shared declaration does not compile here or changes this unit)
 void FUN_00282820(s32, u32, s32, s32, s32, s32, s32, s32);
 
 // Queue staggered half-HP/MP recovery actions for the active party.
@@ -33,11 +33,11 @@ void btlQueuePartyHalfRecovery(BtlMainState **main, u32 job)
                 mp = 1;
             s32 delay = queued * 5;
             FUN_00282820(delay, job, entry->ids[0], entry->ids[0], 9, 0, 5, 0);
-            btlQueueSkillReflectActions(rates.kind, job, &(*main)->actions[entry->ids[0]], 0, hp, mp,
+            btlQueueHeal(rates.kind, job, &(*main)->actions[entry->ids[0]], 0, hp, mp,
                          0xFFFFFFFF, 0, delay, delay, 9, 1, 0);
             ++queued;
         }
     }
-    FUN_00229a3c(0, job, 0, 30, 0);
+    btlQueueHelpMessage(0, job, 0, 30, 0);
 }
 }

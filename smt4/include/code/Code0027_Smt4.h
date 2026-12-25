@@ -8,7 +8,7 @@ struct Obj;
 struct List;
 extern "C" {
 
-void FUN_0027e3e8(void *obj, EntryFUN_0027e3e8 *entry, int arg);
+void btlEventSelectDefeatTrigger(void *obj, EntryFUN_0027e3e8 *entry, int arg);
 
 Entry * FUN_0027ee24(u32 index);
 
