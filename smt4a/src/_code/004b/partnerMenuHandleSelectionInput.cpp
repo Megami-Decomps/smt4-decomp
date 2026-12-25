@@ -36,7 +36,7 @@ void __aeabi_memset4(void *destination, u32 size, s32 value);
 void gridNavigationConfigure(void *list, s32 count, s32 rows, s32 columns, s32 a, s32 b);
 void gameGlobalsSetOverlayActive(s32 arg);
 void unitStatusResetSpriteState(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void paramsClearPacket(void *packet);
 u8 FUN_002857b8(void);
 
@@ -74,7 +74,7 @@ void partnerMenuHandleSelectionInput(PartnerSelectMenu *menu, u32 mode)
     asdLoadFileAsyncSimple(DAT_0052d7f8, (u32 *)&menu->scriptTable, 0);
     if (menu->mode == 1) {
         gridNavigationConfigure(&menu->list, count, count, 1, 1, 1);
-        sysPlaySe(0x11F);
+        buttonHelpSetPreset(0x11F);
     } else {
         s32 rows = count / PARTNER_MENU_COLUMNS;
         if (count % PARTNER_MENU_COLUMNS > 0) {
@@ -86,18 +86,18 @@ void partnerMenuHandleSelectionInput(PartnerSelectMenu *menu, u32 mode)
         if (menu->mode != PARTNER_MENU_MODE_ITEM) {
             if (menu->count > 0) {
                 if (menu->slots[menu->selected] == menu->slots[menu->current]) {
-                    sysPlaySe(0x11B);
+                    buttonHelpSetPreset(0x11B);
                 } else {
-                    sysPlaySe(0xF0);
+                    buttonHelpSetPreset(0xF0);
                 }
             } else {
-                sysPlaySe(0x118);
+                buttonHelpSetPreset(0x118);
             }
         } else if (menu->count > 0) {
-            sysPlaySe(0xF0);
+            buttonHelpSetPreset(0xF0);
             buttonHelpSelectSlot(5, 1, 1, 1);
         } else {
-            sysPlaySe(0x118);
+            buttonHelpSetPreset(0x118);
         }
         paramsClearPacket(menu->unk010);
         paramsInit((UiResourceParameters *)menu->unk010, sScreenPositionKeys, sizeof(sScreenPositionKeys), sScreenAlphaKeys, sizeof(sScreenAlphaKeys), NULL, 0, 0, 0, NULL, 0);

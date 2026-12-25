@@ -40,7 +40,7 @@ extern "C" {
 
 extern GauntletAppMenuWorkA *g_gauntletAppMenu;
 
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 u32 gauntletAppMenuSetMode(GauntletAppMenuWork *menu, u32 mode);
 void campHideNumericBanner(void);
 void campResetScreen(void);
@@ -251,7 +251,7 @@ s32 gauntletAppMenuUpdate(void)
     case 0:
         /* Sliding in: then the touch regions of the rows and of the scroll bar are registered. */
         if (uiSpriteAdvanceAnimation(gauntletSprite(menu, 0), 1.0f)) {
-            sysPlaySe(25);
+            buttonHelpSetPreset(25);
             FUN_0021b1a8(reinterpret_cast<HelpMenu *>(menu));
             if (gameFlagIsSet(GAUNTLET_FLAG_INTRODUCED) == 0) {
                 scrScriptProcessStartEntry(menu->handle, 1);
@@ -291,7 +291,7 @@ s32 gauntletAppMenuUpdate(void)
             }
             msgWindowReset();
             messageBannerRestartOrClear();
-            sysPlaySe(25);
+            buttonHelpSetPreset(25);
         }
         break;
     case 5:
@@ -315,7 +315,7 @@ s32 gauntletAppMenuUpdate(void)
         /* The sort menu. */
         if (useCounterIsFinished()) {
             useCounterRelease();
-            sysPlaySe(25);
+            buttonHelpSetPreset(25);
             FUN_0021b1a8(reinterpret_cast<HelpMenu *>(menu));
             gauntletAppMenuSetMode(menu, 3);
         } else {

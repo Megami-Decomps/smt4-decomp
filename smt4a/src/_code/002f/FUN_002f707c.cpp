@@ -5,7 +5,7 @@
 extern "C" {
 
 int eventQueueAddUniqueIfValid(int);
-int sysPlaySe(int);
+int buttonHelpSetPreset(int);
 int partyPanelChangeState(int, int);
 int statusPanelSetOpen(int);
 int FUN_0031f718(int, int);
@@ -21,7 +21,7 @@ typedef struct {
 extern int g_partyPanel; /* 0x57f268 */
 
 /* Supplied declaration required: eventQueueAddUniqueIfValid. */
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: partyPanelChangeState. */
 extern int scrScriptProcessStartEntry(unsigned int, unsigned int);
 /* Supplied declaration required: statusPanelSetOpen. */
@@ -69,7 +69,7 @@ void FUN_002f707c(unsigned int param_1,unsigned int param_2,int param_3)
     *(unsigned int *)(temp_v0 + *(int *)(temp_v0 + 0xe84) * 4 + 0xe7c) = param_2;
     *(int *)(temp_v0 + 0xe84) = *(int *)(temp_v0 + 0xe84) + 1;
     partyPanelChangeState(0xd,1);
-    sysPlaySe(0xa0);
+    buttonHelpSetPreset(0xa0);
     if (param_3 != 0) {
       unitRecordBuild(param_3,temp_v4);
       FUN_0037e1b0(0);

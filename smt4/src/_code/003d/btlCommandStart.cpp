@@ -63,11 +63,11 @@ static __inline void setPendingAction(BtlMainState **block, s32 pending)
 
 u32 btlCommandStart(BtlMainState **block, CommandState *work)
 {
-    (*block)->commandEvent.mode = 0;
-    (*block)->commandEvent.event = 0;
-    (*block)->commandEvent.targetMode = 0;
+    (*block)->talkResult.outcome = 0;
+    (*block)->talkResult.event = 0;
+    (*block)->talkResult.target = 0;
     reinterpret_cast<CommandStartView *>(*block)->unk2258 = 0;
-    (*block)->playerCheck.checkId = 0;
+    (*block)->talkResult.enemyId = 0;
     (*block)->effectValue = 0;
     (*block)->affinity.minimumPercentApplied = 0;
     work->targetIndex = -1;
@@ -122,7 +122,7 @@ u32 btlCommandStart(BtlMainState **block, CommandState *work)
         work->itemSlot = 0;
         memClear(work->targetMarks, sizeof(work->targetMarks));
         btlClearActionMarksAndSelectTarget(block, work, work->target);
-        (*block)->playerCheck.checkId = (*block)->entries[work->target].ids[0];
+        (*block)->talkResult.enemyId = (*block)->entries[work->target].ids[0];
         setPendingAction(block, 11);
         return 1;
     }

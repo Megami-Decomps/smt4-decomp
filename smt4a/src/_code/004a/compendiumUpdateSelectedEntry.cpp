@@ -61,7 +61,7 @@ void libc_strcpy(char* dst, u32 src);
 void scrScriptProcessStartEntry(u32 process, s32 entry);
 void sendEvent100020F(void);
 void sendEvent100020E(void);
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 void messageMainSetTargetFlags(s32 flags);
 void screen4AEnter(StatusScreen* screen);
 void uniteCreatePreviewModel(void);
@@ -125,7 +125,7 @@ void compendiumUpdateSelectedEntry(StatusScreen* screen)
             scrScriptProcessStartEntry(screen->process, entry);
             screen->state = 6;
             screen->stateArg = 0;
-            sysPlaySe(0xa0);
+            buttonHelpSetPreset(0xa0);
         }
         messageMainSetTargetFlags(1);
         gameGlobalsSetMenuOpenFlag(1);

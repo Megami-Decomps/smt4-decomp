@@ -9,7 +9,7 @@
 #include "shard/W6_W6Match5_EntryCollection.h"
 #include "code/Code002b.h"
 #include "ui/UiControl.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "AsdSDK/Source/Gfx/AsdTexManager/AsdTMTexTable.h"
 #include "AsdSDK/Source/Gfx/AsdTexManager/AsdTMTexTableEntry.h"
 

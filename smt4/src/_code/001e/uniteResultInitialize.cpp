@@ -2,7 +2,7 @@
 #include "ui/UiTexturePlacement.h"
 #include "shard/W6_W6Match2_FormattedTextSource.h"
 #include "AsdSDK/Source/Gfx/Model/AsdMdlManager.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "AsdSDK/Source/Gfx/AsdGfxHelpers_UiResourceParameters.h"
 #include "common.h"
 #include <stdio.h>

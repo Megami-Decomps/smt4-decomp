@@ -42,7 +42,7 @@ extern "C" {
 s32 utilityReturnSuccess(void *flags);
 void uiSpriteBankApplyPreset(void *bank, s32 preset);
 void FUN_00202400(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void FUN_004a5d5c(SelectMenu *menu);
 
 /* Confirms the current selection: plays the confirm sound for the menu's mode and hands over to the follow-up handler. */
@@ -67,7 +67,7 @@ void Obj55c8d0::FUN_004a4c74()
             SelectEntry *entries = menu->state.entries;
             s32 total = flaggedValueHolderGetTotal(reinterpret_cast<const FlaggedValueHolder *>(menu->totalHolder));
             NkmBaseRecordA *item = nkmBaseGetRecord(entries[total].itemId);
-            sysPlaySe((item->extraFlags & 2) != 0 ? 0x121 : 0x30);
+            buttonHelpSetPreset((item->extraFlags & 2) != 0 ? 0x121 : 0x30);
             FUN_004a5d5c(menu);
             return;
         }
@@ -75,6 +75,6 @@ void Obj55c8d0::FUN_004a4c74()
         FUN_004a5d5c(menu);
         return;
     }
-    sysPlaySe(0x48);
+    buttonHelpSetPreset(0x48);
     FUN_004a5d5c(menu);
 }

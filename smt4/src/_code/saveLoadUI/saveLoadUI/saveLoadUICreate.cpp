@@ -13,7 +13,7 @@
 #include "gamedata/GameDataAccess.h"
 #include "gamedata/SaveLoadProcess.h"
 #include "mobiclip_ctrl/MobiclipCtrl.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "shard/W6_W6Match2_HelpResources.h"
 #include "shard/W6_W6Match8_UiResourceParameters.h"
 #include "AsdSDK/AsdDebug.h"

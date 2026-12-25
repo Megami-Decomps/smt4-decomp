@@ -2,7 +2,7 @@
 #include "ui/UiSpriteApi.h"
 #include "classes/Obj4223f8.h"
 #include "classes/Obj422594.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "shard/W5_W5Match2_ScalarArguments.h"
 #include "shard/W6_W6Match4_FlaggedValueHolder.h"
 #include "status/StatusCamera.h"

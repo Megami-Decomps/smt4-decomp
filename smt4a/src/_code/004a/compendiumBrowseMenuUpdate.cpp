@@ -34,7 +34,7 @@ s32 inputIsQuestConfirmPressed(void);
 void sendEvent100020D(void);
 void sendEvent100020E(void);
 void ifTouchGetButtonHelpValue(void);
-void sysPlaySe(void);
+void buttonHelpSetPreset(void);
 void listCursorStepForward(void *list);
 void listCursorStepBack(void *list);
 
@@ -98,7 +98,7 @@ void compendiumBrowseMenuUpdate(CompendiumBrowseWorkA *menu)
             g_animatedPageSelection.page = -1;
             compendiumRefreshStatusPreview(menu);
             ifTouchGetButtonHelpValue();
-            sysPlaySe();
+            buttonHelpSetPreset();
         }
     }
     if (menu->browse.page.tabsActive == 1) {

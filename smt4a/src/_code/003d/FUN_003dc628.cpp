@@ -47,7 +47,7 @@ int partyPanelSetHidden(...);
 
 int uiSpriteAdvanceAnimation(int);
 int eventQueueAddUniqueIfValid(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int gameFlagIsSet(...);
 int buttonHelpSetText(...);
 int campChangeState(...);
@@ -86,7 +86,7 @@ extern int g_campCecEdit; /* 0x57f118 */
 extern int ifTouchGetSelectionMode(void);
 extern int ifTouchGetSelectedRegion(void);
 extern int ifTouchGetButtonHelpValue(void);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: gameFlagIsSet. */
 /* Supplied declaration required: buttonHelpSetText. */
 extern int uniteStateIsDone(void);
@@ -211,7 +211,7 @@ void FUN_003dc628(void)
   if ((((temp_v5 == 0) && (temp_v5 = gameFlagIsSet(0x458), temp_v5 == 0)) &&
       (temp_v5 = uniteRequestGet(), temp_v5 == 0x1a)) && (temp_v5 = uniteNotBusy(), temp_v5 != 0)) {
     gameFlagSetValue(0x458, 1, 1);
-    sysPlaySe(0x52);
+    buttonHelpSetPreset(0x52);
     FUN_0037e1b0((int)*(char *)(temp_v9 + 0xb8),1);
     gameGlobalsSetOverlayActive(1);
     unitStatusResetSpriteState();
@@ -236,7 +236,7 @@ void FUN_003dc628(void)
     if (temp_v9 == 0x9c) {
       return;
     }
-    sysPlaySe(0xa0);
+    buttonHelpSetPreset(0xa0);
     return;
   }
   temp_v5 = ifTouchGetButtonHelpValue();
@@ -267,7 +267,7 @@ void FUN_003dc628(void)
     if (*(char *)(temp_v9 + 0xa4) != '\x01') {
       temp_v2 = 3;
     }
-    sysPlaySe(temp_v2);
+    buttonHelpSetPreset(temp_v2);
   }
   temp_v5 = ifTouchGetButtonHelpValue();
   if (((temp_v5 == 3) || (temp_v5 = ifTouchGetButtonHelpValue(), temp_v5 == 1)) && (temp_v5 = partyPanelIsActive(), temp_v5 != 0)
@@ -278,7 +278,7 @@ void FUN_003dc628(void)
     else {
       temp_v6 = 4;
     }
-    sysPlaySe(temp_v6);
+    buttonHelpSetPreset(temp_v6);
   }
   temp_v15 = 0;
   temp_v13 = 0;
@@ -706,7 +706,7 @@ LAB_003dcd84:
                     *(unsigned int *)(temp_v9 + 0xec) = 0x11;
                     *(unsigned int *)(temp_v9 + 0xf8) = 2;
                     *(unsigned int *)(temp_v9 + 0x18c) = 0;
-                    sysPlaySe(0xe4);
+                    buttonHelpSetPreset(0xe4);
                     temp_v9 = DAT_0057f0c8;
                     *(unsigned int *)(DAT_0057f0c8 + 0x5ec) = 0xf4f4f4ff;
                     *(unsigned int *)(temp_v9 + 0x670) = 0;
@@ -752,7 +752,7 @@ LAB_003dcd84:
                   uniteStartOrQueueRequest(0x10);
                   campChangeState(0x21);
                   temp_v20 = 1;
-                  sysPlaySe(0xa0);
+                  buttonHelpSetPreset(0xa0);
                 }
                 if (((temp_v5 == 0x2c || temp_v5 == 0x2d) || (temp_v5 == 0x2e || temp_v5 == 0x2f)) &&
                    (temp_v5 = uniteRequestGet(), temp_v5 != 0)) {
@@ -974,7 +974,7 @@ LAB_003ddd08:
         }
         FUN_002a7b74();
         uniteStartOrQueueRequest(0);
-        sysPlaySe(0x51);
+        buttonHelpSetPreset(0x51);
         temp_v6 = listCursorGetRowOfChildIfUnblocked(temp_v9 + 0x40);
         temp_v9 = dataTable15GetUnlockedEntryId((int)*(char *)(temp_v9 + 0xa4),temp_v6);
         temp_v6 = dataTable15Sub0FindEntry();
@@ -992,11 +992,11 @@ LAB_003ddd08:
         if ((temp_v5 == 0) && (temp_v5 = uniteRequestGet(), temp_v5 != 0x1a)) {
           FUN_002a7b74();
           uniteStartOrQueueRequest(0x1a);
-          sysPlaySe(0xa0);
+          buttonHelpSetPreset(0xa0);
         }
         else {
           FUN_002a7b74();
-          sysPlaySe(0x52);
+          buttonHelpSetPreset(0x52);
           FUN_0037e1b0((int)*(char *)(temp_v9 + 0xb8),1);
           gameGlobalsSetOverlayActive(1);
           unitStatusResetSpriteState();

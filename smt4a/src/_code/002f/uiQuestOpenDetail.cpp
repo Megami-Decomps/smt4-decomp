@@ -6,7 +6,7 @@ u8 dataTable1bOr1cRecordHasFlag1(u32 questId);
 s32 gridNavigationGetItemCount(void *cursor);
 void scrollListSetSelectionTracked(void *cursor, s32 index);
 void uiFadeRequestClear(void);
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 void sysPlayVoice(u32 voice);
 
 /* Focuses a quest, optionally repositions its list cursor, and enters the voiced transition state. */
@@ -42,7 +42,7 @@ void uiQuestOpenDetail(u32 questId, s32 reposition)
     }
     uiFadeRequestClear();
     uiQuestEnterMenuState(g_uiQuest, 20);
-    sysPlaySe(26);
+    buttonHelpSetPreset(26);
     sysPlayVoice(0x10000CB);
 }
 } /* extern "C" */

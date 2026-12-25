@@ -148,9 +148,9 @@ typedef struct BtlActionGlobalsA {
     /* 0xD0 */ u64 entryAnsweredHit;    /* 0x40 << 32: and has done so */
     /* 0xD8 */ u64 aiActMask;       /* battle state bits that let the AI script act (btlAiScriptDriveCommand) */
     /* 0xE0 */ u64 cameraExcludedMask;  /* battle state bits that suppress the action camera (FUN_004e69e8) */
-    /* 0xE8 */ u8 unkE8[8];
+    /* 0xE8 */ u64 actAgain;        /* BTL_STATE_ACT_AGAIN (battle/btlTalk.h) */
     /* 0xF0 */ u64 cameraExcludedMaskB; /* more battle state bits that suppress it */
-    /* 0xF8 */ u64 helpModeMask;    /* battle state bits that pick the targetable-combatant help subject (FUN_004ecd7c) */
+    /* 0xF8 */ u64 ownDemon;        /* BTL_STATE_OWN_DEMON (battle/btlTalk.h) */
     /* 0x100 */ u8 unk100[8];
     /* 0x108 */ u64 stateFlag1000;
     /* 0x110 */ u64 enemyStoppedAttack; /* set when an enemy repels or drains an attack */
@@ -158,7 +158,8 @@ typedef struct BtlActionGlobalsA {
     /* 0x120 */ u8 unk120[8];
     /* 0x128 */ u64 interruptMask; /* actor flag bits that block the skill start */
     /* 0x130 */ u64 enemiesTakeOne;  /* debug: every damage to an enemy is 1 */
-    /* 0x138 */ u8 unk138[0x10];
+    /* 0x138 */ u64 enemiesLeave;    /* BTL_STATE_ENEMIES_LEAVE */
+    /* 0x140 */ u8 unk140[8];
     /* 0x148 */ u64 survived;        /* a passive skill saved a combatant */
     /* 0x150 */ u64 enemyStoppedAttackB; /* set together with enemyStoppedAttack */
     /* 0x158 */ u8 unk158[0x10];
@@ -184,7 +185,7 @@ typedef char BtlActionFlagOffsetCheck[
     offsetof(BtlActionGlobalsA, entryTargetable) == 0x58 &&
     offsetof(BtlActionGlobalsA, interruptMask) == 0x128 && offsetof(BtlActionGlobalsA, aiActMask) == 0xD8 &&
     offsetof(BtlActionGlobalsA, aiMenuMask) == 0x180 && offsetof(BtlActionGlobalsA, aiTargetMask) == 0x188 &&
-    offsetof(BtlActionGlobalsA, cameraExcludedMask) == 0xE0 && offsetof(BtlActionGlobalsA, cameraExcludedMaskB) == 0xF0 && offsetof(BtlActionGlobalsA, helpModeMask) == 0xF8 ? 1 : -1];
+    offsetof(BtlActionGlobalsA, cameraExcludedMask) == 0xE0 && offsetof(BtlActionGlobalsA, cameraExcludedMaskB) == 0xF0 && offsetof(BtlActionGlobalsA, ownDemon) == 0xF8 ? 1 : -1];
 typedef char BtlActionSideFlagOffsetCheck[
     offsetof(BtlActionGlobalsA, entryEnemy) == 0x30 &&
     offsetof(BtlActionGlobalsA, entryGuest) == 0x38 &&

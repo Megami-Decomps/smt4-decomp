@@ -18,7 +18,7 @@ s32 FUN_004ba698(Menu4C *menu);
 void menu4CStartBlock74(Menu4C *menu);
 void menu4CReset(Menu4C *menu);
 void dialogClose(s32 immediate);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void buttonHelpSetText(s32 index, u32 color);
 u32 tableGroupFindEntryIndex(void *group, const char *name);
 void FUN_0040738c(MikadoTalkWorkA *talk, f32 frame);
@@ -71,7 +71,7 @@ void mikadoGateStep(CampScriptPanelResources *work)
                 sprintf(name, "%s", work->panel.entry->scriptName);
                 u32 index = tableGroupFindEntryIndex(work->scriptFileA, name);
                 messageSetMode(0);
-                sysPlaySe(0x92);
+                buttonHelpSetPreset(0x92);
                 scrScriptProcessStartEntry(work->scriptA, index);
                 work->panel.menu.inputLocked = 1;
                 work->mikado.step++;
@@ -107,7 +107,7 @@ void mikadoGateStep(CampScriptPanelResources *work)
                 if (work->panel.menu.inputLocked == 0) {
                     work->panel.menu.inputLocked = 1;
                 }
-                sysPlaySe(0x92);
+                buttonHelpSetPreset(0x92);
                 buttonHelpSetText(0, 0xf4f4f4ff);
                 work->mikado.step = CHOSEN_STEP_RUN_LEADER_SCRIPT;
             } else {

@@ -8,7 +8,7 @@ extern "C" {
 int padQueryLogicalKey(...);
 int uiSpriteAdvanceAnimation(...);
 int eventQueueAddUniqueIfValid(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int nkmBaseGetRecord(void);
 int nkmEnemyFindById(void);
 int listAssignCentredRows(int);
@@ -45,7 +45,7 @@ typedef struct {
 extern int ifTouchGetSelectionMode(void);
 extern unsigned short ifTouchRegionAddRequested(unsigned int, unsigned int);
 extern int ifTouchGetSelectedRegion(void);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: nkmBaseGetRecord. */
 /* Supplied declaration required: nkmEnemyFindById. */
 /* Supplied declaration required: listAssignCentredRows. */
@@ -170,7 +170,7 @@ LAB_002f9458:
           temp_v8 = temp_v8 + 1;
           *(short *)(param_1 + 0x480c) = *(short *)(param_1 + 0x480c) + 1;
         } while (temp_v8 < (int)*puVar13);
-        sysPlaySe(0x35);
+        buttonHelpSetPreset(0x35);
         temp_v5 = 0;
         if (temp_v6 != 0) {
           nkmBaseGetRecord();
@@ -179,7 +179,7 @@ LAB_002f9458:
         if ((!temp_v0) && ((temp_v5 == 0 || ((*(unsigned char *)(temp_v5 + 0xb3) & 2) == 0)))) break;
         temp_v3 = 0x11b;
       }
-      sysPlaySe(temp_v3);
+      buttonHelpSetPreset(temp_v3);
     }
     break;
   case 2:
@@ -376,9 +376,9 @@ LAB_002f9924:
       puVar9 = (unsigned short *)gameGlobalsGetBlock1390();
       temp_v6 = (unsigned int)*puVar9;
       nkmBaseGetRecord();
-      sysPlaySe(0x35);
+      buttonHelpSetPreset(0x35);
       if ((*(unsigned char *)(temp_v6 + 0xb3) & 2) != 0) {
-        sysPlaySe(0x11b);
+        buttonHelpSetPreset(0x11b);
       }
       temp_v8 = itemIsCollectedWithRelated(*puVar7);
       if (temp_v8 != 0) {

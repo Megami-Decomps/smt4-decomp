@@ -15,7 +15,7 @@ typedef struct ScreenClose {
 } ScreenClose;
 
 extern u16 DAT_00588108;
-extern void sysPlaySe(u32 id);
+extern void buttonHelpSetPreset(u32 preset);
 extern void campButtonHelpRelease(void);
 extern void ifTouchRegionRemove(void);
 extern void __aeabi_memset4(u8 *block, u32 size, u32 value);
@@ -28,7 +28,7 @@ void screenCloseDestroy(ScreenClose *obj)
 {
     s32 i;
 
-    sysPlaySe(DAT_00588108);
+    buttonHelpSetPreset(DAT_00588108);
     campButtonHelpRelease();
     if (0 < obj->count) {
         for (i = 0; i < obj->count; i++) {

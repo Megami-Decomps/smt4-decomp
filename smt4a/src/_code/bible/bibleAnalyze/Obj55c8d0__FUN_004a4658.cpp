@@ -53,7 +53,7 @@ extern AnalyzeSuffixGlobals DAT_0057f0a0;
 extern const char DAT_0052b5bc[], DAT_0052b5c4[];
 s32 entryDispatchUpdate(void *buttons, s32 index);
 void pointConvertToFloat(f32 *point, s32 x, s32 y);
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 const char *dataLookupDisplayName(u32 *key, u32 id);
 void buttonHelpSetText(const char *text, u32 color);
 void FUN_0032d0c8(s32 first, s32 second, u16 id, s32 fourth);
@@ -77,9 +77,9 @@ void Obj55c8d0::FUN_004a4658()
     if (screen->unk0860 == 0) {
         s32 index = flaggedValueHolderGetTotal(&screen->selection.holder);
         const NkmBaseRecordA *record = nkmBaseGetRecord((u16)entries[index].id);
-        sysPlaySe((record->extraFlags & 2) ? 0x121 : 0x30);
+        buttonHelpSetPreset((record->extraFlags & 2) ? 0x121 : 0x30);
     } else {
-        sysPlaySe(0x48);
+        buttonHelpSetPreset(0x48);
     }
     if (screen->unk0860 != 0) {
         u32 key;

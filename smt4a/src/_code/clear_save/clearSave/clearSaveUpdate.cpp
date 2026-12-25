@@ -35,7 +35,7 @@ u32 padButtonIsPressed(u32 button);
 s32 gameSlotTableFindFree(void);
 u32 messageMainGetValue(void);
 void titleSetSlotValueState2(u32 index, u32 value);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void buttonHelpSetText(const s8 *text, u32 color);
 void saveLoadStartWindowWithArgument(u32 argument);
 s32 FUN_0037de28(void);
@@ -71,7 +71,7 @@ s32 clearSaveUpdate(u32 job)
     case 2:
         if (pairedAvailabilityBothReady() != 0) {
             work->state = 8;
-            sysPlaySe(0xA9);
+            buttonHelpSetPreset(0xA9);
             scrScriptProcessStartEntry(work->resource, 1);
         }
         break;
@@ -183,7 +183,7 @@ s32 clearSaveUpdate(u32 job)
         } else {
             FUN_00239b08();
             work->state = 10;
-            sysPlaySe(0xA9);
+            buttonHelpSetPreset(0xA9);
             scrScriptProcessStartEntry(work->resource, 2);
         }
         break;

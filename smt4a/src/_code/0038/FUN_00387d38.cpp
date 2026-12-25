@@ -9,7 +9,7 @@
 
 extern "C" {
 void FUN_00331380(s32 value);
-void sysPlaySe(s32 sound);
+void buttonHelpSetPreset(s32 preset);
 s32 partyPanelExists();
 void linkHolderApplyFlag(u32 handle, s32 enabled);
 
@@ -45,7 +45,7 @@ s32 FUN_00387d38(StateAtF4 *edit)
             FUN_00331380(0);
             edit->table.nextState = 4;
         }
-        sysPlaySe(0xE4);
+        buttonHelpSetPreset(0xE4);
         edit->phase = 2;
         result = 3;
     } else if (partyPanelExists() && FUN_00284e94()) {

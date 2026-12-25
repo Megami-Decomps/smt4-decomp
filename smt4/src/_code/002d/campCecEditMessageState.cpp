@@ -1,6 +1,6 @@
 #include "camp/CampCec/CampCecEdit.h"
 #include "script/scrScriptProcess.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "bible/bibleMain.h"
 #include "code/Code0026.h"
 #include "code/Code0029_Smt4.h"

@@ -19,7 +19,7 @@ extern "C" {
 extern CampCecSetting *g_campCecSetting;
 
 s32 messageGetChoiceResult(void);
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 s32 cecProcessGetValue(void);
 void cecProcessCall2(void);
 void cecProcessCall4(void);
@@ -60,7 +60,7 @@ u32 campCecSettingUpdate(void)
                 if (setting->stage == 0) {
                     switch (messageGetChoiceResult()) {
                     case 0: {
-                        sysPlaySe(0x3E);
+                        buttonHelpSetPreset(0x3E);
                         s32 value = cecProcessGetValue();
 
                         setting->flags &= ~1;
@@ -97,7 +97,7 @@ u32 campCecSettingUpdate(void)
                         break;
                     }
                     case 1:
-                        sysPlaySe(0x3E);
+                        buttonHelpSetPreset(0x3E);
                         if (cecQueryOptionalProcess() != 0 && gameDataTestFlags(0x20) != 0) {
                             setting->stage = 9;
                             setting->flags &= ~1;

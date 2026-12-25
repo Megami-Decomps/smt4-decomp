@@ -67,7 +67,7 @@ void battleResolveEscapeAttempt(BattleRetreatOwner *owner, BattleRetreatAction *
         nameEntriesRegisterVerNames(resources);
 
     script = owner->script;
-    if (script->commandEvent.mode == 3)
+    if (script->talkResult.outcome == 3)
         success = true;
     if (script->battleMask & BTL_ESCAPE_RESTRICTED)
         success = true;

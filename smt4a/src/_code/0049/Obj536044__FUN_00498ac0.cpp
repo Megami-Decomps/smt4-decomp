@@ -14,7 +14,7 @@ struct CountAt30;
 struct CountAt5A;
 extern "C" {
 void ifTouchRegionRemove(void);
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 void uiSpriteBankApplyPreset(void *sprites, s32 preset);
 s32 scrRunOpcodesStub(u32 script);
 void scrScriptProcessStartEntry(u32 script, u32 entry);
@@ -74,7 +74,7 @@ void Obj536044::FUN_00498ac0()
             scrScriptProcessStartEntry(appraisalShop(this)->script(), tableGroupFindEntryIndex(appraisalShop(this)->tableGroup, "shop_Kantei2"));
             scrRunOpcodesStub(appraisalShop(this)->script());
             uiSpriteBankApplyPreset(&appraisalShop(this)->animation, 0);
-            sysPlaySe(0x79);
+            buttonHelpSetPreset(0x79);
             appraisalShop(this)->substate = 3;
         }
         return;

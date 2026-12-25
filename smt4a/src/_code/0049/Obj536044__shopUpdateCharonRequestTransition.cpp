@@ -6,7 +6,7 @@
 extern "C" {
 s32 messageMainIsIdle();
 u32 tableGroupFindEntryIndex(u32 table, const char *name);
-void sysPlaySe(u32);
+void buttonHelpSetPreset(u32);
 u32 gameDataBlocksGetWord();
 u32 FUN_004d05b4();
 void asdLoadFileAsyncSimple(const char *, void **, u32);
@@ -23,7 +23,7 @@ void Obj536044::shopUpdateCharonRequestTransition()
         if (messageMainIsIdle()) {
             u32 entry = tableGroupFindEntryIndex(tableGroup, "shop_exit");
             scrScriptProcessStartEntry(static_cast<ScriptProcess *>(controller), entry);
-            sysPlaySe(0xa0);
+            buttonHelpSetPreset(0xa0);
             substate = 1;
             FUN_0035d03c(1);
         }

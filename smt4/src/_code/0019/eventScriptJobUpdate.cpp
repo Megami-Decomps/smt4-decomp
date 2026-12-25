@@ -9,7 +9,7 @@
 #include "map/MapJumpTransition.h"
 #include "script/scrScriptProcess.h"
 #include "script/ScriptEntryLookup.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "shard/W6_W6Match2_EntrySequence.h"
 #include "shard/W6_W6Match2_ScrollList.h"
 #include "sys/RuntimeObjects.h"

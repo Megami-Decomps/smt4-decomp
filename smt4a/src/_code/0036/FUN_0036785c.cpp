@@ -5,7 +5,7 @@
 
 extern "C" {
 
-int sysPlaySe(int);
+int buttonHelpSetPreset(int);
 int slotSetRequest(...);
 int mapIfSpawnDownAction(void);
 int mapIfOverlayRelease(void);
@@ -40,7 +40,7 @@ extern int g_lmapScene; /* 0x581288 */
 extern unsigned int soundVolumeSettingGet(void);
 /* Supplied declaration required: messageVoiceBankGet. */
 extern int padButtonIsPressed(unsigned int);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: libm_cosf. */
 /* Supplied declaration required: libm_sinf. */
 /* Supplied declaration required: slotSetRequest. */
@@ -277,7 +277,7 @@ LAB_00367d2c:
       *(float *)(g_lmapScene + 0x30) = *(float *)(g_lmapScene + 0x30) + temp_v6 * temp_v4;
       lmapCameraSetMode(10);
       *(unsigned int *)(g_lmapView + 0xb0) = 0xffffffff;
-      sysPlaySe(0xdd);
+      buttonHelpSetPreset(0xdd);
       mapIfApplyEntryRequest(1,g_gameState.overviewRecord);
       libm_sinf();
       libm_cosf();

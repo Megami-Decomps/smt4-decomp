@@ -51,7 +51,7 @@ s32 stepObjBStart(StateAtF4 *edit);
 StatusScene *overlayGetStatusScene(void);
 void characterInfoPanelPopulate(u32 *panel, u16 *record, void *messages);
 void textureRequestCacheGet(u32 *cache, u32 request);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void rt_aeabi_memclr(void *destination, u32 size);
 
 void campCecEditCreate(u8 openMode)
@@ -164,7 +164,7 @@ void campCecEditCreate(u8 openMode)
     edit->unk5C = (u32)spriteHandleCreate(0);
     uiObjectSetColorRgb(edit->unk5C, 0xffffffff);
     positionStateSet((AsdText *)edit->unk5C, 0, 0x646464ff, 0.0f);
-    sysPlaySe(0xb3);
+    buttonHelpSetPreset(0xb3);
 
     for (s32 i = 0; i < 2; i++) {
         rt_aeabi_memclr(edit->panels[i], sizeof(edit->panels[i]));

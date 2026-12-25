@@ -27,12 +27,12 @@ extern u32 g_btlAux; // declcheck: local (kept as drafted until this unit is rew
 s32 dialogIsActive(void);
 void dialogClose(s32 arg);
 void btlUiPanelStart(BtlUiA *block);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 s32 gameFlagIsSet(u32 flag);
 void btlUiClearPressTurns(BtlUiA *block);
 void btlShowPressTurns(BtlMainStateA *state, s32 arg); // declcheck: local (kept as drafted until this unit is rewritten)
 
-void btlPlayMenuConfirmSe(s32 arg);
+void battleSelectButtonHelpPreset(s32 arg);
 void btlStageResetAndClearCameraFlag(u32 aux);
 void btlUiRefreshMenuPanel(BtlUiA *block);
 
@@ -66,7 +66,7 @@ u32 FUN_003e69ac(ContinueState *continueState)
     }
     case 3:
         scrScriptProcessStartEntry(continueState->script, 0);
-        sysPlaySe(0xDF);
+        buttonHelpSetPreset(0xDF);
         continueState->state = 4;
         return 0;
     case 4:
@@ -85,7 +85,7 @@ u32 FUN_003e69ac(ContinueState *continueState)
                 return 0;
             }
         }
-        btlPlayMenuConfirmSe(0);
+        battleSelectButtonHelpPreset(0);
         btlStageResetAndClearCameraFlag(g_btlAux);
         btlUiRefreshMenuPanel(g_btlUiBlock);
         next = 5;

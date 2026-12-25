@@ -4,7 +4,7 @@
 #include "gamedata/PartyMoney.h"
 
 extern "C" {
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 void messageSetMode(s32 mode);
 void messageMainSetTargetFlags(s32 flags);
 
@@ -22,7 +22,7 @@ void Obj5333c0::healingStep()
 {
     switch (substate) {
     case 0:
-        sysPlaySe(0xa5);
+        buttonHelpSetPreset(0xa5);
         pickObjStart(this, "qc_HealingYN");
         messageSetMode(1);
         messageMainSetTargetFlags(1);
@@ -35,7 +35,7 @@ void Obj5333c0::healingStep()
                 if ((s32)*gameGetSlotTable() < FUN_00467df8()) {
                     pickObjStart(this, "qc_HealingNoMoney");
                     messageDismissNumericBanner(0);
-                    sysPlaySe(0xa5);
+                    buttonHelpSetPreset(0xa5);
                     substate = 5;
                 } else {
                     panelSetMode3(-FUN_00467df8(), 0);
@@ -60,7 +60,7 @@ void Obj5333c0::healingStep()
         }
         break;
     case 4: {
-        sysPlaySe(0xa5);
+        buttonHelpSetPreset(0xa5);
         pickObjStart(this, "qc_Healing");
         substate++;
         switch (kind) {

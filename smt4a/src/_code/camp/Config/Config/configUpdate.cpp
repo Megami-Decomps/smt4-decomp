@@ -30,7 +30,7 @@ extern "C" {
 extern ConfigWorkA *g_config;
 extern const char DAT_0052c8f4[2][16]; /* "NoTableLoaded", "NoName" */
 
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void obj04Finish(void);
 s32 padQueryLogicalKey(s32 key, s32 mode);
 void buttonHelpSetText(const s8 *text, u32 color);
@@ -226,7 +226,7 @@ void configUpdate(void)
         eventQueueAddUnique(0x100020e);
         obj04Finish();
         messageMainSetFlag(1);
-        sysPlaySe(0xa0);
+        buttonHelpSetPreset(0xa0);
         configSetState(3);
         break;
     }
@@ -245,7 +245,7 @@ void configUpdate(void)
                 return;
             if (messageGetChoiceResult() != 0) {
                 stateModeDispatch(work->previous);
-                sysPlaySe(5);
+                buttonHelpSetPreset(5);
                 work->unk68 = 5;
                 return;
             }
@@ -255,7 +255,7 @@ void configUpdate(void)
                 work->initialValue = gameDataBlocksGetTableFlag();
                 messageMainSetFlag(1);
                 scrScriptProcessStartEntry(work->resource, 8);
-                sysPlaySe(5);
+                buttonHelpSetPreset(5);
                 configSetState(5);
                 return;
             }
@@ -269,7 +269,7 @@ void configUpdate(void)
                 return;
             if (messageGetChoiceResult() != 0) {
                 stateModeDispatch(work->previous);
-                sysPlaySe(5);
+                buttonHelpSetPreset(5);
                 work->unk68 = 5;
                 return;
             }
@@ -286,7 +286,7 @@ void configUpdate(void)
         case 4:
             if (scrRunOpcodesStub(work->resource) != 2)
                 return;
-            sysPlaySe(5);
+            buttonHelpSetPreset(5);
             work->unk68 = 5;
             /* fall through */
         case 5:

@@ -95,7 +95,7 @@ void statusBustUpPortraitAcquire(s32 id, u32 kind);
 
 void uiSpriteSetScaleKeyframe(UniteSprite *sprite, s32 a, s32 b);
 void uiStoreTextureEntryCenter(UniteSprite *sprite, s32 kind, s32 count);
-void sysPlaySe(s32 preset);
+void buttonHelpSetPreset(s32 preset);
 
 /* Starts the fusion-result screen: loads the result devils' textures, the stage model and camera
    (by how many devils are fused), the message script and builds its sprites. */
@@ -197,7 +197,7 @@ void uniteResultInitialize(void)
     spriteSetVisible(reinterpret_cast<UiSpriteState *>(&work->panel), 1);
     uiSpriteStateInitFromSource(reinterpret_cast<UiSpriteState *>(&work->cursor), 0x1a, 0, &work->resources, 1, 1.0f);
     uiSpriteSelectAnim(reinterpret_cast<UiSpriteState *>(&work->cursor), 2);
-    sysPlaySe(99);
+    buttonHelpSetPreset(99);
     g_uniteEffectWork->state = 1;
     g_uniteEffectWork->phase = 0;
 }

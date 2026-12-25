@@ -12,7 +12,7 @@
 extern "C" {
 
 u32 buttonHelpIsActionActive(u32 action);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 u32 sysPlayVoice(u32 id); // declcheck: local (declared in the large map's header)
 void rt_aeabi_memclr(void *destination, u32 size);
 void linkHolderApplyFlag(u32 handle, s32 flag);
@@ -61,7 +61,7 @@ s32 campCecEditItemState(StateAtF4 *edit)
             edit->listActive = 0;
             edit->listRow = 0;
             edit->listTop = 0;
-            sysPlaySe(gameFlagIsSet(0x49b) == 0 ? CEC_EDIT_SE_DENIED : CEC_EDIT_SE_OPEN_LIST);
+            buttonHelpSetPreset(gameFlagIsSet(0x49b) == 0 ? CEC_EDIT_SE_DENIED : CEC_EDIT_SE_OPEN_LIST);
             edit->table.state = -1;
             if (gameFlagIsSet(0x49b)) {
                 edit->table.nextState = 0x16;
@@ -83,7 +83,7 @@ s32 campCecEditItemState(StateAtF4 *edit)
             FUN_003c1094(0);
             FUN_00215bbc();
             FUN_00284ee4(1);
-            sysPlaySe(gameFlagIsSet(0x4a0) == 0 ? CEC_EDIT_SE_DENIED : 0xe4);
+            buttonHelpSetPreset(gameFlagIsSet(0x4a0) == 0 ? CEC_EDIT_SE_DENIED : 0xe4);
             edit->table.state = -1;
             edit->phase = 5;
             edit->followingPhase = 2;
@@ -99,7 +99,7 @@ s32 campCecEditItemState(StateAtF4 *edit)
             edit->unk154 = 0;
             linkHolderApplyFlag(edit->unk04, 0);
             messageSetMode(1);
-            sysPlaySe(gameFlagIsSet(0x49d) == 0 ? CEC_EDIT_SE_DENIED : 0x97);
+            buttonHelpSetPreset(gameFlagIsSet(0x49d) == 0 ? CEC_EDIT_SE_DENIED : 0x97);
             edit->table.nextState = 0xe;
             edit->table.state = -1;
             result = 3;
@@ -113,7 +113,7 @@ s32 campCecEditItemState(StateAtF4 *edit)
             edit->listActive = 0;
             edit->listRow = 0;
             edit->listTop = 0;
-            sysPlaySe(gameFlagIsSet(0x49c) == 0 ? CEC_EDIT_SE_DENIED : CEC_EDIT_SE_OPEN_LIST);
+            buttonHelpSetPreset(gameFlagIsSet(0x49c) == 0 ? CEC_EDIT_SE_DENIED : CEC_EDIT_SE_OPEN_LIST);
             edit->table.state = -1;
             if (gameFlagIsSet(0x49c)) {
                 edit->table.nextState = 0xc;
@@ -133,7 +133,7 @@ s32 campCecEditItemState(StateAtF4 *edit)
             }
             edit->phase = 2;
             if (!gameFlagIsSet(0x49e)) {
-                sysPlaySe(CEC_EDIT_SE_DENIED);
+                buttonHelpSetPreset(CEC_EDIT_SE_DENIED);
             }
             result = 3;
             break;
@@ -143,7 +143,7 @@ s32 campCecEditItemState(StateAtF4 *edit)
             rt_aeabi_memclr(&edit->cursor, sizeof(edit->cursor));
             edit->cursor.x = 30;
             edit->listActive = 0;
-            sysPlaySe(gameFlagIsSet(0x49f) == 0 ? CEC_EDIT_SE_DENIED : CEC_EDIT_SE_OPEN_LIST);
+            buttonHelpSetPreset(gameFlagIsSet(0x49f) == 0 ? CEC_EDIT_SE_DENIED : CEC_EDIT_SE_OPEN_LIST);
             edit->table.state = -1;
             if (gameFlagIsSet(0x49f)) {
                 edit->table.nextState = 0x13;
@@ -158,7 +158,7 @@ s32 campCecEditItemState(StateAtF4 *edit)
             rt_aeabi_memclr(&edit->cursor, sizeof(edit->cursor));
             edit->cursor.x = 30;
             edit->listActive = 0;
-            sysPlaySe(gameFlagIsSet(0x4a1) == 0 ? CEC_EDIT_SE_DENIED : CEC_EDIT_SE_OPEN_LIST);
+            buttonHelpSetPreset(gameFlagIsSet(0x4a1) == 0 ? CEC_EDIT_SE_DENIED : CEC_EDIT_SE_OPEN_LIST);
             edit->table.state = -1;
             if (gameFlagIsSet(0x4a1)) {
                 edit->table.nextState = 9;

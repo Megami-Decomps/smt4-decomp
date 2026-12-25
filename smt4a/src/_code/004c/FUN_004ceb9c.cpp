@@ -21,7 +21,7 @@ typedef char FountainConfirmationOffsets[offsetof(FountainConfirmationMenuView, 
 }
 extern "C" {
 s32 scrRunOpcodesStub(u32 script);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 s32 padQueryLogicalKey(s32 button, s32 mode);
 s32 messageAnyWindowActive(void);
 void eventQueueAddUniqueIfValid(u32 event);
@@ -55,7 +55,7 @@ static __inline void finishFountainConfirmation(FountainConfirmationMenuView *me
 extern "C" void FUN_004ceb9c(FountainConfirmationMenuView *menu)
 {
     s32 scriptState = scrRunOpcodesStub(menu->script);
-    sysPlaySe(0x122);
+    buttonHelpSetPreset(0x122);
     if (scriptState != 2) {
         if (padQueryLogicalKey(1, 1) == 0 || messageAnyWindowActive() != 0)
             return;

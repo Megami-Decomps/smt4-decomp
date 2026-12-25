@@ -51,12 +51,12 @@ int FUN_004fa01c(...);
 int __aeabi_memcpy(...);
 int __aeabi_memcpy4(...);
 
-int sysPlaySe(int);
+int buttonHelpSetPreset(int);
 int asdMemFree(void);
 int skillDataFindById(void);
 int scrScriptProcessStartEntry(...);
 int sysMemClear(...);
-int btlPlayMenuConfirmSe(void);
+int battleSelectButtonHelpPreset(void);
 int stateAtCIs4(...);
 int btlFindFirstEntryMatchingCategoryAndRequiredMask(void); // declcheck: local (kept as drafted until this unit is rewritten)
 int btlHasFilteredCommand(void);
@@ -175,7 +175,7 @@ extern unsigned int DAT_0064c080; /* 0x64c080 */
 /* Supplied declaration required: asdSequenceRequest. */
 extern int gameDataBlocksGetSaveData(void);
 extern int jobIsValid(unsigned int);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 extern int dataTableGetCount(unsigned int);
 extern int dataTableGetEntries(void);
 /* Supplied declaration required: asdMemFree. */
@@ -206,7 +206,7 @@ extern int gameStateIsFlagSetAndLarge(void);
 extern int btlEncountCheck(unsigned int);
 /* Supplied declaration required: gameSavedItemsPromoteFlagState. */
 /* Supplied declaration required: mapBgLoadStep. */
-/* Supplied declaration required: btlPlayMenuConfirmSe. */
+/* Supplied declaration required: battleSelectButtonHelpPreset. */
 /* Supplied declaration required: sequenceRequestFlushDeferred. */
 extern int sequenceRequestIsPending(void);
 /* Supplied declaration required: mapRequestDestinationSequence. */
@@ -482,7 +482,7 @@ joined_r0x0024c078:
         temp_v6 = 0;
       }
       scrScriptProcessStartEntry(*(unsigned int *)(temp_v2 + 0x228c),temp_v6);
-      sysPlaySe(0x123);
+      buttonHelpSetPreset(0x123);
     }
     if (((*(int *)(temp_v2 + 0x94) < 0x1f) || (temp_v5 = temp_v2, btlFindSelectionIndexByOrdinal(temp_v2,1), (int)temp_v5 < 0))
        || (((*(unsigned int *)(temp_v2 + 0x45a4) & DAT_005739ec) != 0 ||
@@ -491,7 +491,7 @@ joined_r0x0024c078:
     temp_v3 = g_btlEvent;
     FUN_004d7a70(g_btlEvent,0,0xffffffff);
     if (temp_v3 == 0) {
-      btlPlayMenuConfirmSe();
+      battleSelectButtonHelpPreset();
     }
     temp_v6 = 8;
     break;

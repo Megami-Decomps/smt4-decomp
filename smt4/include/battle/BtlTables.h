@@ -1,13 +1,14 @@
-/* The battle state's loaded data-table file (smt4). */
+/* The talk's tables, battle/talk/TalkBaseData.tbb, which the battle state keeps loaded. */
 #ifndef SMT4_BATTLE_BTLTABLES_H
 #define SMT4_BATTLE_BTLTABLES_H
 
+#include "battle/Talk/TalkBaseData.h"
 #include "battle/btlMain.h"
 
 extern "C" {
 
-/* Section `table` of the battle state's data-table file (NULL when no file is loaded). */
-void *btlMainGetDataTable(BtlMainState *state, u32 table);
+/* One section of the file (TalkBaseSection), NULL when it is not loaded. */
+void *btlGetTalkTable(BtlMainState *state, u32 section);
 
 } /* extern "C" */
 

@@ -25,7 +25,7 @@ void npcRoomDestroy(void);
 void titleSetSlotValueState2(s32 screen, s32 frames);
 void jobSetIntensity(u32 job, s32 intensity);
 s32 slotIsReady(u32 index);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void buttonHelpSetSelectedId(s32 id);
 u8 messageWindowIsState1(void);
 s32 messageMainGetValue(void);
@@ -168,7 +168,7 @@ s32 npcRoomUpdate(void)
             if (room->eventCount <= 0) {
                 /* Nobody is in: the room's own script says so. */
                 if (scrScriptProcessStartEntry(room->processA, 2)) {
-                    sysPlaySe(0xA4);
+                    buttonHelpSetPreset(0xA4);
                     npcRoomSetState(5);
                 }
             } else if (room->eventCount == 1 || (room->eventCount == 2 && room->displayCount == 1) ||
@@ -248,7 +248,7 @@ s32 npcRoomUpdate(void)
                                    tableGroupFindEntryIndex(room->eventScript, room->events[room->selectedEvent]->label));
         npcRoomSetState(4);
         buttonHelpTransitionPresetFlags(0xA4);
-        sysPlaySe(0xA4);
+        buttonHelpSetPreset(0xA4);
         break;
     }
     case 4:

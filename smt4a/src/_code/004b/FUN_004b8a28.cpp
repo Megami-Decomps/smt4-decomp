@@ -24,7 +24,7 @@ typedef struct Menu {
 
 
 
-int sysPlaySe(int arg);
+int buttonHelpSetPreset(int arg);
 int placeWinStartText(u8 *name);
 int FUN_00215978(int arg);
 int placeWinSetValue(int arg);
@@ -38,7 +38,7 @@ void FUN_004b8a28(Menu *menu)
 {
     if (menu->phase == 0) {
         scriptHolderReset(&g_aocMain->scriptHolder);
-        sysPlaySe(0xa0);
+        buttonHelpSetPreset(0xa0);
         menu->phase = 1;
         return;
     }

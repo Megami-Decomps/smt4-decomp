@@ -5,7 +5,7 @@
 #include "script/ScriptEntry.h"
 
 extern "C" {
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 void asdLoadFileAsyncSimple(const char *path, void **buffer, s32 flags);
 void optionsClearFlag1();
 u32 FUN_003a36b4(void);
@@ -26,7 +26,7 @@ u32 scriptHolderUpdate(ScriptHolder *holder)
     case 1:
         if (holder->buf0C != NULL && holder->buf10 != NULL) {
             if (holder->unk08) {
-                sysPlaySe(0x92);
+                buttonHelpSetPreset(0x92);
             }
             holder->process = scrScriptProcessCreate(holder->buf0C, holder->buf10);
             scriptProcessSetMode(holder->process, 2);

@@ -11,7 +11,7 @@
 
 extern "C" {
 
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 u32 padButtonIsPressed(u32 button);
 s32 inputConfirmPressed(void);
 s32 inputIsQuestMenuPressed(void);
@@ -53,7 +53,7 @@ void lmapOverviewPointStep(void)
         g_lmapScene->pose.targetHeading = g_gameState.overviewHeading;
         lmapCameraSetMode(13);
         g_lmapView->contextMode = 1;
-        sysPlaySe(220);
+        buttonHelpSetPreset(220);
         mapIfApplyEntryRequest(1, g_gameState.overviewRecord);
         MapMarkerPosition marker = { g_gameState.overviewPosition.x, g_gameState.overviewPosition.y,
                                      g_gameState.overviewPosition.z, g_gameState.pointHeading };

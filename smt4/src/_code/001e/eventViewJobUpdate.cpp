@@ -9,7 +9,7 @@
 #include "gamedata/GameDataAccess_VariantG.h"
 #include "script/scrScriptProcess.h"
 #include "script/ScriptEntryLookup.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "sys/RuntimeObjects.h"
 #include "AsdSDK/AsdDebugHooks.h"
 #include "AsdSDK/AsdMemAlloc.h"

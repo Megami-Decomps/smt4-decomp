@@ -19,7 +19,7 @@
 #include "code/Code0024_Smt4.h"
 #include "code/Code0028.h"
 #include "script/scrScriptProcess.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "AsdSDK/Source/Sys/File/AsdLoadFile.h"
 #include "AsdSDK/Source/Sys/Save/AsdSaveHeader.h"
 #include "AsdSDK/Source/Snd/AsdSoundSystem.h"

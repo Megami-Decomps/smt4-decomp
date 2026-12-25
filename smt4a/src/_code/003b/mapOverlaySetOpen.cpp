@@ -2,7 +2,7 @@
 #include "game/GameStateA.h"
 
 extern "C" {
-int sysPlaySe(int soundId);
+int buttonHelpSetPreset(int preset);
 int sub68OwnerCall6(void);
 int sub68OwnerCall8(void);
 int commonBgStopChildAndBeginTransition(void);
@@ -16,7 +16,7 @@ void mapOverlaySetOpen(s32 open)
         g_gameState.menuOpen = 1;
         sub68OwnerCall8();
         commonBgStopChildAndBeginTransition();
-        sysPlaySe(0x92);
+        buttonHelpSetPreset(0x92);
         return;
     }
     g_gameState.menuOpen = 0;
@@ -29,6 +29,6 @@ void mapOverlaySetOpen(s32 open)
         commonBgStopChildAndBeginTransition();
     }
     sub68OwnerCall6();
-    sysPlaySe(0x10E);
+    buttonHelpSetPreset(0x10E);
 }
 }

@@ -19,7 +19,7 @@ struct EquipmentSoundTables {
 extern "C" const EquipmentSoundTables g_equipMenuStateHandlerInit;
 
 extern "C" s32 gameFlagIsSet(u32 flag);
-extern "C" void sysPlaySe(s32 soundId);
+extern "C" void buttonHelpSetPreset(s32 preset);
 
 extern "C" void FUN_00498ff0(EquipmentMenuState *menu)
 {
@@ -46,5 +46,5 @@ extern "C" void FUN_00498ff0(EquipmentMenuState *menu)
             }
         }
     }
-    sysPlaySe(sound);
+    buttonHelpSetPreset(sound);
 }

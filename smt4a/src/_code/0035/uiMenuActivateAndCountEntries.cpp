@@ -16,7 +16,7 @@ struct MenuState {
     /* 0x38b4 */ u8 unk38b4[8];
     /* 0x38bc */ MenuItem items[1];
 };
-void btlPlayMenuConfirmSe(s32 enabled);
+void battleSelectButtonHelpPreset(s32 enabled);
 void btlCommandMenuEnterMode(MenuState *menu, s32 kind, s32 enabled);
 
 /* Activates the menu, counts its used entries, refreshes the button help and switches to state 14. */
@@ -30,7 +30,7 @@ void uiMenuActivateAndCountEntries(MenuState *menu)
         }
     }
     if (buttonHelpIsStateActive() == 0) {
-        btlPlayMenuConfirmSe(listCursorGetRowOfChildIfUnblocked(&menu->items[menu->selectedIndex]) == 0);
+        battleSelectButtonHelpPreset(listCursorGetRowOfChildIfUnblocked(&menu->items[menu->selectedIndex]) == 0);
     }
     btlCommandMenuEnterMode(menu, 14, 1);
 }

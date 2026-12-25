@@ -2,7 +2,7 @@
  * of the work pointer (ldrne r0, [r0, #0x488]); the build reads it through the function's own pointer (r4).
  * Tried without effect: the test written like its real sibling uniteIsStateTwentyTwo (no argument, a local copy
  * of g_unite, early return on NULL), a shared (work, request) test under it, s32/u8/u32 results, if chains and
- * a result local in the helper, the inverted if; a ternary argument to sysPlaySe and the test written in place
+ * a result local in the helper, the inverted if; a ternary argument to buttonHelpSetPreset and the test written in place
  * through the local are worse (95 and 8 lines). A plain static test with further callers in the unit (late
  * inlining), field getters under it and a flat view of the two request fields give the same instruction too. */
 #include "ui/ButtonHelp.h"
@@ -15,7 +15,7 @@
 #include "camp/Unite/UniteGlobals.h"
 
 extern "C" {
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void buttonHelpSetText(const s8 *text, u32 color);
 s32 buttonHelpGetPanelMode(void);
 s32 resourceRunOperationIfUnblocked(ScrollSelection *list); // declcheck: local (the shared declaration does not compile here or changes this unit)
@@ -48,13 +48,13 @@ void uniteMenuChangeState(u32 state, s32 rememberPrevious)
     case 0x25:
     case 0x26:
     case 0x27:
-        sysPlaySe(0x5A);
+        buttonHelpSetPreset(0x5A);
         break;
     case 0x16:
     case 0x1D:
     case 0x1F: {
         s32 panelMode = buttonHelpGetPanelMode();
-        sysPlaySe(0xA0);
+        buttonHelpSetPreset(0xA0);
         gameGlobalsSetMenuOpenFlag(1);
         FUN_00333dc8(1);
         if (panelMode == 0)
@@ -62,14 +62,14 @@ void uniteMenuChangeState(u32 state, s32 rememberPrevious)
         break;
     }
     case 3:
-        sysPlaySe(0x5E);
+        buttonHelpSetPreset(0x5E);
         break;
     case 0xB:
-        sysPlaySe(0x55);
+        buttonHelpSetPreset(0x55);
         buttonHelpSetText(uniteHelpTextAt(1), 0xF4F4F4FF);
         break;
     case 0xD: {
-        sysPlaySe(0x56);
+        buttonHelpSetPreset(0x56);
         u32 index = resourceRunOperationIfUnblocked(&unite->pairSort.pairList) + listCursorGetRowIfUnblocked(&unite->pairSort.pairList);
         u16 pair = unite->pairSort.sortedPairs[index];
         UnitRecord unit;
@@ -97,14 +97,14 @@ void uniteMenuChangeState(u32 state, s32 rememberPrevious)
     }
     case 0xF:
         if (g_unite->state != 0x10 && g_unite->state != 0x11 && g_unite->state != 0x12) {
-            sysPlaySe(0x57);
+            buttonHelpSetPreset(0x57);
             u32 index = resourceRunOperationIfUnblocked(&unite->inheritanceA.skillList) + listCursorGetRowIfUnblocked(&unite->inheritanceA.skillList);
             skillHelpUpdateAttributeAndTarget(unite->inheritanceA.skills[index]);
             menuSetModeAndResetTransitions(0xF);
         }
         break;
     case 0x13:
-        sysPlaySe(0x5F);
+        buttonHelpSetPreset(0x5F);
         if (unite->returnState.helpAvailable != 0) {
             buttonHelpSelectSlot(2, 9, 0x44, 1);
             buttonHelpSelectSlot(3, 0, 0, 1);
@@ -112,13 +112,13 @@ void uniteMenuChangeState(u32 state, s32 rememberPrevious)
         break;
     case 0x1B:
         if (uniteRequest18Active(g_unite))
-            sysPlaySe(0xA0);
+            buttonHelpSetPreset(0xA0);
         else
-            sysPlaySe(0x5B);
+            buttonHelpSetPreset(0x5B);
         buttonHelpSetText(uniteHelpTextAt(1), 0xF4F4F4FF);
         break;
     case 0x1C:
-        sysPlaySe(0x5C);
+        buttonHelpSetPreset(0x5C);
         buttonHelpSetText(NULL, 0xF4F4F4FF);
         unite->returnState.helpShown = 1;
         break;

@@ -12,7 +12,7 @@ struct CecEdit {
     /* 0x18c */ s32 counter;
 };
 extern CecEdit *g_campCecEdit;
-void sysPlaySe(s32 sound);
+void buttonHelpSetPreset(s32 preset);
 void buttonHelpSetText(s32 index, u32 color);
 
 void campCecEditCancel(void)
@@ -23,7 +23,7 @@ void campCecEditCancel(void)
         edit->state = -1;
         edit->nextState = 17;
         edit->counter = 0;
-        sysPlaySe(228);
+        buttonHelpSetPreset(228);
         buttonHelpSetText(0, 0xf4f4f4ff);
     }
 }

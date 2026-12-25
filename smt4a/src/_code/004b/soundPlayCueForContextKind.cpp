@@ -7,17 +7,17 @@ struct SoundCueContext {
 extern "C" {
 bool gameFlagIsSet(u32);
 u8 gameDataFlagTestBit(u32);
-void sysPlaySe(u32);
+void buttonHelpSetPreset(u32);
 
 /* Plays the cue of kinds 4 and 3; returns whether `kind` was one of them. */
 static inline bool playSpecialCue(s16 kind)
 {
     if (kind == 4) {
-        sysPlaySe(0xEA);
+        buttonHelpSetPreset(0xEA);
         return true;
     }
     if (kind == 3) {
-        sysPlaySe(0xEB);
+        buttonHelpSetPreset(0xEB);
         return true;
     }
     return false;
@@ -27,18 +27,18 @@ void soundPlayCueForContextKind(const SoundCueContext* context)
 {
     if (gameFlagIsSet(0x40C) == 0) {
         if (!playSpecialCue(context->kind)) {
-            sysPlaySe(0x43);
+            buttonHelpSetPreset(0x43);
         }
         return;
     }
     if (gameDataFlagTestBit(0x76) == 0) {
         if (!playSpecialCue(context->kind)) {
-            sysPlaySe(0x43);
+            buttonHelpSetPreset(0x43);
         }
         return;
     }
     if (!playSpecialCue(context->kind)) {
-        sysPlaySe(0x45);
+        buttonHelpSetPreset(0x45);
     }
 }
 }

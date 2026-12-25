@@ -9,7 +9,7 @@
 #include "code/Code0029_Smt4.h"
 #include "gamedata/DataTable.h"
 #include "gamedata/UnitRecordAccess.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "script/ScriptEntryLookup.h"
 #include "script/scrScriptProcess.h"
 #include "status/StatusCamera.h"

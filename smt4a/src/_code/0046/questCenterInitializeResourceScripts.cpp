@@ -6,7 +6,7 @@
 
 extern "C" {
 void messageSetMode(s32);
-void sysPlaySe(s32);
+void buttonHelpSetPreset(s32);
 void pickObjStart(PickObjectResources *, const char *);
 void titleSetSlotValueState2(s32, s32);
 
@@ -23,7 +23,7 @@ void questCenterInitializeResourceScripts(PickObjectResources *work)
             messageMainRequestBanner();
             messageSetMode(1);
             messageMainClearBannerRequest();
-            sysPlaySe(0x92);
+            buttonHelpSetPreset(0x92);
             pickObjStart(work, "qc_startEvent");
             work->state = 15;
             work->phase = 0;

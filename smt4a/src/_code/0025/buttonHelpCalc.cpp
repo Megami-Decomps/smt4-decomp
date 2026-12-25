@@ -9,7 +9,7 @@ extern "C" {
 
 void FUN_0031879c(void);
 void FUN_001a90e0(u8 *help);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 
 /* Per-frame update of the button help: runs the current state (1 opens, 2 idles, 3 closes), applies
  * a preset that was waiting and the queued selections, then advances the frame counter. */
@@ -70,7 +70,7 @@ s32 buttonHelpCalc(u32 job)
         break;
     }
     if (g_buttonHelp.pending >= 0) {
-        sysPlaySe(g_buttonHelp.pending & 0xffff);
+        buttonHelpSetPreset(g_buttonHelp.pending & 0xffff);
         if (g_buttonHelp.pending < 0) {
             for (s32 i = 0; i < 6; i++) {
                 if (g_buttonHelpQueuedKinds[i] >= 0) {

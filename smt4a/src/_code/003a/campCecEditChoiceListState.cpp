@@ -27,7 +27,7 @@ bool slideFadeWindowStep(StateAtF4 *window, s32 opening);
 u32 padButtonIsPressed(u32 button);
 u32 buttonHelpIsActionActive(u32 action);
 void msgWindowReset(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 u32 sysPlayVoice(u32 id); // declcheck: local (declared in the large map's header)
 s32 progressUnlockFindNthEarnedIndex(s32 nth);
 u16 dataTableGetEntryValue(u32 index);
@@ -269,7 +269,7 @@ s32 campCecEditChoiceListState(StateAtF4 *edit)
             edit->followingPhase = 5;
             edit->phase = 2;
             leftIndex = startIndex;
-            sysPlaySe(228);
+            buttonHelpSetPreset(228);
             sysPlayVoice(0x100020e);
         } else if (padButtonIsPressed(1) || buttonHelpIsActionActive(2)) {
             /* Cancelled: put the card's value back and close the list. */

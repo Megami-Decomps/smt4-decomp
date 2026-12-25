@@ -28,7 +28,7 @@ struct TitleMainView {
 
 extern "C" {
 extern TitleMainView g_titleMain;
-s32 sysPlaySe(s32 soundId);
+s32 buttonHelpSetPreset(s32 preset);
 void frameTransitionSetMode(s32 mode);
 u16 ifTouchRegionAddRequested(u32 group, u32 entry);
 
@@ -45,7 +45,7 @@ void FUN_003ca7d8(void)
     TitleStateView* state = g_titleMain.unk04;
     state->unk40 = 0.0f;
     state->unk44 = 0.0f;
-    sysPlaySe(0xA1);
+    buttonHelpSetPreset(0xA1);
     state->unk50 = ifTouchRegionAddRequested(9, 0x27);
     state->unk52 = ifTouchRegionAddRequested(9, 0x28);
     state->unk54 = ifTouchRegionAddRequested(9, 0x29);

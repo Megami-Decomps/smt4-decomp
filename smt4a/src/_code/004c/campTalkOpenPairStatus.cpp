@@ -24,7 +24,7 @@ void statusPanelSetOpen(s32 open);
 s32 soundChannelRequestIfEnabled(s32 a, s32 b, s32 c);
 void statusPanelClose(void);
 void buttonHelpSetText(u32 a, u32 color);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 static const char s_devilMessagePathFormat[] = "battle/DevilMsg/%s.mbm";
 
 /* devilGetVoiceCategory's body (inlined.txt: ldrb r0, [r0, #56]): the demon's talk tone. */
@@ -92,11 +92,11 @@ void campTalkOpenPairStatus(CampTalkWork *scene)
     statusPanelClose();
     buttonHelpSetText(0, 0xF4F4F4FF);
     if (pair->values[TALK_PAIR_SKILL_ID] != 0 && pair->values[TALK_PAIR_SECOND_SKILL_ID] != 0) {
-        sysPlaySe(106);
+        buttonHelpSetPreset(106);
         scene->step = 0;
         scene->workflowState = 5;
     } else {
-        sysPlaySe(108);
+        buttonHelpSetPreset(108);
         scene->step = 0;
         scene->workflowState = 6;
     }

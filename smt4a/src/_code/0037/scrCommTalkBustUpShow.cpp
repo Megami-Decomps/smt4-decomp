@@ -13,7 +13,7 @@ void scrWorkSetValue(s32 index, u32 value);
 void scrSetResult(s32 result);
 void scrCommMessageSetMode(s32 mode);
 void messageSlotSet(s32 slot);
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 void eventTexSetFlag(s32 value);
 void bustupCutAnimSetFlag(s32 value);
 void btlTalkBustUpCreate(void);
@@ -81,7 +81,7 @@ u32 scrCommTalkBustUpShow(void)
 
             scrCommMessageSetMode(-1);
             messageSlotSet(0);
-            sysPlaySe(146);
+            buttonHelpSetPreset(146);
             scrWorkGetValue(3);
             eventTexSetFlag(1);
             bustupCutAnimSetFlag(1);

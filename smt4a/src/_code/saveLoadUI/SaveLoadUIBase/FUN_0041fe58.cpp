@@ -116,7 +116,7 @@ void sysMemClear(void *block, u32 size);
 void paramsClearPacket(void *packet);
 
 u8 saveLoadProcessGetState(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void gridNavigationConfigure(void *list, s32 count, s32 rows, s32 columns, s32 a, s32 b);
 void flaggedEntrySetValueA(void *list, s32 value);
 void scrollOwnerSetValue(void *list, s32 value);
@@ -177,7 +177,7 @@ void FUN_0041fe58(SaveLoadUI *ui, s32 isLoad, u8 option)
     ui->processState = saveLoadProcessGetState();
     ui->mode = 2;
     ui->unk300 = 0;
-    sysPlaySe(0xAA);
+    buttonHelpSetPreset(0xAA);
     ui->scrollRange = 0;
     saveLoadUiRebuildTouchRegions(reinterpret_cast<SaveSlotHeaderWork *>(ui), 1);
     s32 cursor = g_saveLoadUIBase.savedCursor;

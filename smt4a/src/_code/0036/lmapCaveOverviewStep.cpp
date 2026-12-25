@@ -21,7 +21,7 @@ void lmapCameraSetMode(s32 mode);
 void mapSelectContainingRegions(f32 x, f32 z);
 void FUN_002e364c(MapVector *position);
 
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 s32 padButtonIsPressed(u32 button);
 
 /* One frame of the map overview: eases the scene toward its target, then steps the entry,
@@ -46,7 +46,7 @@ void lmapCaveOverviewStep(void)
         g_lmapScene->pose.targetHeading = g_gameState.overviewHeading;
         lmapCameraSetMode(11);
         g_lmapView->contextMode = -2;
-        sysPlaySe(0xdd);
+        buttonHelpSetPreset(0xdd);
         mapIfApplyEntryRequest(1, g_gameState.overviewRecord);
         MapMarkerPosition marker = { g_gameState.overviewPosition.x, g_gameState.overviewPosition.y,
                                      g_gameState.overviewPosition.z };

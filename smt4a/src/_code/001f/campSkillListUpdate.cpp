@@ -55,7 +55,7 @@ void statusDisplayBindUnitRecord(SlotRecordA *record, s32 useBaseStats, u32 sele
 u8 buttonHelpScriptStart(u32 request);
 void buttonHelpSetText(const s8 *text, u32 color);
 u16 ifTouchGetButtonHelpValue(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void flagBanksResetPendingState(s32 overrideEnabled);
 void sortMenuAcquire(u32 owner, u8 option);
 }
@@ -219,7 +219,7 @@ extern "C" void campSkillListUpdate(void)
                     eventQueueAddUniqueIfValid(0x100021C);
                     buttonHelpScriptStart(0);
                     campChangeState(71);
-                    sysPlaySe(160);
+                    buttonHelpSetPreset(160);
                     gameGlobalsSetMenuOpenFlag(1);
                     break;
                 case 147:
@@ -235,7 +235,7 @@ extern "C" void campSkillListUpdate(void)
                     eventQueueAddUniqueIfValid(0x100021C);
                     buttonHelpScriptStart(4);
                     campChangeState(71);
-                    sysPlaySe(160);
+                    buttonHelpSetPreset(160);
                     gameGlobalsSetMenuOpenFlag(1);
                     break;
                 default:

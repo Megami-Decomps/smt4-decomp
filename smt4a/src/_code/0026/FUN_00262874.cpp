@@ -53,7 +53,7 @@ int uniteCreatePreviewModel(void);
 int itemApplyToParty(...);
 int btlQueuePressTurnChange(...); // declcheck: local (kept as drafted until this unit is rewritten)
 
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int partyPanelShowButtonHelp(void);
 int btlMenuSetMessageText(...);
 int statusPanelClose(void);
@@ -142,7 +142,7 @@ extern int btlMainIsRunning(void);
 extern int ifTouchGetSelectionMode(void);
 extern int uiSpriteSlideFromSide(int, unsigned int);
 extern int ifTouchGetButtonHelpValue(void);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: eventQueueAddUnique. */
 extern unsigned short recordGetScaledMaximum(int);
 extern unsigned int gameGetPlayerData(void);
@@ -1339,7 +1339,7 @@ LAB_00264384:
                         FUN_00230ac0(7,0xffffffff,0);
                         *(unsigned char *)(temp_v1 + 0xe8a) = 2;
                         if (*(char *)(temp_v1 + 0x9b4) != '\x12') {
-                          sysPlaySe(0x5f);
+                          buttonHelpSetPreset(0x5f);
                           *(unsigned int *)(temp_v1 + 0x20) = 0xb;
                           partyPanelChangeState(0x17,1);
                           FUN_0023b45c(0);
@@ -1355,7 +1355,7 @@ LAB_00264384:
                         temp_v4 = scrScriptProcessStartEntry(*(unsigned int *)(temp_v1 + 0x14),5);
                         if (temp_v4 != 0) {
                           partyPanelChangeState(0xd,1);
-                          sysPlaySe(0xa0);
+                          buttonHelpSetPreset(0xa0);
                         }
                       }
                     }
@@ -1758,7 +1758,7 @@ LAB_002654c8:
                         FUN_00230ac0(7,0xffffffff,0);
                         *(unsigned char *)(temp_v1 + 0xe8a) = 2;
                         if (*(char *)(temp_v1 + 0x9b4) != '\x12') {
-                          sysPlaySe(0x5f);
+                          buttonHelpSetPreset(0x5f);
                           *(unsigned int *)(temp_v1 + 0x20) = 0xb;
                           partyPanelChangeState(0x17,1);
                           FUN_0023b45c(0);
@@ -1774,7 +1774,7 @@ LAB_002654c8:
                         temp_v4 = scrScriptProcessStartEntry(*(unsigned int *)(temp_v1 + 0x14),5);
                         if (temp_v4 != 0) {
                           partyPanelChangeState(0xd,1);
-                          sysPlaySe(0xa0);
+                          buttonHelpSetPreset(0xa0);
                         }
                       }
                     }
@@ -1848,7 +1848,7 @@ LAB_002654dc:
               __aeabi_memset4(temp_v14 + 0x9c4,0x3c,0xffffffff);
               FUN_00230ac0(7,0xffffffff,0);
               partyPanelRefreshFusionAvailability();
-              sysPlaySe(0x5f);
+              buttonHelpSetPreset(0x5f);
               obj04Finish();
               FUN_0023b45c(0);
               gameGlobalsSetMenuOpenFlag(0);
@@ -1981,12 +1981,12 @@ LAB_002657e4:
       temp_v4 = ifTouchGetButtonHelpValue();
       if (temp_v4 != 199) {
         if (*(char *)(temp_v1 + 0x42) != '\0') {
-          sysPlaySe(199);
+          buttonHelpSetPreset(199);
         }
         if (temp_v4 == 0xc6) break;
       }
       if (*(char *)(temp_v1 + 0x42) == '\0') {
-        sysPlaySe(0xc6);
+        buttonHelpSetPreset(0xc6);
       }
     }
     break;
@@ -2143,7 +2143,7 @@ LAB_00265c00:
     temp_v14 = FUN_0035db94();
     if (((temp_v14 != 0) && (temp_v14 = FUN_002a7410(), temp_v14 == 0)) &&
        (temp_v14 = ifTouchGetButtonHelpValue(), temp_v14 != 0x5f)) {
-      sysPlaySe(0x5f);
+      buttonHelpSetPreset(0x5f);
     }
     temp_v14 = FUN_0022e714();
     if (temp_v14 == 0) {
@@ -2247,7 +2247,7 @@ LAB_002661cc:
               temp_v4 = scrScriptProcessStartEntry(*(unsigned int *)(temp_v1 + 0x14),4);
               if (temp_v4 != 0) {
                 partyPanelChangeState(0xd,1);
-                sysPlaySe(0xa0);
+                buttonHelpSetPreset(0xa0);
               }
               temp_v10 = 0x100020e;
               eventQueueAddUniqueIfValid(temp_v10);
@@ -2258,7 +2258,7 @@ LAB_002661cc:
           temp_v4 = scrScriptProcessStartEntry(*(unsigned int *)(temp_v1 + 0x14),3);
           if (temp_v4 != 0) {
             partyPanelChangeState(0xd,1);
-            sysPlaySe(0xa0);
+            buttonHelpSetPreset(0xa0);
           }
 LAB_002662a0:
           temp_v10 = 0x100020e;
@@ -2374,7 +2374,7 @@ LAB_00266760:
         }
       }
       buttonHelpGetValue();
-      sysPlaySe();
+      buttonHelpSetPreset();
       temp_v14 = *(int *)(temp_v1 + 0x24);
       temp_v10 = 1;
       partyPanelChangeState(temp_v14,temp_v10);

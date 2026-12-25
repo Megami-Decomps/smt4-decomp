@@ -13,7 +13,7 @@ extern "C" {
 extern CampCecViewA *g_campCecView;
 
 void taskCreateDraw(const char *name, s32 layer, u32 a, u32 b, void *callback, u32 c, u32 d, u32 parent);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void rt_aeabi_memclr(void *memory, u32 size);
 void FUN_00319aec(u32 value);
 s32 playerSummaryIsIncomplete(const CampCecMarkEntry *entry);
@@ -120,7 +120,7 @@ void campCecViewCreate(void)
         rt_aeabi_memclr(&view->rowSlides[i], sizeof(CampCecViewSlide));
         view->rowSlides[i].offset = CAMP_CEC_VIEW_SLIDE_START;
     }
-    sysPlaySe(0xB4);
+    buttonHelpSetPreset(0xB4);
     FUN_00319aec(0);
 }
 

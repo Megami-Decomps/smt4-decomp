@@ -14,7 +14,7 @@ struct ServiceShopState {
     /* 0x598 */ s32 state;
 };
 extern "C" {
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 s32 FUN_0034919c();
 void messageDismissNumericBanner(s32 mode);
 s32 tableGroupFindEntryIndex(void *table, const char *name);
@@ -50,7 +50,7 @@ extern "C" void priceMenuUpdateScripts(ServiceShopState *shop)
 {
     switch (shop->state) {
     case 0:
-        sysPlaySe(191);
+        buttonHelpSetPreset(191);
         if (FUN_0034919c()) messageDismissNumericBanner(0);
         shop->state = 3;
         serviceShopStartEntry(shop, DAT_00530cec);

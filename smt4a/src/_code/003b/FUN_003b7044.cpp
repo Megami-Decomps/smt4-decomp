@@ -3,7 +3,7 @@
 
 extern "C" {
 
-void sysPlaySe(s32 soundId);
+void buttonHelpSetPreset(s32 preset);
 s32 eventIsSkipping(void);
 u32 scrGetArg(s32 index);
 s32 scrGetCommandFrame(void);
@@ -31,7 +31,7 @@ u8 FUN_003b7044(void)
     result = uiQuestIsIdle();
     if (result != 0) {
         uiQuestClose();
-        sysPlaySe(0x92);
+        buttonHelpSetPreset(0x92);
         return 1;
     }
     return 0;

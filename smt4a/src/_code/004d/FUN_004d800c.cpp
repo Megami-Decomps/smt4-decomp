@@ -10,7 +10,7 @@
 extern "C" {
 static const char s_proTablePathFormat[] = "battle/event/%s/ProTable_%s.tbb";
 void *dataTableFileGetTable(void *file, s32 index);
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 }
 
 enum {
@@ -29,11 +29,11 @@ static __inline u32 btlEventStartScriptA(BattleEventAssetLoadState *event, BtlMa
     event->frames = 0;
     event->state = BTL_EVENT_A_RUN_SCRIPT;
     if (battle->stateFlags64.bits & g_btlEvent.pendingMask) {
-        sysPlaySe(BTL_EVENT_A_PENDING_CHANGE_SOUND);
+        buttonHelpSetPreset(BTL_EVENT_A_PENDING_CHANGE_SOUND);
     }
     if (event->type == BTL_EVENT_A_PENDING_CHANGE_TYPE) {
         battle->stateFlags64.bits |= g_btlEvent.pendingMask;
-        sysPlaySe(BTL_EVENT_A_PENDING_CHANGE_SOUND);
+        buttonHelpSetPreset(BTL_EVENT_A_PENDING_CHANGE_SOUND);
     }
     return btlActionStepFinishPendingChanges(event, battle);
 }

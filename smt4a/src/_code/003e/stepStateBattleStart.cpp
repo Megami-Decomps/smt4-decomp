@@ -13,7 +13,7 @@ extern s32 pairedAvailabilityGetState(u32 index);
 extern void campCommonBgAcquire(void);
 extern void campButtonHelpAcquire(void);
 extern void commonBgStopChildAndBeginTransition(void);
-extern void sysPlaySe(u32 id);
+extern void buttonHelpSetPreset(u32 preset);
 extern void scrScriptProcessStartEntry(u32 job, s32 value);
 extern s32 scrRunOpcodesStub(u32 job);
 extern void campCommonBgRelease(void);
@@ -29,7 +29,7 @@ u32 stepStateBattleStart(StepState *step)
         campCommonBgAcquire();
         campButtonHelpAcquire();
         commonBgStopChildAndBeginTransition();
-        sysPlaySe(0xAB);
+        buttonHelpSetPreset(0xAB);
         scrScriptProcessStartEntry(step->job, 0);
         step->state = 8;
         if (scrRunOpcodesStub(step->job) == 2) {

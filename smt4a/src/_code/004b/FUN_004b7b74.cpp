@@ -43,7 +43,7 @@ extern "C" {
 s32 FUN_004ba698(FlaggedValueHolder *);
 void soundPlayCueForContextKind(MapMenuCompletionWork *);
 u16 flaggedValueHolderGetTotal(FlaggedValueHolder *);
-void sysPlaySe(u32);
+void buttonHelpSetPreset(u32);
 void *asdLoadFileSyncDefault(const char *);
 u32 tableGroupFindEntryIndex(void *, const char *);
 
@@ -72,7 +72,7 @@ void FUN_004b7b74(MapMenuCompletionWork *work)
     case 2:
         work->mode = 9;
         work->frame = 0;
-        sysPlaySe(0xa0);
+        buttonHelpSetPreset(0xa0);
         scrScriptProcessStartEntry(work->battleProcess,
             tableGroupFindEntryIndex(work->battleTable, "scr_sbq_sysbtl"));
         work->choice = 0;

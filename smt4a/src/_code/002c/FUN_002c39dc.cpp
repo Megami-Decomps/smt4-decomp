@@ -14,7 +14,7 @@ int scrollListSetSelectionTracked(...);
 int partyPanelPlaceInitialCursors(void);
 int slotPlacementAssignSlotPosition(...);
 
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int itemTableGetItemRecord(void);
 int gameGetSlotRecord(...);
 int skillDataFindById(void);
@@ -44,7 +44,7 @@ extern int g_partyPanel; /* 0x57f268 */
 extern unsigned int DAT_0057f270; /* 0x57f270 */
 extern unsigned int DAT_0057f274; /* 0x57f274 */
 
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: uiSpriteSetKeyframe. */
 /* Supplied declaration required: itemTableGetItemRecord. */
 /* Supplied declaration required: gameGetSlotRecord. */
@@ -520,7 +520,7 @@ LAB_002c4018:
     else {
       temp_v7 = 199;
     }
-    sysPlaySe(temp_v7);
+    buttonHelpSetPreset(temp_v7);
     break;
   case 0xc:
   case 0xd:

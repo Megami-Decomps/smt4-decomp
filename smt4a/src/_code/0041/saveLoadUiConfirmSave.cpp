@@ -22,7 +22,7 @@ extern "C" {
 
 void gameDataBlocksReleaseHold(u32 bits);
 void *gameDataBlocksGetTable(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void FUN_002299b0(u16 *save);
 void clockRecordStartSeconds(void);
 char *libc_strcpy(char *destination, const char *source); // declcheck: local (the shared header keeps the decompiler's word-pointer view)
@@ -61,7 +61,7 @@ void saveLoadUiConfirmSave(SaveSlotHeaderWork *ui)
             ui->flag0e = 0;
             ui->busy = 0;
             ui->flag0f = 0;
-            sysPlaySe(0xaa);
+            buttonHelpSetPreset(0xaa);
             return;
         }
         messageStateEndMode2();
@@ -121,7 +121,7 @@ void saveLoadUiConfirmSave(SaveSlotHeaderWork *ui)
         ui->flag0f = 1;
         ui->popupActive = 1;
         messageMainSetFlag(1);
-        sysPlaySe(0xa0);
+        buttonHelpSetPreset(0xa0);
     }
     if (ui->popupActive != 0 && objBStateAllowsAction() != 0) {
         ui->popupActive = 0;

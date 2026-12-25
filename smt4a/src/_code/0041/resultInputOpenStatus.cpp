@@ -23,7 +23,7 @@ void statusDownEnterStateOne();
 void scrScriptProcessStartEntry(u32, s32);
 void FUN_00333dc8(s32);
 s32 scrRunOpcodesStub(u32);
-void sysPlaySe(u32);
+void buttonHelpSetPreset(u32);
 
 /* Open player/saved-unit status, run the optional entry script and restore the caller's state. */
 u32 resultInputOpenStatus(ResultInputWork *work)
@@ -82,7 +82,7 @@ u32 resultInputOpenStatus(ResultInputWork *work)
         work->preparation.state = next;
         work->preparation.phase = 0;
         if (next == 5)
-            sysPlaySe(work->preparation.player ? 0x11D : 0x67);
+            buttonHelpSetPreset(work->preparation.player ? 0x11D : 0x67);
         break;
     }
     }

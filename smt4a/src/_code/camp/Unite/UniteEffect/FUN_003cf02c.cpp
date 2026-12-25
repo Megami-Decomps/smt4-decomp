@@ -23,7 +23,7 @@ int workOwnerRelease(...);
 int resourceReleaseReference(...);
 
 int padQueryLogicalKey(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int dataTable01GetRecordWithAocOverride(...);
 int ptrListRemoveClearOwner(...);
 int materialMergeApplyTextureTransform(...);
@@ -84,7 +84,7 @@ extern unsigned int demonGetRaceLabel(unsigned short, unsigned int);
 /* Supplied declaration required: padQueryLogicalKey. */
 /* Supplied declaration required: uiSpriteAdvanceAnimation. */
 /* Supplied declaration required: uiSpriteSlideFromSide. */
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: asdMemoryAllocTraced. */
 /* Supplied declaration required: dataTable01GetRecordWithAocOverride. */
 /* Supplied declaration required: asdMemFree. */
@@ -415,7 +415,7 @@ unsigned int FUN_003cf02c(void)
       temp_v6 = g_uniteEffectWork;
       if (*(char *)(temp_v2 + 0x20) != '\0') {
         scrScriptProcessStartEntry(*(unsigned int *)(temp_v2 + 0x338),0x11);
-        sysPlaySe(0x5a);
+        buttonHelpSetPreset(0x5a);
         temp_v6 = g_uniteEffectWork;
         *(unsigned int *)(g_uniteEffectWork + 4) = 4;
         *(unsigned int *)(temp_v6 + 8) = 0;
@@ -625,7 +625,7 @@ LAB_003cf9bc:
     libc_strcpy(temp_v17,temp_v5);
     scrSetStringSlot(0x10,temp_v17);
     scrScriptProcessStartEntry(*(unsigned int *)(temp_v2 + 0x338),0x10);
-    sysPlaySe(0x5a);
+    buttonHelpSetPreset(0x5a);
     btlTalkBustUpSetDemonTexture(*(unsigned short *)(temp_v2 + 0xc),1);
     btlTalkBustUpSetUnk2F4(1);
     temp_v6 = g_uniteEffectWork;

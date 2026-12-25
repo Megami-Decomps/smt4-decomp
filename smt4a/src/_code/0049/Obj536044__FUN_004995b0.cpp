@@ -28,7 +28,7 @@ extern "C" {
 u32 FUN_00148bb8(s32 id, s32 mode);
 bool statsTestFlag(u32 index);
 void statsSetFlag(u32 index, s32 enabled);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void equipmentMenuBuildVisibleCategories(Obj536044 *shop, s32 level); /* builds the shop's visible equipment categories */
 void shopSelectEntryStart(Obj536044 *shop, s32 kind);
 void uiSpriteBankApplyPreset(SpritePresetBank *bank, u32 preset);
@@ -118,7 +118,7 @@ void Obj536044::FUN_004995b0()
             statsSetFlag(sale, 1);
             startScript("shop_sale_open");
             scrRunOpcodesStub(controller);
-            sysPlaySe(0xA0);
+            buttonHelpSetPreset(0xA0);
             changeState(SHOP_STATE_SALE_NOTICE);
             return;
         }

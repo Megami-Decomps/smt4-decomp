@@ -8,7 +8,7 @@ void naviMainEnterState4IfActive(void);
 void commonBgStopChildAndBeginTransition(void);
 void commonBgReset(void);
 void sub68OwnerCall3(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 
 /* Changes the navi/background display mode only when the requested flag differs. */
 u32 FUN_0038ae58(void)
@@ -29,7 +29,7 @@ u32 FUN_0038ae58(void)
             g_gameState.menuOpen = 1;
             naviMainEnterState4IfActive();
             commonBgStopChildAndBeginTransition();
-            sysPlaySe(0x92);
+            buttonHelpSetPreset(0x92);
         }
     }
     return 1;

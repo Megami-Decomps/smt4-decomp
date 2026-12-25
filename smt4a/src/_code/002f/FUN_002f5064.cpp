@@ -5,7 +5,7 @@
 
 extern "C" {
 
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int eventQueueAddUnique(...);
 int gameGetPlayerData(void);
 int uiSpriteSelectAnim(...);
@@ -62,7 +62,7 @@ extern unsigned char LAB_00321c94; /* 0x321c94 */
 /* Supplied declaration required: qsort. */
 extern unsigned int demonGetRaceLabel(unsigned short, unsigned int);
 /* Supplied declaration required: uiSpriteAdvanceAnimation. */
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: eventQueueAddUnique. */
 /* Supplied declaration required: dataTable01GetRecordWithAocOverride. */
 /* Supplied declaration required: gameGetPlayerData. */
@@ -344,7 +344,7 @@ LAB_002f56d4:
         temp_v2 = *(int *)(temp_v11 + 0x4574);
         if (temp_v2 == 0) {
           scrScriptProcessStartEntry(*(unsigned int *)(param_1 + 0x43ac),0);
-          sysPlaySe(0x67);
+          buttonHelpSetPreset(0x67);
           *(int *)(param_1 + 0x436c) = *(int *)(param_1 + 0x436c) + 1;
           *(unsigned int *)(param_1 + 0x437c) = 0;
           return;
@@ -354,13 +354,13 @@ LAB_002f56d4:
             return;
           }
           scrScriptProcessStartEntry(*(unsigned int *)(param_1 + 0x43ac),1);
-          sysPlaySe(0x67);
+          buttonHelpSetPreset(0x67);
           temp_v2 = 0xb;
         }
         else {
           FUN_00333dc8(1);
           scrScriptProcessStartEntry(*(unsigned int *)(param_1 + 0x43ac),1);
-          sysPlaySe(0x67);
+          buttonHelpSetPreset(0x67);
           temp_v2 = 0x14;
         }
         *(int *)(param_1 + 0x436c) = temp_v2;

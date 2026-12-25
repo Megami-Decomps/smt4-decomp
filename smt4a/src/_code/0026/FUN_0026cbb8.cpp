@@ -31,7 +31,7 @@ int SBORROW4(...);
 
 int qsort(...);
 int uiSpriteAdvanceAnimation(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int buttonHelpTeardownSlots(void);
 int uiSpriteSelectAnim(...);
 int uiSpriteSetKeyframe(...);
@@ -84,7 +84,7 @@ extern int infoWinHasValue(void);
 /* Supplied declaration required: eventQueueAddUniqueIfValid. */
 /* Supplied declaration required: ifTouchRegionAddRequested. */
 extern int ifTouchGetButtonHelpValue(void);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 extern int gameGetPlayerData(void);
 /* Supplied declaration required: buttonHelpTeardownSlots. */
 /* Supplied declaration required: uiSpriteSelectAnim. */
@@ -371,7 +371,7 @@ void FUN_0026cbb8(int param_1)
           }
           *(unsigned int *)(param_1 + 0x436c) = 1;
           temp_v8 = 0xe3;
-          sysPlaySe(temp_v8);
+          buttonHelpSetPreset(temp_v8);
           return;
         }
         if (temp_v9 != 0x1e) {
@@ -586,7 +586,7 @@ LAB_0026e1e4:
         else {
           temp_v8 = 0x6d;
         }
-        sysPlaySe(temp_v8);
+        buttonHelpSetPreset(temp_v8);
         *(unsigned int *)(param_1 + 0x436c) = *(unsigned int *)(param_1 + 0x4370);
       }
       else {
@@ -635,7 +635,7 @@ LAB_0026e1e4:
       scrScriptProcessStartEntry(*(unsigned int *)(param_1 + 0x43a0),3);
       *(unsigned int *)(param_1 + 0x436c) = 0x14;
       temp_v8 = 0xa0;
-      sysPlaySe(temp_v8);
+      buttonHelpSetPreset(temp_v8);
       return;
     }
   case 1:
@@ -894,14 +894,14 @@ LAB_0026e66c:
       temp_v9 = ifTouchGetButtonHelpValue();
       if (temp_v9 == 0xe3) {
         temp_v8 = 0x6d;
-        sysPlaySe(temp_v8);
+        buttonHelpSetPreset(temp_v8);
       }
     }
     else {
       temp_v9 = ifTouchGetButtonHelpValue();
       if (temp_v9 == 0x6d) {
         temp_v8 = 0xe3;
-        sysPlaySe(temp_v8);
+        buttonHelpSetPreset(temp_v8);
       }
     }
     temp_v28 = listCursorGetRowIfUnblocked(temp_v26);
@@ -955,7 +955,7 @@ LAB_0026e66c:
     if (temp_v9 - 1 <= temp_v28) {
       eventQueueAddUniqueIfValid(0x100020e);
       obj04Finish();
-      sysPlaySe(0x9c);
+      buttonHelpSetPreset(0x9c);
       temp_v8 = *(unsigned int *)(param_1 + 0x436c);
       *(unsigned int *)(param_1 + 0x436c) = 99;
       *(unsigned int *)(param_1 + 0x4370) = temp_v8;
@@ -1073,14 +1073,14 @@ LAB_0026d4c4:
       temp_v6 = ifTouchGetButtonHelpValue();
       if (temp_v6 == 0xe3) {
         temp_v8 = 0x6d;
-        sysPlaySe(temp_v8);
+        buttonHelpSetPreset(temp_v8);
       }
     }
     else {
       temp_v6 = ifTouchGetButtonHelpValue();
       if (temp_v6 == 0x6d) {
         temp_v8 = 0xe3;
-        sysPlaySe(temp_v8);
+        buttonHelpSetPreset(temp_v8);
       }
     }
     temp_v6 = listCursorGetRowIfUnblocked(temp_v30);

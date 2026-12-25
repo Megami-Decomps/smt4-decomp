@@ -17,7 +17,7 @@ s32 scrScriptProcessStartEntry(u32 script, u32 entry);
 const char *dataFindKindRecordWithAocOverrides(u32 textId, s32 mode);
 char *libc_strcpy(char *destination, const char *source);
 void entryTableResetAndInit(s32 type, u32 message, s32 argument, s32 flags);
-void sysPlaySe(s32 sound);
+void buttonHelpSetPreset(s32 preset);
 void FUN_003d474c();
 
 // Accept the highlighted quest and enter its normal or special-script confirmation flow.
@@ -51,7 +51,7 @@ void FUN_0021a4b0()
         if (!scrScriptProcessStartEntry(quest->acceptance.script, 3))
             return;
     }
-    sysPlaySe(0xa0);
+    buttonHelpSetPreset(0xa0);
     FUN_003d474c();
     uiQuestEnterMenuState(g_uiQuest, 12);
 }

@@ -4,7 +4,7 @@
 
 extern "C" {
 void ifTouchRegionRemove();
-void sysPlaySe(s32 sound);
+void buttonHelpSetPreset(s32 preset);
 void __aeabi_memset4(void *destination, u32 size, u32 value);
 void scrScriptProcessStartEntry(void *process, s32 entry);
 void obj04Finish();
@@ -50,7 +50,7 @@ void stateSetterEnterState(void *object, s32 nextState)
             ++entry->regionCount;
         }
         if (previousState != 4 && previousState != 5) {
-            sysPlaySe(entry->sound);
+            buttonHelpSetPreset(entry->sound);
         }
         scrScriptProcessStartEntry(entry->process, 0);
     }

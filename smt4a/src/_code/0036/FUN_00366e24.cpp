@@ -10,7 +10,7 @@ int mapSetSceneState(unsigned int);
 
 int soundVolumeSettingSet(...);
 int messageVoiceBankGet(void);
-int sysPlaySe(int);
+int buttonHelpSetPreset(int);
 int libm_cosf(void); // declcheck: local (romwright prototype; the shared declaration in util/TrigF32.h does not compile here: too few arguments in function call)
 int libm_sinf(void); // declcheck: local (decompiler placeholder; its calls do not fit the real libm_sinf(f32))
 int mapIfApplyEntryRequest(int, unsigned int);
@@ -47,7 +47,7 @@ extern unsigned char DAT_005f185a; /* 0x5f185a */
 extern unsigned int soundVolumeSettingGet(void);
 /* Supplied declaration required: messageVoiceBankGet. */
 extern int padButtonIsPressed(unsigned int);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: libm_cosf. */
 /* Supplied declaration required: libm_sinf. */
 /* Supplied declaration required: mapIfApplyEntryRequest. */
@@ -234,7 +234,7 @@ void FUN_00366e24(void)
         *(unsigned int *)(temp_v2 + 0x50) = DAT_005f16bc;
         lmapCameraSetMode(0xc);
         *(unsigned int *)(g_lmapView + 0xb0) = 0xfffffffd;
-        sysPlaySe(0xdd);
+        buttonHelpSetPreset(0xdd);
         mapIfApplyEntryRequest(1,DAT_005f16ac);
         libm_sinf();
         libm_cosf();

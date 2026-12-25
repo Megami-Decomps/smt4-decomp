@@ -5,7 +5,7 @@ extern "C" {
 
 s32 jobIsValid(u32 job);
 void jobStop(u32 job, s32 flags);
-void sysPlaySe(u32 se);
+void buttonHelpSetPreset(u32 preset);
 void bgmFadeOut(s32 frames);
 void bgmReleaseStopped(void);
 s32 uniteSoundRequest(void);
@@ -33,7 +33,7 @@ void uniteReleaseExit(void)
         }
         break;
     case 3:
-        sysPlaySe(unite->exitSe);
+        buttonHelpSetPreset(unite->exitSe);
         break;
     }
     jobStop(g_engineCleanupOwner.instance->job, 0);

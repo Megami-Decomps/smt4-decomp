@@ -44,7 +44,7 @@ public:
 
 extern "C" {
 extern struct { u32 unk0; s32 selected; } g_animatedPageSelection;
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 void uiSpriteBankApplyPreset(SpritePresetBank *bank, u32 preset);
 u32 slotRecordFindById(u16 id);
 void FUN_0032d0c8(s32 a, s32 b, u16 id, const void *record);
@@ -79,7 +79,7 @@ void Obj55c89c::confirm()
         } else {
             messageSetActiveMode(1);
         }
-        sysPlaySe(0x2F);
+        buttonHelpSetPreset(0x2F);
         u8 detail[300];
         unitRecordBuildFromSave((u16)id, detail);
         if (compendiumEntryIsRegistered((u16)id) != 0) {
@@ -90,7 +90,7 @@ void Obj55c89c::confirm()
     } else {
         menu->confirmed = 1;
         s16 id = (s16)list[flaggedValueHolderGetTotal(menu->holder())].itemId;
-        sysPlaySe(0x4E);
+        buttonHelpSetPreset(0x4E);
         FUN_0032d0c8(0, 1, id, (const void *)slotRecordFindById(id));
     }
     uiSpriteBankApplyPreset(menu->sprites(), 8);

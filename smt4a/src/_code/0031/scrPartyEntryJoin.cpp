@@ -10,7 +10,7 @@ extern void uiQuestCreate(void);
 extern void FUN_003a7c3c(u32 id);
 extern s32 stateHolder4IsZero2(void);
 extern void uiQuestClose(void);
-extern void sysPlaySe(s32 id);
+extern void buttonHelpSetPreset(s32 preset);
 
 /* Script command: adds the party entry named by the argument and, once the state holder is idle,
  * plays the join sound. Returns 1 when finished, 0 to run again. */
@@ -28,7 +28,7 @@ s32 scrPartyEntryJoin(void)
     }
     if (stateHolder4IsZero2() != 0) {
         uiQuestClose();
-        sysPlaySe(0x92);
+        buttonHelpSetPreset(0x92);
         return 1;
     }
     return 0;

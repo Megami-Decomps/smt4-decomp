@@ -21,7 +21,7 @@ u32 FUN_0013cae4(s32 category, u32 sound)
     } else {
         BtlMainStateA* battle = btlGetMainState();
         if (battle != NULL) {
-            BtlUnitDataA* identity = btlFindEntryBlockByMemberId(battle, battle->motionGroup.group);
+            BtlUnitDataA* identity = btlFindEntryBlockByMemberId(battle, battle->talkResult.enemyId);
             if (identity != NULL) {
                 FUN_0015f490(identity->id, sound, 1.0f, 1, 0);
             }

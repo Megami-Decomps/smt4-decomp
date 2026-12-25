@@ -23,7 +23,7 @@ extern NavigationFeedbackFlags DAT_005f19fc;
 void commonBgReset(void);
 void commonBgStopChildAndBeginTransition(void);
 void buttonHelpTeardownSlots(void);
-void sysPlaySe(s32 sound);
+void buttonHelpSetPreset(s32 preset);
 void uiPlayGatedActionFeedback(void);
 
 /* Refreshes map background state and chooses navigation feedback after tearing down button help. */
@@ -51,22 +51,22 @@ void naviRefreshBackgroundAndFeedback(NavigationFeedbackRequest *request)
             s32 mode = settings->naviFeedbackMode;
             if (mode == 0) {
                 buttonHelpTeardownSlots();
-                sysPlaySe(0x10A);
+                buttonHelpSetPreset(0x10A);
                 return;
             }
             if (mode == 1 || mode == 2) {
                 buttonHelpTeardownSlots();
-                sysPlaySe(0xF6);
+                buttonHelpSetPreset(0xF6);
                 return;
             }
             return;
         }
         if (DAT_005f19fc.ready != 0 && FUN_00384cf4() == 0) {
             buttonHelpTeardownSlots();
-            sysPlaySe(0x114);
+            buttonHelpSetPreset(0x114);
             return;
         }
-        sysPlaySe(0xF5);
+        buttonHelpSetPreset(0xF5);
     }
 }
 }

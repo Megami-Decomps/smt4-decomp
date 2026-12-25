@@ -2,7 +2,7 @@
 
 extern "C" {
 
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 s32 scrRunOpcodesStub(u32 handle);
 s32 gameGlobalsSetMenuOpenFlag(s32 value);
 s32 scrScriptProcessStartEntry(u32 handle, s32 request);
@@ -28,7 +28,7 @@ u32 uniteStartOrQueueRequest(s32 request)
                     }
                 } else {
                     gameGlobalsSetMenuOpenFlag(1);
-                    sysPlaySe(0xA0);
+                    buttonHelpSetPreset(0xA0);
                 }
                 record->scriptA.pendingRequest = 0xFFFFFFFF;
                 record->request = request;

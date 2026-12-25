@@ -19,7 +19,7 @@ void statusDownSwitchTab(s32 a);
 void objBMarkAndInit20D4(void);
 void stateHolderMarkAndInit2588(void);
 void campButtonHelpAcquire(void);
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 void buttonHelpSetText(s32 a, u32 color);
 
 /* Moves the scene to `state` with its counters cleared. */
@@ -67,7 +67,7 @@ void arousalSkillSceneStart(s32 mode, u32 id)
     objBMarkAndInit20D4();
     stateHolderMarkAndInit2588();
     campButtonHelpAcquire();
-    sysPlaySe(244);
+    buttonHelpSetPreset(244);
     buttonHelpSetText(0, 0xF4F4F4FF);
     arousalSkillSceneEnter(scene, 1);
 }

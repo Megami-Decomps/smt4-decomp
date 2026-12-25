@@ -19,7 +19,7 @@
 #include "AsdSDK/Source/Sys/Gx/AsdGxCommandList.h"
 #include "shard/W6_W6Match1_BgmRequestChannel.h"
 #include "shard/W6_W6Match2_FormattedTextSource.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "shard/W6_W6Match2_EntrySequence.h"
 #include "code/Code0021_Smt4.h"
 #include "code/Code002d_Smt4.h"

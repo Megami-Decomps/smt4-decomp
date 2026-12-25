@@ -9,7 +9,7 @@ extern s32 uiQuestCreate(void);
 extern s32 uiQuestOpenDetails(u32 id);
 extern s32 uiQuestIsIdle(void);
 extern s32 uiQuestClose(void);
-extern s32 sysPlaySe(s32 preset);
+extern s32 buttonHelpSetPreset(s32 preset);
 
 /* Script command with a u16 argument: on its first frame it runs gameFlagSlotAdvanceCounter and, unless
  * eventIsSkipping reports one, starts uiQuestOpenDetails. Returns 0 while uiQuestIsIdle says nothing is
@@ -30,7 +30,7 @@ u32 FUN_0031e644(void)
         return 0;
     }
     uiQuestClose();
-    sysPlaySe(0x92);
+    buttonHelpSetPreset(0x92);
     return 1;
 }
 

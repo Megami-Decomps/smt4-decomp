@@ -33,8 +33,8 @@ u32 FUN_003a969c()
         s32 written = 0;
         for (s32 index = 0; index < 4; ++index) {
             BtlCombatantEntryA *entry = &btlGetMainState()->entries[index];
-            if ((entry->flags & g_btlMessageFlagMasks.required) &&
-                !(entry->flags & g_btlMessageFlagMasks.excluded) && entry->ids[0] >= 0) {
+            if ((entry->flags & g_btlMessageFlagMasks.entryPresent) &&
+                !(entry->flags & g_btlMessageFlagMasks.entryDown) && entry->ids[0] >= 0) {
                 BattleRosterRecordA *record = &battle->roster[entry->ids[0]];
                 btlReflectQueueParameterTargetWithFollowup(written << 3, 0, record, effect, message, index << 3, -1);
                 s32 parameter = record->combatant.parameterIndex;

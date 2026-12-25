@@ -18,7 +18,7 @@ void btlQueueDuplicateSuppressedAction(s32 id, s32 target, u32 value);
 
 void btlActionMarkRandomStatusTarget(BtlMainStateA **context, u32 status);
 
-void *btlTalkGetTableSection0(BtlTalkA *talk);
+void *btlTalkGetQuestions(BtlTalkA *talk);
 
 void btlStageResetAndClearCameraFlag(BtlStageWork *work);
 

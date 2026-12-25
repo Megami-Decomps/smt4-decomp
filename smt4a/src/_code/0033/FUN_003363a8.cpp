@@ -10,7 +10,7 @@ namespace {
 }
 extern "C" {
 s32 ifTouchGetButtonHelpValue();
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 void buttonHelpSetText(s32 layer, u32 color);
 void FUN_0020acd8(BtlUiObjCA *panel, u32 selection, u32 mode);
 void btlCommandMenuEnterMode(BtlUiObjCA *panel, s32 state, s32 enabled);
@@ -57,7 +57,7 @@ void FUN_003363a8(BtlUiObjCA *panel, u32 selection, s8 first, u32 second)
         buttonHelpSetText(0, 0xF4F4F4FF);
         btlCommandMenuEnterMode(panel, 0x28, 1);
         if (ifTouchGetButtonHelpValue() != 0x3F && btlScriptUnitHasFlags(btlGetMainState()) != 0)
-            sysPlaySe(0x3F);
+            buttonHelpSetPreset(0x3F);
         return;
     }
     if (work->mode == 0x17) {

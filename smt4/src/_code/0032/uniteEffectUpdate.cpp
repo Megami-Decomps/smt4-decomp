@@ -11,7 +11,7 @@
 #include "code/Code0021_Smt4.h"
 #include "code/Code0024_Smt4.h"
 #include "gamedata/GameDataAccess_VariantF.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "script/scrScriptProcess.h"
 #include "shard/W6_W6Match5_DevilSort.h"
 #include "sys/RuntimeObjects.h"

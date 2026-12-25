@@ -39,7 +39,7 @@ void scrollListSetSelectionTracked(GridNavigation *list, s32 row); // declcheck:
 void scrollOwnerSelectIndex(GridNavigation *list, s32 column);
 s32 gameGetMode(void);
 s32 padQueryLogicalKey(s32 key, s32 mode);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void statusPanelSetOpen(s32 open);
 u32 itemApplyPercentageHpHeal(PartySlotA *target, u32 itemId, s32 checkOnly);
 s32 tableGroupFindEntryIndex(TableGroupHeader *table, const char *name);
@@ -93,7 +93,7 @@ void partnerMenuUpdateList(PartnerSelectMenu *menu)
             partnerMenuShowSelectedStatus(menu);
             s32 selectedSlot = menu->slots[menu->selected];
             s32 currentSlot = menu->slots[menu->current];
-            sysPlaySe(selectedSlot == currentSlot ? PARTNER_SE_CURRENT : PARTNER_SE_CURSOR);
+            buttonHelpSetPreset(selectedSlot == currentSlot ? PARTNER_SE_CURRENT : PARTNER_SE_CURSOR);
         } else if (padQueryLogicalKey(0, 1) != 0 || touchMode == TOUCH_MODE_DECIDE) {
             if (menu->mode == PARTNER_MENU_MODE_ITEM) {
                 PartySlotA *unit = partyGetSlot((u16)menu->slots[menu->selected]);
@@ -112,7 +112,7 @@ void partnerMenuUpdateList(PartnerSelectMenu *menu)
                 return;
             }
             eventQueueAddUniqueIfValid(PARTNER_SE_DECIDE);
-            sysPlaySe(PARTNER_SE_CHANGE);
+            buttonHelpSetPreset(PARTNER_SE_CHANGE);
             FUN_0035d03c(1);
             gameGlobalsSetMenuOpenFlag(1);
             menu->state = PARTNER_MENU_STATE_SCRIPT;

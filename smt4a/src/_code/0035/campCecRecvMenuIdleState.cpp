@@ -26,7 +26,7 @@ struct CampCecFlagGlobals {
 };
 extern "C" {
 MarkPresenceRecord *gameDataGetMarkEntry(s32 index);
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 void messageBannerInitCounter(s32 enabled, s32 mode);
 void messageRestoreBanner();
 u32 FUN_003ba65c(void *controls);
@@ -52,7 +52,7 @@ extern "C" s32 campCecRecvMenuIdleState(CampCecMenuState *work)
             }
         }
         if (count == 0) {
-            sysPlaySe(62);
+            buttonHelpSetPreset(62);
             work->state = 8;
         } else {
             work->state = 5;

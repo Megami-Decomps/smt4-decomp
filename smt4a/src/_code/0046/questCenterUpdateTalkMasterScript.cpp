@@ -25,7 +25,7 @@ struct QuestTalkWork {
 };
 
 extern "C" {
-void sysPlaySe(s32 sound);
+void buttonHelpSetPreset(s32 preset);
 void asdLoadFileAsyncSimple(const char *path, void **output, s32 flags);
 u32 tableGroupFindEntryIndex(void *table, const char *name);
 f32 candidateGetPreferredValue(QuestTalkActor *actor);
@@ -35,7 +35,7 @@ void questCenterUpdateTalkMasterScript(QuestTalkWork *work)
 {
     switch (work->step) {
     case 0:
-        sysPlaySe(0xa5);
+        buttonHelpSetPreset(0xa5);
         if (work->bytecode == NULL) {
             asdLoadFileAsyncSimple("quest_center/talkMaster/qc_talkMaster.bf", &work->bytecode, 0);
         }

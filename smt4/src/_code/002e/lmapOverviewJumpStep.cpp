@@ -10,7 +10,7 @@
 #include "map/MapIfGlobals.h"
 #include "map/MapVector.h"
 #include "game/GameState.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "sys/RuntimeObjects.h"
 #include "shard/W6_W6Match2_ScrollList.h"
 #include "util/TrigF32.h"

@@ -32,7 +32,7 @@ int SBORROW4(...);
 
 int uiSpriteAdvanceAnimation(...);
 int ifTouchRegionAddRequested(int, int);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int uiSpriteSetKeyframe(...);
 int uiSpriteSetImageKeyframe(...);
 int asdMemFree(...);
@@ -55,7 +55,7 @@ extern int gameDataBlocksGetSaveData(void);
 /* Supplied declaration required: uiSpriteAdvanceAnimation. */
 /* Supplied declaration required: eventQueueAddUniqueIfValid. */
 /* Supplied declaration required: ifTouchRegionAddRequested. */
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: uiSpriteSelectAnim. */
 /* Supplied declaration required: uiSpriteSetKeyframe. */
 /* Supplied declaration required: uiSpriteSetImageKeyframe. */
@@ -161,37 +161,37 @@ unsigned int uiQuestCalc(void)
     if (temp_v6 != 0x1d) {
       if (temp_v6 != 0x1c) {
         temp_v7 = 0x1a;
-        sysPlaySe(temp_v7);
+        buttonHelpSetPreset(temp_v7);
       }
       else {
         temp_v9 = *(int *)(g_uiQuest + 0x918);
         if (temp_v9 == 1) {
           temp_v7 = 0xec;
-          sysPlaySe(temp_v7);
+          buttonHelpSetPreset(temp_v7);
           temp_v7 = *(unsigned int *)(temp_v1 + 0xc);
           break;
         }
         if (temp_v9 != 2) {
           if (temp_v9 == 3) {
             if (*(int *)(g_uiQuest + 0x910) == 0) {
-              sysPlaySe(0xd8);
+              buttonHelpSetPreset(0xd8);
             }
             if (*(int *)(temp_v5 + 0x910) == 1) {
-              sysPlaySe(0xd9);
+              buttonHelpSetPreset(0xd9);
             }
             if (*(int *)(temp_v5 + 0x910) == 2) {
               temp_v7 = 0xda;
-              sysPlaySe(temp_v7);
+              buttonHelpSetPreset(temp_v7);
             }
           }
         }
         else {
           if (*(int *)(g_uiQuest + 0x910) == 0) {
-            sysPlaySe(0xed);
+            buttonHelpSetPreset(0xed);
           }
           if (*(int *)(temp_v5 + 0x910) == 1) {
             temp_v7 = 0xee;
-            sysPlaySe(temp_v7);
+            buttonHelpSetPreset(temp_v7);
           }
         }
       }
@@ -232,7 +232,7 @@ unsigned int uiQuestCalc(void)
       *(unsigned int *)(temp_v9 + 0x10) = 0;
       if (*(char *)(temp_v1 + 0x93e) != '\0') {
         buttonHelpGetValue();
-        sysPlaySe();
+        buttonHelpSetPreset();
       }
     }
     *(int *)(temp_v1 + 0x10) = *(int *)(temp_v1 + 0x10) + 1;
@@ -277,28 +277,28 @@ unsigned int uiQuestCalc(void)
           temp_v5 = *(int *)(g_uiQuest + 0x918);
           if (temp_v5 == 1) {
             temp_v7 = 0xec;
-            sysPlaySe(temp_v7);
+            buttonHelpSetPreset(temp_v7);
           }
           else if (temp_v5 != 2) {
             if (temp_v5 == 3) {
               if (*(int *)(g_uiQuest + 0x910) == 0) {
-                sysPlaySe(0xd8);
+                buttonHelpSetPreset(0xd8);
               }
               if (*(int *)(temp_v9 + 0x910) == 1) {
-                sysPlaySe(0xd9);
+                buttonHelpSetPreset(0xd9);
               }
               if (*(int *)(temp_v9 + 0x910) == 2) {
-                sysPlaySe(0xda);
+                buttonHelpSetPreset(0xda);
               }
             }
           }
           else {
             if (*(int *)(g_uiQuest + 0x910) == 0) {
-              sysPlaySe(0xed);
+              buttonHelpSetPreset(0xed);
             }
             if (*(int *)(temp_v9 + 0x910) == 1) {
               temp_v7 = 0xee;
-              sysPlaySe(temp_v7);
+              buttonHelpSetPreset(temp_v7);
             }
           }
         }
@@ -470,7 +470,7 @@ unsigned int uiQuestCalc(void)
     temp_v5 = listCursorGetRowIfUnblocked(temp_v1 + 0x9ac);
     temp_v4 = (unsigned int)*(unsigned short *)(temp_v1 + (temp_v5 + temp_v9) * 2 + 0xad6);
     questDataGetRecord();
-    sysPlaySe(0xe4);
+    buttonHelpSetPreset(0xe4);
     temp_v9 = rosterHasLeader();
     if (temp_v9 != 0) {
       temp_v9 = scrScriptProcessStartEntry(*(unsigned int *)(temp_v1 + 0x8fc),2);
@@ -665,7 +665,7 @@ joined_r0x002167bc:
       return 0;
     }
     buttonHelpGetValue();
-    sysPlaySe();
+    buttonHelpSetPreset();
     temp_v7 = 0;
     break;
   case 0x14:
@@ -898,7 +898,7 @@ joined_r0x002167bc:
       return 0;
     }
     buttonHelpGetValue();
-    sysPlaySe();
+    buttonHelpSetPreset();
     temp_v7 = 0;
     break;
   case 0x1a:

@@ -31,7 +31,7 @@ int skillChooseRandomFlaggedSlot(void);
 int VectorFloatToUnsigned(double, int);
 int VectorUnsignedToFloat(...);
 
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int buttonHelpSetText(...);
 int statusPanelClose(void);
 int scrScriptProcessStartEntry(...);
@@ -182,7 +182,7 @@ extern unsigned int demonGetRaceLabel(unsigned short, unsigned int);
 /* Supplied declaration required: eventQueueAddUniqueIfValid. */
 /* Supplied declaration required: dataTable25FindById. */
 /* Supplied declaration required: uiSpriteSlideFromSide. */
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: buttonHelpTransitionPresetFlags. */
 /* Supplied declaration required: eventQueueAddUnique. */
 /* Supplied declaration required: dataTable01GetRecordWithAocOverride. */
@@ -1725,7 +1725,7 @@ joined_r0x002075ac:
         }
         else {
           FUN_0034a968();
-          sysPlaySe(0xe2);
+          buttonHelpSetPreset(0xe2);
           *(int *)(temp_v6 + 0x436c) = *(int *)(temp_v6 + 0x436c) + 1;
           *(unsigned int *)(temp_v6 + 0x7f54) = 2;
           FUN_00333dc8(0);
@@ -1792,7 +1792,7 @@ joined_r0x002075ac:
       scrScriptProcessStartEntry(*(unsigned int *)(temp_v6 + 0x43ac),6);
       statusDownEnterStateSeven();
       FUN_00333dc8(0);
-      sysPlaySe(0x69);
+      buttonHelpSetPreset(0x69);
       temp_v7 = 6;
       *(int *)(temp_v6 + 0x436c) = temp_v7;
       break;
@@ -1918,7 +1918,7 @@ joined_r0x002075ac:
       temp_v7 = stateHolderStateIs8Or10();
       if (temp_v7 != 0) {
         obj04Finish();
-        sysPlaySe(0x9c);
+        buttonHelpSetPreset(0x9c);
         temp_v7 = 7;
         *(int *)(temp_v6 + 0x436c) = temp_v7;
       }
@@ -1948,13 +1948,13 @@ joined_r0x002075ac:
           *(unsigned int *)(temp_v6 + 0x436c) = 6;
           scrScriptProcessStartEntry(*(unsigned int *)(temp_v6 + 0x43ac),6);
           stateHolderEnterState7();
-          sysPlaySe(0x69);
+          buttonHelpSetPreset(0x69);
         }
         else {
           FUN_003b0744();
           *(unsigned int *)(temp_v6 + 0x436c) = 3;
           temp_v11 = 0x69;
-          sysPlaySe(temp_v11);
+          buttonHelpSetPreset(temp_v11);
         }
       }
     }
@@ -2014,7 +2014,7 @@ joined_r0x002075ac:
             else {
               FUN_00333dc8(1);
               obj04Finish();
-              sysPlaySe(0x9c);
+              buttonHelpSetPreset(0x9c);
               scrScriptProcessStartEntry(*(unsigned int *)(temp_v6 + 0x43a0),7);
               temp_v11 = sysPlayVoice(0x100020e);
               *(unsigned int *)(temp_v6 + 0x75d8) = temp_v11;
@@ -2027,7 +2027,7 @@ joined_r0x002075ac:
             if (temp_v7 != 0) {
               FUN_00333dc8(1);
               obj04Finish();
-              sysPlaySe(0x9c);
+              buttonHelpSetPreset(0x9c);
               scrScriptProcessStartEntry(*(unsigned int *)(temp_v6 + 0x43a0),8);
               temp_v11 = sysPlayVoice(0x100020f);
               *(unsigned int *)(temp_v6 + 0x75d8) = temp_v11;
@@ -2091,7 +2091,7 @@ joined_r0x002073c8:
                 *(unsigned int *)(temp_v6 + 0x436c) = 10;
                 temp_v11 = 0x67;
               }
-              sysPlaySe(temp_v11);
+              buttonHelpSetPreset(temp_v11);
             }
           }
           else {
@@ -2146,12 +2146,12 @@ joined_r0x002073c8:
           *(unsigned int *)(temp_v6 + 0x436c) = 2;
           scrScriptProcessStartEntry(*(unsigned int *)(temp_v6 + 0x43ac),8);
           temp_v11 = 0x6a;
-          sysPlaySe(temp_v11);
+          buttonHelpSetPreset(temp_v11);
           break;
         }
         *(unsigned int *)(temp_v6 + 0x436c) = 10;
         temp_v11 = 0x67;
-        sysPlaySe(temp_v11);
+        buttonHelpSetPreset(temp_v11);
       }
     }
     break;
@@ -2654,7 +2654,7 @@ LAB_00207d0c:
           break;
         }
         FUN_0034a968();
-        sysPlaySe(0xe2);
+        buttonHelpSetPreset(0xe2);
         *(int *)(temp_v6 + 0x436c) = *(int *)(temp_v6 + 0x436c) + 1;
         *(unsigned int *)(temp_v6 + 0x7f54) = 2;
         temp_v26 = dataTable0aSub0GetValueById(*(unsigned short *)(temp_v13 + 300));

@@ -24154,12 +24154,12 @@
     {
       "address": "0x1d2710",
       "file": "battle/btlTalk",
-      "function": "FUN_001d2710",
+      "function": "btlTalkCreate",
       "module": "_code",
-      "object": "build/obj/_code/battle/btlTalk/FUN_001d2710.o",
+      "object": "build/obj/_code/battle/btlTalk/btlTalkCreate.o",
       "size": 224,
-      "source": "src/_code/battle/btlTalk/FUN_001d2710.cpp",
-      "target": "orig/target/_code/battle/btlTalk/FUN_001d2710.o",
+      "source": "src/_code/battle/btlTalk/btlTalkCreate.cpp",
+      "target": "orig/target/_code/battle/btlTalk/btlTalkCreate.o",
       "thumb": false
     },
     {
@@ -38865,12 +38865,12 @@
     },
     {
       "address": "0x2451ac",
-      "function": "btlMainGetDataTable",
+      "function": "btlGetTalkTable",
       "module": "_code",
-      "object": "build/obj/_code/0024/btlMainGetDataTable.o",
+      "object": "build/obj/_code/0024/btlGetTalkTable.o",
       "size": 24,
-      "source": "src/_code/0024/btlMainGetDataTable.cpp",
-      "target": "orig/target/_code/0024/btlMainGetDataTable.o",
+      "source": "src/_code/0024/btlGetTalkTable.cpp",
+      "target": "orig/target/_code/0024/btlGetTalkTable.o",
       "thumb": false
     },
     {
@@ -63539,12 +63539,12 @@
     },
     {
       "address": "0x2cfc8c",
-      "function": "scrFlagBitIsSet",
+      "function": "scrComm_App_IsInstalled",
       "module": "_code",
-      "object": "build/obj/_code/002c/scrFlagBitIsSet.o",
+      "object": "build/obj/_code/002c/scrComm_App_IsInstalled.o",
       "size": 28,
-      "source": "src/_code/002c/scrFlagBitIsSet.cpp",
-      "target": "orig/target/_code/002c/scrFlagBitIsSet.o",
+      "source": "src/_code/002c/scrComm_App_IsInstalled.cpp",
+      "target": "orig/target/_code/002c/scrComm_App_IsInstalled.o",
       "thumb": false
     },
     {
@@ -63559,12 +63559,12 @@
     },
     {
       "address": "0x2cfce4",
-      "function": "FUN_002cfce4",
+      "function": "scrComm_Talk_ShowMessage",
       "module": "_code",
-      "object": "build/obj/_code/002c/FUN_002cfce4.o",
+      "object": "build/obj/_code/002c/scrComm_Talk_ShowMessage.o",
       "size": 36,
-      "source": "src/_code/002c/FUN_002cfce4.cpp",
-      "target": "orig/target/_code/002c/FUN_002cfce4.o",
+      "source": "src/_code/002c/scrComm_Talk_ShowMessage.cpp",
+      "target": "orig/target/_code/002c/scrComm_Talk_ShowMessage.o",
       "thumb": false
     },
     {
@@ -63589,12 +63589,12 @@
     },
     {
       "address": "0x2cfdd0",
-      "function": "scrBtlAddStockDemonToPartySlot",
+      "function": "scrComm_Battle_AddStockDemon",
       "module": "_code",
-      "object": "build/obj/_code/002c/scrBtlAddStockDemonToPartySlot.o",
+      "object": "build/obj/_code/002c/scrComm_Battle_AddStockDemon.o",
       "size": 248,
-      "source": "src/_code/002c/scrBtlAddStockDemonToPartySlot.cpp",
-      "target": "orig/target/_code/002c/scrBtlAddStockDemonToPartySlot.o",
+      "source": "src/_code/002c/scrComm_Battle_AddStockDemon.cpp",
+      "target": "orig/target/_code/002c/scrComm_Battle_AddStockDemon.o",
       "thumb": false
     },
     {
@@ -65238,12 +65238,12 @@
     },
     {
       "address": "0x2dba38",
-      "function": "FUN_002dba38",
+      "function": "scrComm_Item_AddCount",
       "module": "_code",
-      "object": "build/obj/_code/002d/FUN_002dba38.o",
+      "object": "build/obj/_code/002d/scrComm_Item_AddCount.o",
       "size": 108,
-      "source": "src/_code/002d/FUN_002dba38.cpp",
-      "target": "orig/target/_code/002d/FUN_002dba38.o",
+      "source": "src/_code/002d/scrComm_Item_AddCount.cpp",
+      "target": "orig/target/_code/002d/scrComm_Item_AddCount.o",
       "thumb": false
     },
     {
@@ -65408,12 +65408,12 @@
     },
     {
       "address": "0x2dc050",
-      "function": "FUN_002dc050",
+      "function": "scrComm_Item_GetCount",
       "module": "_code",
-      "object": "build/obj/_code/002d/FUN_002dc050.o",
+      "object": "build/obj/_code/002d/scrComm_Item_GetCount.o",
       "size": 28,
-      "source": "src/_code/002d/FUN_002dc050.cpp",
-      "target": "orig/target/_code/002d/FUN_002dc050.o",
+      "source": "src/_code/002d/scrComm_Item_GetCount.cpp",
+      "target": "orig/target/_code/002d/scrComm_Item_GetCount.o",
       "thumb": false
     },
     {
@@ -65448,23 +65448,23 @@
     },
     {
       "address": "0x2dc0b4",
-      "function": "FUN_002dc0b4",
+      "function": "scrComm_Item_ShowCount",
       "module": "_code",
-      "object": "build/obj/_code/002d/FUN_002dc0b4.o",
+      "object": "build/obj/_code/002d/scrComm_Item_ShowCount.o",
       "size": 24,
-      "source": "src/_code/002d/FUN_002dc0b4.cpp",
-      "target": "orig/target/_code/002d/FUN_002dc0b4.o",
+      "source": "src/_code/002d/scrComm_Item_ShowCount.cpp",
+      "target": "orig/target/_code/002d/scrComm_Item_ShowCount.o",
       "thumb": false
     },
     {
       "address": "0x2dc0cc",
       "file": "battle/btlTalk",
-      "function": "btlTalkRefreshValues",
+      "function": "scrComm_Talk_SetResult",
       "module": "_code",
-      "object": "build/obj/_code/battle/btlTalk/btlTalkRefreshValues.o",
+      "object": "build/obj/_code/battle/btlTalk/scrComm_Talk_SetResult.o",
       "size": 80,
-      "source": "src/_code/battle/btlTalk/btlTalkRefreshValues.cpp",
-      "target": "orig/target/_code/battle/btlTalk/btlTalkRefreshValues.o",
+      "source": "src/_code/battle/btlTalk/scrComm_Talk_SetResult.cpp",
+      "target": "orig/target/_code/battle/btlTalk/scrComm_Talk_SetResult.o",
       "thumb": false
     },
     {
@@ -67066,12 +67066,12 @@
     },
     {
       "address": "0x2e3acc",
-      "function": "scrCommSetPanelValue",
+      "function": "scrComm_Message_SetMoneyChange",
       "module": "_code",
-      "object": "build/obj/_code/002e/scrCommSetPanelValue.o",
+      "object": "build/obj/_code/002e/scrComm_Message_SetMoneyChange.o",
       "size": 52,
-      "source": "src/_code/002e/scrCommSetPanelValue.cpp",
-      "target": "orig/target/_code/002e/scrCommSetPanelValue.o",
+      "source": "src/_code/002e/scrComm_Message_SetMoneyChange.cpp",
+      "target": "orig/target/_code/002e/scrComm_Message_SetMoneyChange.o",
       "thumb": false
     },
     {
@@ -67296,22 +67296,22 @@
     },
     {
       "address": "0x2e40a8",
-      "function": "FUN_002e40a8",
+      "function": "scrComm_UnlockFlag_Test",
       "module": "_code",
-      "object": "build/obj/_code/002e/FUN_002e40a8.o",
+      "object": "build/obj/_code/002e/scrComm_UnlockFlag_Test.o",
       "size": 36,
-      "source": "src/_code/002e/FUN_002e40a8.cpp",
-      "target": "orig/target/_code/002e/FUN_002e40a8.o",
+      "source": "src/_code/002e/scrComm_UnlockFlag_Test.cpp",
+      "target": "orig/target/_code/002e/scrComm_UnlockFlag_Test.o",
       "thumb": false
     },
     {
       "address": "0x2e40cc",
-      "function": "scrBtlGetEntryValueByListedId",
+      "function": "scrComm_Battle_GetUnitHp",
       "module": "_code",
-      "object": "build/obj/_code/002e/scrBtlGetEntryValueByListedId.o",
+      "object": "build/obj/_code/002e/scrComm_Battle_GetUnitHp.o",
       "size": 60,
-      "source": "src/_code/002e/scrBtlGetEntryValueByListedId.cpp",
-      "target": "orig/target/_code/002e/scrBtlGetEntryValueByListedId.o",
+      "source": "src/_code/002e/scrComm_Battle_GetUnitHp.cpp",
+      "target": "orig/target/_code/002e/scrComm_Battle_GetUnitHp.o",
       "thumb": false
     },
     {
@@ -67376,12 +67376,12 @@
     },
     {
       "address": "0x2e42ac",
-      "function": "FUN_002e42ac",
+      "function": "scrComm_Message_ShowMoney",
       "module": "_code",
-      "object": "build/obj/_code/002e/FUN_002e42ac.o",
+      "object": "build/obj/_code/002e/scrComm_Message_ShowMoney.o",
       "size": 24,
-      "source": "src/_code/002e/FUN_002e42ac.cpp",
-      "target": "orig/target/_code/002e/FUN_002e42ac.o",
+      "source": "src/_code/002e/scrComm_Message_ShowMoney.cpp",
+      "target": "orig/target/_code/002e/scrComm_Message_ShowMoney.o",
       "thumb": false
     },
     {
@@ -67396,12 +67396,12 @@
     },
     {
       "address": "0x2e42e0",
-      "function": "FUN_002e42e0",
+      "function": "scrComm_Talk_LoadTone",
       "module": "_code",
-      "object": "build/obj/_code/002e/FUN_002e42e0.o",
+      "object": "build/obj/_code/002e/scrComm_Talk_LoadTone.o",
       "size": 40,
-      "source": "src/_code/002e/FUN_002e42e0.cpp",
-      "target": "orig/target/_code/002e/FUN_002e42e0.o",
+      "source": "src/_code/002e/scrComm_Talk_LoadTone.cpp",
+      "target": "orig/target/_code/002e/scrComm_Talk_LoadTone.o",
       "thumb": false
     },
     {
@@ -70673,12 +70673,12 @@
     },
     {
       "address": "0x2f76d0",
-      "function": "FUN_002f76d0",
+      "function": "scrComm_Talk_PickEnemyDrop",
       "module": "_code",
-      "object": "build/obj/_code/002f/FUN_002f76d0.o",
+      "object": "build/obj/_code/002f/scrComm_Talk_PickEnemyDrop.o",
       "size": 124,
-      "source": "src/_code/002f/FUN_002f76d0.cpp",
-      "target": "orig/target/_code/002f/FUN_002f76d0.o",
+      "source": "src/_code/002f/scrComm_Talk_PickEnemyDrop.cpp",
+      "target": "orig/target/_code/002f/scrComm_Talk_PickEnemyDrop.o",
       "thumb": false
     },
     {
@@ -70743,12 +70743,12 @@
     },
     {
       "address": "0x2f7964",
-      "function": "FUN_002f7964",
+      "function": "scrComm_Talk_GetActionArg",
       "module": "_code",
-      "object": "build/obj/_code/002f/FUN_002f7964.o",
+      "object": "build/obj/_code/002f/scrComm_Talk_GetActionArg.o",
       "size": 28,
-      "source": "src/_code/002f/FUN_002f7964.cpp",
-      "target": "orig/target/_code/002f/FUN_002f7964.o",
+      "source": "src/_code/002f/scrComm_Talk_GetActionArg.cpp",
+      "target": "orig/target/_code/002f/scrComm_Talk_GetActionArg.o",
       "thumb": false
     },
     {
@@ -70833,12 +70833,12 @@
     },
     {
       "address": "0x2f7e10",
-      "function": "btlScriptSetTargetStatus",
+      "function": "scrComm_Battle_SetUnitStatus",
       "module": "_code",
-      "object": "build/obj/_code/002f/btlScriptSetTargetStatus.o",
+      "object": "build/obj/_code/002f/scrComm_Battle_SetUnitStatus.o",
       "size": 316,
-      "source": "src/_code/002f/btlScriptSetTargetStatus.cpp",
-      "target": "orig/target/_code/002f/btlScriptSetTargetStatus.o",
+      "source": "src/_code/002f/scrComm_Battle_SetUnitStatus.cpp",
+      "target": "orig/target/_code/002f/scrComm_Battle_SetUnitStatus.o",
       "thumb": false
     },
     {
@@ -72122,12 +72122,12 @@
     },
     {
       "address": "0x2fffcc",
-      "function": "scrFitsSlotCapacity",
+      "function": "scrComm_Party_HasStockRoom",
       "module": "_code",
-      "object": "build/obj/_code/002f/scrFitsSlotCapacity.o",
+      "object": "build/obj/_code/002f/scrComm_Party_HasStockRoom.o",
       "size": 60,
-      "source": "src/_code/002f/scrFitsSlotCapacity.cpp",
-      "target": "orig/target/_code/002f/scrFitsSlotCapacity.o",
+      "source": "src/_code/002f/scrComm_Party_HasStockRoom.cpp",
+      "target": "orig/target/_code/002f/scrComm_Party_HasStockRoom.o",
       "thumb": false
     },
     {
@@ -72162,52 +72162,52 @@
     },
     {
       "address": "0x300168",
-      "function": "FUN_00300168",
+      "function": "scrComm_Talk_GetEnemyMoney",
       "module": "_code",
-      "object": "build/obj/_code/0030/FUN_00300168.o",
+      "object": "build/obj/_code/0030/scrComm_Talk_GetEnemyMoney.o",
       "size": 36,
-      "source": "src/_code/0030/FUN_00300168.cpp",
-      "target": "orig/target/_code/0030/FUN_00300168.o",
+      "source": "src/_code/0030/scrComm_Talk_GetEnemyMoney.cpp",
+      "target": "orig/target/_code/0030/scrComm_Talk_GetEnemyMoney.o",
       "thumb": false
     },
     {
       "address": "0x30018c",
-      "function": "FUN_0030018c",
+      "function": "scrComm_Battle_GetUnitMaxHp",
       "module": "_code",
-      "object": "build/obj/_code/0030/FUN_0030018c.o",
+      "object": "build/obj/_code/0030/scrComm_Battle_GetUnitMaxHp.o",
       "size": 60,
-      "source": "src/_code/0030/FUN_0030018c.cpp",
-      "target": "orig/target/_code/0030/FUN_0030018c.o",
+      "source": "src/_code/0030/scrComm_Battle_GetUnitMaxHp.cpp",
+      "target": "orig/target/_code/0030/scrComm_Battle_GetUnitMaxHp.o",
       "thumb": false
     },
     {
       "address": "0x3001cc",
-      "function": "FUN_003001cc",
+      "function": "scrComm_Battle_GetUnitModifier",
       "module": "_code",
-      "object": "build/obj/_code/0030/FUN_003001cc.o",
+      "object": "build/obj/_code/0030/scrComm_Battle_GetUnitModifier.o",
       "size": 88,
-      "source": "src/_code/0030/FUN_003001cc.cpp",
-      "target": "orig/target/_code/0030/FUN_003001cc.o",
+      "source": "src/_code/0030/scrComm_Battle_GetUnitModifier.cpp",
+      "target": "orig/target/_code/0030/scrComm_Battle_GetUnitModifier.o",
       "thumb": false
     },
     {
       "address": "0x300224",
-      "function": "FUN_00300224",
+      "function": "scrComm_Battle_SetUnitMark",
       "module": "_code",
-      "object": "build/obj/_code/0030/FUN_00300224.o",
+      "object": "build/obj/_code/0030/scrComm_Battle_SetUnitMark.o",
       "size": 144,
-      "source": "src/_code/0030/FUN_00300224.cpp",
-      "target": "orig/target/_code/0030/FUN_00300224.o",
+      "source": "src/_code/0030/scrComm_Battle_SetUnitMark.cpp",
+      "target": "orig/target/_code/0030/scrComm_Battle_SetUnitMark.o",
       "thumb": false
     },
     {
       "address": "0x3002b4",
-      "function": "FUN_003002b4",
+      "function": "scrComm_Battle_AddUnitModifier",
       "module": "_code",
-      "object": "build/obj/_code/0030/FUN_003002b4.o",
+      "object": "build/obj/_code/0030/scrComm_Battle_AddUnitModifier.o",
       "size": 100,
-      "source": "src/_code/0030/FUN_003002b4.cpp",
-      "target": "orig/target/_code/0030/FUN_003002b4.o",
+      "source": "src/_code/0030/scrComm_Battle_AddUnitModifier.cpp",
+      "target": "orig/target/_code/0030/scrComm_Battle_AddUnitModifier.o",
       "thumb": false
     },
     {
@@ -72222,12 +72222,12 @@
     },
     {
       "address": "0x30034c",
-      "function": "scrCommBtlSetFlag16AfterEntryLookup",
+      "function": "scrComm_Talk_RemoveEnemy",
       "module": "_code",
-      "object": "build/obj/_code/0030/scrCommBtlSetFlag16AfterEntryLookup.o",
+      "object": "build/obj/_code/0030/scrComm_Talk_RemoveEnemy.o",
       "size": 96,
-      "source": "src/_code/0030/scrCommBtlSetFlag16AfterEntryLookup.cpp",
-      "target": "orig/target/_code/0030/scrCommBtlSetFlag16AfterEntryLookup.o",
+      "source": "src/_code/0030/scrComm_Talk_RemoveEnemy.cpp",
+      "target": "orig/target/_code/0030/scrComm_Talk_RemoveEnemy.o",
       "thumb": false
     },
     {
@@ -73321,12 +73321,12 @@
     },
     {
       "address": "0x30ae1c",
-      "function": "FUN_0030ae1c",
+      "function": "scrComm_Party_AddDemon",
       "module": "_code",
-      "object": "build/obj/_code/0030/FUN_0030ae1c.o",
+      "object": "build/obj/_code/0030/scrComm_Party_AddDemon.o",
       "size": 64,
-      "source": "src/_code/0030/FUN_0030ae1c.cpp",
-      "target": "orig/target/_code/0030/FUN_0030ae1c.o",
+      "source": "src/_code/0030/scrComm_Party_AddDemon.cpp",
+      "target": "orig/target/_code/0030/scrComm_Party_AddDemon.o",
       "thumb": false
     },
     {
@@ -73611,12 +73611,12 @@
     },
     {
       "address": "0x30b694",
-      "function": "FUN_0030b694",
+      "function": "scrComm_Battle_UnitHasStatus",
       "module": "_code",
-      "object": "build/obj/_code/0030/FUN_0030b694.o",
+      "object": "build/obj/_code/0030/scrComm_Battle_UnitHasStatus.o",
       "size": 72,
-      "source": "src/_code/0030/FUN_0030b694.cpp",
-      "target": "orig/target/_code/0030/FUN_0030b694.o",
+      "source": "src/_code/0030/scrComm_Battle_UnitHasStatus.cpp",
+      "target": "orig/target/_code/0030/scrComm_Battle_UnitHasStatus.o",
       "thumb": false
     },
     {
@@ -73671,12 +73671,12 @@
     },
     {
       "address": "0x30b9a0",
-      "function": "messageMainFlushMoney",
+      "function": "scrComm_Message_SettleMoney",
       "module": "_code",
-      "object": "build/obj/_code/0030/messageMainFlushMoney.o",
+      "object": "build/obj/_code/0030/scrComm_Message_SettleMoney.o",
       "size": 48,
-      "source": "src/_code/0030/messageMainFlushMoney.cpp",
-      "target": "orig/target/_code/0030/messageMainFlushMoney.o",
+      "source": "src/_code/0030/scrComm_Message_SettleMoney.cpp",
+      "target": "orig/target/_code/0030/scrComm_Message_SettleMoney.o",
       "thumb": false
     },
     {
@@ -74795,12 +74795,12 @@
     },
     {
       "address": "0x31270c",
-      "function": "FUN_0031270c",
+      "function": "scrComm_Talk_GetEnemyValueB",
       "module": "_code",
-      "object": "build/obj/_code/0031/FUN_0031270c.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_GetEnemyValueB.o",
       "size": 36,
-      "source": "src/_code/0031/FUN_0031270c.cpp",
-      "target": "orig/target/_code/0031/FUN_0031270c.o",
+      "source": "src/_code/0031/scrComm_Talk_GetEnemyValueB.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_GetEnemyValueB.o",
       "thumb": false
     },
     {
@@ -74895,72 +74895,72 @@
     },
     {
       "address": "0x312bc8",
-      "function": "scrComm_Battle_GetDataTableValue",
+      "function": "scrComm_Talk_GetTable9Value",
       "module": "_code",
-      "object": "build/obj/_code/0031/scrComm_Battle_GetDataTableValue.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_GetTable9Value.o",
       "size": 72,
-      "source": "src/_code/0031/scrComm_Battle_GetDataTableValue.cpp",
-      "target": "orig/target/_code/0031/scrComm_Battle_GetDataTableValue.o",
+      "source": "src/_code/0031/scrComm_Talk_GetTable9Value.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_GetTable9Value.o",
       "thumb": false
     },
     {
       "address": "0x312c10",
-      "function": "scrCommBtlTableValue",
+      "function": "scrComm_Talk_GetTable13Value",
       "module": "_code",
-      "object": "build/obj/_code/0031/scrCommBtlTableValue.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_GetTable13Value.o",
       "size": 92,
-      "source": "src/_code/0031/scrCommBtlTableValue.cpp",
-      "target": "orig/target/_code/0031/scrCommBtlTableValue.o",
+      "source": "src/_code/0031/scrComm_Talk_GetTable13Value.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_GetTable13Value.o",
       "thumb": false
     },
     {
       "address": "0x312c6c",
-      "function": "scrCommBtlRollWeightedRow",
+      "function": "scrComm_Talk_RollTable10To12",
       "module": "_code",
-      "object": "build/obj/_code/0031/scrCommBtlRollWeightedRow.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_RollTable10To12.o",
       "size": 248,
-      "source": "src/_code/0031/scrCommBtlRollWeightedRow.cpp",
-      "target": "orig/target/_code/0031/scrCommBtlRollWeightedRow.o",
+      "source": "src/_code/0031/scrComm_Talk_RollTable10To12.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_RollTable10To12.o",
       "thumb": false
     },
     {
       "address": "0x312d64",
-      "function": "scrComm_Battle_GetRandomTableEntry",
+      "function": "scrComm_Talk_PickTable17Entry",
       "module": "_code",
-      "object": "build/obj/_code/0031/scrComm_Battle_GetRandomTableEntry.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_PickTable17Entry.o",
       "size": 68,
-      "source": "src/_code/0031/scrComm_Battle_GetRandomTableEntry.cpp",
-      "target": "orig/target/_code/0031/scrComm_Battle_GetRandomTableEntry.o",
+      "source": "src/_code/0031/scrComm_Talk_PickTable17Entry.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_PickTable17Entry.o",
       "thumb": false
     },
     {
       "address": "0x312da8",
-      "function": "scrCommBtlGetTable14Value",
+      "function": "scrComm_Talk_GetTable14Value",
       "module": "_code",
-      "object": "build/obj/_code/0031/scrCommBtlGetTable14Value.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_GetTable14Value.o",
       "size": 208,
-      "source": "src/_code/0031/scrCommBtlGetTable14Value.cpp",
-      "target": "orig/target/_code/0031/scrCommBtlGetTable14Value.o",
+      "source": "src/_code/0031/scrComm_Talk_GetTable14Value.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_GetTable14Value.o",
       "thumb": false
     },
     {
       "address": "0x312e78",
-      "function": "scrBtlSelectRandomCategoryEntry",
+      "function": "scrComm_Talk_PickTable8Entry",
       "module": "_code",
-      "object": "build/obj/_code/0031/scrBtlSelectRandomCategoryEntry.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_PickTable8Entry.o",
       "size": 156,
-      "source": "src/_code/0031/scrBtlSelectRandomCategoryEntry.cpp",
-      "target": "orig/target/_code/0031/scrBtlSelectRandomCategoryEntry.o",
+      "source": "src/_code/0031/scrComm_Talk_PickTable8Entry.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_PickTable8Entry.o",
       "thumb": false
     },
     {
       "address": "0x312f14",
-      "function": "btlScriptRollWeightedTableChoice",
+      "function": "scrComm_Talk_RollTable6Choice",
       "module": "_code",
-      "object": "build/obj/_code/0031/btlScriptRollWeightedTableChoice.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_RollTable6Choice.o",
       "size": 432,
-      "source": "src/_code/0031/btlScriptRollWeightedTableChoice.cpp",
-      "target": "orig/target/_code/0031/btlScriptRollWeightedTableChoice.o",
+      "source": "src/_code/0031/scrComm_Talk_RollTable6Choice.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_RollTable6Choice.o",
       "thumb": false
     },
     {
@@ -75774,22 +75774,22 @@
     },
     {
       "address": "0x318588",
-      "function": "FUN_00318588",
+      "function": "scrComm_Talk_GetEnemyFlagB",
       "module": "_code",
-      "object": "build/obj/_code/0031/FUN_00318588.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_GetEnemyFlagB.o",
       "size": 44,
-      "source": "src/_code/0031/FUN_00318588.cpp",
-      "target": "orig/target/_code/0031/FUN_00318588.o",
+      "source": "src/_code/0031/scrComm_Talk_GetEnemyFlagB.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_GetEnemyFlagB.o",
       "thumb": false
     },
     {
       "address": "0x3185b4",
-      "function": "scrCommGetFlagBit5",
+      "function": "scrComm_Talk_GetEnemyFlagA",
       "module": "_code",
-      "object": "build/obj/_code/0031/scrCommGetFlagBit5.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_GetEnemyFlagA.o",
       "size": 44,
-      "source": "src/_code/0031/scrCommGetFlagBit5.cpp",
-      "target": "orig/target/_code/0031/scrCommGetFlagBit5.o",
+      "source": "src/_code/0031/scrComm_Talk_GetEnemyFlagA.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_GetEnemyFlagA.o",
       "thumb": false
     },
     {
@@ -75815,32 +75815,32 @@
     {
       "address": "0x318624",
       "file": "battle/Talk/btlTalkCommand",
-      "function": "btlTalkCommand_SelectTalkTarget",
+      "function": "scrComm_Talk_PickIntroducedDemon",
       "module": "_code",
-      "object": "build/obj/_code/battle/Talk/btlTalkCommand/btlTalkCommand_SelectTalkTarget.o",
+      "object": "build/obj/_code/battle/Talk/btlTalkCommand/scrComm_Talk_PickIntroducedDemon.o",
       "size": 448,
-      "source": "src/_code/battle/Talk/btlTalkCommand/btlTalkCommand_SelectTalkTarget.cpp",
-      "target": "orig/target/_code/battle/Talk/btlTalkCommand/btlTalkCommand_SelectTalkTarget.o",
+      "source": "src/_code/battle/Talk/btlTalkCommand/scrComm_Talk_PickIntroducedDemon.cpp",
+      "target": "orig/target/_code/battle/Talk/btlTalkCommand/scrComm_Talk_PickIntroducedDemon.o",
       "thumb": false
     },
     {
       "address": "0x318828",
-      "function": "FUN_00318828",
+      "function": "scrComm_Talk_GetEnemyValueA",
       "module": "_code",
-      "object": "build/obj/_code/0031/FUN_00318828.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_GetEnemyValueA.o",
       "size": 36,
-      "source": "src/_code/0031/FUN_00318828.cpp",
-      "target": "orig/target/_code/0031/FUN_00318828.o",
+      "source": "src/_code/0031/scrComm_Talk_GetEnemyValueA.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_GetEnemyValueA.o",
       "thumb": false
     },
     {
       "address": "0x31884c",
-      "function": "FUN_0031884c",
+      "function": "scrComm_Talk_GetEnemyFlagC",
       "module": "_code",
-      "object": "build/obj/_code/0031/FUN_0031884c.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_GetEnemyFlagC.o",
       "size": 44,
-      "source": "src/_code/0031/FUN_0031884c.cpp",
-      "target": "orig/target/_code/0031/FUN_0031884c.o",
+      "source": "src/_code/0031/scrComm_Talk_GetEnemyFlagC.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_GetEnemyFlagC.o",
       "thumb": false
     },
     {
@@ -75855,12 +75855,12 @@
     },
     {
       "address": "0x31889c",
-      "function": "FUN_0031889c",
+      "function": "scrComm_Talk_GetEnemyExperience",
       "module": "_code",
-      "object": "build/obj/_code/0031/FUN_0031889c.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_GetEnemyExperience.o",
       "size": 36,
-      "source": "src/_code/0031/FUN_0031889c.cpp",
-      "target": "orig/target/_code/0031/FUN_0031889c.o",
+      "source": "src/_code/0031/scrComm_Talk_GetEnemyExperience.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_GetEnemyExperience.o",
       "thumb": false
     },
     {
@@ -75885,34 +75885,34 @@
     },
     {
       "address": "0x3188e8",
-      "function": "btlScriptChooseEligiblePartyDemon",
+      "function": "scrComm_Talk_PickPartyDemon",
       "module": "_code",
-      "object": "build/obj/_code/0031/btlScriptChooseEligiblePartyDemon.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_PickPartyDemon.o",
       "size": 452,
-      "source": "src/_code/0031/btlScriptChooseEligiblePartyDemon.cpp",
-      "target": "orig/target/_code/0031/btlScriptChooseEligiblePartyDemon.o",
+      "source": "src/_code/0031/scrComm_Talk_PickPartyDemon.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_PickPartyDemon.o",
       "thumb": false
     },
     {
       "address": "0x318ab0",
       "file": "battle/btlTalk",
-      "function": "FUN_00318ab0",
+      "function": "scrComm_Talk_GetQuestionValue",
       "module": "_code",
-      "object": "build/obj/_code/battle/btlTalk/FUN_00318ab0.o",
+      "object": "build/obj/_code/battle/btlTalk/scrComm_Talk_GetQuestionValue.o",
       "size": 136,
-      "source": "src/_code/battle/btlTalk/FUN_00318ab0.cpp",
-      "target": "orig/target/_code/battle/btlTalk/FUN_00318ab0.o",
+      "source": "src/_code/battle/btlTalk/scrComm_Talk_GetQuestionValue.cpp",
+      "target": "orig/target/_code/battle/btlTalk/scrComm_Talk_GetQuestionValue.o",
       "thumb": false
     },
     {
       "address": "0x318b3c",
       "file": "battle/btlTalk",
-      "function": "btlTalkPickRandomFreeEntry",
+      "function": "scrComm_Talk_PickQuestion",
       "module": "_code",
-      "object": "build/obj/_code/battle/btlTalk/btlTalkPickRandomFreeEntry.o",
+      "object": "build/obj/_code/battle/btlTalk/scrComm_Talk_PickQuestion.o",
       "size": 284,
-      "source": "src/_code/battle/btlTalk/btlTalkPickRandomFreeEntry.cpp",
-      "target": "orig/target/_code/battle/btlTalk/btlTalkPickRandomFreeEntry.o",
+      "source": "src/_code/battle/btlTalk/scrComm_Talk_PickQuestion.cpp",
+      "target": "orig/target/_code/battle/btlTalk/scrComm_Talk_PickQuestion.o",
       "thumb": false
     },
     {
@@ -76477,12 +76477,12 @@
     },
     {
       "address": "0x31cb7c",
-      "function": "FUN_0031cb7c",
+      "function": "scrComm_Talk_GetEnemyFlagD",
       "module": "_code",
-      "object": "build/obj/_code/0031/FUN_0031cb7c.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_GetEnemyFlagD.o",
       "size": 44,
-      "source": "src/_code/0031/FUN_0031cb7c.cpp",
-      "target": "orig/target/_code/0031/FUN_0031cb7c.o",
+      "source": "src/_code/0031/scrComm_Talk_GetEnemyFlagD.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_GetEnemyFlagD.o",
       "thumb": false
     },
     {
@@ -76507,12 +76507,12 @@
     },
     {
       "address": "0x31cbf8",
-      "function": "scrCommGetBattleEntryValue",
+      "function": "scrComm_Battle_FindEnemyByDemon",
       "module": "_code",
-      "object": "build/obj/_code/0031/scrCommGetBattleEntryValue.o",
+      "object": "build/obj/_code/0031/scrComm_Battle_FindEnemyByDemon.o",
       "size": 108,
-      "source": "src/_code/0031/scrCommGetBattleEntryValue.cpp",
-      "target": "orig/target/_code/0031/scrCommGetBattleEntryValue.o",
+      "source": "src/_code/0031/scrComm_Battle_FindEnemyByDemon.cpp",
+      "target": "orig/target/_code/0031/scrComm_Battle_FindEnemyByDemon.o",
       "thumb": false
     },
     {
@@ -76537,22 +76537,22 @@
     },
     {
       "address": "0x31ccec",
-      "function": "FUN_0031ccec",
+      "function": "scrComm_Battle_GetFirstEnemy",
       "module": "_code",
-      "object": "build/obj/_code/0031/FUN_0031ccec.o",
+      "object": "build/obj/_code/0031/scrComm_Battle_GetFirstEnemy.o",
       "size": 112,
-      "source": "src/_code/0031/FUN_0031ccec.cpp",
-      "target": "orig/target/_code/0031/FUN_0031ccec.o",
+      "source": "src/_code/0031/scrComm_Battle_GetFirstEnemy.cpp",
+      "target": "orig/target/_code/0031/scrComm_Battle_GetFirstEnemy.o",
       "thumb": false
     },
     {
       "address": "0x31cd5c",
-      "function": "btlChooseRandomRecordCandidate",
+      "function": "scrComm_Talk_PickDropOrTable16Item",
       "module": "_code",
-      "object": "build/obj/_code/0031/btlChooseRandomRecordCandidate.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_PickDropOrTable16Item.o",
       "size": 240,
-      "source": "src/_code/0031/btlChooseRandomRecordCandidate.cpp",
-      "target": "orig/target/_code/0031/btlChooseRandomRecordCandidate.o",
+      "source": "src/_code/0031/scrComm_Talk_PickDropOrTable16Item.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_PickDropOrTable16Item.o",
       "thumb": false
     },
     {
@@ -76943,12 +76943,12 @@
     },
     {
       "address": "0x31f36c",
-      "function": "btlEntryHistoryRecord",
+      "function": "scrComm_Battle_AddUnitHistory",
       "module": "_code",
-      "object": "build/obj/_code/0031/btlEntryHistoryRecord.o",
+      "object": "build/obj/_code/0031/scrComm_Battle_AddUnitHistory.o",
       "size": 96,
-      "source": "src/_code/0031/btlEntryHistoryRecord.cpp",
-      "target": "orig/target/_code/0031/btlEntryHistoryRecord.o",
+      "source": "src/_code/0031/scrComm_Battle_AddUnitHistory.cpp",
+      "target": "orig/target/_code/0031/scrComm_Battle_AddUnitHistory.o",
       "thumb": false
     },
     {
@@ -76973,12 +76973,12 @@
     },
     {
       "address": "0x31f400",
-      "function": "FUN_0031f400",
+      "function": "scrComm_Talk_PickStandIn",
       "module": "_code",
-      "object": "build/obj/_code/0031/FUN_0031f400.o",
+      "object": "build/obj/_code/0031/scrComm_Talk_PickStandIn.o",
       "size": 288,
-      "source": "src/_code/0031/FUN_0031f400.cpp",
-      "target": "orig/target/_code/0031/FUN_0031f400.o",
+      "source": "src/_code/0031/scrComm_Talk_PickStandIn.cpp",
+      "target": "orig/target/_code/0031/scrComm_Talk_PickStandIn.o",
       "thumb": false
     },
     {
@@ -77473,12 +77473,12 @@
     },
     {
       "address": "0x323424",
-      "function": "scrCommGetBattleTableEntry",
+      "function": "scrComm_Talk_GetTable15Value",
       "module": "_code",
-      "object": "build/obj/_code/0032/scrCommGetBattleTableEntry.o",
+      "object": "build/obj/_code/0032/scrComm_Talk_GetTable15Value.o",
       "size": 68,
-      "source": "src/_code/0032/scrCommGetBattleTableEntry.cpp",
-      "target": "orig/target/_code/0032/scrCommGetBattleTableEntry.o",
+      "source": "src/_code/0032/scrComm_Talk_GetTable15Value.cpp",
+      "target": "orig/target/_code/0032/scrComm_Talk_GetTable15Value.o",
       "thumb": false
     },
     {
@@ -77734,12 +77734,12 @@
     },
     {
       "address": "0x32413c",
-      "function": "scrComm_Battle_GetDataTableField",
+      "function": "scrComm_Talk_GetTable5Value",
       "module": "_code",
-      "object": "build/obj/_code/0032/scrComm_Battle_GetDataTableField.o",
+      "object": "build/obj/_code/0032/scrComm_Talk_GetTable5Value.o",
       "size": 136,
-      "source": "src/_code/0032/scrComm_Battle_GetDataTableField.cpp",
-      "target": "orig/target/_code/0032/scrComm_Battle_GetDataTableField.o",
+      "source": "src/_code/0032/scrComm_Talk_GetTable5Value.cpp",
+      "target": "orig/target/_code/0032/scrComm_Talk_GetTable5Value.o",
       "thumb": false
     },
     {
@@ -78068,22 +78068,22 @@
     },
     {
       "address": "0x325218",
-      "function": "scrComm_Battle_GetTableEntrySecond",
+      "function": "scrComm_Talk_GetTable4Second",
       "module": "_code",
-      "object": "build/obj/_code/0032/scrComm_Battle_GetTableEntrySecond.o",
+      "object": "build/obj/_code/0032/scrComm_Talk_GetTable4Second.o",
       "size": 52,
-      "source": "src/_code/0032/scrComm_Battle_GetTableEntrySecond.cpp",
-      "target": "orig/target/_code/0032/scrComm_Battle_GetTableEntrySecond.o",
+      "source": "src/_code/0032/scrComm_Talk_GetTable4Second.cpp",
+      "target": "orig/target/_code/0032/scrComm_Talk_GetTable4Second.o",
       "thumb": false
     },
     {
       "address": "0x32524c",
-      "function": "scrComm_Battle_GetTableEntryFirst",
+      "function": "scrComm_Talk_GetTable4First",
       "module": "_code",
-      "object": "build/obj/_code/0032/scrComm_Battle_GetTableEntryFirst.o",
+      "object": "build/obj/_code/0032/scrComm_Talk_GetTable4First.o",
       "size": 52,
-      "source": "src/_code/0032/scrComm_Battle_GetTableEntryFirst.cpp",
-      "target": "orig/target/_code/0032/scrComm_Battle_GetTableEntryFirst.o",
+      "source": "src/_code/0032/scrComm_Talk_GetTable4First.cpp",
+      "target": "orig/target/_code/0032/scrComm_Talk_GetTable4First.o",
       "thumb": false
     },
     {
@@ -103705,22 +103705,22 @@
     },
     {
       "address": "0x3c06ac",
-      "function": "btlTalkStartLoadingAssets",
+      "function": "btlTalkStartLoading",
       "module": "_code",
-      "object": "build/obj/_code/003c/btlTalkStartLoadingAssets.o",
+      "object": "build/obj/_code/003c/btlTalkStartLoading.o",
       "size": 232,
-      "source": "src/_code/003c/btlTalkStartLoadingAssets.cpp",
-      "target": "orig/target/_code/003c/btlTalkStartLoadingAssets.o",
+      "source": "src/_code/003c/btlTalkStartLoading.cpp",
+      "target": "orig/target/_code/003c/btlTalkStartLoading.o",
       "thumb": false
     },
     {
       "address": "0x3c07ac",
-      "function": "FUN_003c07ac",
+      "function": "btlTalkLoadTone",
       "module": "_code",
-      "object": "build/obj/_code/003c/FUN_003c07ac.o",
+      "object": "build/obj/_code/003c/btlTalkLoadTone.o",
       "size": 180,
-      "source": "src/_code/003c/FUN_003c07ac.cpp",
-      "target": "orig/target/_code/003c/FUN_003c07ac.o",
+      "source": "src/_code/003c/btlTalkLoadTone.cpp",
+      "target": "orig/target/_code/003c/btlTalkLoadTone.o",
       "thumb": false,
       "cflags": [
         "--cpu=MPCore",
@@ -103735,22 +103735,22 @@
     },
     {
       "address": "0x3c0868",
-      "function": "dataTableFileTouch",
+      "function": "btlTalkGetQuestions",
       "module": "_code",
-      "object": "build/obj/_code/003c/dataTableFileTouch.o",
+      "object": "build/obj/_code/003c/btlTalkGetQuestions.o",
       "size": 24,
-      "source": "src/_code/003c/dataTableFileTouch.cpp",
-      "target": "orig/target/_code/003c/dataTableFileTouch.o",
+      "source": "src/_code/003c/btlTalkGetQuestions.cpp",
+      "target": "orig/target/_code/003c/btlTalkGetQuestions.o",
       "thumb": false
     },
     {
       "address": "0x3c0880",
-      "function": "btlTalkRunEventStep",
+      "function": "btlTalkStep",
       "module": "_code",
-      "object": "build/obj/_code/003c/btlTalkRunEventStep.o",
+      "object": "build/obj/_code/003c/btlTalkStep.o",
       "size": 552,
-      "source": "src/_code/003c/btlTalkRunEventStep.cpp",
-      "target": "orig/target/_code/003c/btlTalkRunEventStep.o",
+      "source": "src/_code/003c/btlTalkStep.cpp",
+      "target": "orig/target/_code/003c/btlTalkStep.o",
       "thumb": false
     },
     {
@@ -105098,12 +105098,12 @@
     },
     {
       "address": "0x3cf94c",
-      "function": "btlResolveCommandEvent",
+      "function": "btlTalkApplyResult",
       "module": "_code",
-      "object": "build/obj/_code/003c/btlResolveCommandEvent.o",
+      "object": "build/obj/_code/003c/btlTalkApplyResult.o",
       "size": 516,
-      "source": "src/_code/003c/btlResolveCommandEvent.cpp",
-      "target": "orig/target/_code/003c/btlResolveCommandEvent.o",
+      "source": "src/_code/003c/btlTalkApplyResult.cpp",
+      "target": "orig/target/_code/003c/btlTalkApplyResult.o",
       "thumb": false
     },
     {
@@ -106234,12 +106234,12 @@
     },
     {
       "address": "0x3dbe68",
-      "function": "FUN_003dbe68",
+      "function": "btlEffectRegisterTransitionFiles",
       "module": "_code",
-      "object": "build/obj/_code/003d/FUN_003dbe68.o",
+      "object": "build/obj/_code/003d/btlEffectRegisterTransitionFiles.o",
       "size": 112,
-      "source": "src/_code/003d/FUN_003dbe68.cpp",
-      "target": "orig/target/_code/003d/FUN_003dbe68.o",
+      "source": "src/_code/003d/btlEffectRegisterTransitionFiles.cpp",
+      "target": "orig/target/_code/003d/btlEffectRegisterTransitionFiles.o",
       "thumb": false
     },
     {
@@ -106284,12 +106284,12 @@
     },
     {
       "address": "0x3dc13c",
-      "function": "btlEventAreResourcesReady",
+      "function": "btlEffectTransitionFilesReady",
       "module": "_code",
-      "object": "build/obj/_code/003d/btlEventAreResourcesReady.o",
+      "object": "build/obj/_code/003d/btlEffectTransitionFilesReady.o",
       "size": 96,
-      "source": "src/_code/003d/btlEventAreResourcesReady.cpp",
-      "target": "orig/target/_code/003d/btlEventAreResourcesReady.o",
+      "source": "src/_code/003d/btlEffectTransitionFilesReady.cpp",
+      "target": "orig/target/_code/003d/btlEffectTransitionFilesReady.o",
       "thumb": false
     },
     {
@@ -106394,12 +106394,12 @@
     },
     {
       "address": "0x3dcc34",
-      "function": "FUN_003dcc34",
+      "function": "btlEffectTransitionTexturesReady",
       "module": "_code",
-      "object": "build/obj/_code/003d/FUN_003dcc34.o",
+      "object": "build/obj/_code/003d/btlEffectTransitionTexturesReady.o",
       "size": 20,
-      "source": "src/_code/003d/FUN_003dcc34.cpp",
-      "target": "orig/target/_code/003d/FUN_003dcc34.o",
+      "source": "src/_code/003d/btlEffectTransitionTexturesReady.cpp",
+      "target": "orig/target/_code/003d/btlEffectTransitionTexturesReady.o",
       "thumb": false
     },
     {

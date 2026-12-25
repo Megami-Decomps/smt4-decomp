@@ -4,7 +4,7 @@
 
 extern "C" {
 s32 gameGlobalsGetFieldState();
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 s32 fieldStateAllowsAction();
 s32 gameWorkStateGet();
 u32 dataArchiveSetFindFileWithEntry(AocSystemA *system, s32 id);
@@ -21,13 +21,13 @@ void statusDownSetSelectedEntry(s32 selected)
     if ((s16)status->selectedEntry < 0 && selected >= 0 && status->tab == 1) {
         s32 mode = gameGlobalsGetFieldState();
         if (mode == 14 || mode == 7) {
-            sysPlaySe(0x33);
+            buttonHelpSetPreset(0x33);
         } else if (mode == 9 || mode == 10 || mode == 12 || mode == 8) {
-            sysPlaySe(0x62);
+            buttonHelpSetPreset(0x62);
         } else if (mode == 2 || mode == 4 || mode == 17) {
-            sysPlaySe(fieldStateAllowsAction() ? 0xFA : 0x29);
+            buttonHelpSetPreset(fieldStateAllowsAction() ? 0xFA : 0x29);
         } else {
-            sysPlaySe(0x2D);
+            buttonHelpSetPreset(0x2D);
         }
     }
     status->selectedEntry = (s16)selected;

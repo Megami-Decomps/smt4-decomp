@@ -40,7 +40,7 @@ int VectorUnsignedToFloat(...);
 int soundVolumeSettingSet(...);
 int messageVoiceBankGet(...);
 int voiceRequestPlayFileByName(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int libm_cosf(...); // declcheck: local (romwright prototype; the shared declaration in util/TrigF32.h does not compile here: too few arguments in function call)
 int libm_sinf(...); // declcheck: local (decompiler placeholder; its calls do not fit the real libm_sinf(f32))
 void FUN_00297f00(int value, int count);
@@ -88,7 +88,7 @@ extern unsigned int messageVoiceFlagsGet(void);
 /* Supplied declaration required: dataFindKindRecordWithAocOverrides. */
 /* Supplied declaration required: voiceRequestPlayFileByName. */
 /* Supplied declaration required: FUN_001681c4. */
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 extern int randBetween(unsigned int, unsigned int);
 extern int gameFlagIsSet(unsigned int);
 /* Supplied declaration required: libm_cosf. */
@@ -197,7 +197,7 @@ void FUN_002d9b50(void)
           FUN_002c2d44(
                       "碂辂閂暁銂薂䂁钂銂膂邂邂薂蒂䦁䂁熂膂邂覂蒂貂馂䂁邂銂薂鎂鎂䂁钂袂薂䂁瞂䂁憂閂钂钂辂躂䒁"
                       );
-          sysPlaySe(0xe9);
+          buttonHelpSetPreset(0xe9);
         }
         *(unsigned char *)(g_lmapScene + 0x291) = 0;
         lmapRequestTimedEffect(8,0x78,0);
@@ -708,7 +708,7 @@ LAB_002dad8c:
               if (temp_v4 == 99) {
                 temp_v6 = mapJobIsDone();
                 if (temp_v6 != 0) {
-                  sysPlaySe(0xe9);
+                  buttonHelpSetPreset(0xe9);
                   FUN_002c2d44(
                               "碂辂閂暁銂薂䂁钂銂膂邂邂薂蒂䦁䂁熂膂邂覂蒂貂馂䂁邂銂薂鎂鎂䂁钂袂薂䂁瞂䂁憂閂钂钂辂躂䒁"
                               );

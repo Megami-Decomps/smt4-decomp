@@ -5,7 +5,7 @@
 #include "gamedata/NpcRoomTable.h"
 #include "gamedata/GameDataAccess_VariantG.h"
 #include "util/MemoryHelpers_VariantA.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "game/GameState.h"
 #include "script/scrScriptProcess.h"
 #include "shop/shopMain.h"

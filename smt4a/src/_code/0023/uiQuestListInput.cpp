@@ -48,7 +48,7 @@ u32 questRecordIsUsable(u32 id);
 s32 questQueryFalse(void);
 u32 questIsCompleted(s32 index);
 u8 rosterHasLeader(void); // declcheck: local (its header belongs to the memory manager)
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 s32 recordCategoryNineIsActiveInMode24(u32 recordId);
 void FUN_00212724(void);
 void slotBlockSetPair(u32 index, u32 first, u32 second);
@@ -197,7 +197,7 @@ void uiQuestListInput(void)
                             if (rosterHasLeader()) {
                                 /* Another quest is in progress. */
                                 if (rosterGetLeaderId() != id && scrScriptProcessStartEntry(quest->script.process, 4)) {
-                                    sysPlaySe(0xB2);
+                                    buttonHelpSetPreset(0xB2);
                                     uiQuestEnterMenuState(g_uiQuest, 10);
                                     accepted = true;
                                 }
@@ -214,14 +214,14 @@ void uiQuestListInput(void)
                                 }
                                 if (started) {
                                     uiQuestEnterMenuState(g_uiQuest, 6);
-                                    sysPlaySe(0xE4);
+                                    buttonHelpSetPreset(0xE4);
                                     accepted = true;
                                 }
                             }
                         }
                     } else if (recordCategoryNineIsActiveInMode24(id)) {
                         if (scrScriptProcessStartEntry(quest->script.process, 4)) {
-                            sysPlaySe(0xB2);
+                            buttonHelpSetPreset(0xB2);
                             uiQuestEnterMenuState(g_uiQuest, 10);
                         }
                     }

@@ -16,7 +16,7 @@ typedef struct Dialog {
     /* 0x124 */ u32 cancelled;
 } Dialog;
 
-extern int sysPlaySe(u32 se);
+extern int buttonHelpSetPreset(u32 preset);
 extern int buttonHelpSetText(int a, u32 color);
 extern int partyPanelIsOutsideDialogState(void);
 extern int screenStartOrClear(u32 screen, u32 start);
@@ -33,7 +33,7 @@ void dialogEnterState(Dialog *dialog, u32 state, u32 arg)
     switch (state) {
     case 0:
     case 1:
-        sysPlaySe(0xFC);
+        buttonHelpSetPreset(0xFC);
         buttonHelpSetText(0, 0xF4F4F4FF);
         return;
     case 4:
@@ -58,7 +58,7 @@ void dialogEnterState(Dialog *dialog, u32 state, u32 arg)
     case 8:
         break;
     }
-    sysPlaySe(se);
+    buttonHelpSetPreset(se);
     if (partyPanelIsOutsideDialogState() != 0) {
         screenStartOrClear(dialog->screen, start);
     }

@@ -242,7 +242,8 @@ typedef struct GameSaveBodyA {
     /* 0x27E33 */ u8 unk27E33[9];
     /* 0x27E3C */ u8 tableFlag;
     /* 0x27E3D */ u8 gameOverCount;
-    /* 0x27E3E */ u8 unk27E3E[0x12];
+    /* 0x27E3E */ u8 battlesSinceRecruit; /* counts to 6; the last enemy only asks to join from 6 on */
+    /* 0x27E3F */ u8 unk27E3F[0x11];
     /* 0x27E50 */ u8 entryFlags[0x3F];
     /* 0x27E8F */ u8 unk27E8F;
     union {

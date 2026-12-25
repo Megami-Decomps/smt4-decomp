@@ -43,7 +43,7 @@ int useCounterRelease(void);
 int padQueryLogicalKey(...);
 int uiSpriteAdvanceAnimation(...);
 int eventQueueAddUniqueIfValid(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int nkmBaseGetRecord(void);
 int uiSpriteSelectAnim(...);
 int uiSpriteSetKeyframe(...);
@@ -88,7 +88,7 @@ extern int querySlotHasHandle(void);
 /* Supplied declaration required: eventQueueAddUniqueIfValid. */
 extern int uiSpriteSlideFromSide(int, unsigned int);
 extern int ifTouchGetButtonHelpValue(void);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: eventQueueAddUnique. */
 /* Supplied declaration required: asdTMTexTableEntryAt. */
 /* Supplied declaration required: nkmBaseGetRecord. */
@@ -388,7 +388,7 @@ LAB_00268c6c:
               if ((((!temp_v16 || temp_v6 != 3) && (temp_v6 = gameGlobalsGetSceneState(), temp_v6 != 5)) &&
                   (temp_v6 = gameGlobalsGetSceneState(), temp_v6 != 6)) && (temp_v6 = gameGlobalsGetSceneState(), temp_v6 != 7)) {
                 buttonHelpSetPanelMode(temp_v12);
-                sysPlaySe(temp_v7);
+                buttonHelpSetPreset(temp_v7);
               }
             }
           }
@@ -932,7 +932,7 @@ joined_r0x002694c0:
       else {
         temp_v7 = 0x2b;
       }
-      sysPlaySe(temp_v7);
+      buttonHelpSetPreset(temp_v7);
       *(unsigned char *)(temp_v2 + 0x528) = 1;
       temp_v6 = g_statusDown;
       *(unsigned int *)(g_statusDown + 0x524) = 0;
@@ -1097,7 +1097,7 @@ LAB_00269f7c:
       else {
         temp_v7 = 0x2c;
       }
-      sysPlaySe(temp_v7);
+      buttonHelpSetPreset(temp_v7);
       *(unsigned char *)(temp_v2 + 0x528) = 1;
       temp_v6 = g_statusDown;
       *(unsigned int *)(g_statusDown + 0x524) = 0;
@@ -1400,13 +1400,13 @@ LAB_00269f7c:
       if (*(char *)(temp_v6 + 0x24f0) != '\0') {
         temp_v6 = ifTouchGetButtonHelpValue();
         if (temp_v6 != 0x109) {
-          sysPlaySe();
+          buttonHelpSetPreset();
         }
         break;
       }
       temp_v6 = ifTouchGetButtonHelpValue();
       if (temp_v6 != 0x108) {
-        sysPlaySe(0x108);
+        buttonHelpSetPreset(0x108);
       }
       break;
     case 2:
@@ -1429,13 +1429,13 @@ LAB_00269f7c:
       if (*(char *)(temp_v6 + 0x24f0) == '\0') {
         temp_v6 = ifTouchGetButtonHelpValue();
         if (temp_v6 != 0x108) {
-          sysPlaySe(0x108);
+          buttonHelpSetPreset(0x108);
         }
         break;
       }
       temp_v6 = ifTouchGetButtonHelpValue();
       if (temp_v6 != 0x109) {
-        sysPlaySe();
+        buttonHelpSetPreset();
       }
       break;
     case 3:

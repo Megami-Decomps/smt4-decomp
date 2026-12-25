@@ -27,7 +27,7 @@ typedef struct Menu {
     /* 0x3D8 */ Entry current;
 } Menu;
 
-s32 sysPlaySe(u32 id);
+s32 buttonHelpSetPreset(u32 preset);
 s32 __aeabi_memcpy4(void *dest, void *src, s32 size);
 s32 resourceRunOperationIfUnblocked(Entry *entry);
 s32 saveLoadApplySelectedPlayerRecord(Menu *menu);
@@ -47,7 +47,7 @@ void FUN_0041dbdc(Menu *menu, bool selected)
         se = 0x10B;
         menu->bonus = 0;
     }
-    sysPlaySe(se);
+    buttonHelpSetPreset(se);
     saveLoadUiRebuildTouchRegions(reinterpret_cast<SaveSlotHeaderWork *>(menu), selected);
     if (selected != 0) {
         __aeabi_memcpy4(&menu->entryA, &menu->current, 100);

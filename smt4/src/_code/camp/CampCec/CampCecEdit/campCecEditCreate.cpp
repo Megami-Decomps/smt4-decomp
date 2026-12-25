@@ -18,7 +18,7 @@
 #include "gamedata/GamePlayerData.h"
 #include "gamedata/SaveSlotTableIV.h"
 #include "gamedata/UnitRecordAccess.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 
 extern "C" {
 

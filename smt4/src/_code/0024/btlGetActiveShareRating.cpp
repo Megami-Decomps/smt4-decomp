@@ -12,7 +12,7 @@ u32 btlGetActiveShareRating(void)
     if (btlGetMainState() == NULL) {
         return 5;
     }
-    s32 id = btlGetMainState()->playerCheck.checkId;
+    s32 id = btlGetMainState()->talkResult.enemyId;
     if (reinterpret_cast<s32>(btlFindEntryBlockByMemberId(btlGetMainState(), id)) == 0) {
         return 5;
     }

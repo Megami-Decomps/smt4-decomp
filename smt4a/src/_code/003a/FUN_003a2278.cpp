@@ -5,7 +5,7 @@
 
 extern "C" {
 
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 s32 gameFlagIsSet(u32 flag);
 s32 sub68OwnerCall2(void);
 void sub68OwnerCall3(void);
@@ -24,7 +24,7 @@ void FUN_003a2278(s32 open)
         g_gameState.menuOpen = 1;
         naviMainEnterState4IfActive();
         commonBgStopChildAndBeginTransition();
-        sysPlaySe(0x92);
+        buttonHelpSetPreset(0x92);
         return;
     }
     if (g_gameState.menuOpen) {
@@ -45,14 +45,14 @@ void FUN_003a2278(s32 open)
         if ((g_gameState.mapId == 5 && g_gameState.areaId == 12) || !gameFlagIsSet(0x49A)) {
             pendingPreset = 0xD3;
         } else if (gameFlagIsSet(12) && !gameFlagIsSet(16)) {
-            sysPlaySe(0xD3);
+            buttonHelpSetPreset(0xD3);
         } else if (playerCanAffordRecoverySkill()) {
             if (g_gameState.mapId != 0x65) {
-                sysPlaySe(0x104);
+                buttonHelpSetPreset(0x104);
                 buttonHelpSelectSlot(0, 0x13, 0x59, 1);
                 buttonHelpSelectSlot(1, 0, 0, 1);
             } else {
-                sysPlaySe(0x105);
+                buttonHelpSetPreset(0x105);
                 buttonHelpSelectSlot(0, 0x13, 0x59, 1);
                 buttonHelpSelectSlot(1, 0, 0, 1);
             }
@@ -61,7 +61,7 @@ void FUN_003a2278(s32 open)
         }
     }
     if (pendingPreset >= 0)
-        sysPlaySe(pendingPreset);
+        buttonHelpSetPreset(pendingPreset);
     if (gameFlagIsSet(12) && !gameFlagIsSet(16))
         commonBgStopChildAndBeginTransition();
 }

@@ -9,7 +9,7 @@ u32 FUN_0030b678(void)
 {
     BtlMainState *btl = btlGetMainState();
 
-    scrSetResult((int)btl->playerCheck.checkId);
+    scrSetResult((int)btl->talkResult.enemyId);
     return 1;
 }
 

@@ -9,14 +9,14 @@ typedef struct JobAt26C {
 } JobAt26C;
 
 extern s32 scrRunOpcodesStub(u32 job);
-extern void sysPlaySe(u32 id);
+extern void buttonHelpSetPreset(u32 preset);
 
 /* Once the job reports 2, switches to state 2 and plays sound 0x97. */
 void jobAt26CWaitDone(JobAt26C *obj)
 {
     if (scrRunOpcodesStub(obj->job) == 2) {
         stateSetterEnterState(obj, 2);
-        sysPlaySe(0x97);
+        buttonHelpSetPreset(0x97);
     }
 }
 

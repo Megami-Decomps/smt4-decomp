@@ -9,7 +9,7 @@ struct StatusNotification {
 extern "C" {
 s32 gameGlobalsGetFieldState(void);
 s32 fieldStateAllowsAction(void);
-void sysPlaySe(u32);
+void buttonHelpSetPreset(u32);
 void gridNavigationConfigure(void *, s32, s32, s32, s32, s32);
 }
 
@@ -19,9 +19,9 @@ extern "C" void FUN_002f001c(const StatusNotification *notification)
     if (s16(status->selectedEntry) >= 0 && status->tab == 1) {
         s32 state = gameGlobalsGetFieldState();
         if (state != 14 && state != 7) {
-            sysPlaySe(fieldStateAllowsAction() ? 0xF9 : 0x1F);
+            buttonHelpSetPreset(fieldStateAllowsAction() ? 0xF9 : 0x1F);
         } else {
-            sysPlaySe(0x31);
+            buttonHelpSetPreset(0x31);
         }
     }
     status->selectedEntry = 0xFFFF;

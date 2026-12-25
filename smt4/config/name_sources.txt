@@ -6748,3 +6748,66 @@
 00254ec8 btlTurnOrderAdvance inferred moves to the next entry of the turn order and starts it over at its end
 00336740 btlGetActingEntry inferred the entry whose turn it is, -1 when no press turns are left
 001fc6e8 battleMainEnterState inferred runs once when the battle's main process changes its state (battleMainProcessUpdate)
+002f76d0 scrComm_Talk_PickEnemyDrop inferred script command 0x118: one of the enemy record's three drops at random
+00300168 scrComm_Talk_GetEnemyMoney inferred script command 0x119: the enemy record's money
+003001cc scrComm_Battle_GetUnitModifier inferred script command 0x11a: one of a unit's nine modifiers
+0030b694 scrComm_Battle_UnitHasStatus inferred script command 0x11b: tests a bit of the unit's status flags
+00300224 scrComm_Battle_SetUnitMark inferred script command 0x11c: sets mark 1 or 2 on the entry and in its slot store
+003185b4 scrComm_Talk_GetEnemyFlagA inferred script command 0x11d: the first of the enemy record's four flags that only the talk script reads
+00318588 scrComm_Talk_GetEnemyFlagB inferred script command 0x11e: the second of those flags
+00318624 scrComm_Talk_PickIntroducedDemon inferred script command 0x11f: the enemy record's introduced demon, else a random unowned one near the talker's level
+00318828 scrComm_Talk_GetEnemyValueA inferred script command 0x120: enemy record halfword after introducedId
+0031270c scrComm_Talk_GetEnemyValueB inferred script command 0x121: enemy record halfword after talkValueA
+0031884c scrComm_Talk_GetEnemyFlagC inferred script command 0x122: the third of those flags
+002cfce4 scrComm_Talk_ShowMessage inferred script command 0x123: shows a message of the loaded tone file
+002e40a8 scrComm_UnlockFlag_Test inferred script command 0x124: tests one bit of the saved unlock flags
+002dc0cc scrComm_Talk_SetResult inferred script command 0x126: stores how the talk ended, which btlTalkStep copies to the battle state
+002cfc8c scrComm_App_IsInstalled inferred script command 0x127: the flag set other code indexes by app
+002f7964 scrComm_Talk_GetActionArg inferred script command 0x128: the argument of the action that opened the talk
+0031f400 scrComm_Talk_PickStandIn inferred script command 0x129: another enemy of the battle that may join in the talker's place
+0032524c scrComm_Talk_GetTable4First inferred script command 0x12b: TalkBaseData.tbb section 4, first column
+00325218 scrComm_Talk_GetTable4Second inferred script command 0x12c: TalkBaseData.tbb section 4, second column
+0032413c scrComm_Talk_GetTable5Value inferred script command 0x12d: TalkBaseData.tbb section 5
+00312f14 scrComm_Talk_RollTable6Choice inferred script command 0x12e: TalkBaseData.tbb section 6 weighted by section 7
+00312e78 scrComm_Talk_PickTable8Entry inferred script command 0x12f: TalkBaseData.tbb section 8, a random entry of a category
+00312bc8 scrComm_Talk_GetTable9Value inferred script command 0x130: TalkBaseData.tbb section 9
+00312c6c scrComm_Talk_RollTable10To12 inferred script command 0x131: TalkBaseData.tbb sections 10 to 12, percentages
+00312c10 scrComm_Talk_GetTable13Value inferred script command 0x132: TalkBaseData.tbb section 13
+00312da8 scrComm_Talk_GetTable14Value inferred script command 0x133: TalkBaseData.tbb section 14
+00318b3c scrComm_Talk_PickQuestion inferred script command 0x134: a random row of the tone's question table
+00318ab0 scrComm_Talk_GetQuestionValue inferred script command 0x135: one value of a question row
+00323424 scrComm_Talk_GetTable15Value inferred script command 0x136: TalkBaseData.tbb section 15
+0031cd5c scrComm_Talk_PickDropOrTable16Item inferred script command 0x137: a drop of the enemy or an entry of TalkBaseData.tbb section 16
+00312d64 scrComm_Talk_PickTable17Entry inferred script command 0x138: a random entry of TalkBaseData.tbb section 17
+0030034c scrComm_Talk_RemoveEnemy inferred script command 0x139: takes the enemy out of the battle
+002fffcc scrComm_Party_HasStockRoom inferred script command 0x1ff: whether that many demons still fit the stock
+0030ae1c scrComm_Party_AddDemon inferred script command 0x201: puts a demon into the first free stock slot
+003002b4 scrComm_Battle_AddUnitModifier inferred script command 0x203: changes one of a unit's nine modifiers
+002e42e0 scrComm_Talk_LoadTone inferred script command 0x205: loads another tone's messages, waits until they are in
+002e3acc scrComm_Message_SetMoneyChange inferred script command 0x207: the amount the money banner counts down
+002e42ac scrComm_Message_ShowMoney inferred script command 0x208: shows the money banner
+0030b9a0 scrComm_Message_SettleMoney inferred script command 0x20b: adds the banner's amount once the count has stopped
+002dc050 scrComm_Item_GetCount inferred script command 0x20c: how many of an item the party has
+002dba38 scrComm_Item_AddCount inferred script command 0x20d: adds or takes an item
+002dc0b4 scrComm_Item_ShowCount inferred script command 0x20e: shows the item-count banner
+0031ccec scrComm_Battle_GetFirstEnemy inferred script command 0x211: listed id of the first standing enemy
+002f7e10 scrComm_Battle_SetUnitStatus inferred script command 0x212: sets or clears a status on a combatant or a stock demon
+003188e8 scrComm_Talk_PickPartyDemon inferred script command 0x213: a random stock demon, else an active one
+0031889c scrComm_Talk_GetEnemyExperience inferred script command 0x214: the experience the talk pays
+0031f36c scrComm_Battle_AddUnitHistory inferred script command 0x217: appends to a unit's six-entry history
+0031cb7c scrComm_Talk_GetEnemyFlagD inferred script command 0x219: the fourth of those flags
+002e40cc scrComm_Battle_GetUnitHp inferred script command 0x22c: a unit's HP
+0030018c scrComm_Battle_GetUnitMaxHp inferred script command 0x22d: a unit's maximum HP
+0031cbf8 scrComm_Battle_FindEnemyByDemon inferred script command 0x22e: listed id of the enemy that is the given demon
+002cfdd0 scrComm_Battle_AddStockDemon inferred script command 0x237: summons a stock demon into a free party slot
+001d2710 btlTalkCreate inferred creates the talk's task and work block
+003c0880 btlTalkStep inferred the talk's state machine
+003c06ac btlTalkStartLoading inferred the first step: starts loading the talk's files
+003c07ac btlTalkLoadTone inferred swaps the loaded TalkTone%s.mbm for another tone's
+003c0868 btlTalkGetQuestions inferred section 0 of the tone's Tone%s.tbb
+003cf94c btlTalkApplyResult inferred turns the talk's result into press turns, departures and the battle's next step
+002451ac btlGetTalkTable inferred a section of battle/talk/TalkBaseData.tbb
+00439b70 g_btlTalkToneNames inferred the suffixes of the tone files, as in Apocalypse
+003dc13c btlEffectTransitionFilesReady inferred whether every file btlEffectLoadTransitionFiles requested has arrived
+003dbe68 btlEffectRegisterTransitionFiles inferred registers those files under their names
+003dcc34 btlEffectTransitionTexturesReady inferred whether the texture cache has settled

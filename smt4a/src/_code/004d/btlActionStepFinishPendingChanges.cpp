@@ -13,7 +13,7 @@ extern "C" {
 extern BattleActionCamera *g_btlCamera;
 s32 btlCameraCanAdvance(BattleActionCamera *camera, BtlMainStateA *battle, s32 flags);
 void btlQueueDuplicateSuppressedAction(s32, s32, s32);
-void btlPlayMenuConfirmSe(s32 mode);
+void battleSelectButtonHelpPreset(s32 mode);
 void btlStageResetAndClearCameraFlag(void *context);
 
 /* Applies pending action camera/UI changes once, then clears their masks when the script ends. */
@@ -28,7 +28,7 @@ u32 btlActionStepFinishPendingChanges(BattleEventAssetLoadState *step, BtlMainSt
     }
     if (scrRunOpcodesStub(step->scriptProcess) == 2) {
         if ((battle->stateFlags64.bits & g_btlEvent.pendingMask) != 0) {
-            btlPlayMenuConfirmSe(0);
+            battleSelectButtonHelpPreset(0);
             if ((battle->stateFlags64.bits & g_btlEvent.uiMask) != 0) {
                 btlUiObjCApplyVisibility(g_btlUiBlock, 0);
                 battle->stateFlags64.bits &= ~g_btlEvent.uiMask;

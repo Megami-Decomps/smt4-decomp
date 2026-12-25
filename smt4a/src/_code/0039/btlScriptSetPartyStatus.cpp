@@ -27,8 +27,8 @@ u32 btlScriptSetPartyStatus()
     u32 mask = 1u << status;
     for (s32 index = 0; index < 4; ++index) {
         BtlCombatantEntryA *entry = &state->entries[index];
-        if ((entry->flags & g_btlMessageFlagMasks.required) &&
-            !(entry->flags & g_btlMessageFlagMasks.excluded) && entry->ids[0] >= 0) {
+        if ((entry->flags & g_btlMessageFlagMasks.entryPresent) &&
+            !(entry->flags & g_btlMessageFlagMasks.entryDown) && entry->ids[0] >= 0) {
             if (!enable) {
                 FUN_004fcffc(0, source, &state->roster[entry->ids[0]], mask);
             } else {

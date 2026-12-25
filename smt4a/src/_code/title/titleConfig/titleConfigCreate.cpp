@@ -26,7 +26,7 @@ void paramsClearPacket(UiResourceParameters *params);
 
 void gridNavigationConfigure(void *cursor, s32 a, s32 b, s32 c, s32 d, s32 e);
 void fillTwoWordsWithByte(void *destination, u32 value);
-void sysPlaySe(s32 sound);
+void buttonHelpSetPreset(s32 preset);
 void buttonHelpSetText(s32 channel, u32 color);
 GameSaveBodyA *gameDataBlocksGetSaveData(void);
 u32 findByteThresholdTier(u8 value);
@@ -57,7 +57,7 @@ void titleConfigCreate(void)
     config->countB = 0;
     asdLoadFileAsyncSimple("camp/config.bf", (u32 *)&config->dataA, 0);
     asdLoadFileAsyncSimple("camp/config.mbm", (u32 *)&config->dataB, 0);
-    sysPlaySe(0x9b);
+    buttonHelpSetPreset(0x9b);
     buttonHelpSetText(0, 0xf4f4f4ff);
     if (campIsState85() != 0) {
         GameSaveBodyA *save = gameDataBlocksGetSaveData();

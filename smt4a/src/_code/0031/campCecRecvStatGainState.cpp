@@ -34,7 +34,7 @@ s32 gameDataGetRecordValue(void);
 void statusBustUpPortraitAcquire(s32 id, s32 byDevilId);
 void statusBustUpPortraitRelease(s32 id, s32 resolveRecord);
 void compendiumRegisterPartyDemon(u32 id);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void statusDisplayBindUnitRecord(SlotRecordA *record, s32 useBaseStats, u32 selection, const u32 *parameters);
 void objBInitBlock19D0(SlotRecordA *record, s32 copyPair, u32 c);
 void FUN_003343c0(u8 value);
@@ -189,9 +189,9 @@ s32 campCecRecvStatGainState(CampCecRecv *recv)
             gameGlobalsSetOverlayActive(1);
             unitStatusResetSpriteState();
             if (partyPanelIsActive()) {
-                sysPlaySe(0xce);
+                buttonHelpSetPreset(0xce);
             } else {
-                sysPlaySe(0xe5);
+                buttonHelpSetPreset(0xe5);
             }
             recv->gains.step++;
         }
@@ -228,7 +228,7 @@ s32 campCecRecvStatGainState(CampCecRecv *recv)
                     FUN_00319aec(backward);
                 } else if (current == 0) {
                     campCecSetObjectValue(backward);
-                    sysPlaySe(0xce);
+                    buttonHelpSetPreset(0xce);
                 }
             } else if (FUN_0031f63c() == 0 && FUN_002857b8() == 0 && statusDownGetFlag() == 0 &&
                        (padButtonIsPressed(0) || buttonHelpIsActionActive(1))) {
@@ -250,7 +250,7 @@ s32 campCecRecvStatGainState(CampCecRecv *recv)
                 recv->gains.step = 0;
                 recv->gains.unk3E6 = 1;
                 btlTalkBustUpSetUnk2F4(1);
-                sysPlaySe(0x3e);
+                buttonHelpSetPreset(0x3e);
                 gameGlobalsSetMenuOpenFlag(0);
                 result = 3;
             }

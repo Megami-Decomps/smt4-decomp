@@ -64,10 +64,6 @@ typedef char QcGlobalsSizeCheck[sizeof(QcGlobals) == 0x14 ? 1 : -1];
 typedef char QcGlobalsASizeCheck[sizeof(QcGlobalsA) == 0x14 ? 1 : -1];
 
 extern "C" {
-void buttonHelpSetPreset(u32 preset);
-}
-
-extern "C" {
 u32 padButtonRepeat(u32 button);
 }
 

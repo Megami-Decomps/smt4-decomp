@@ -158,7 +158,7 @@ static __inline void referenceEffectsRequest(BtlEffectWork *work)
     }
 }
 
-/* Whether every requested reference effect has its file (btlEventAreResourcesReady's body over these slots). */
+/* Whether every requested reference effect has its file (btlEffectTransitionFilesReady's body over these slots). */
 static __inline u32 referenceEffectsReady(const BtlEffectWork *work)
 {
     for (s32 i = 0; i < 11; i++) {

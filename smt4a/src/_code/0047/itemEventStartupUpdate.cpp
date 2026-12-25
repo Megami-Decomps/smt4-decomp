@@ -11,7 +11,7 @@ extern "C" {
 u16 rosterGetLeaderId(void);
 void aocQueueType07(AocSystemA *, u32, void **, u32);
 void aocQueueType08(AocSystemA *, u32, void **, u32);
-void sysPlaySe(u32);
+void buttonHelpSetPreset(u32);
 u32 tableGroupFindEntryIndex(void *, const char *);
 
 u32 itemEventStartupUpdate(ItemEventStartup *work)
@@ -43,7 +43,7 @@ u32 itemEventStartupUpdate(ItemEventStartup *work)
         QuestRecordA *item = questDataGetRecord(rosterGetLeaderId());
         if (!item)
             work->state = 3;
-        sysPlaySe(0x92);
+        buttonHelpSetPreset(0x92);
         ScriptProcess *process = scrScriptProcessCreate(work->script, work->messages);
         work->process = process;
         scriptProcessSetMode(process, 2);

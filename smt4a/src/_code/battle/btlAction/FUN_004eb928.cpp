@@ -22,8 +22,8 @@ int FUN_004d7fe4(...);
 int FUN_004dcc5c(...);
 int FUN_004dce1c(...);
 int btlUnitClearRecordFields(...);
-int btlActionStepUnit(...);
-int FUN_004ecd7c(...);
+int btlTalkApplyResult(...); // declcheck: local (kept as drafted until this unit is rewritten)
+int btlTalkStart(...); // declcheck: local (kept as drafted until this unit is rewritten)
 int FUN_004ecee8(...);
 int btlCameraFinishTransition(...);
 int objRef1F50Release(...);
@@ -70,12 +70,12 @@ int btlActionReflectSetStateArg(...);
 int FUN_004fe7b0(...);
 
 int btlFindEntryBlockByMemberId(...);
-int sysPlaySe(int);
+int buttonHelpSetPreset(int);
 int gameGetSlotTable(void);
 int skillDataFindById(void);
 int FUN_00222488(unsigned int *);
 int sysMemClear(int, int);
-int btlPlayMenuConfirmSe(int);
+int battleSelectButtonHelpPreset(int);
 int messageDismissNumericBanner(...);
 int btlEntryBuildSummary(...);
 int btlMainFindEntryByListedId(...);
@@ -158,7 +158,7 @@ extern int g_btlUiBlock; /* 0x57a9c8 */
 /* Supplied declaration required: btlFindEntryBlockByMemberId. */
 extern int lcgRandomRange(unsigned int);
 extern int ifTouchGetButtonHelpValue(void);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: asdMemoryAllocTraced. */
 extern int gameFlagIsSet(unsigned int);
 /* Supplied declaration required: itemTableGetItemRecord. */
@@ -174,7 +174,7 @@ extern unsigned int gameGetSaveSlotData(int);
 /* Supplied declaration required: sysMemClear. */
 extern int FUN_0034919c(void);
 /* Supplied declaration required: dataTable41FindById. */
-/* Supplied declaration required: btlPlayMenuConfirmSe. */
+/* Supplied declaration required: battleSelectButtonHelpPreset. */
 /* Supplied declaration required: messageDismissNumericBanner. */
 /* Supplied declaration required: eventCommandClearPending. */
 extern unsigned int skillGetCostWithRankReduction(unsigned int, unsigned int);
@@ -222,12 +222,12 @@ extern int isEntryUsable(int);
 /* Supplied declaration required: btlUnitChangeTargetHp. */
 /* Supplied declaration required: btlUnitClearRecordFields. */
 /* Supplied declaration required: FUN_004e6b64. */
-/* Supplied declaration required: btlActionStepUnit. */
+/* Supplied declaration required: btlTalkApplyResult. */
 extern int btlUnitTargetIsDefeated(int *, unsigned int *, int); // declcheck: local (kept as drafted until this unit is rewritten)
 /* Supplied declaration required: FUN_004e8454. */
 extern int FUN_004ea0c0(int *, unsigned int *);
 /* Supplied declaration required: FUN_004eaa68. */
-/* Supplied declaration required: FUN_004ecd7c. */
+/* Supplied declaration required: btlTalkStart. */
 /* Supplied declaration required: FUN_004ecee8. */
 /* Supplied declaration required: btlUnitStartAction. */
 extern int btlEffectNameHasPrefix(int, int);
@@ -372,11 +372,11 @@ void FUN_004eb928(int *param_1,unsigned int param_2)
     temp_v20 = btlScriptUnitHasFlags(*param_1);
     if (temp_v20 != 0) {
       if (temp_v3 != 0x3f) {
-        sysPlaySe(0x3f);
+        buttonHelpSetPreset(0x3f);
       }
     }
     else if ((temp_v3 != 0xb5) && (temp_v3 != 0xb6)) {
-      btlPlayMenuConfirmSe(0);
+      battleSelectButtonHelpPreset(0);
     }
     *(unsigned short *)(g_btlUiBlock + 0x73e2) = 0xffff;
     return;
@@ -1333,10 +1333,10 @@ code_r0x004f054c:
     }
     return;
   case 0xd:
-    FUN_004ecd7c(param_1,puVar25);
+    btlTalkStart(param_1,puVar25);
     return;
   case 0xe:
-    btlActionStepUnit(param_1,puVar25);
+    btlTalkApplyResult(param_1,puVar25);
     return;
   case 0x10:
     temp_v27 = 1;

@@ -17,7 +17,7 @@ void obj4FSlots28Reset(Obj4FSlots28 *obj);
 
 void handleSlotRelease(HandleOwner *owner, s32 index);
 
-u32 FUN_004f89e8(NameOwner *owner);
+u32 btlEffectRegisterTransitionFiles(NameOwner *owner);
 
 void obj4FQueryPair(Obj1F54 *obj, u32 a, u32 b, s32 c);
 

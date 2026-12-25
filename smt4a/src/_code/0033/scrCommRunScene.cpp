@@ -9,7 +9,7 @@ extern void uiQuestCreate(void);
 extern void FUN_0038b710(u32 scene);
 extern s32 stateHolder4IsZero(void);
 extern void uiQuestClose(void);
-extern void sysPlaySe(u32 id);
+extern void buttonHelpSetPreset(u32 preset);
 extern void messageSlotSet(s32 value);
 
 /* Script command: starts a scene on the first call; returns whether it is running, with end-of-scene cleanup. */
@@ -26,7 +26,7 @@ u8 scrCommRunScene(void)
     running = stateHolder4IsZero();
     if (running != 0) {
         uiQuestClose();
-        sysPlaySe(0x92);
+        buttonHelpSetPreset(0x92);
         scrCommMessageSetMode(-1);
         messageSlotSet(0);
     }

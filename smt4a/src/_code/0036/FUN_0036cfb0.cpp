@@ -6,7 +6,7 @@
 #include "script/ScriptEntry.h"
 
 extern "C" {
-void sysPlaySe(s32 sound);
+void buttonHelpSetPreset(s32 preset);
 void cecProcessStart(void);
 void cecProcessCall4(void);
 void cecProcessDestroy(void);
@@ -25,7 +25,7 @@ u32 FUN_0036cfb0(CampCecResumeState *state)
             s32 entry = state->exchange.exchangeKind == 1 ? 25 : 26;
             state->launch.script = script;
             scrScriptProcessStartEntry(script, entry);
-            sysPlaySe(0x3e);
+            buttonHelpSetPreset(0x3e);
             cecProcessStart();
             cecProcessCall4();
             cecProcessDestroy();

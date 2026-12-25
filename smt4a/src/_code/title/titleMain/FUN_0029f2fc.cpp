@@ -29,7 +29,7 @@ int gameFlagsSetFlagsFromTaggedGroupEntries(...);
 
 int jobStop(...);
 int ifTouchRegionRemove(void);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int buttonHelpTransitionPresetFlags(...);
 int eventQueueAddUnique(...);
 int dataTableGet(...);
@@ -87,7 +87,7 @@ extern int jobIsValid(unsigned int);
 extern unsigned short ifTouchRegionAddRequested(unsigned int, unsigned int);
 extern int padButtonRepeat(unsigned int);
 extern int padButtonIsPressed(unsigned int);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: buttonHelpTransitionPresetFlags. */
 /* Supplied declaration required: eventQueueAddUnique. */
 
@@ -574,7 +574,7 @@ LAB_0029fb00:
         puVar5[2] = 3;
         puVar5[3] = 3;
       }
-      sysPlaySe(0xa1);
+      buttonHelpSetPreset(0xa1);
       temp_v7 = puVar5[2];
       dataTableGet(0x3a,0);
       temp_v5 = dataTableGetEntries();

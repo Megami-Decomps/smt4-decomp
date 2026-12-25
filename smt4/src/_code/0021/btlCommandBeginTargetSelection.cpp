@@ -22,7 +22,7 @@
 #include "gamedata/SaveSlotTableIV.h"
 #include "gamedata/GameDataAccess_VariantH_Shard0031.h"
 #include "camp/CampMenuEntry.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "shard/W5_W5Match7_EntrySort.h"
 
 extern "C" {

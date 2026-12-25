@@ -13,7 +13,7 @@ s32 byteTripleGetV0(void);
 void gameDataAddHomeButtonHold(u32 bits);
 void gameDataBlocksReleaseHold(u32 bits);
 void messageMainSetFlag(s32 enabled);
-void sysPlaySe(s32 sound);
+void buttonHelpSetPreset(s32 preset);
 void saveLoadStartLoad(s32 slot, s32 mode);
 
 /* Polls the selected slot's load, maintains the HOME-button hold and runs the completion script. */
@@ -49,7 +49,7 @@ void savedUnitEditorPollLoad(SavedUnitSelection *work)
         }
         if (byteTripleGetV0() && work->operationFrames > 30) {
             messageMainSetFlag(1);
-            sysPlaySe(0xa0);
+            buttonHelpSetPreset(0xa0);
             work->editor.finishing = 1;
             if (byteArr5Get3()) {
                 gameDataBlocksReleaseHold(1);

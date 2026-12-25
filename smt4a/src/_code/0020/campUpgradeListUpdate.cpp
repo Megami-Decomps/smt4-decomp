@@ -65,7 +65,7 @@ void gameGlobalsQueueValues(PlayerDataA *first, u32 second);
 void gameGlobalsSetSceneState(u32 value);
 s32 itemSelectionCanUse(CampStateA *selection, s32 index);
 void flagValueSub(s32 id, u32 amount);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 }
 
 /* The row of the upgrade list the cursor is on. */
@@ -155,9 +155,9 @@ extern "C" void campUpgradeListUpdate(void)
         gridNavigationConfigure(&camp->upgradeGrid, count, count, 1, 1, 1);
         flaggedEntrySetValueA(reinterpret_cast<FlaggedEntry *>(&camp->upgradeGrid), visibleRows);
         if (itemSelectionCanUse(camp, campUpgradeListRow(camp))) {
-                sysPlaySe(0x117);
+                buttonHelpSetPreset(0x117);
             } else {
-                sysPlaySe(0x118);
+                buttonHelpSetPreset(0x118);
             }
         gameGlobalsSetSceneState(0);
         gameGlobalsSetOverlayActive(1);
@@ -185,9 +185,9 @@ extern "C" void campUpgradeListUpdate(void)
             s32 row = campUpgradeListRow(camp);
             campPreviewUpgrade(camp->upgradeParameters[row]);
             if (itemSelectionCanUse(camp, row)) {
-                sysPlaySe(0x117);
+                buttonHelpSetPreset(0x117);
             } else {
-                sysPlaySe(0x118);
+                buttonHelpSetPreset(0x118);
             }
         } else {
             if (!gridNavigationHandleConfirm(&camp->upgradeGrid, 1)) {
@@ -225,9 +225,9 @@ extern "C" void campUpgradeListUpdate(void)
             s32 row = campUpgradeListRow(camp);
             campPreviewUpgrade(camp->upgradeParameters[row]);
             if (itemSelectionCanUse(camp, row)) {
-                sysPlaySe(0x117);
+                buttonHelpSetPreset(0x117);
             } else {
-                sysPlaySe(0x118);
+                buttonHelpSetPreset(0x118);
             }
         }
         break;

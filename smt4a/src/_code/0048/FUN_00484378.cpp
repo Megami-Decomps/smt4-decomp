@@ -1,4 +1,4 @@
-/* NON_MATCHING: 137 lines (140 vs 141 rows): both tail-calls (sysPlaySe/stateSetterEnterState), both conversion loops, and characterAt uxtab match; retail uses a +0x200 subobject base for target and hoists the four table pointers across the loop. */
+/* NON_MATCHING: 137 lines (140 vs 141 rows): both tail-calls (buttonHelpSetPreset/stateSetterEnterState), both conversion loops, and characterAt uxtab match; retail uses a +0x200 subobject base for target and hoists the four table pointers across the loop. */
 #include "common.h"
 #include "AsdSDK/Source/Gfx/Model/AsdModel.h"
 #include "name/nameMain.h"
@@ -47,7 +47,7 @@ struct NameInputView {
 extern "C" {
 extern NameConversionTables DAT_00532c10;
 
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 void buttonHelpTeardownSlots(void);
 void uiSpriteSetImageKeyframe(u8 *sprite, s32 frame, s32 flag);
 void scrScriptProcessStartEntry(u32 script, s32 entry);
@@ -68,7 +68,7 @@ void FUN_00484378(NameInputView *menu)
             scrSetStringSlot(0x32, storage.chars);
             scrScriptProcessStartEntry(menu->script, 1);
             menu->confirming = 1;
-            sysPlaySe(0x9c);
+            buttonHelpSetPreset(0x9c);
         }
         return;
     }
@@ -77,7 +77,7 @@ void FUN_00484378(NameInputView *menu)
     }
     if (messageGetChoiceResult() != 0) {
         stateSetterEnterState(menu, 2);
-        sysPlaySe(0x97);
+        buttonHelpSetPreset(0x97);
         return;
     }
     uiSpriteSetImageKeyframe(menu->sprite, 0, 1);

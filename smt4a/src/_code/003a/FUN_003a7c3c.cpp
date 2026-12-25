@@ -8,7 +8,7 @@ void uiQuestSpritesCreate(void);
 void uiQuestLoadDetailText(u32 quest, s32 mode);
 void uiSpriteSetKeyframe(void *sprite, s32 sequence, s32 mode);
 void uiSpriteSetImageKeyframe(void *sprite, s32 sequence, s32 mode);
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 void sysPlayVoice(u32 sound);
 
 // Select a quest in its owning list and animate the detail view open.
@@ -41,7 +41,7 @@ void FUN_003a7c3c(u32 quest)
     uiSpriteSetImageKeyframe(work->mainSprite, 8, 0);
     uiSpriteSetImageKeyframe(work->detailAnimation.sprite, 9, 0);
     uiQuestEnterMenuState(g_uiQuest, 23);
-    sysPlaySe(26);
+    buttonHelpSetPreset(26);
     sysPlayVoice(0x1000308);
 }
 }

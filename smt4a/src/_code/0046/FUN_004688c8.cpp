@@ -16,7 +16,7 @@
 #include "ui/UiControl.h"
 
 extern "C" {
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void buttonHelpSetText(const s8 *text, u32 color);
 u8 idIsAtLeast350(u32 id);
 s32 goalConditionsSatisfied(s32 id);
@@ -91,7 +91,7 @@ extern "C" void FUN_004688c8(Obj5333c0 *scene)
                 stateHolder4Request(scene->kind);
                 scene->substate = 3;
             } else {
-                sysPlaySe(0xA5);
+                buttonHelpSetPreset(0xA5);
                 buttonHelpSetText(NULL, 0xF4F4F4FF);
                 messageSetMode(1);
                 pickObjStart(scene, "qc_DeliveryStart");
@@ -103,7 +103,7 @@ extern "C" void FUN_004688c8(Obj5333c0 *scene)
             scene->startState(5);
             return;
         }
-        sysPlaySe(0xA5);
+        buttonHelpSetPreset(0xA5);
         pickObjStart(scene, "qc_DeliveryNG");
         scene->substate = 10;
         break;
@@ -123,7 +123,7 @@ extern "C" void FUN_004688c8(Obj5333c0 *scene)
             scene->deliveryQuest = FUN_0031f8cc();
             scene->substate = 4;
             stateHolder4Request(scene->kind);
-            sysPlaySe(0xA5);
+            buttonHelpSetPreset(0xA5);
         }
         if (FUN_002a746c()) {
             uiQuestClose();
@@ -178,7 +178,7 @@ extern "C" void FUN_004688c8(Obj5333c0 *scene)
             messageSetScriptDisplayMode();
             FUN_00417a60(scene->deliveryQuestId());
             FUN_003dec50();
-            sysPlaySe(0xA5);
+            buttonHelpSetPreset(0xA5);
             pickObjStart(scene, "qc_QuestClear");
             scene->substate = 8;
         }

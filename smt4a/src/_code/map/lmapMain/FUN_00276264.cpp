@@ -99,7 +99,7 @@ int FUN_00483294(...);
 int popupTryQueueSelectedPartyMessage(...);
 int FUN_00482fd4(...);
 
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int eventQueueAddUnique(...);
 int itemTableGetEquipmentRecord(void);
 int FUN_0020ecd4(void);
@@ -401,7 +401,7 @@ extern int campIsState85(void);
 extern int infoWinHasValue(void);
 /* Supplied declaration required: FUN_001654f0. */
 /* Supplied declaration required: FUN_001681c4. */
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: messageSetScriptDisplayMode. */
 /* Supplied declaration required: eventQueueAddUnique. */
 /* Supplied declaration required: asdMemoryAllocTraced. */
@@ -1799,7 +1799,7 @@ LAB_00278b38:
                                     }
                                   }
                                   else {
-                                    sysPlaySe(0xd2);
+                                    buttonHelpSetPreset(0xd2);
                                   }
                                   temp_v8 = naviQuestConfirmAvailable();
                                   if (temp_v8 != 0) {
@@ -2952,7 +2952,7 @@ LAB_0027a030:
     break;
   case 0x2f:
     if (DAT_005f1ad7 != '\0') {
-      sysPlaySe(0xe7);
+      buttonHelpSetPreset(0xe7);
     }
     else {
       FUN_001681c4();
@@ -3454,7 +3454,7 @@ LAB_0027a030:
     break;
   case 0x46:
     temp_v2 = 0xdd;
-    sysPlaySe();
+    buttonHelpSetPreset();
     *(unsigned char *)(puVar2 + 0x27a) = 0;
     FUN_00249dec();
     *(unsigned char *)(puVar2 + 0x27a) = temp_v2;

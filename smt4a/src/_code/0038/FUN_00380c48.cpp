@@ -26,8 +26,8 @@ u32 FUN_00380c48(void)
     s32 affected = 0;
     for (s32 index = 0; index < 4; ++index) {
         BtlCombatantEntryA *entry = &btlGetMainState()->entries[index];
-        if ((entry->flags & g_btlMessageFlagMasks.required) &&
-            !(entry->flags & g_btlMessageFlagMasks.excluded) && entry->ids[0] >= 0) {
+        if ((entry->flags & g_btlMessageFlagMasks.entryPresent) &&
+            !(entry->flags & g_btlMessageFlagMasks.entryDown) && entry->ids[0] >= 0) {
             s32 hp = (s32)((u32)entry->data.maxHp * hpPercent) / 100;
             if ((entry->data.statusFlags & 8) && hp > 1)
                 hp = 1;

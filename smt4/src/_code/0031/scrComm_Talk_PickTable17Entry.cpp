@@ -1,0 +1,19 @@
+#include "script/ScriptArgs.h"
+#include "battle/BtlTables.h"
+#include "battle/BtlMainAccess.h"
+#include "gamedata/DataTable.h"
+#include "util/Random.h"
+
+extern "C" {
+
+/* Script command: a random value of section 17. */
+u32 scrComm_Talk_PickTable17Entry(void)
+{
+    void *table = btlGetTalkTable(btlGetMainState(), TALK_SECTION_RANDOM_ENTRIES);
+    const u16 *values = static_cast<const u16 *>(dataTableGetEntries(table));
+
+    scrSetResult(values[randNextInRange((u16)(dataTableGetCount(table) - 1))]);
+    return 1;
+}
+
+} /* extern "C" */

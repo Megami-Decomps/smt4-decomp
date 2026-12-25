@@ -42,7 +42,7 @@ int VectorFloatToUnsigned(double, int);
 
 int padQueryLogicalKey(...);
 int asdLoadFileSyncNoContext(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int resOwnerRunNodeHandlers(...);
 int effPartCreateFromSource(void);
 int skelNodePoseChain(void);
@@ -132,7 +132,7 @@ extern int pairedAvailabilityGetState(unsigned int);
 /* Supplied declaration required: stereoCameraSetPerspective. */
 /* Supplied declaration required: asdOperatorNew. */
 /* Supplied declaration required: asdLoadFileSyncNoContext. */
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: messageSetScriptDisplayMode. */
 /* Supplied declaration required: asdMemoryAllocTraced. */
 /* Supplied declaration required: resourceListDestroy. */
@@ -459,7 +459,7 @@ unsigned int FUN_00328838(void)
       sprintf((char *)&temp_v9,"厂钂袂䂁憂銂膂躂薂＀");
     }
     placeWinStartText(&temp_v9);
-    sysPlaySe(0x92);
+    buttonHelpSetPreset(0x92);
     *(unsigned int *)(temp_v0 + 0xc) = 0;
     scrScriptProcessStartEntry(*(unsigned int *)(temp_v0 + 0x20),
                  *(unsigned int *)(*(int *)(temp_v0 + 0x560) * 0x10 + 0x56fcdc));
@@ -639,7 +639,7 @@ unsigned int FUN_00328838(void)
     *(unsigned char *)(temp_v0 + 0x558) = 0;
     sysPlayVoice(0x10000b2);
     buttonHelpSetTextVisible(0);
-    sysPlaySe(0x59);
+    buttonHelpSetPreset(0x59);
     buttonHelpSetTextVisible(0);
     *(unsigned int *)(temp_v0 + 8) = 5;
     *(unsigned int *)(temp_v0 + 0xc) = 0;

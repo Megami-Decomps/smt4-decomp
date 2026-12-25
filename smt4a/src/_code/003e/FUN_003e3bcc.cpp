@@ -6,7 +6,7 @@
 
 extern "C" {
 
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int dataTable01GetRecordWithAocOverride(unsigned int);
 int buttonHelpSetText(...);
 int statusPanelClose(void);
@@ -59,7 +59,7 @@ extern unsigned char LAB_003e3fe4; /* 0x3e3fe4 */
 extern unsigned char LAB_003e3ff8; /* 0x3e3ff8 */
 extern unsigned char LAB_003e400c; /* 0x3e400c */
 
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: dataTable01GetRecordWithAocOverride. */
 /* Supplied declaration required: buttonHelpSetText. */
 extern int slotRecordFindById(unsigned short);
@@ -234,7 +234,7 @@ void FUN_003e3bcc(fn_003e3bcc_arg0 *param_1)
                  0xffffffff,0);
     messageMainRequestBanner();
     messageMainSetTargetFlags(1);
-    sysPlaySe(0xa4);
+    buttonHelpSetPreset(0xa4);
     temp_v0 = tableGroupFindEntryIndex(*(unsigned int *)&param_1->field_0x14,&LAB_003e3fd0);
     if (-1 < temp_v0) {
       scrScriptProcessStartEntry(param_1->field_0x18,temp_v0);

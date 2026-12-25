@@ -237,7 +237,7 @@ void btlTurnEnd(BtlMainStateExtA *battle)
         return;
     }
     if (stateIs(battle, g_btlMainMasks.enemyTurn) || stateIs(battle, g_btlMainMasks.state13) ||
-        battle->commandEvent.event == EVENT_TALK_FAILED) {
+        battle->talkResult.event == EVENT_TALK_FAILED) {
         btlPassTurn(battle);
         return;
     }

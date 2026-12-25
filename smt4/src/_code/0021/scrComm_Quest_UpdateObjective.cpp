@@ -3,7 +3,7 @@
 #include "gamedata/MapSaveBlock.h"
 #include "quest_center/QuestRecord.h"
 #include "quest_center/QuestDelivery.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "result/ResultSpoils.h"
 #include "shard/GameOptions.h"
 #include "addon/LookupRecord.h"

@@ -37,7 +37,7 @@ struct BtlMainMasksA {
     /* 0x118 */ u64 state14;               /* bit 14: turns into state15 when the party's turn starts */
     /* 0x120 */ u64 state15;               /* bit 15 */
     /* 0x128 */ u64 state16;               /* bit 16 */
-    /* 0x130 */ u64 state18;               /* bit 18 */
+    /* 0x130 */ u64 state18;               /* bit 18: the battle is worth a fixed score */
     /* 0x138 */ u64 state20;               /* bit 20 */
     /* 0x140 */ u64 orderReady;            /* bit 21: the turn order is set already */
     /* 0x148 */ u64 state23;               /* bit 23 */
@@ -63,11 +63,13 @@ struct BtlMainMasksA {
     /* Flags of the debug editor (BtlMainStateA.markerMasks). */
     /* 0x1E8 */ u64 marker1;               /* bit 1 */
     /* 0x1F0 */ u64 markerHoldOrder;       /* bit 4: IV: editor flag 0x10 */
-    /* 0x1F8 */ u8 unk1F8[0x30];
+    /* 0x1F8 */ u8 unk1F8[0x28];
+    /* 0x220 */ u64 markerAlwaysRecruit;   /* bit 21: the last enemy always asks to join (battleTryRecruitEnemy) */
     /* 0x228 */ u64 markerNoGuestTurn;     /* bit 27 */
 };
 typedef char BtlMainMasksACheck[
     offsetof(BtlMainMasksA, markerHoldOrder) == offsetof(BtlMainGlobalsA, markerHoldOrder) &&
+    offsetof(BtlMainMasksA, markerAlwaysRecruit) == 0x220 &&
     offsetof(BtlMainMasksA, markerNoGuestTurn) == 0x228 ? 1 : -1];
 
 #define g_btlMainMasks (*(const BtlMainMasksA *)&g_btlMain)

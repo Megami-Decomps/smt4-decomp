@@ -5,7 +5,7 @@
 #include "code/Code0023.h"
 
 extern "C" {
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 void statusPanelSetOpen(s32 open);
 s32 statusDownGetFlag();
 void FUN_0031f718(s16 id, s32 enabled, s32 initial);
@@ -73,18 +73,18 @@ void FUN_004a5d5c(ItemListSelectionOwner *owner)
     FUN_00372048(panel);
     u32 sound = statusDownGetHelpMessage(mode);
     if (sound != 0) {
-        sysPlaySe(sound);
+        buttonHelpSetPreset(sound);
         return;
     }
     if (block->specialSound != 0) {
-        sysPlaySe(0x48);
+        buttonHelpSetPreset(0x48);
         return;
     }
     record = reinterpret_cast<const PreviewRecordFlags *>(
         nkmBaseGetRecord(entries[flaggedValueHolderGetTotal(work->cursor)].id));
     if ((record->flags & 2) == 0)
-        sysPlaySe(0x30);
+        buttonHelpSetPreset(0x30);
     else
-        sysPlaySe(0x121);
+        buttonHelpSetPreset(0x121);
 }
 }

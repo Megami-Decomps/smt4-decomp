@@ -32,7 +32,7 @@ void jobSetIntensity(u32 job, s32 fullIntensity);
 void messageSlotSet(s32 value);
 u32 messageMainGetValue(void);
 void msgWindowReset(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void titleSetSlotValueState2(u32 index, u32 value);
 u8 campButtonHelpIsActive(void);
 void buttonHelpBeginExit(s32 clearKinds);
@@ -118,7 +118,7 @@ extern "C" s32 eventScriptJobUpdate(u32 job)
         campCommonBgAcquire();
         campButtonHelpAcquire();
         commonBgStopChildAndBeginTransition();
-        sysPlaySe(0x92);
+        buttonHelpSetPreset(0x92);
         work->script = scrScriptProcessCreate(work->commands, work->messages);
         scriptProcessSetMode(work->script, 2);
         if (work->entry == -1)

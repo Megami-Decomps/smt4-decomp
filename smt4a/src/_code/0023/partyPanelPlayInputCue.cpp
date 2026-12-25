@@ -6,7 +6,7 @@
 
 extern "C" {
 
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 s32 partyPanelIsTransitionDone(void);
 s32 partyPanelGetSelectedDemonId(void);
 s8 FUN_0022e714(void);
@@ -30,31 +30,31 @@ void partyPanelPlayInputCue(void)
         if (subPage) {
             if (panel->panelState != 0x10) {
                 if (panel->alternate != 0)
-                    sysPlaySe(0x1e);
+                    buttonHelpSetPreset(0x1e);
                 else
-                    sysPlaySe(0x1d);
+                    buttonHelpSetPreset(0x1d);
             } else {
                 if (panel->alternate != 0)
-                    sysPlaySe(0xba);
+                    buttonHelpSetPreset(0xba);
                 else
-                    sysPlaySe(0xb9);
+                    buttonHelpSetPreset(0xb9);
             }
         } else if (panel->panelState == 0xc && gameFlagIsSet(0x401) != 0) {
             if (panel->alternate != 0)
-                sysPlaySe(0xc1);
+                buttonHelpSetPreset(0xc1);
             else
-                sysPlaySe(0xc0);
+                buttonHelpSetPreset(0xc0);
         } else {
             if (panel->alternate != 0) {
                 if (panel->layoutMode == 0) {
-                    sysPlaySe(0x1c);
+                    buttonHelpSetPreset(0x1c);
                 } else if (panel->layoutMode == 1) {
-                    sysPlaySe(0x28);
+                    buttonHelpSetPreset(0x28);
                 }
             } else if (panel->layoutMode == 0) {
-                sysPlaySe(0x1b);
+                buttonHelpSetPreset(0x1b);
             } else if (panel->layoutMode == 1) {
-                sysPlaySe(0x27);
+                buttonHelpSetPreset(0x27);
             }
         }
     } else if (demonId < 0) {
@@ -72,40 +72,40 @@ void partyPanelPlayInputCue(void)
         } else {
             sound = 0x25;
         }
-        sysPlaySe(sound);
+        buttonHelpSetPreset(sound);
     } else if (subPage) {
         if (panel->sceneState != 0x19 || FUN_002f1964() == 0) {
             if (panel->alternate != 0)
-                sysPlaySe(0x24);
+                buttonHelpSetPreset(0x24);
             else
-                sysPlaySe(0x23);
+                buttonHelpSetPreset(0x23);
         }
     } else {
         if (panel->panelState != 0xc) {
             if (panel->alternate == 0) {
                 if (panel->layoutMode == 0) {
-                    sysPlaySe(0x21);
+                    buttonHelpSetPreset(0x21);
                 } else if (panel->layoutMode == 1) {
-                    sysPlaySe(0x27);
+                    buttonHelpSetPreset(0x27);
                 }
             } else {
                 if (panel->layoutMode == 0) {
-                    sysPlaySe(0x22);
+                    buttonHelpSetPreset(0x22);
                 } else if (panel->layoutMode == 1) {
-                    sysPlaySe(0x28);
+                    buttonHelpSetPreset(0x28);
                 }
             }
         } else {
             if (panel->alternate != 0)
-                sysPlaySe(0xc3);
+                buttonHelpSetPreset(0xc3);
             else
-                sysPlaySe(0xc2);
+                buttonHelpSetPreset(0xc2);
         }
         if (FUN_0022e714() != 0 && campCecHasObject() != 0) {
             if (panel->alternate != 0)
-                sysPlaySe(0xce);
+                buttonHelpSetPreset(0xce);
             else
-                sysPlaySe(0xe5);
+                buttonHelpSetPreset(0xe5);
         }
     }
     if (panel->disabled != 0) {

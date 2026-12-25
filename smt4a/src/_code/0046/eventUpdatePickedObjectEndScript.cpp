@@ -4,7 +4,7 @@
 
 extern "C" {
 s32 padQueryLogicalKey(s32, s32);
-s32 sysPlaySe(s32);
+s32 buttonHelpSetPreset(s32);
 s32 buttonHelpTeardownSlots(void);
 s32 slotSetRequest(s32, s32, s32);
 s32 msgWindowReset(void);
@@ -20,7 +20,7 @@ extern "C" void eventUpdatePickedObjectEndScript(PickObjectEndPrefixA *object)
     switch (object->phase) {
     case 0:
         pickObjStart(object, "qc_end");
-        sysPlaySe(0xa0);
+        buttonHelpSetPreset(0xa0);
         ++object->phase;
         return;
 

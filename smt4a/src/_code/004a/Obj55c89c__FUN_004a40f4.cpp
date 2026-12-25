@@ -22,7 +22,7 @@ extern "C" {
 extern AnimatedPageSelectionView g_animatedPageSelection;
 bool useCounterIsFinished();
 void useCounterRelease();
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 s32 useCounterGetCurrentValue();
 void entryCollectionSortByMode(ItemListSelectionEntry *selection, s32 mode);
 void FUN_004a3e04(ItemListSelectionOwner *owner);
@@ -60,7 +60,7 @@ void Obj55c89c::FUN_004a40f4()
     ItemListSelectionOwner *owner = reinterpret_cast<ItemListSelectionOwner *>(this);
     if (useCounterIsFinished()) {
         useCounterRelease();
-        sysPlaySe(0x2f);
+        buttonHelpSetPreset(0x2f);
         gameGlobalsSetMenuOpenFlag(0);
         ItemListFlowView *flow = (ItemListFlowView *)owner;
         flow->state = 2;

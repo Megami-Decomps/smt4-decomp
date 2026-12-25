@@ -27,7 +27,7 @@ u32 entryDispatchUpdate(SpritePresetBank *sprites, s32 kind); // declcheck: loca
 void uiSpriteBankApplyPreset(SpritePresetBank *sprites, u32 preset);
 void rectangleInitializeSelection(EmptyRange *range, s32 x, s32 y, s32 selection);
 void pointConvertToFloat(FloatPoint *point, s32 x, s32 y);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void FUN_00493a7c(NumericStepper *stepper);
 s32 shopGetEntryPrice(const EquipmentMenuItem *item); // declcheck: local (the scene's own item type)
 s32 aocItemGetPrice(const EquipmentMenuItem *item); // declcheck: local (the scene's own item type)
@@ -110,7 +110,7 @@ void Obj536044::shopQuantityStep()
         uiSpriteBankApplyPreset(&animation, 7);
         rectangleInitializeSelection(&quantityPanel.rect, 320, 0, 32);
         substate = 1;
-        sysPlaySe(0x87);
+        buttonHelpSetPreset(0x87);
         quantityIndex = -1;
         quantityIndex = flaggedValueHolderGetTotal(&slotInfo[slot].holder);
         break;
@@ -268,14 +268,14 @@ void Obj536044::shopQuantityStep()
         }
         if (messageGetChoiceResult() == 0) {
             substate = 7;
-            sysPlaySe(0x78);
+            buttonHelpSetPreset(0x78);
         } else {
             if (gameRecordExists() != 0) {
                 FUN_003720e4(0);
             }
             FUN_00493a7c(&quantity);
             substate = 2;
-            sysPlaySe(0x87);
+            buttonHelpSetPreset(0x87);
             if (slot == 8) {
                 messageMainSetFlag(0);
                 startScript("shop_selloff");

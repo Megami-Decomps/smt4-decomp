@@ -7,7 +7,7 @@
 
 extern "C" {
 
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void buttonHelpPrepareSlots(void);
 void buttonHelpBeginExit(s32 clearKinds);
 void ifTouchDecrementTimer(void);
@@ -63,14 +63,14 @@ void aocMenuSetButtonHelp(AocMenu *menu, u32 selection, s32 mode)
         return;
     case 0:
         menu->flags |= AOC_MENU_HELP_SHOWN;
-        sysPlaySe(0xcb);
+        buttonHelpSetPreset(0xcb);
         releaseTouchRegistrations();
         buttonHelpPrepareSlots();
         return;
     case 1:
         menu->flags |= AOC_MENU_HELP_SHOWN;
         if (mode != 0) {
-            sysPlaySe(0xcc);
+            buttonHelpSetPreset(0xcc);
             releaseTouchRegistrations();
             buttonHelpPrepareSlots();
         }
@@ -86,7 +86,7 @@ void aocMenuSetButtonHelp(AocMenu *menu, u32 selection, s32 mode)
         AocMain *main = g_aocMain;
         selectedSlot(menu);
         if (mode != 0) {
-            sysPlaySe(0xcd);
+            buttonHelpSetPreset(0xcd);
             releaseTouchRegistrations();
             buttonHelpPrepareSlots();
         }
@@ -122,7 +122,7 @@ void aocMenuSetButtonHelp(AocMenu *menu, u32 selection, s32 mode)
     case 3:
         menu->flags |= AOC_MENU_HELP_SHOWN;
         if (mode != 0) {
-            sysPlaySe(0xcc);
+            buttonHelpSetPreset(0xcc);
             releaseTouchRegistrations();
             buttonHelpPrepareSlots();
         }
@@ -138,7 +138,7 @@ void aocMenuSetButtonHelp(AocMenu *menu, u32 selection, s32 mode)
     case 4:
         menu->flags |= AOC_MENU_HELP_SHOWN;
         if (mode != 0) {
-            sysPlaySe(0xd0);
+            buttonHelpSetPreset(0xd0);
         }
         return;
     }

@@ -24,7 +24,7 @@ void panelSetMode3(u32 value, s32 option);
 void objBInitBlocks274300(void);
 void messageMainSetTargetFlags(u32 flags);
 void flagValueSub(u32 id, s32 value);
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 
 // Resolve the dynamically arranged summon/cancel/alternate choices after the message script completes.
 }
@@ -68,7 +68,7 @@ void Obj55c89c::FUN_004a39bc()
         gameGlobalsSetMenuOpenFlag(0);
         screen->state = 2;
         screen->unk18 = 0;
-        sysPlaySe(47);
+        buttonHelpSetPreset(47);
         return;
     case 3:
         flagValueSub(0x7C3, 1);
@@ -83,5 +83,5 @@ void Obj55c89c::FUN_004a39bc()
         screen->unk18 = 0;
         break;
     }
-    sysPlaySe(47);
+    buttonHelpSetPreset(47);
 }

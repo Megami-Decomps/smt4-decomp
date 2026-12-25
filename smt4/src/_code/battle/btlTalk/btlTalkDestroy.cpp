@@ -1,44 +1,42 @@
-#include "battle/btlTalk.h"
-#include "shard/JobWork.h"
-#include "script/scrScriptProcess.h"
+#include "battle/BtlTalkModule.h"
+#include "AsdSDK/AsdMemAlloc.h"
 #include "battle/BtlUiGlobal.h"
+#include "script/scrScriptProcess.h"
+#include "shard/JobWork.h"
+#include "sys/RuntimeObjects.h"
 
 extern "C" {
 
-void btlUiPanelFadeInWhenReady(BtlUi *arg);
-void asdMemFree(void *block);
-void jobStop(u32 job, s32 arg);
+void btlUiPanelFadeInWhenReady(BtlUi *ui);
 
-extern BtlTalk *g_btlTalk;
-
-/* Destroy callback of the talk screen: frees its blocks and stops the owner job. */
+/* Destroy callback of the talk's task: frees its files and its script and brings the battle's UI back. */
 void btlTalkDestroy(u32 job)
 {
-    BtlTalkOwner *owner = (BtlTalkOwner *)jobGetWork(job);
+    BtlMainState *battle = (BtlMainState *)jobGetWork(job);
     BtlTalk *talk = g_btlTalk;
 
     if (g_btlTalk != NULL) {
         btlUiPanelFadeInWhenReady(g_btlUiBlock);
-        if (talk->dataA != NULL) {
-            asdMemFree(talk->dataA);
-            talk->dataA = NULL;
+        if (talk->questionFile != NULL) {
+            asdMemFree(talk->questionFile);
+            talk->questionFile = NULL;
         }
         if (talk->process != NULL) {
             scrScriptProcessDestroy(talk->process);
             talk->process = NULL;
         }
-        if (talk->dataB != NULL) {
-            asdMemFree(talk->dataB);
-            talk->dataB = NULL;
+        if (talk->scriptFile != NULL) {
+            asdMemFree(talk->scriptFile);
+            talk->scriptFile = NULL;
         }
-        if (talk->dataC != NULL) {
-            asdMemFree(talk->dataC);
-            talk->dataC = NULL;
+        if (talk->messageFile != NULL) {
+            asdMemFree(talk->messageFile);
+            talk->messageFile = NULL;
         }
         asdMemFree(g_btlTalk);
         g_btlTalk = NULL;
     }
-    jobStop(owner->job, 0);
+    jobStop(battle->talkTask.job, 0);
 }
 
 } /* extern "C" */

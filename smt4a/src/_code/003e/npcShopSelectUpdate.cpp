@@ -20,7 +20,7 @@
 extern "C" {
 s32 panelIsMissingOrFlagClear(void);
 s32 tableGroupFindEntryIndex(void *table, const char *name);
-void sysPlaySe(s32 se);
+void buttonHelpSetPreset(s32 preset);
 s32 gameFlagIsSet(u32 flag);
 
 /* Starts the shop script's entry `name`, when the script has one. */
@@ -133,7 +133,7 @@ void npcShopSelectUpdate(NpcShopWork *shop)
                 npcShopSetMode(shop, NPC_SHOP_MODE_OFFER);
             }
             messageMainClearBannerRequest();
-            sysPlaySe(0);
+            buttonHelpSetPreset(0);
         }
         break;
     case 2:

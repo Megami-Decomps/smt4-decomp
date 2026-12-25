@@ -24,7 +24,7 @@ s32 FUN_0031d174(PreviewMenuWindow *window);
 void demonScreenRebuildEntryList(PreviewMenuWork *work);
 void setListWindow(PreviewMenuWindow *window, s32 first, s32 second);
 u32 buttonHelpGetValue();
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void gameGlobalsSetMenuOpenFlag(s32 mode);
 void screen4AEnter(PreviewMenuWork *work);
 void uniteCreatePreviewModel();
@@ -51,7 +51,7 @@ void Obj55c89c::FUN_004a38bc()
             --count;
         setListWindow(&work->window, first, count);
     }
-    sysPlaySe(buttonHelpGetValue());
+    buttonHelpSetPreset(buttonHelpGetValue());
     gameGlobalsSetMenuOpenFlag(0);
     if (work->entries[0].previewState <= 0) {
         screen4AEnter(work);

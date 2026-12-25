@@ -21,7 +21,7 @@ extern GameStateView g_gameState;
 
 int mathVec3Dot(void);
 
-int sysPlaySe(int);
+int buttonHelpSetPreset(int);
 int libm_cosf(void); // declcheck: local (romwright prototype; the shared declaration in util/TrigF32.h does not compile here: too few arguments in function call)
 int libm_sinf(void); // declcheck: local (decompiler placeholder; its calls do not fit the real libm_sinf(f32))
 int mapIfSetMode1(void);
@@ -54,7 +54,7 @@ extern int DAT_006160dc; /* 0x6160dc */
 #define romwright_piece_4_4(upper, lower) ((unsigned long long)(((unsigned long long)(unsigned int)(upper) << 32) | (unsigned int)(lower)))
 #endif
 extern int padButtonIsPressed(unsigned int);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: libm_cosf. */
 /* Supplied declaration required: libm_sinf. */
 /* Supplied declaration required: mapIfSetMode1. */
@@ -206,7 +206,7 @@ void FUN_00327964(void)
             }
             lmapCameraSetMode(10);
             *(unsigned int *)(g_lmapView + 0xb0) = 0xffffffff;
-            sysPlaySe(0xdd);
+            buttonHelpSetPreset(0xdd);
             mapIfApplyEntryRequest(1,g_gameState.f005f16ac);
             mapIfSpawnManholeAction();
             temp_v3 = g_lmapScene;

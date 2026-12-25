@@ -4,7 +4,7 @@ extern "C" {
 u32 campCecRecvExists(void);
 u32 campCecRecvIsDone(void);
 void campCecRecvDestroy(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void partyPanelRefreshFromSlotTable(void);
 void campCecRecvCreate(s32 mode);
 
@@ -18,7 +18,7 @@ u32 FUN_002bfd2c(CampCecResumeState* work)
     default:
         if (campCecRecvIsDone() != 0) {
             campCecRecvDestroy();
-            sysPlaySe(0x10d);
+            buttonHelpSetPreset(0x10d);
             work->state = 1;
             work->unk14c = 0;
             partyPanelRefreshFromSlotTable();

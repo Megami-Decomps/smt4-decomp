@@ -66,7 +66,7 @@ int asdCameraInitializeDefaults(...);
 int screenFadeStartIn(...);
 int padQueryLogicalKey(...);
 int asdLoadFileSyncNoContext(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int gameFlagIsSet(...);
 int effPartCreateFromSource(void);
 int skelNodePoseChain(void);
@@ -174,7 +174,7 @@ extern unsigned int messageVoiceFlagsGet(void);
 extern int jobIsValid(unsigned int);
 /* Supplied declaration required: asdLoadFileSyncNoContext. */
 extern int padButtonRepeat(unsigned int);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: buttonHelpTransitionPresetFlags. */
 /* Supplied declaration required: messageSetScriptDisplayMode. */
 /* Supplied declaration required: asdMemoryAllocTraced. */
@@ -575,7 +575,7 @@ unsigned int FUN_0027e0d8(void)
            (temp_v7 = gameFlagIsSet(), temp_v7 == 0)) {
           puVar3[4] = 0x13;
           puVar3[5] = 0;
-          sysPlaySe(0xa7);
+          buttonHelpSetPreset(0xa7);
           scrScriptProcessStartEntry(puVar3[10],0x16);
           gameFlagSetValue(*(unsigned int *)((unsigned int)*(unsigned char *)((int)puVar3 + 9) * 0x3c + 0x56fd70), 1, 1);
           break;
@@ -586,9 +586,9 @@ unsigned int FUN_0027e0d8(void)
         placeWinStartText(temp_v12);
         puVar3[4] = 4;
         puVar3[5] = 0;
-        sysPlaySe(0xbf);
+        buttonHelpSetPreset(0xbf);
         if (puVar3[0x180] == 0) {
-          sysPlaySe(0xa7);
+          buttonHelpSetPreset(0xa7);
           scrScriptProcessStartEntry(puVar3[10],0x13);
           temp_v4 = 0xd;
           puVar3[4] = temp_v4;
@@ -596,7 +596,7 @@ unsigned int FUN_0027e0d8(void)
         }
         scrScriptProcessStartEntry(puVar3[10],*(unsigned int *)((unsigned int)*(unsigned char *)((int)puVar3 + 9) * 0x3c + 0x56fd6c))
         ;
-        sysPlaySe(0xa8);
+        buttonHelpSetPreset(0xa8);
         sortMenuAcquire(0xffffffff,2);
         obj7ECSetPair(puVar3[6],puVar3[7]);
         commandMenuRegisterItemCommands(puVar3);
@@ -604,7 +604,7 @@ unsigned int FUN_0027e0d8(void)
         puVar3[4] = 4;
         break;
       }
-      sysPlaySe(0xa7);
+      buttonHelpSetPreset(0xa7);
       scrScriptProcessStartEntry(puVar3[10],0x14);
       temp_v4 = 0xd;
     }
@@ -632,7 +632,7 @@ unsigned int FUN_0027e0d8(void)
 joined_r0x0027edb8:
             if (temp_v2 != '\0') goto LAB_0027edcc;
           }
-          sysPlaySe(0xbf);
+          buttonHelpSetPreset(0xbf);
           temp_v4 = messageVoiceFlagsGet();
           temp_v5 = messageVoiceBankGet();
           in_s0 = 0x3f34fdf4;
@@ -877,7 +877,7 @@ LAB_0027edcc:
     puVar3[5] = 0;
     break;
   case 0xb:
-    sysPlaySe(0xbf);
+    buttonHelpSetPreset(0xbf);
     buttonHelpSetPanelState(0);
     puVar3[5] = 0;
     slotSetRequest(0,0x14,0xff);
@@ -908,7 +908,7 @@ LAB_0027edcc:
     *(unsigned char *)(puVar3 + 0x15c) = 0;
     sysPlayVoice(0x10000b2);
     placeWindowStartClose();
-    sysPlaySe(0x59);
+    buttonHelpSetPreset(0x59);
     puVar3[4] = 5;
     puVar3[5] = 0;
     if (*(char *)(puVar3 + 0x15a) != '\0') {
@@ -931,7 +931,7 @@ LAB_0027edcc:
     *(unsigned char *)(puVar3 + 0x15c) = 0;
     sysPlayVoice(0x10000b2);
     placeWindowStartClose();
-    sysPlaySe(0x59);
+    buttonHelpSetPreset(0x59);
     puVar3[4] = 5;
     puVar3[5] = 0;
     if (*(char *)(puVar3 + 0x15a) != '\0') {
@@ -1122,10 +1122,10 @@ LAB_0027edcc:
     placeWinStartText(temp_v12);
     puVar3[4] = 4;
     puVar3[5] = 0;
-    sysPlaySe(0xbf);
+    buttonHelpSetPreset(0xbf);
     if (puVar3[0x180] != 0) {
       scrScriptProcessStartEntry(puVar3[10],*(unsigned int *)((unsigned int)*(unsigned char *)((int)puVar3 + 9) * 0x3c + 0x56fd6c));
-      sysPlaySe(0xa8);
+      buttonHelpSetPreset(0xa8);
       sortMenuAcquire(0xffffffff,2);
       obj7ECSetPair(puVar3[6],puVar3[7]);
       commandMenuRegisterItemCommands(puVar3);
@@ -1133,7 +1133,7 @@ LAB_0027edcc:
       puVar3[4] = 4;
       break;
     }
-    sysPlaySe(0xa7);
+    buttonHelpSetPreset(0xa7);
     scrScriptProcessStartEntry(puVar3[10],0x13);
     temp_v4 = 0xd;
     puVar3[4] = temp_v4;

@@ -11,7 +11,7 @@ void *jobFind(u32 job);
 void asdMemFree(void *memory);
 const u16 *gameDataGetPlayerName(void);
 const u16 *gameBlockGetArea221AA(void);
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 
 // Start name entry once, wait for completion and return its chosen name to the script.
 u32 scrRunNameEntry(void)
@@ -56,7 +56,7 @@ u32 scrRunNameEntry(void)
     scrCommMessageSetMode(-1);
     if (g_name.status.restoreHelp != 0) {
         g_name.status.restoreHelp = 0;
-        sysPlaySe(0x92);
+        buttonHelpSetPreset(0x92);
     }
     return 1;
 }

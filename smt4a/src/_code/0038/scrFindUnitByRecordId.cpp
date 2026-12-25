@@ -14,8 +14,8 @@ static __inline s32 scriptFindUnitByRecordId(u32 id)
     s32 result = -1;
     for (s32 index = 0; index < 109; ++index) {
         BtlCombatantEntryA *entry = &btlGetMainState()->entries[index];
-        if ((entry->flags & g_btlMessageFlagMasks.required) && !(entry->flags & g_btlMessageFlagMasks.excluded) &&
-            (g_btlMessageFlagMasks.secondRequired & entry->flags) && entry->ids[0] >= 0 &&
+        if ((entry->flags & g_btlMessageFlagMasks.entryPresent) && !(entry->flags & g_btlMessageFlagMasks.entryDown) &&
+            (g_btlMessageFlagMasks.entryDemon & entry->flags) && entry->ids[0] >= 0 &&
             entry->data.sourceRecord != NULL && entry->data.sourceRecord->id == id) {
             return entry->ids[0];
         }

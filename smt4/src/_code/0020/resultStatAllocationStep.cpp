@@ -13,7 +13,7 @@
 #include "code/Code0029_Smt4.h"
 #include "code/Code002a_Smt4.h"
 #include "code/Code002a_VariantA.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "AsdSDK/Source/Gfx/AsdTexManager/AsdTMTexTable.h"
 #include "script/ScriptEntry.h"
 

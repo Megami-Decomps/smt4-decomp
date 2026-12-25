@@ -89,7 +89,7 @@ int table23FindRecordByKey(...);
 
 int soundVolumeSettingSet(...);
 int messageVoiceBankGet(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int mapIfApplyEntryRequest(...);
 int mapIfSpawnManholeAction(...);
 int lmapRequestTimedEffect(...);
@@ -303,7 +303,7 @@ extern unsigned int messageVoiceFlagsGet(void);
 extern int padButtonRepeat(unsigned int);
 extern int padButtonIsPressed(unsigned int);
 /* Supplied declaration required: FUN_001681c4. */
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: asdMemoryAllocTraced. */
 /* Supplied declaration required: randBetween. */
 extern int gameFlagIsSet(unsigned int);
@@ -2010,7 +2010,7 @@ LAB_003270bc:
         g_lmapScene[0x14] = temp_v32;
       }
       lmapCameraSetMode(0xe);
-      sysPlaySe(0xdd);
+      buttonHelpSetPreset(0xdd);
       piVar18 = g_lmapScene;
       g_lmapScene[1] = g_lmapScene[1] + 1;
       piVar18[2] = 0;
@@ -2253,7 +2253,7 @@ LAB_003270bc:
               }
               lmapCameraSetMode(10);
               g_lmapView[0x2c] = -1;
-              sysPlaySe(0xdd);
+              buttonHelpSetPreset(0xdd);
               mapIfApplyEntryRequest(1,DAT_005f16ac);
               mapIfSpawnManholeAction();
               piVar18 = g_lmapScene;
@@ -2444,7 +2444,7 @@ LAB_003270bc:
               piVar18[0x14] = (int)DAT_005f16bc;
               lmapCameraSetMode(0xb);
               g_lmapView[0x2c] = -2;
-              sysPlaySe(0xdd);
+              buttonHelpSetPreset(0xdd);
               mapIfApplyEntryRequest(1,DAT_005f16ac);
               libm_sinf();
               libm_cosf();
@@ -2750,7 +2750,7 @@ LAB_003270bc:
         piVar18[0x14] = (int)DAT_005f16bc;
         lmapCameraSetMode(0xc);
         g_lmapView[0x2c] = -3;
-        sysPlaySe(0xdd);
+        buttonHelpSetPreset(0xdd);
         mapIfApplyEntryRequest(1,DAT_005f16ac);
         libm_sinf();
         libm_cosf();
@@ -3193,7 +3193,7 @@ LAB_00366704:
           piVar18[0x14] = (int)DAT_005f16bc;
           lmapCameraSetMode(0xc);
           g_lmapView[0x2c] = -3;
-          sysPlaySe(0xdd);
+          buttonHelpSetPreset(0xdd);
           mapIfApplyEntryRequest(1,DAT_005f16ac);
           libm_sinf();
           libm_cosf();
@@ -3388,7 +3388,7 @@ LAB_00366704:
           }
           lmapCameraSetMode(10);
           g_lmapView[0x2c] = -1;
-          sysPlaySe(0xdd);
+          buttonHelpSetPreset(0xdd);
           mapIfApplyEntryRequest(1,DAT_005f16ac);
           temp_v32 = g_lmapScene[1];
           piVar18 = g_lmapScene;
@@ -3516,7 +3516,7 @@ LAB_00366704:
               g_lmapScene[0xc] = (int)((float)g_lmapScene[0xc] + temp_v18 * temp_v25);
               lmapCameraSetMode(10);
               g_lmapView[0x2c] = -1;
-              sysPlaySe(0xdd);
+              buttonHelpSetPreset(0xdd);
               mapIfApplyEntryRequest(1,DAT_005f16ac);
               libm_sinf();
               libm_cosf();
@@ -3770,7 +3770,7 @@ LAB_00367f20:
               piVar18[0x14] = (int)DAT_005f16bc;
               lmapCameraSetMode(0xd);
               g_lmapView[0x2c] = 1;
-              sysPlaySe(0xdc);
+              buttonHelpSetPreset(0xdc);
               mapIfApplyEntryRequest(1,DAT_005f16ac);
               mapIfShowActionMarker();
               piVar18 = g_lmapScene;
@@ -4076,7 +4076,7 @@ LAB_0033eae8:
           piVar18[0x14] = (int)DAT_005f16bc;
           lmapCameraSetMode(0xd);
           g_lmapView[0x2c] = 1;
-          sysPlaySe(0xdc);
+          buttonHelpSetPreset(0xdc);
           mapIfApplyEntryRequest(1,DAT_005f16ac);
           mapIfShowActionMarker();
           piVar18 = g_lmapScene;
@@ -4571,7 +4571,7 @@ joined_r0x00248750:
             FUN_002c2d44(
                         "碂辂閂暁銂薂䂁钂銂膂邂邂薂蒂䦁䂁熂膂邂覂蒂貂馂䂁邂銂薂鎂鎂䂁钂袂薂䂁瞂䂁憂閂钂钂辂躂䒁"
                         );
-            sysPlaySe(0xe9);
+            buttonHelpSetPreset(0xe9);
           }
           *(unsigned char *)((int)g_lmapScene + 0x291) = 0;
           lmapRequestTimedEffect(8,0x78,0);
@@ -5077,7 +5077,7 @@ LAB_002dad8c:
           if (temp_v6 != 0x18) {
             if (temp_v6 != 0x19) {
               if ((temp_v6 == 99) && (temp_v32 = mapJobIsDone(), temp_v32 != 0)) {
-                sysPlaySe(0xe9);
+                buttonHelpSetPreset(0xe9);
                 FUN_002c2d44(
                             "碂辂閂暁銂薂䂁钂銂膂邂邂薂蒂䦁䂁熂膂邂覂蒂貂馂䂁邂銂薂鎂鎂䂁钂袂薂䂁瞂䂁憂閂钂钂辂躂䒁"
                             );
@@ -5774,7 +5774,7 @@ code_r0x00313648:
         g_lmapScene[0x14] = temp_v32;
       }
       lmapCameraSetMode(0xe);
-      sysPlaySe(0xdd);
+      buttonHelpSetPreset(0xdd);
       piVar18 = g_lmapScene;
       g_lmapScene[1] = g_lmapScene[1] + 1;
       piVar18[2] = 0;

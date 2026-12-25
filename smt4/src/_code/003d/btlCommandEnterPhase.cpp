@@ -4,6 +4,8 @@
  * predicated before the branch and the action list at the else loop's head (this build selects one address and
  * loads once), and in phase 19 it keeps the reflect chance in r0 and the selection kind in r1 (this build ip and
  * r0). */
+#include "battle/BtlTalkModule.h"
+#include "ui/ButtonHelpPreset.h"
 #include "gamedata/SaveSlotTableIV.h"
 #include "battle/BattleCommandController.h"
 #include "battle/BtlUnitTarget.h"
@@ -41,8 +43,6 @@ void FUN_0033a780(BtlMainState *state);
 void btlResetTransitionProgress(BtlCamera *camera);
 void FUN_00256898(s32 a, s32 b);
 u32 FUN_003d3ba8(BtlMainState **block, CommandState *work);
-u32 FUN_001d2710(BtlMainState *state, CommandState *work, s32 a, s32 target);
-u32 btlResolveCommandEvent(BtlMainState **block, CommandState *work);
 void btlQueuePressTurnChange(s32 chance, CommandState *work, s32 a, BtlActionRecord *record, s32 b); // declcheck: local (the shared declaration does not compile here or changes this unit)
 s32 questGetCurrentRecordHalf4(void);
 u32 btlReflectCreateKind10(s32 a, CommandState *work, s32 value, s32 b);
@@ -85,13 +85,13 @@ static __inline void commandRebindPartyUnits(BtlMainState **block, CommandState 
     }
 }
 
-/* Phase 15: starts the action on its first target, the first usable combatant when the battle picks the
- * target itself, else the first marked one (-1 when there is none). */
-static __inline void commandStartOnFirstTarget(BtlMainState *state, CommandState *work)
+/* Phase 15: opens the talk of the unit with the enemy it chose, or, in a scene with a demon of the stock
+ * (BTL_STATE_OWN_DEMON, battle/btlTalk.h), with the first enemy; -1 when there is none. */
+static __inline void commandStartTalk(BtlMainState *state, CommandState *work)
 {
     s32 target = -1;
     s32 index = 0;
-    if ((state->battleFlags & 0x200) != 0) {
+    if ((state->battleFlags & BTL_STATE_OWN_DEMON) != 0) {
         BtlEntry *entries = state->entries;
         for (; index < BTL_ENTRY_COUNT; ++index) {
             BtlEntry *entry = &entries[index];
@@ -110,7 +110,7 @@ static __inline void commandStartOnFirstTarget(BtlMainState *state, CommandState
             }
         }
     }
-    FUN_001d2710(state, work, 0, target);
+    btlTalkCreate(state, reinterpret_cast<BtlUnit *>(work), 0, target);
 }
 
 /* Initializes the effects, windows and command data for a newly entered action phase. */
@@ -183,10 +183,10 @@ void btlCommandEnterPhase(BtlMainState **block, s32 phase)
         FUN_003d3ba8(block, work);
         return;
     case 15:
-        commandStartOnFirstTarget(state, work);
+        commandStartTalk(state, work);
         return;
     case 16:
-        btlResolveCommandEvent(block, work);
+        btlTalkApplyResult(block, reinterpret_cast<BtlUnit *>(work));
         return;
     case 3:
     case 17:

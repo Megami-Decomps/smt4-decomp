@@ -25,7 +25,7 @@ extern void gameGlobalsSetOverlayActive(u8 value);
 extern void FUN_0033449c(s32 value);
 extern void gameGlobalsReleaseReference(void);
 extern void buttonHelpSetPanelState(u8 value);
-extern void sysPlaySe(u32 id);
+extern void buttonHelpSetPreset(u32 preset);
 extern void campButtonHelpRelease(void);
 extern void asdMemFree(u32 ptr);
 extern u32 dataTableFree(u32 id);
@@ -42,7 +42,7 @@ void sceneObjDestroy(SceneObj *scene)
     FUN_0033449c(0);
     gameGlobalsReleaseReference();
     buttonHelpSetPanelState(0);
-    sysPlaySe(scene->unk42);
+    buttonHelpSetPreset(scene->unk42);
     campButtonHelpRelease();
     if (scene->proc1C != 0) {
         scrScriptProcessDestroy(scene->proc1C);

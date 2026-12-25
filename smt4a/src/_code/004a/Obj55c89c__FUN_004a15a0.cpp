@@ -13,7 +13,7 @@ struct BibleSelectionEntry {
 extern "C" {
 s32 entryDispatchUpdate(void *, s32);
 void pointConvertToFloat(SelectionRectangle *, s32, s32);
-void sysPlaySe(u32);
+void buttonHelpSetPreset(u32);
 void FUN_0032cfe0(Obj55c8d0 *);
 void messageIdListSetRange(Obj55ca08 *, s32, s32, s32);
 
@@ -49,9 +49,9 @@ void Obj55c89c::FUN_004a15a0()
     struct SoundBlock { u8 prefix[0x60]; u8 hasValue; u8 variant; };
     SoundBlock *block = reinterpret_cast<SoundBlock *>(reinterpret_cast<u8 *>(menu) + 0x800);
     if (!block->hasValue)
-        sysPlaySe(0x2F);
+        buttonHelpSetPreset(0x2F);
     else
-        sysPlaySe(block->variant == 1 ? 0x4E : 0x4F);
+        buttonHelpSetPreset(block->variant == 1 ? 0x4E : 0x4F);
     FUN_0032cfe0(menu);
     gameGlobalsSetMenuOpenFlag(0);
     state->pair = StatePair(2, 0);

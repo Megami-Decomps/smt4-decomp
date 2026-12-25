@@ -15,7 +15,7 @@ extern "C" {
 s32 campCecEditIsOpen();
 s32 campCecEditHasConfirmFlag();
 void stateAtF4Destroy();
-void sysPlaySe(u32);
+void buttonHelpSetPreset(u32);
 void partyPanelRefreshFromSlotTable();
 void campCecEditCreate(s32);
 
@@ -30,7 +30,7 @@ u32 campCecEditPollConfirmation(CampCecEditController* controller)
     default:
         if (campCecEditHasConfirmFlag() != 0) {
             stateAtF4Destroy();
-            sysPlaySe(0x10d);
+            buttonHelpSetPreset(0x10d);
             controller->completion.active = 1;
             controller->completion.counter = 0;
             partyPanelRefreshFromSlotTable();

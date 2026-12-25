@@ -24,7 +24,7 @@ void naviRequestSavedDestination(void);
 u32 FUN_004d040c(s32 x, s32 y, u32 width, u32 height);
 u8 FUN_00325064(void);
 void buttonHelpTeardownSlots(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 }
 
 /* The touch buttons of the navigation map's lower screen, in the order of their rectangles (file 0x13, 0xFB5 on). */
@@ -137,10 +137,10 @@ u32 naviMapHandleTouchButtons(NavigationFadeWork *work)
                     }
                     if (save->naviFeedbackMode == 0) {
                         buttonHelpTeardownSlots();
-                        sysPlaySe(0x10A);
+                        buttonHelpSetPreset(0x10A);
                     } else if (save->naviFeedbackMode == 1) {
                         buttonHelpTeardownSlots();
-                        sysPlaySe(0xF6);
+                        buttonHelpSetPreset(0xF6);
                     }
                     work->interpolation.drag.zoomOutTimer = kHighlightFrames;
                     work->interpolation.drag.zoomInTimer = 0;

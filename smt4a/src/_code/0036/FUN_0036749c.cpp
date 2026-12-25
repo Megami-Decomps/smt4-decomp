@@ -36,7 +36,7 @@ void mapSelectContainingRegions(f32 x, f32 z);
 void FUN_002e364c(MapVector *position);
 void mapEaseSceneHeading(void);
 
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 s32 inputIsQuestMenuPressed(void);
 s32 inputConfirmPressed(void);
 s32 padButtonIsPressed(u32 button);
@@ -75,7 +75,7 @@ void FUN_0036749c(void)
         }
         lmapCameraSetMode(10);
         g_lmapView->contextMode = -1;
-        sysPlaySe(LMAP_SOUND_ENTER);
+        buttonHelpSetPreset(LMAP_SOUND_ENTER);
         mapIfApplyEntryRequest(1, g_gameState.overviewRecord);
         scene = g_lmapScene;
         scene->state++;

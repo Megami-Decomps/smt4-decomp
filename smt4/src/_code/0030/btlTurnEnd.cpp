@@ -158,7 +158,7 @@ void btlTurnEnd(BtlMainState *battle)
     if (battle->supportTurn != 0 && (battle->editorControl.flags & 0x8000000) == 0) {
         if (btlFindSupportEntry(battle) == NULL) {
             battle->supportTurn = 0;
-        } else if ((battle->battleFlags & 0x3004) == 0 && battle->commandEvent.event != 4) {
+        } else if ((battle->battleFlags & 0x3004) == 0 && battle->talkResult.event != 4) {
             if (FUN_00245c78() != 0 || (FUN_00245c78() == 0 && questCurrentGetValue() != 0))
                 FUN_003af0c4(g_btlUiBlock, btlScriptUnitIncapacitated() ^ 1);
             if (FUN_00245c78() != 0) {

@@ -27,7 +27,7 @@ extern LazyScript *DAT_005e2110;
 
 void gameDataFlagsClearBits(s32 bits);
 void gameDataBlocksReleaseHold(s32 hold);
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 s32 scrRunOpcodesStub(LazyScript *script);
 void gameDataBlocksAddFlags(s32 flags);
 void scrScriptProcessCreate(void);
@@ -88,7 +88,7 @@ u32 FUN_002a60f8(u32 unused, s32 enabled)
     }
     case 4:
         releasePromptHold();
-        sysPlaySe(0xE8);
+        buttonHelpSetPreset(0xE8);
         if (DAT_0057f6cc == 0) {
             campCommonBgAcquire();
             commonBgStopChildAndBeginTransition();
@@ -103,7 +103,7 @@ u32 FUN_002a60f8(u32 unused, s32 enabled)
         next = 5;
         break;
     case 5:
-        sysPlaySe(0xE9);
+        buttonHelpSetPreset(0xE9);
         scrRunOpcodesStub(DAT_005e2110);
         FUN_0031ed60(prompt, 1);
         next = 6;
@@ -115,7 +115,7 @@ u32 FUN_002a60f8(u32 unused, s32 enabled)
         if (jobHandleIsReady(prompt) == 0)
             return 0;
         FUN_0035d7bc(prompt);
-        sysPlaySe(0xE8);
+        buttonHelpSetPreset(0xE8);
         releasePromptHold();
         obj04Finish();
         DAT_0057f6cb = 0;

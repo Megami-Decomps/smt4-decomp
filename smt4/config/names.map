@@ -704,7 +704,7 @@
 00318588 scrComm_DemonTbl_GetFlag22_Shl25
 003185b4 scrComm_DemonTbl_GetFlag22_Shl26
 00318600 scrComm_DemonTbl_GetWord160
-00318624 btlTalkCommand_SelectTalkTarget
+00318624 scrComm_Talk_PickIntroducedDemon
 00318828 scrComm_DemonTbl_GetWord132
 0031884c scrComm_DemonTbl_GetFlag22_Shl24
 00318878 scrComm_CompendiumTbl_GetByte49
@@ -1078,7 +1078,7 @@
 002d5034 btlEncountDestroy
 002e06b4 btlGameOverDestroy
 0020f4c0 btlTalkDestroy
-002dc0cc btlTalkRefreshValues
+002dc0cc scrComm_Talk_SetResult
 00309424 btlTargetSelectDestroy
 003273fc eventTexAddHandle
 0011904c eventTexCallIfMatch
@@ -1879,7 +1879,7 @@
 0023f3f8 gameDataGetFlagBits
 00229e84 gameDataBlocksGetCounterPtr
 0026b5dc gameDataBlocksGetTable
-002451ac btlMainGetDataTable
+002451ac btlGetTalkTable
 002c6a10 asdOperatorDelete
 002b2368 asdMemFreeNonNull
 00289508 gameJumpRequestClear
@@ -1983,8 +1983,8 @@
 00310550 packNibbleFields
 00310b0c event3dEventModelMapCreate
 00312598 scrComm_Battle_TryFinishEncount
-00312bc8 scrComm_Battle_GetDataTableValue
-00312d64 scrComm_Battle_GetRandomTableEntry
+00312bc8 scrComm_Talk_GetTable9Value
+00312d64 scrComm_Talk_PickTable17Entry
 00316f58 objectSetRgba
 0025c2ec asdListBoxSetByteValue
 00318348 scrComm_Battle_IsScriptUnitStatNegative
@@ -2004,9 +2004,9 @@
 003279d8 scrComm_Battle_UnitHasPositiveCounterB
 0031f24c scrComm_Battle_AnyActiveUnitMarked
 00325178 scrComm_Battle_AnyActiveUnitUnmarked
-0032413c scrComm_Battle_GetDataTableField
-0032524c scrComm_Battle_GetTableEntryFirst
-00325218 scrComm_Battle_GetTableEntrySecond
+0032413c scrComm_Talk_GetTable5Value
+0032524c scrComm_Talk_GetTable4First
+00325218 scrComm_Talk_GetTable4Second
 0032b36c NaviMain_Destroy
 0028c640 nodeSetTranslation
 002cd9e4 eventEffectIsState2
@@ -2229,7 +2229,7 @@
 002f6044 scrCommSetResultFromClass
 002ff358 scrCommBtlUnitValueKindIs3
 002f25f0 btlTalkBustUpGetId
-0030034c scrCommBtlSetFlag16AfterEntryLookup
+0030034c scrComm_Talk_RemoveEnemy
 002cdaa4 saveHasShownSpecialRecipeNotice
 002481e8 aocDataTable23GetEntry
 002efef0 statusDownEnterState4
@@ -2403,7 +2403,7 @@
 002bc01c eventQueueAddUniqueIfValid
 00289058 scrollListSetSelection
 00311d0c scrBtlAllEntriesInGroup
-002e40cc scrBtlGetEntryValueByListedId
+002e40cc scrComm_Battle_GetUnitHp
 001d3e08 btlStageRunWork
 0035f198 ngwordStateReset
 00357488 registerObj8Holder
@@ -3032,7 +3032,7 @@
 003cf228 btlChooseAlternateSkillOrFallback
 001ee690 statusBuildFlaggedDemonList
 0024eaac uiAnimateStaggeredSlidesAndFades
-003cf94c btlResolveCommandEvent
+003cf94c btlTalkApplyResult
 00299da0 campRefreshEquipmentCategory
 002cf954 jobDrawOrderedChildren
 00120ba8 nwSoundSystemInitializeBuffers
@@ -3317,7 +3317,7 @@
 002d1cc8 lmapMainGetFlag
 00201ab0 partyPanelExists
 0030a0d4 keyedRecordGetValue
-003c0868 dataTableFileTouch
+003c0868 btlTalkGetQuestions
 002955fc btlTalkBustUpGetValue
 0010a510 jobClearWorkSlot
 002d8e58 partyPanelGetValue
@@ -3362,7 +3362,7 @@
 002f7ca0 messageAuxDispatchBtlMessage
 003ab7a0 _ZN9Obj42244823sceneScriptDoneSetStateEv
 002db900 jobWorkFreeWork
-0030b9a0 messageMainFlushMoney
+0030b9a0 scrComm_Message_SettleMoney
 0020ffa0 sceneAttachLightChild
 002009e0 eventEffectTryFreeTextures
 001dc994 commonBgLoadSpritesOnFirstUse
@@ -3456,7 +3456,7 @@
 00396f04 objDestroyModels
 002f0ff0 scrArgWithinUnitCount
 0019207c saveLoadWorkerStop
-002fffcc scrFitsSlotCapacity
+002fffcc scrComm_Party_HasStockRoom
 0023d3c0 providerEntrySetVector
 001ddafc gameDataSlotSetFlag
 00107734 randomStateSeed
@@ -3465,7 +3465,7 @@
 002d8d60 scrMapDepartSetTarget
 001ed7bc texTableRefAcquire
 00227ab4 btlEntryValuesCopy
-0031f36c btlEntryHistoryRecord
+0031f36c scrComm_Battle_AddUnitHistory
 003acc1c devilRankCompare
 0026a598 campTimersStart
 002e3b6c scrLiveEntryHasBit
@@ -3715,7 +3715,7 @@
 003420f4 gameTestProgressFlag
 00343b08 qcSetPersistentStateFlag
 002629a8 resourceQueueDeferredDestroy
-00323424 scrCommGetBattleTableEntry
+00323424 scrComm_Talk_GetTable15Value
 00333de4 gamePlayerClearPairedId
 0022a358 asdListBoxSetFloatItem
 001925fc naviReleaseMain
@@ -3777,7 +3777,7 @@
 001b0b98 drawSetComparisonColor
 0010af58 asdSndStopCurrentSlotSounds
 00106ba8 asdGxLoadMaterialShader
-003dc13c btlEventAreResourcesReady
+003dc13c btlEffectTransitionFilesReady
 00233344 uiAnimationAdvanceChannel
 002b6a54 supportUnitGetEntry
 0018b20c campCecUpdateState
@@ -4126,7 +4126,7 @@
 003abe00 _ZN9Obj42244824menuUpdateCollectionSortEv
 0021e074 gfxDestroyModelGroups
 00256cd8 gfxResolveTimedTextureFrame
-0031cd5c btlChooseRandomRecordCandidate
+0031cd5c scrComm_Talk_PickDropOrTable16Item
 002305fc buttonHelpSelectMenuPreset
 00104074 modelStartProcessGroup
 002f7acc btlScriptCreateSelectedAction
@@ -4283,7 +4283,7 @@
 002ae164 skillDataFindById
 002bff6c uiPointerHitsRect
 002febf0 scrCommGetItemPrice
-0031cbf8 scrCommGetBattleEntryValue
+0031cbf8 scrComm_Battle_FindEnemyByDemon
 0033b8f4 devilRollDropItem
 003a8884 titleMenuDraw
 003db5e8 effectSlotStart
@@ -4370,7 +4370,7 @@
 003aa8dc entryCompareByKeyThenId
 003133b8 effParamsScaleCopy
 00207d38 effPolyRingLateUpdateKind
-002cfc8c scrFlagBitIsSet
+002cfc8c scrComm_App_IsInstalled
 002f76c0 scrBtlTalkBustUpDestroy
 002f7c08 scrGetPlayerValue
 003aac88 entryCompareByKeyThenIdDescending
@@ -4428,7 +4428,7 @@
 00227c30 valueRangeSameSide
 002f62d8 scrComm_Sequence14Request
 002feb80 scrComm_Sequence16Request
-00318b3c btlTalkPickRandomFreeEntry
+00318b3c scrComm_Talk_PickQuestion
 0027dd9c modelSetResetSlots
 001559ec rt_fpResultDispatch
 0010123c libc_printfFormatDispatch
@@ -4471,7 +4471,7 @@
 0030aee4 scrCommHasReadyBattleUnitId
 0020ffe0 modelGetCurrentMotion
 002531bc mapMarkerSynchronizeModelState
-003188e8 btlScriptChooseEligiblePartyDemon
+003188e8 scrComm_Talk_PickPartyDemon
 00127188 fsArchiveGetWorkspaceSize
 0038abbc aocBoardCreateDrawJobs
 00265bf8 mapUpdateFollowerModels
@@ -4515,7 +4515,7 @@
 0010b224 titleCaptureReadySurfaceOnce
 0037003c resourceReleaseRelativeMember
 002e0d34 terminalGetCharacterDisplayName
-00312e78 scrBtlSelectRandomCategoryEntry
+00312e78 scrComm_Talk_PickTable8Entry
 0033be40 partyClassifyDemonLevelRequirement
 0034f768 mobiclipDecoderSetSources
 00210e38 campCecEditDrawContents
@@ -4531,7 +4531,7 @@
 002ebe68 bustupShakeStart
 002296f4 frameRangeExtend
 00288ef0 unitGetStereoScreenPosition
-00312c10 scrCommBtlTableValue
+00312c10 scrComm_Talk_GetTable13Value
 001db548 cecInitializeSupport
 001f6524 devilCompareTablePriority
 003107fc scrCommOpenCounterPanel
@@ -4837,7 +4837,7 @@
 00230b90 playerSlotHoldsEntry
 0029541c resultUnitStepFinish
 00333ef8 playerUnitRecordInit
-00312da8 scrCommBtlGetTable14Value
+00312da8 scrComm_Talk_GetTable14Value
 00311f68 scrCommBtlActiveEntryValueKindOk
 003bef18 partyStockUpdateCounters
 00222068 scrCommEventEffectCreateFromTable
@@ -5078,7 +5078,7 @@
 002efa00 saveLoadProcessLoadUpdate
 002efba0 saveLoadProcessSaveUpdate
 002ef8e4 saveLoadProcessBootUpdate
-003c0880 btlTalkRunEventStep
+003c0880 btlTalkStep
 003c64ec btlDebugMenuUpdate
 001f7380 effEmitterUpdate
 003934d0 aocTexCtrlParseResource
@@ -5484,7 +5484,7 @@
 002de44c effectBehaviorStep
 002df7d4 gameFlagsTestFirstBank
 002e31b0 stateHolder4IsD
-002e3acc scrCommSetPanelValue
+002e3acc scrComm_Message_SetMoneyChange
 002e436c menu32InitBlock96C
 002eb244 scrCommIgnoreArgs5
 002ed564 obj04ApplyPending
@@ -5962,7 +5962,7 @@
 00310c14 scrCommBustupStartTransition
 0031111c scrCommLmapRestoreSpawnPose
 003127f0 scrCommBtlGetDataValue
-00312c6c scrCommBtlRollWeightedRow
+00312c6c scrComm_Talk_RollTable10To12
 00313760 effObjectParticleSetSource
 0031b970 campCecEditDestroyResources
 0032c3fc btlTalkBustUpApplyTexturePlacement
@@ -6097,7 +6097,7 @@
 003f41ec mobiclipAudioDeviceInitializeStatics
 003c219c unitRollGrowthStat
 0026c868 partyPanelShowButtonHelp
-002f7e10 btlScriptSetTargetStatus
+002f7e10 scrComm_Battle_SetUnitStatus
 0038ba40 aocPackageAllRequestedFilesReady
 002ebdd8 spatialSoundActorStop
 002dfefc popupMarkNewlySeenEntries
@@ -6563,7 +6563,7 @@
 003ca32c btlQueuePartyHalfRecovery
 00225238 spriteRowListRefreshMarks
 003aea90 btlUiSetPressTurns
-003c06ac btlTalkStartLoadingAssets
+003c06ac btlTalkStartLoading
 00282780 effMenuAppendDefaultColorRect
 0026ff54 saveLoadUiRestoreBackups
 00194ec8 playLogCreate
@@ -6649,7 +6649,7 @@
 0021e4bc mapObjUpdatePlacementLoad
 003eb068 __ARM_common_memclr4_5
 00282ccc partyPanelGetSelectedDemonId
-00312f14 btlScriptRollWeightedTableChoice
+00312f14 scrComm_Talk_RollTable6Choice
 003a3130 shopUpdateCharonRequestTransition
 003a9bb4 compendiumListMapEncounterDemons
 001d36cc ambientSoundUpdateByDistance
@@ -6674,7 +6674,7 @@
 00234124 aocMenuShowRequest
 00394edc affinitiesMergeEquipment
 00357a24 cecMessageBoxWriteMessage
-002cfdd0 scrBtlAddStockDemonToPartySlot
+002cfdd0 scrComm_Battle_AddStockDemon
 0010a544 gpuFloat24TablesInitialize
 003c39fc btlDebugFillFlagMenu
 003c40ac btlDebugApplyFlagMenuItem
@@ -6751,3 +6751,25 @@
 002e3f28 scrComm_Battle_GetPressTurnsLeft
 002e3ec0 scrComm_Battle_PressTurnsAtMost
 001fc6e8 battleMainEnterState
+002f76d0 scrComm_Talk_PickEnemyDrop
+003001cc scrComm_Battle_GetUnitModifier
+0030b694 scrComm_Battle_UnitHasStatus
+00300224 scrComm_Battle_SetUnitMark
+002cfce4 scrComm_Talk_ShowMessage
+002e40a8 scrComm_UnlockFlag_Test
+002f7964 scrComm_Talk_GetActionArg
+0031f400 scrComm_Talk_PickStandIn
+00318ab0 scrComm_Talk_GetQuestionValue
+0030ae1c scrComm_Party_AddDemon
+003002b4 scrComm_Battle_AddUnitModifier
+002e42e0 scrComm_Talk_LoadTone
+002e42ac scrComm_Message_ShowMoney
+002dc050 scrComm_Item_GetCount
+002dba38 scrComm_Item_AddCount
+002dc0b4 scrComm_Item_ShowCount
+0031ccec scrComm_Battle_GetFirstEnemy
+0030018c scrComm_Battle_GetUnitMaxHp
+001d2710 btlTalkCreate
+003c07ac btlTalkLoadTone
+003dbe68 btlEffectRegisterTransitionFiles
+003dcc34 btlEffectTransitionTexturesReady

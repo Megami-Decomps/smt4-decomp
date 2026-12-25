@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include "AsdSDK/Source/Gfx/Model/AsdMdlManager.h"
 #include "gamedata/DataTable.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 
 extern "C" {
 s32 utilityReturnSuccess(const void *state);

@@ -121,7 +121,7 @@ int FUN_003dc628(void);
 
 int uiSpriteAdvanceAnimation(...);
 int ifTouchRegionAddRequested(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int buttonHelpSetText(...);
 int FUN_0020d700(void);
 void campSetSpriteAnimationPreset(int, int, int, unsigned int);
@@ -174,7 +174,7 @@ extern unsigned char ifTouchGetSelectionMode(void);
 /* Supplied declaration required: ifTouchRegionAddRequested. */
 extern int lmapMainIsRunning(void);
 extern unsigned int ifTouchGetButtonHelpValue(void);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: asdTMTexTableEntryAt. */
 /* Supplied declaration required: uiSpriteSetKeyframe. */
 /* Supplied declaration required: uiSpriteSetImageKeyframe. */
@@ -617,7 +617,7 @@ unsigned int FUN_003d56dc(void)
               else {
                 temp_v6 = 4;
               }
-              sysPlaySe(temp_v6);
+              buttonHelpSetPreset(temp_v6);
               FUN_00331380(0);
             }
             if (*(char *)(puVar2 + 0x29) == '\x01') {
@@ -629,7 +629,7 @@ unsigned int FUN_003d56dc(void)
               else {
                 temp_v6 = 2;
               }
-              sysPlaySe(temp_v6);
+              buttonHelpSetPreset(temp_v6);
               FUN_00331380(1);
             }
             temp_v0 = *(char *)(puVar2 + 0x29);
@@ -647,7 +647,7 @@ unsigned int FUN_003d56dc(void)
             }
           }
         }
-        sysPlaySe(temp_v6);
+        buttonHelpSetPreset(temp_v6);
       }
     }
     break;
@@ -708,14 +708,14 @@ unsigned int FUN_003d56dc(void)
       temp_v4 = gridNavigationGetItemCount(puVar2 + 0x7b);
       if (temp_v4 >= 1) {
         temp_v5 = 0x34;
-        sysPlaySe(temp_v5);
+        buttonHelpSetPreset(temp_v5);
         campShowSelectedEntryHelp(temp_v6);
         temp_v4 = puVar2[9];
         campChangeState(temp_v4);
         break;
       }
       temp_v5 = 7;
-      sysPlaySe(temp_v5);
+      buttonHelpSetPreset(temp_v5);
       campShowSelectedEntryHelp(temp_v6);
       temp_v4 = puVar2[9];
       campChangeState(temp_v4);
@@ -759,7 +759,7 @@ unsigned int FUN_003d56dc(void)
       else {
         temp_v5 = 7;
       }
-      sysPlaySe(temp_v5);
+      buttonHelpSetPreset(temp_v5);
     }
     else {
       menuItemPlaySe(temp_v6);
@@ -894,7 +894,7 @@ unsigned int FUN_003d56dc(void)
           campSetSpriteAnimationPreset(2,1,0xffffffff,0);
         }
       }
-      sysPlaySe(0x52);
+      buttonHelpSetPreset(0x52);
       temp_v4 = 9;
       campChangeState(temp_v4);
     }
@@ -1584,7 +1584,7 @@ LAB_003d6870:
       temp_v6 = listCursorGetRowOfChildIfUnblocked(puVar12 + 0x10);
       dataTable15GetUnlockedEntryId((int)*(char *)(puVar12 + 0x29),temp_v6);
       campShowSelectedEntryHelp();
-      sysPlaySe(*(unsigned short *)((int)puVar12 + 0x3a));
+      buttonHelpSetPreset(*(unsigned short *)((int)puVar12 + 0x3a));
       if (puVar12[10] == 0x11) {
         FUN_0023b45c(0);
       }
@@ -1759,7 +1759,7 @@ LAB_003d801c:
         temp_v4 = messageGetChoiceResult();
         if (temp_v4 != 0) {
           campCecScriptStart(0x27);
-          sysPlaySe(0x92);
+          buttonHelpSetPreset(0x92);
           temp_v4 = puVar2[0xb] + 1;
           puVar2[0xb] = temp_v4;
           break;
@@ -1997,7 +1997,7 @@ LAB_003d801c:
       else {
         temp_v6 = 0x34;
       }
-      sysPlaySe(temp_v6);
+      buttonHelpSetPreset(temp_v6);
       temp_v4 = puVar2[10];
       campChangeState(temp_v4);
     }

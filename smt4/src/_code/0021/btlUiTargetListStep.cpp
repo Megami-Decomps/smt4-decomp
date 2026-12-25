@@ -10,7 +10,7 @@
 #include "ui/PartyPanelState.h"
 #include "gamedata/UnitStats.h"
 #include "gamedata/NkmEnemyLookup.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "status/StatusCamera.h"
 #include "AsdSDK/Source/Gfx/Model/AsdMdlManager.h"
 #include "shard/W5_W5Match7_FlagBanks.h"

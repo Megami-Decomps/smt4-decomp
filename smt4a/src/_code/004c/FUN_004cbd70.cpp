@@ -13,7 +13,7 @@ int partyRecordSetEquippedItemClampRank(...);
 
 int padQueryLogicalKey(...);
 int eventQueueAddUniqueIfValid(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int buttonHelpSetText(int, unsigned int);
 int scrRunOpcodesStub(...);
 int gameSavedFlagSet(int);
@@ -35,7 +35,7 @@ typedef struct {
 /* Supplied declaration required: padQueryLogicalKey. */
 /* Supplied declaration required: FUN_0015f490. */
 /* Supplied declaration required: eventQueueAddUniqueIfValid. */
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: eventQueueAddUnique. */
 extern int gameFlagIsSet(unsigned int);
 /* Supplied declaration required: buttonHelpSetText. */
@@ -118,7 +118,7 @@ LAB_004cbdc8:
           gameFlagSetValue(0x4d7, 1, 1);
         }
         if (*(short *)(temp_v0 + 6) != 0) {
-          sysPlaySe(0x6c);
+          buttonHelpSetPreset(0x6c);
           *(unsigned int *)(param_1 + 8) = 0;
           *(unsigned char *)(param_1 + 4) = 6;
           return;
@@ -142,7 +142,7 @@ LAB_004cbdc8:
           if (temp_v0 != 0) {
             *(unsigned int *)(param_1 + 8) = 2;
             scrScriptProcessStartEntry(*(unsigned int *)(param_1 + 0x20),8);
-            sysPlaySe(0x6a);
+            buttonHelpSetPreset(0x6a);
             return;
           }
         }
@@ -155,12 +155,12 @@ LAB_004cbdc8:
           temp_v0 = messageGetChoiceResult();
           if (temp_v0 == 0) {
             *(unsigned int *)(param_1 + 8) = 3;
-            sysPlaySe(0x67);
+            buttonHelpSetPreset(0x67);
             return;
           }
         }
         *(unsigned int *)(param_1 + 8) = 10;
-        sysPlaySe(0x67);
+        buttonHelpSetPreset(0x67);
         return;
       }
       temp_v0 = scrRunOpcodesStub(*(unsigned int *)(param_1 + 0x20));
@@ -220,7 +220,7 @@ LAB_004cbdc8:
         if (temp_v0 != 0) {
           FUN_00333dc8(1);
           obj04Finish();
-          sysPlaySe(0x9c);
+          buttonHelpSetPreset(0x9c);
           scrScriptProcessStartEntry(*(unsigned int *)(param_1 + 0x14),8);
           temp_v2 = sysPlayVoice(0x100020f);
           *(unsigned int *)(param_1 + 8) = 0x15;
@@ -236,7 +236,7 @@ LAB_004cbdc8:
       }
       FUN_00333dc8(1);
       obj04Finish();
-      sysPlaySe(0x9c);
+      buttonHelpSetPreset(0x9c);
       scrScriptProcessStartEntry(*(unsigned int *)(param_1 + 0x14),7);
       temp_v2 = sysPlayVoice(0x100020e);
       *(unsigned int *)(param_1 + 8) = 0x14;

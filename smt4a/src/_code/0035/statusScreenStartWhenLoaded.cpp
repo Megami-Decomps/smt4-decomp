@@ -62,7 +62,7 @@ struct StatusScreen {
 };
 
 extern "C" {
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 void linkHolderApplyFlag(LinkHolder *links, s32 flag);
 u32 timedValueInterpolateStep(void *work, s32 count, s32 frame, f32 start, f32 end);
 void linkControllerResetScaleAndCancel(void);
@@ -121,7 +121,7 @@ u32 statusScreenStartWhenLoaded(StatusScreen *screen)
                 screen->stateArg = 1;
                 modelApplyNonzeroGroupRotation(screen->links->handle, screen->links->controller);
             } else {
-                sysPlaySe(0xE4);
+                buttonHelpSetPreset(0xE4);
                 screen->state = 2;
             }
             for (s32 i = 0; i < 2; i++) {

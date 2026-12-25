@@ -12,7 +12,7 @@ void *asdMemoryAllocTracked(u32 heap, u32 alignment, u32 flags, u32 size, u32 tr
 void sysMemClear(void *memory, u32 size);
 void asdTMTexTableLoadSprites(u32 id);
 void loadSlotEnsureLoaded(u32 id);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void buttonHelpSetText(u32 index, u32 color);
 
 /* Opens the options screen, acquiring only texture resources it must own. */
@@ -38,7 +38,7 @@ void configOpen(u32 initialValue, u8 mode)
     asdLoadFileAsyncSimple("camp/config.bf", reinterpret_cast<u32 *>(&config->heapA), 0);
     asdLoadFileAsyncSimple("camp/config.mbm", reinterpret_cast<u32 *>(&config->heapB), 0);
     loadSlotEnsureLoaded(0x36);
-    sysPlaySe(5);
+    buttonHelpSetPreset(5);
     buttonHelpSetText(0, 0xF4F4F4FF);
     FUN_003d05a4(config, initialValue);
     config = g_config;

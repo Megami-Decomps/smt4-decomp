@@ -32,7 +32,7 @@ extern const char DAT_00533564[]; /* "<br>" */
 
 char *libc_strcpy(char *destination, const char *source); // declcheck: local (the shared header keeps the decompiler's word-pointer view)
 char *libc_strcat(char *destination, const char *source);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void buttonHelpSetSelectedId(u16 value);
 void messageSetIndexedFlag(u32 index, u8 value);
 u8 gameSaveTestFlag(s32 flagIndex, u8 mask);
@@ -162,7 +162,7 @@ void qcNpcSelectStep(Obj5333c0 *scene)
             for (s32 i = 0; i < scene->choiceCount; i++) {
                 moriModelBodyShow(scene->npcControllersB[scene->talkEntries[scene->choiceEntries[i]].npc - 1]->body);
             }
-            sysPlaySe(SE_TALK_START);
+            buttonHelpSetPreset(SE_TALK_START);
             scene->chosenRow = scene->choice;
             return;
         }
@@ -220,7 +220,7 @@ void qcNpcSelectStep(Obj5333c0 *scene)
         Obj557b18 *body = scene->npcControllersA[scene->talkEntry->npc - 1]->body;
         body->speed = 1.0f;
         modelPlayClip(body, 0, 0, 0.0f, 0.0f);
-        sysPlaySe(SE_TALK_START);
+        buttonHelpSetPreset(SE_TALK_START);
         u16 id = dataTable27GetEntry(&scene->talkTable, 0)[scene->talkEntry->record].scriptId;
         sprintf(path, "quest_center/npc/n%03d/n%03d.bf", id, id);
         sprintf(messagePath, "quest_center/npc/n%03d/n%03d.mbm", id, id);

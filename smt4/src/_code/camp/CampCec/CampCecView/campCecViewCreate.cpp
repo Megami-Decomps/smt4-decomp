@@ -8,7 +8,7 @@
 #include "code/Code0024_Smt4.h"
 #include "code/Code0026_Smt4.h"
 #include "code/Code002c_Smt4.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 
 /* unit-local: the 0x8C-byte equipment record FUN_0030a84c builds for the status scene's model; only its
  * size is known and it exists only while the screen is set up. */

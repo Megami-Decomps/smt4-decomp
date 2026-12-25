@@ -37,7 +37,7 @@ void saveMenuCacheSlotHeadersStep(SaveSlotHeaderWork *ui);
 DataBlockTable *gameDataBlocksGetTable(void);
 
 void messageMainSetFlag(s32 value);
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 void gameDataIncrementCounterCapped(void);
 void saveLoadUiSnapshotGameData(void);
 }
@@ -94,7 +94,7 @@ extern "C" void saveLoadUIUpdate(SaveSlotHeaderWork *ui)
         ui->flag0e = 1;
         messageMainSetFlag(0);
         scrScriptProcessStartEntry(ui->script, 4);
-        sysPlaySe(157);
+        buttonHelpSetPreset(157);
         saveLoadUiChangeMode(ui, 8, 0);
     case 8:
         savedUnitEditorApplyOrClose((SavedUnitSelection *)ui);
@@ -129,7 +129,7 @@ extern "C" void saveLoadUIUpdate(SaveSlotHeaderWork *ui)
         gameDataAddHomeButtonHold(1);
         ui->flag0f = 0;
         ui->flag0e = 0;
-        sysPlaySe(146);
+        buttonHelpSetPreset(146);
         saveLoadUiChangeMode(ui, 11, 0);
         break;
     case 11:

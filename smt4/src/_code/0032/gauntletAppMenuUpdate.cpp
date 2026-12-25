@@ -20,7 +20,7 @@
 #include "shard/W6_W6Match3_ScrollSelection.h"
 #include "shard/W6_W6Match4_RelativeDirectory.h"
 #include "shard/W6_W6Match5_EntryCollection.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "battle/BattleCommandMenu.h"
 #include "sys/RuntimeObjects.h"
 #include "code/Code0024_Smt4.h"

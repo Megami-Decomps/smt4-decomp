@@ -24,7 +24,7 @@ typedef struct ShopMain {
     /* 0x1604C */ u8 introMode;
 } ShopMain;
 
-s32 sysPlaySe(s32 id);
+s32 buttonHelpSetPreset(s32 preset);
 void buttonHelpSetText(s32 a, u32 color);
 s32 scrRunOpcodesStub(u32 script);
 void scrScriptProcessStartEntry(u32 script, u32 entry);
@@ -78,14 +78,14 @@ void _ZN9Obj53604412FUN_00494a34Ev(ShopMain *shop)
                 shopStartScript(shop, "shop_event");
                 scrRunOpcodesStub(shop->script);
                 shop->step = 1;
-                sysPlaySe(0xA0);
+                buttonHelpSetPreset(0xA0);
                 break;
             }
         } else if (shop->introMode == 1 && gameFlagIsSet(0x170) != 0 && gameFlagIsSet(0x1CF) == 0) {
             shopStartScript(shop, "shop_event");
             scrRunOpcodesStub(shop->script);
             shop->step = 1;
-            sysPlaySe(0xA0);
+            buttonHelpSetPreset(0xA0);
             break;
         }
         if (shopHasEntries()) {
@@ -96,7 +96,7 @@ void _ZN9Obj53604412FUN_00494a34Ev(ShopMain *shop)
             }
             scrRunOpcodesStub(shop->script);
             shop->step = 2;
-            sysPlaySe(0xA0);
+            buttonHelpSetPreset(0xA0);
         } else {
             messageBannerInitCounter(1, 0);
             panelSetTarget(0, 0);
@@ -121,7 +121,7 @@ void _ZN9Obj53604412FUN_00494a34Ev(ShopMain *shop)
         if (shopHasEntries()) {
             shopChangeState(shop, 2);
             FUN_0049a5b4(shop);
-            sysPlaySe(0x77);
+            buttonHelpSetPreset(0x77);
             buttonHelpSetText(0, 0x323232FF);
             g_gameState.giftCounter = 0;
         } else {

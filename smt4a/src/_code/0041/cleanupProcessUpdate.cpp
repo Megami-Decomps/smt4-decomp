@@ -27,7 +27,7 @@ void FUN_00371ef4(void);
 void sysPlayVoice(u32 value);
 s32 stateHolderStateIsNot4(void);
 void FUN_0034a968(void);
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 void statusPanelClose(void);
 void statusDownRestartTransition(void);
 s32 aocDataBlockHasEntries(void);
@@ -59,7 +59,7 @@ extern "C" s32 cleanupProcessUpdate(CleanupProcessState *process)
             process->timer = 0;
             process->state = 5;
             process->stage = 0;
-            sysPlaySe(process->alternateSound ? 0x11d : 0x67);
+            buttonHelpSetPreset(process->alternateSound ? 0x11d : 0x67);
             break;
         }
         break;

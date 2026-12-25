@@ -1,7 +1,7 @@
 /* NON_MATCHING: only block-base scheduling differs (retail computes work+0x500 after messageMainGetChoiceResult; build hoists it before). */
 #include "common.h"
 #include "classes/Obj4223c4.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "bible/bibleLegionDraw.h"
 #include "status/StatusCamera.h"
 

@@ -22,7 +22,7 @@ int FUN_00417c24(...);
 int flagValueSub(...);
 int FUN_004d0d70(void);
 
-int sysPlaySe(int);
+int buttonHelpSetPreset(int);
 int questDataGetRecord(void);
 int scrWorkGetValue(...);
 int scrWorkSetValue(...);
@@ -64,7 +64,7 @@ typedef struct {
 extern unsigned int gameGetPlayerName(void);
 /* Supplied declaration required: dataFindKindRecordWithAocOverrides. */
 extern int engineCleanupIsDone(void);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: messageSetScriptDisplayMode. */
 extern int dataTableValueOrZero(unsigned int);
 /* Supplied declaration required: dataTable01GetRecordWithAocOverride. */
@@ -237,7 +237,7 @@ unsigned int FUN_002ebdcc(void)
       uniteReleaseExit();
       scrCommMessageSetMode(0xffffffff);
       messageSlotSet(0);
-      sysPlaySe(0x92);
+      buttonHelpSetPreset(0x92);
       scrWorkGetValue(3);
       eventTexSetFlag(1);
       bustupCutAnimSetFlag(1);

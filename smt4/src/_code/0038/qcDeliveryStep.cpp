@@ -12,6 +12,7 @@
 #include "quest_center/QuestDelivery.h"
 #include "quest_center/QuestRuntime.h"
 #include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 #include "result/ResultSpoils.h"
 #include "gamedata/GameFlags.h"
 #include "gamedata/Table1bOr1c.h"

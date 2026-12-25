@@ -23,7 +23,7 @@ u32 FUN_0035f700(void)
     s32 damage = entry->data.maxHp * percentage / 100;
     ScriptUnit *source = reinterpret_cast<ScriptUnit *>(btlUnitGet(reinterpret_cast<BtlMainStateA *const *>(g_btlScriptUnit)));
     bool defeated = false;
-    if (jobIsValid(battle->auxiliaryTask.job) != 0) {
+    if (jobIsValid(battle->talkTask.job) != 0) {
         if (entry->data.hp <= damage)
             defeated = true;
     } else if (entry->data.hp <= damage) {

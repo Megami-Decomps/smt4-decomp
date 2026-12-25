@@ -21,7 +21,7 @@ struct MenuScriptState {
 };
 
 extern "C" {
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 void cecProcessCall4(void);
 
 // Start the mode-specific menu script, then advance when it reports completion.
@@ -45,7 +45,7 @@ u32 menuPollModeScript(MenuScriptState *menu)
                 scrScriptProcessStartEntry(process, 0x1b);
             else
                 scrScriptProcessStartEntry(process, 0x1c);
-            sysPlaySe(0x3e);
+            buttonHelpSetPreset(0x3e);
             if (menu->mode == 1 || menu->mode == 2) {
                 if (!menu->skipCec)
                     cecProcessCall4();

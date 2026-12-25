@@ -8,7 +8,7 @@
 #include "code/Code003c_Smt4a.h"
 
 extern "C" {
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 void placeWinStartText(const u8 *name);
 
 Entry40 *dataTable28Type0GetEntry(u32 unused, u32 index);
@@ -35,7 +35,7 @@ extern "C" void questCenterBeginConversation(Obj5333c0 *object)
     if ((specialAvailable & ~announced) != 0 && object->location != 0) {
         messageMainClearBannerRequest();
         messageSetMode(1);
-        sysPlaySe(0x92);
+        buttonHelpSetPreset(0x92);
         pickObjStart(object, "qc_total_quest_ann");
         object->scriptActive = 1;
         object->startState(14);
@@ -44,7 +44,7 @@ extern "C" void questCenterBeginConversation(Obj5333c0 *object)
     if (activeQuest > 0 && specialAvailable == 0 && object->location != 0) {
         messageMainClearBannerRequest();
         messageSetMode(1);
-        sysPlaySe(0x92);
+        buttonHelpSetPreset(0x92);
         pickObjStart(object, "qc_total_quest");
         object->scriptActive = 1;
         object->startState(14);
@@ -61,5 +61,5 @@ extern "C" void questCenterBeginConversation(Obj5333c0 *object)
     object->startState(6);
     if (object->location != 0)
         return;
-    sysPlaySe(0xa0);
+    buttonHelpSetPreset(0xa0);
 }

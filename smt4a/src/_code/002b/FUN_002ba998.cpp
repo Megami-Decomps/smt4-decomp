@@ -11,7 +11,7 @@ int asdLoadFileAsyncSimple(...);
 int btlEditorCreate(...);
 
 int jobStop(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int dataTable01GetRecordWithAocOverride(...);
 int nkmBaseGetRecord(void);
 int asdMemFree(void);
@@ -172,7 +172,7 @@ extern unsigned int g_btlUiBlock; /* 0x57a9c8 */
 /* Supplied declaration required: jobStop. */
 extern int lcgRandomRange(unsigned int);
 extern int jobIsValid(unsigned int);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: messageSetScriptDisplayMode. */
 extern unsigned int recordGetScaledMaximum(void);
 /* Supplied declaration required: dataTable01GetRecordWithAocOverride. */
@@ -1037,7 +1037,7 @@ LAB_002bbdec:
         temp_v9 = DAT_00573a5c | *(unsigned int *)(temp_v7 + 0x45a4);
         *(unsigned int *)(temp_v7 + 0x45a0) = *(unsigned int *)(temp_v7 + 0x45a0) | DAT_00573a58;
         *(unsigned int *)(temp_v7 + 0x45a4) = temp_v9;
-        sysPlaySe(0x92);
+        buttonHelpSetPreset(0x92);
       }
     }
     break;

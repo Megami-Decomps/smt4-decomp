@@ -9,7 +9,7 @@ s32 buttonHelpGetPanelMode(void);
 s32 buttonHelpGetPanelState(void);
 const char *screenGetEntry(u32);
 void buttonHelpSetTextVisible(s32);
-void sysPlaySe(s32);
+void buttonHelpSetPreset(s32);
 extern Obj7ECRef g_useCounter;
 
 // Reset counter sprites and selection, preserving the previous button-help presentation.
@@ -54,6 +54,6 @@ void useCounterStart(void)
         }
         buttonHelpSetTextVisible(0);
     }
-    sysPlaySe(5);
+    buttonHelpSetPreset(5);
 }
 }

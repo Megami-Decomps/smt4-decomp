@@ -23,7 +23,7 @@ struct ShopScene {
 extern "C" {
 extern const char DAT_00533214[]; /* "npcShop_Few_HaveSkill", shared script-entry name. */
 s32 eventQueueAddUniqueIfValid(u32 event);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void buttonHelpSetText(s32 a, u32 color);
 void unitStatusResetSpriteState(void);
 void statusPanelClose(void);
@@ -65,7 +65,7 @@ extern "C" void FUN_003e37f8(ShopScene *scene)
         gameGlobalsSetSceneState(13);
         gameGlobalsSetOverlayActive(1);
         unitStatusResetSpriteState();
-        sysPlaySe(0x119);
+        buttonHelpSetPreset(0x119);
         next = 1;
         break;
     case 1:
@@ -85,7 +85,7 @@ extern "C" void FUN_003e37f8(ShopScene *scene)
             s32 entry = tableGroupFindEntryIndex(scene->tableGroup, DAT_00533214);
             if (entry >= 0)
                 scrScriptProcessStartEntry(scene->script, entry);
-            sysPlaySe(0xA4);
+            buttonHelpSetPreset(0xA4);
             next = 4;
             break;
         }

@@ -22,7 +22,7 @@ int workCommandRefreshActiveSlots(void);
 int uiPanelCloseStateSection(...);
 int msgBoxFlagsClearBit7(...);
 int ifTouchGetButtonHelpValue(void);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int pairSetFirstResetSecond(...);
 
 int asdTMTexTablePrepareNodeImage(int, int);
@@ -96,7 +96,7 @@ extern int ifTouchGetSelectedRegion(void);
 /* Supplied declaration required: uiSpriteSlideFromSide. */
 extern int aocJobIsValid(void);
 /* Supplied declaration required: ifTouchGetButtonHelpValue. */
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: buttonHelpTransitionPresetFlags. */
 extern int msgBoxIsState2(unsigned int);
 /* Supplied declaration required: buttonHelpSetEnabled. */
@@ -950,7 +950,7 @@ LAB_0014d5c4:
               if (temp_v0 != 0x92) {
                 if (temp_v0 == 0xa2) {
                   temp_v3 = 0xa3;
-                  sysPlaySe(temp_v3);
+                  buttonHelpSetPreset(temp_v3);
                 }
                 else if (temp_v0 != 0xab) {
                   if (!((temp_v0 == 0xcb || temp_v0 == 0xcc) || temp_v0 == 0xcd)) {
@@ -983,7 +983,7 @@ LAB_0014d5c4:
                         temp_v3 = 0xd4;
                       }
                     }
-                    sysPlaySe(temp_v3);
+                    buttonHelpSetPreset(temp_v3);
                   }
                 }
                 else {
@@ -993,7 +993,7 @@ LAB_0014d5c4:
                   else {
                     temp_v3 = 0xac;
                   }
-                  sysPlaySe(temp_v3);
+                  buttonHelpSetPreset(temp_v3);
                 }
               }
               else {
@@ -1006,7 +1006,7 @@ LAB_0014d5c4:
                 else {
                   temp_v3 = 0x93;
                 }
-                sysPlaySe(temp_v3);
+                buttonHelpSetPreset(temp_v3);
               }
             }
             else if (*(char *)(temp_v2 + 0x30) != '\0') {
@@ -1016,10 +1016,10 @@ LAB_0014d5c4:
               else {
                 temp_v3 = 0x9f;
               }
-              sysPlaySe(temp_v3);
+              buttonHelpSetPreset(temp_v3);
             }
             else {
-              sysPlaySe(0x9d);
+              buttonHelpSetPreset(0x9d);
             }
           }
         }
@@ -1145,7 +1145,7 @@ LAB_0014d428:
               if (((temp_v6 == '\a' || temp_v6 == '\b') || temp_v6 == '\t') &&
                  (uiSpriteAdvanceAnimation(temp_v2 + 0x4fc), *(short *)(temp_v2 + 0x19c6) != 0)) {
                 if (*(char *)(temp_v2 + 0x19da) != '\0') {
-                  sysPlaySe();
+                  buttonHelpSetPreset();
                   temp_v4 = 0;
                   do {
                     buttonHelpSelectSlot(temp_v4 & 0xff,*(unsigned char *)(temp_v2 + temp_v4 + 0x19c8),
@@ -1194,7 +1194,7 @@ LAB_0014d428:
             if (*(short *)(temp_v2 + 0x19c6) != 0) {
               if (*(char *)(temp_v2 + 0x19da) != '\0') {
                 if (*(short *)(temp_v2 + 0x19c6) != 0xa2) {
-                  sysPlaySe();
+                  buttonHelpSetPreset();
                   temp_v4 = 0;
                   do {
                     buttonHelpSelectSlot(temp_v4 & 0xff,*(unsigned char *)(temp_v2 + temp_v4 + 0x19c8),

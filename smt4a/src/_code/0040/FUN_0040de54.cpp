@@ -28,7 +28,7 @@ int btlUnitChangeTargetHp(...); // declcheck: local (kept as drafted until this 
 int FUN_004f56cc(...);
 int btlReflectCreateKind19(...);
 
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int scrScriptProcessStartEntry(...);
 int buttonHelpGetValue(...);
 int btlPruneTurnOrderEntries(...); // declcheck: local (kept as drafted until this unit is rewritten)
@@ -97,10 +97,10 @@ int FUN_004a96fc(int, int, unsigned int, unsigned int, int);
 int FUN_004ab6f4(...);
 int btlUnitGet(...);
 int FUN_004f5238(...);
-int FUN_004f741c(...);
+int btlEffectLoadTransitionFiles(...);
 int FUN_004f85c8(...);
-int FUN_004f89e8(...);
-u32 btlAuxAreResourcesReady(BtlAuxA*);
+int btlEffectRegisterTransitionFiles(...); // declcheck: local (kept as drafted until this unit is rewritten)
+u32 btlEffectTransitionFilesReady(BtlAuxA*);
 int FUN_004f950c(...);
 int resourceTestPendingRecordsReady(...);
 int FUN_004f9c40(...);
@@ -174,7 +174,7 @@ extern int g_btlUiBlock; /* 0x57a9c8 */
 /* Unsupported intrinsic, declaration required: VectorSignedToFloat (CALLOTHER). */
 /* Supplied declaration required: btlGetMainState. */
 extern int infoWinIsActive(void);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 extern int gameFlagIsSet(unsigned int);
 /* Supplied declaration required: asdMemFree. */
 extern int scrRunOpcodesStub(unsigned int);
@@ -269,13 +269,13 @@ extern int handlePoolRequestIsDone(int, int);
 /* Supplied declaration required: asdModelActivateOwnedSlots. */
 /* Supplied declaration required: FUN_004f5fb8. */
 /* Supplied declaration required: resourceEnsureCachedObject. */
-/* Supplied declaration required: FUN_004f741c. */
+/* Supplied declaration required: btlEffectLoadTransitionFiles. */
 /* Supplied declaration required: btlResetMatchingBoundObjects. */
 /* Supplied declaration required: FUN_004f85c8. */
-/* Supplied declaration required: FUN_004f89e8. */
+/* Supplied declaration required: btlEffectRegisterTransitionFiles. */
 /* Supplied declaration required: FUN_004f950c. */
 /* Supplied declaration required: resourceTestPendingRecordsReady. */
-extern int FUN_004f9c2c(int);
+extern int btlEffectTransitionTexturesReady(int);
 /* Supplied declaration required: FUN_004f9c40. */
 extern int FUN_004fa0d8(int);
 /* Supplied declaration required: FUN_004fa0ec. */
@@ -511,7 +511,7 @@ LAB_0040deb4:
           }
         }
         else {
-          FUN_004f741c(g_btlAux);
+          btlEffectLoadTransitionFiles(g_btlAux);
         }
       }
       else {
@@ -538,13 +538,13 @@ LAB_0040deb4:
           }
         }
         else {
-          temp_v6 = btlAuxAreResourcesReady((BtlAuxA*)g_btlAux);
+          temp_v6 = btlEffectTransitionFilesReady((BtlAuxA*)g_btlAux);
           if (temp_v6 == 0) {
             temp_v4 = 1;
             psVar2[1] = temp_v4;
             break;
           }
-          FUN_004f89e8(temp_v3);
+          btlEffectRegisterTransitionFiles(temp_v3);
         }
       }
       else {
@@ -578,7 +578,7 @@ LAB_0040deb4:
         temp_v3 = FUN_004fa7bc(g_btlAux);
       }
       else {
-        temp_v3 = FUN_004f9c2c(g_btlAux);
+        temp_v3 = btlEffectTransitionTexturesReady(g_btlAux);
       }
     }
     else {
@@ -1218,7 +1218,7 @@ LAB_0040f684:
             temp_v10 = 2;
           }
           scrScriptProcessStartEntry(*(unsigned int *)(temp_v3 + 0x228c),temp_v10);
-          sysPlaySe(0x92);
+          buttonHelpSetPreset(0x92);
           *(int *)(psVar2 + 0x26) = *(int *)(psVar2 + 0x26) + 1;
           temp_v4 = 1;
           psVar2[1] = temp_v4;
@@ -1237,7 +1237,7 @@ LAB_0040f684:
         }
         btlQueuePressTurnChange(0,*(unsigned int *)(psVar2 + 4),0,0,1);
         buttonHelpGetValue();
-        sysPlaySe();
+        buttonHelpSetPreset();
       }
     }
     break;

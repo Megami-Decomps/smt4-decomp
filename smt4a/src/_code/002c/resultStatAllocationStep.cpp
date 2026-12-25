@@ -35,7 +35,7 @@ u32 uiScrollHandleActionsOrTouch(FlaggedEntry *owner, const TextureTableEntryIV 
 u8 gridNavigationHandleConfirm(FlaggedEntry *cursor, s32 mode);
 s32 padQueryLogicalKey(s32 key, s32 mode);
 void buttonHelpSetText(const s8 *text, u32 color);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void dialogClose(s32 immediate);
 void infoWinSetTimer(u32 timer);
 u8 infoWinHasValue(void);
@@ -165,7 +165,7 @@ void resultStatAllocationStep(ResultWorkA *work)
         }
         break;
     case 2:
-        sysPlaySe(0x65);
+        buttonHelpSetPreset(0x65);
         showStatHelp(work);
         work->step++;
         break;
@@ -279,7 +279,7 @@ void resultStatAllocationStep(ResultWorkA *work)
         /* Nothing left to hand out: ask whether to finish. */
         if (work->statPointTotal == 0 || playerStatsCapped()) {
             messageSetMode(0);
-            sysPlaySe(0x9C);
+            buttonHelpSetPreset(0x9C);
             scrScriptProcessStartEntry(work->process, 11);
             if (infoWinHasValue()) {
                 dialogClose(0);
@@ -298,7 +298,7 @@ void resultStatAllocationStep(ResultWorkA *work)
             /* Refused: back to the allocation, with the last point returned. */
             work->step = 3;
             scrScriptProcessStartEntry(work->process, 0);
-            sysPlaySe(0x65);
+            buttonHelpSetPreset(0x65);
             showStatHelp(work);
             s16 *stat = NULL;
             switch (listCursorGetRowIfUnblocked(statCursor(work))) {

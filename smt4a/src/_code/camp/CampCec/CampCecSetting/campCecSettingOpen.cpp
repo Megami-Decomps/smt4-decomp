@@ -10,7 +10,7 @@ extern "C" {
 
 typedef void (*VoidFunc)(void);
 
-int sysPlaySe(int id);
+int buttonHelpSetPreset(int preset);
 int sysMemClear(void *ptr, int size);                  /* zero a block */
 void *asdMemoryAllocTracked(int heap, int align, int arg2, int size, int arg4);
 u32 taskCreateDraw(const char *name, int priority, int arg2, int arg3, VoidFunc cb, int arg5, int arg6, u32 parent);
@@ -46,7 +46,7 @@ void campCecSettingOpen(void)
     setting->unk2C = 10;
     setting->unk30 = 7;
     setting->unk34 = 0xb;
-    sysPlaySe(0xe4);
+    buttonHelpSetPreset(0xe4);
 }
 
 } /* extern "C" */

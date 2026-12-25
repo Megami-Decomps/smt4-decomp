@@ -12,7 +12,7 @@ void campCecResetCameraHolder(u32 *holder);
 void linkHolderApplyFlag(u32 *holder, s32 flags);
 void progressConditionsUpdateUnlocks(void);
 s32 gameFlagIsSet(u32 flag);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void campHideNumericBanner(void);
 
 u32 FUN_002e2284(CampCecResumeState *work)
@@ -32,7 +32,7 @@ u32 FUN_002e2284(CampCecResumeState *work)
                 campHideNumericBanner();
             } else {
                 work->state = 1;
-                sysPlaySe(0x10D);
+                buttonHelpSetPreset(0x10D);
             }
             status = 3;
         }

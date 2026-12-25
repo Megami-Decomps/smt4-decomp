@@ -3,7 +3,7 @@
 #include "bible/bibleDevil.h"
 #include "code/Code0029.h"
 #include "ui/UiSpriteApi.h"
-#include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 
 /* One animated cursor channel of the screen's widget. */
 struct BibleDevilWidget {

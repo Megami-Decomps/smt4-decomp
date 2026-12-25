@@ -46,7 +46,7 @@ s32 FUN_002fb0d4(void *thread, const ThreadArgumentDescriptor *descriptor, void 
 SlotRecordA *stockFindSelectedUnit(void);
 s32 nn_cfg_CTR_IsRestrictP2pCec(void);
 u8 FUN_004310c0(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void runWinOpen(void);
 u32 runWinOpenState(void);
 void resultReportIfFailed(ThreadStackStorage *stack, void *buffer, u32 size);
@@ -128,8 +128,8 @@ void campCecRecvCreate(u8 source)
         return;
     }
 
-    sysPlaySe(3);
-    sysPlaySe(0xBB);
+    buttonHelpSetPreset(3);
+    buttonHelpSetPreset(0xBB);
     runWinOpen();
     runWinOpenState();
     gameDataAddHomeButtonHold(2);

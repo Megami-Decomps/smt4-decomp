@@ -40,7 +40,7 @@ s32 partnerMenuUpdateStatusPage(PartnerMenuFull *menu);
 void gameGlobalsSetMenuOpenFlag(s32 owner);
 void messageBannerRestartOrClear(void);
 s32 messageMainGetValue(void);
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 void saveSlotTableSetPreferredId(u32 devil);
 void FUN_0035d03c(s32 flag);
 void gridNavigationHandleConfirm(void *list, s32 flag);
@@ -90,11 +90,11 @@ u32 FUN_004be608(PartnerMenuFull *menu)
                 menu->state = 6;
             } else if (menu->fromTitle == 1) {
                 menu->state = 9;
-                sysPlaySe(0x11F);
+                buttonHelpSetPreset(0x11F);
             } else {
                 menu->state = 3;
                 gameGlobalsSetMenuOpenFlag(0);
-                sysPlaySe(0xF0);
+                buttonHelpSetPreset(0xF0);
             }
         }
         break;
@@ -108,7 +108,7 @@ u32 FUN_004be608(PartnerMenuFull *menu)
                 menu->state = 11;
             } else {
                 gameGlobalsSetMenuOpenFlag(0);
-                sysPlaySe(0x11B);
+                buttonHelpSetPreset(0x11B);
                 menu->state = 3;
             }
         }
@@ -118,7 +118,7 @@ u32 FUN_004be608(PartnerMenuFull *menu)
         if (scrRunOpcodesStub(menu->script) == 2) {
             if (messageMainGetValue() != 0) {
                 menu->state = 3;
-                sysPlaySe(0xF0);
+                buttonHelpSetPreset(0xF0);
             } else {
                 menu->state = 8;
             }
@@ -128,7 +128,7 @@ u32 FUN_004be608(PartnerMenuFull *menu)
         saveSlotTableSetPreferredId(0);
         menu->shownDevil = -1;
         FUN_0035d03c(0);
-        sysPlaySe(0xF0);
+        buttonHelpSetPreset(0xF0);
         menu->state = 3;
         break;
     case 13:

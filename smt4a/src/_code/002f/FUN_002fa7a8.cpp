@@ -5,7 +5,7 @@
 
 extern "C" {
 
-int sysPlaySe(int);
+int buttonHelpSetPreset(int);
 int itemTableGetItemRecord(...);
 int skillDataFindById(void);
 int btlCommandMenuEnterMode(int, int, int);
@@ -32,7 +32,7 @@ typedef struct {
     unsigned int sp68; /* 0x68: local_68 */
 } param_1_stack;
 
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: itemTableGetItemRecord. */
 extern int gameGetSlotTable(void);
 /* Supplied declaration required: skillDataFindById. */
@@ -77,7 +77,7 @@ void FUN_002fa7a8(int param_1)
   flaggedEntrySetValueB(temp_v12,0);
   *(unsigned int *)(param_1 + 0x3898) = 0xffffffff;
   btlCommandMenuEnterMode(param_1,0x22,1);
-  sysPlaySe(0x3a);
+  buttonHelpSetPreset(0x3a);
   temp_v14[0] = 0;
   temp_v8[0] = 0;
   btlMenuResolveHighlightedCommand(param_1,temp_v14,temp_v8);

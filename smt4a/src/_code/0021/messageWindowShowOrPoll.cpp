@@ -40,7 +40,7 @@ extern s16 DAT_005e205a[];
 s32 objFlagsSetBits(u32 object, s32 bits);
 s32 msgBoxFlagsClear(u32 object, s32 bits);
 void uiPanelCloseStateSection(MessageBox* box, s32 kind);
-void sysPlaySe(s32 id);
+void buttonHelpSetPreset(s32 preset);
 void buttonHelpSetEnabled(void);
 void FUN_00203da4(MessageBox* box, u32 a, s32 b, s32 kind, s32 c, s32 d, f32 e);
 void messageSlotSet(s32 slot);
@@ -146,7 +146,7 @@ u32 messageWindowShowOrPoll(u32 owner, s32 index, s32 poll, s32 kind, s32 lockIn
             if ((box->kind == 7 || box->kind == 8 || box->kind == 9) && buttonHelpGetEntryValue(0) == 5) {
                 box->helpPressed = 1;
                 box->helpValue = ifTouchGetButtonHelpValue();
-                sysPlaySe(0xde);
+                buttonHelpSetPreset(0xde);
             }
             if (kind != 0x14) return 0;
             buttonHelpSetEnabled();

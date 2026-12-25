@@ -76,7 +76,7 @@ void __aeabi_memcpy4(void *, const void *, u32);
 void gameDataStoreSavedRecord(u16, SavedDemon *);
 void demonScreenRebuildEntryList(DemonScreen *);
 u32 buttonHelpGetValue();
-void sysPlaySe(u32);
+void buttonHelpSetPreset(u32);
 void gameGlobalsSetMenuOpenFlag(u32);
 void screen4AEnter(DemonScreen *);
 void uniteCreatePreviewModel();
@@ -118,7 +118,7 @@ extern "C" void _ZN9Obj55c89c29demonScreenConfirmSaveRefreshEv(DemonScreen *scre
         }
         demonScreenRebuildEntryList(screen);
     }
-    sysPlaySe(buttonHelpGetValue());
+    buttonHelpSetPreset(buttonHelpGetValue());
     gameGlobalsSetMenuOpenFlag(0);
     if (screen->list.count <= 0) {
         screen4AEnter(screen);

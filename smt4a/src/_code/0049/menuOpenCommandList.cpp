@@ -16,7 +16,7 @@ void gameGlobalsSetMenuOpenFlag(s32 a);
 void sortMenuAcquire(s32 menu, s32 a);
 void useCounterAppendValue(s32 item);
 void useCounterStart(void);
-void sysPlaySe(s32 se);
+void buttonHelpSetPreset(s32 preset);
 void buttonHelpSetText(s32 a, u32 color);
 
 /* Opens the menu's command list (a shorter one in mode 8), plays the open sound and moves to step 10. */
@@ -40,7 +40,7 @@ void menuOpenCommandList(MenuState *state)
         useCounterAppendValue(15);
     }
     useCounterStart();
-    sysPlaySe(5);
+    buttonHelpSetPreset(5);
     buttonHelpSetText(0, 0xf4f4f4ff);
     state->returnStep = state->step;
     state->timer = 0;

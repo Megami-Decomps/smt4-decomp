@@ -311,3 +311,101 @@ In both games the guest may act between the party's turn and the enemies'.
 - After the party's turn the partners can attack together instead of the guest (`g_btlPartnerAttack`).
 - At the end of the enemies' turn the guest may answer with a skill (`btlSelectSourceTriggeredSkill`).
 - A smirk may end at the end of both sides' turns, for everyone. In IV the turn's end does not touch it.
+
+## Negotiation
+
+What a demon says, what it asks for and what an answer does is not in the game's code. A script decides it,
+`battle/talk/talk.bf`, which is a game file and not part of this project. The code loads the script and its tables, runs
+it, gives it commands to look things up with, and then makes the battle act on the result. Changing how demons
+negotiate therefore mostly means changing `talk.bf` and the tables. The code sets the limits below.
+
+### From the command to the result
+
+`btlTalkCreate` opens a talk between the acting unit and the enemy it chose. A task then calls `btlTalkStep` every frame
+(`BtlTalk` in `battle/btlTalk.h`):
+
+1. Load the files. The demon's record names its tone (`talkTone`), which picks the questions
+   (`battle/talk/Tone%s.tbb`) and the messages (`battle/talk/TalkTone%s.mbm`). In IV a record can name another tone for
+   the questions alone (`talkAlternate`, 99 for none).
+2. Start entry 0 of the script once everything has arrived.
+3. Run the script to its end. It can change to another tone's messages on the way (`scrComm_Talk_LoadTone`).
+4. Take over the result the script left with `scrComm_Talk_SetResult`, and wait for the queued effects.
+
+`btlTalkApplyResult` then acts on the three numbers of the result:
+
+| Outcome | What happens |
+|---|---|
+| 1 | the battle goes on; the event below says what it costs, and with target 2 the demon talked to leaves |
+| 2 | every enemy leaves |
+| 3 | the unit's action turns into an escape, which always works |
+
+| Event | Turn result | Cost |
+|---|---|---|
+| 1 | 12 | one icon |
+| 2 | 5 | two icons, as a miss |
+| 3 | 3 | makes a solid icon blink, as a critical hit |
+| 4 | 14 | all icons |
+| 7 | | none, the same unit acts again |
+
+A demon that joins is added by the script itself (`scrComm_Party_AddDemon`); target 2 only takes it out of the battle.
+The battle also remembers the highest level among the enemies talked to (`talkResult.highestLevel`).
+
+### What the script can ask for
+
+The commands have the same numbers in both games (`g_scrCommandTable`). Names that end in a table number or a letter
+are lookups whose meaning only the script knows.
+
+| Number | Command | What it does |
+|---|---|---|
+| 0x118, 0x119, 0x214 | `Talk_PickEnemyDrop`, `_GetEnemyMoney`, `_GetEnemyExperience` | a random drop of the demon, its money, what the talk pays in experience (Apocalypse: a quarter of the demon's experience) |
+| 0x11D, 0x11E, 0x122, 0x219 | `Talk_GetEnemyFlagA` to `D` | four flags of its record |
+| 0x120, 0x121 | `Talk_GetEnemyValueA`, `B` | two values of its record |
+| 0x11F | `Talk_PickIntroducedDemon` | the demon that one the player has already sends instead |
+| 0x129 | `Talk_PickStandIn` | another enemy of the battle that may join instead |
+| 0x213 | `Talk_PickPartyDemon` | a random demon of the player's |
+| 0x123, 0x205 | `Talk_ShowMessage`, `_LoadTone` | shows a message, changes the tone |
+| 0x126 | `Talk_SetResult` | the result: target, event, outcome |
+| 0x12B to 0x133, 0x136 to 0x138 | `Talk_GetTable...`, `_RollTable...`, `_PickTable...` | values and rolls from `battle/talk/TalkBaseData.tbb` (`battle/Talk/TalkBaseData.h` lists its sections) |
+| 0x134, 0x135 | `Talk_PickQuestion`, `_GetQuestionValue` | a random question of the tone, and its values |
+| 0x139 | `Talk_RemoveEnemy` | takes an enemy out of the battle |
+| 0x1FF to 0x201 | `Party_HasStockRoom`, `_HasStoredDemon`, `_AddDemon` | the player's stock |
+| 0x206 to 0x20E | `Party_GetMoney`, `Message_...Money`, `Item_...Count` | money and items |
+
+Some rules are in these commands and not in the script:
+
+- **Introduced demon.** The one the record names (`introducedId`), if it may be introduced, the hero's level is high
+  enough for it and the player does not have it. Otherwise a random demon that may be introduced and that the player
+  does not have. Its level is at most the lower of the hero's and the introducer's, and at least half of that or 10
+  less, whichever reaches lower. If the random number for the level comes out at 0 or less, there is none.
+- **Stand-in.** An enemy that stands, is a different demon, is no stronger than the one talked to, is not owned yet and
+  has the flag for it. In Apocalypse, once the demon talked to is in the compendium, nine tries in ten find nobody.
+- **Questions.** A question counts if it is enabled and its game flag is set or it needs none. In Apocalypse the script
+  asks for a category, and a question of category 6 counts twice in category 0.
+- **Questions can repeat.** The code has a list of the questions asked already and skips those, but
+  `scrComm_Talk_PickQuestion` marks a question with -1, which is also the value for "not asked". So the list never
+  excludes anything. Writing another value there, 1 for example, would make it work. When no question is left, the
+  command returns -1 and writes to the word before the list, which is `actionArg`. A port should skip that write.
+
+### Only in Apocalypse: the last enemy asks to join
+
+`battleTryRecruitEnemy` lets the last enemy offer itself. It needs all of these:
+
+- the hero is alive (flag 1 of the player's state is clear);
+- the battle is not worth a fixed score, and game flag 0x416 is clear;
+- six battles or more since an enemy last asked (`battlesSinceRecruit` in the save data counts to 6);
+- exactly one enemy is left, its record does not rule it out, and it has not been asked yet;
+- its HP are below 15%, or 25% with app 0x3E.
+
+Each enemy gets a single roll. The chance depends on how many demons the player owns:
+
+| Owned | Chance |
+|---|---|
+| 0 to 3 | 15% |
+| 4 | 25% |
+| 5 | 20% |
+| 6 | 15% |
+| 7 or more | 5% plus half of what the hero's level is above the enemy's, from 0% to 15%, or to 10% with fewer than three free slots |
+
+App 0x3E adds 20. The roll passes when a number from 0 to 99 is not above the chance, so the real chance is one point
+higher than the table says. A debug marker (bit 21 of the battle editor's options) skips the count of battles, the game
+flag, the HP and the roll.

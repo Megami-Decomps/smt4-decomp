@@ -79,6 +79,10 @@ typedef struct BtlMainState {
             /* 0x001C */ u32 job;
         } targetSelect;
         struct {
+            u8 prefix[0x20];
+            /* 0x0020 */ u32 job;     /* the task of a negotiation (battle/btlTalk.h) */
+        } talkTask;
+        struct {
             u8 prefix[0x2C];
             /* 0x002C */ u32 jobB;        /* second job */
             /* 0x0030 */ u8 unk0030[0x30];
@@ -130,10 +134,6 @@ typedef struct BtlMainState {
             /* 0x154 */ s32 page;
             /* 0x158 */ u32 coordinates[5];
         } spriteSource;
-        struct {
-            u8 prefix[0x760];
-            /* 0x760 */ s32 unitIndex;
-        } talk;
         struct {
             u8 prefix[0xf4];
             /* 0x00f4 */ u8 kind;           /* an ailment kind the battle favours, 0 for none */
@@ -230,7 +230,7 @@ typedef struct BtlMainState {
             u8 prefix1FD8[0x258];
             void *commonMessages;
             void *talkSystemMessages;
-            void *talkBaseData;
+            void *talkBaseData;      /* battle/talk/TalkBaseData.tbb (battle/Talk/TalkBaseData.h) */
             void *systematicTable;
             void *subQuestGuestMessages;
             void *bossDeadTable;
@@ -246,21 +246,18 @@ typedef struct BtlMainState {
         } dialog;
         struct {
             u8 unk1FD8[0x282];
-            /* 0x225A */ s16 checkId;           /* listed id of the player's unit */
-        } playerCheck;
+            /* 0x225A */ s16 enemyId;           /* listed id of the enemy the talk is held with */
+            /* 0x225C */ s32 outcome;           /* how it ended (battle/btlTalk.h): BtlTalkOutcome, */
+            /* 0x2260 */ u32 event;             /* BtlTalkEvent */
+            /* 0x2264 */ s32 target;            /* and BtlTalkTarget */
+            /* 0x2268 */ u32 unk2268;
+            /* 0x226C */ s32 highestLevel;      /* of the enemies talked to in this battle */
+        } talkResult;
         struct {
             u8 unk1FD8[0x338];
             /* 0x2310 */ BtlPendingCommand *actions; /* the actions listed for the turn (btlHasFilteredCommand) */
             /* 0x2314 */ s32 count;
         } listedActions;
-        struct {
-            u8 unk1FD8[0x284];
-            /* 0x225C */ s32 mode;
-            /* 0x2260 */ u32 event;
-            /* 0x2264 */ s32 targetMode;
-            /* 0x2268 */ u32 unk2268;
-            /* 0x226C */ s32 maximumTargetLevel;
-        } commandEvent;
         struct {
             u8 unk1FD8[0x290];
             /* 0x2268 */ u32 command;           /* the battle debug menu's command value */
@@ -390,7 +387,7 @@ typedef char BtlMainStateLayoutCheck[
 typedef char BtlMainStateHeadOffsetCheck[
     offsetof(BtlMainState, editor.job) == 0x58 && offsetof(BtlMainState, encounter.drawJob) == 8 &&
     offsetof(BtlMainState, encounter.encounterId) == 0xC0 && offsetof(BtlMainState, encounter.flags) == 0xE0 &&
-    offsetof(BtlMainState, encounter.records) == 0x3F4 && offsetof(BtlMainState, talk.unitIndex) == 0x760 && offsetof(BtlMainState, debugMenu.command) == 0x2268 &&
+    offsetof(BtlMainState, encounter.records) == 0x3F4 && offsetof(BtlMainState, debugMenu.command) == 0x2268 &&
     offsetof(BtlMainState, actionState.index) == 0x84 && offsetof(BtlMainState, actionState.mode) == 0x88 &&
     offsetof(BtlMainState, spriteSource.templateIndex) == 0xC0 && offsetof(BtlMainState, spriteSource.metadata) == 0x144 &&
     offsetof(BtlMainState, spriteSource.coordinates) == 0x158 ? 1 : -1];
@@ -399,9 +396,9 @@ typedef char BtlMainStateBodyOffsetCheck[
     offsetof(BtlMainState, resolution.kind) == 0x1FC8 && offsetof(BtlMainState, pendingAction) == 0x1FD0 &&
     offsetof(BtlMainState, secondaryPendingAction) == 0x1FD8 && offsetof(BtlMainState, actionCleanup.resources) == 0x2134 &&
     offsetof(BtlMainState, actionCleanup.retainedIds) == 0x21DC && offsetof(BtlMainState, dialog.messageHandle) == 0x2230 &&
-    offsetof(BtlMainState, playerCheck.checkId) == 0x225A && offsetof(BtlMainState, actionCleanup.selectedAction) == 0x4454 &&
-    offsetof(BtlMainState, commandEvent.mode) == 0x225C && offsetof(BtlMainState, commandEvent.event) == 0x2260 &&
-    offsetof(BtlMainState, commandEvent.maximumTargetLevel) == 0x226C &&
+    offsetof(BtlMainState, talkResult.enemyId) == 0x225A && offsetof(BtlMainState, actionCleanup.selectedAction) == 0x4454 &&
+    offsetof(BtlMainState, talkResult.outcome) == 0x225C && offsetof(BtlMainState, talkResult.event) == 0x2260 &&
+    offsetof(BtlMainState, talkResult.highestLevel) == 0x226C &&
     offsetof(BtlMainState, actionCleanup.selectedResource) == 0x4458 ? 1 : -1];
 typedef char BtlMainStateTailOffsetCheck[
     offsetof(BtlMainState, battleFlags) == 0x44A0 && offsetof(BtlMainState, battleMask) == 0x44A0 && offsetof(BtlMainState, sprite.flags) == 0x44A4 &&
@@ -482,8 +479,8 @@ typedef struct BtlMainStateA {
         } encounterTask;
         struct {
             u8 prefix[0x3C];
-            /* 0x0040 */ u32 job;
-        } auxiliaryTask;
+            /* 0x0040 */ u32 job;     /* the task of a negotiation (battle/btlTalk.h) */
+        } talkTask;
         struct {
             u8 prefix[0x38];
             /* 0x003C */ u32 job;    /* btlTargetSelect calculation task */
@@ -657,10 +654,6 @@ typedef struct BtlMainStateA {
             /* 0x4C7A */ s16 startTotal;
         } pressTurns;
         struct {
-            u8 prefix[0x35C];
-            /* 0x235C */ u32 event;        /* how a talk ended; 4: it failed and ends the turn */
-        } commandEvent;
-        struct {
             /* 0x2000 */ u8 unk2000BeforePending[0x410];
             /* 0x2410 */ BtlPendingCommand *commands;
             /* 0x2414 */ s32 count;
@@ -670,9 +663,14 @@ typedef struct BtlMainStateA {
             /* 0x2418 */ BattleRetainedRosterEntry entries[109];
         } retainedRoster;
         struct {
-            /* 0x2000 */ u8 unk2000BeforeGroup[0x356];
-            /* 0x2356 */ s16 group;
-        } motionGroup;
+            /* 0x2000 */ u8 prefix[0x356];
+            /* 0x2356 */ s16 enemyId;      /* listed id of the enemy the talk is held with */
+            /* 0x2358 */ s32 outcome;      /* how it ended (battle/btlTalk.h): BtlTalkOutcome, */
+            /* 0x235C */ u32 event;        /* BtlTalkEvent */
+            /* 0x2360 */ s32 target;       /* and BtlTalkTarget */
+            /* 0x2364 */ u32 unk2364;
+            /* 0x2368 */ s32 highestLevel; /* of the enemies talked to in this battle */
+        } talkResult;
         struct {
             /* 0x2000 */ u8 unk2000BeforeBustupIndex[0x364];
             /* 0x2364 */ s32 bustupIndex;
@@ -861,7 +859,7 @@ typedef char BtlMainStageSetupOffsetCheck[
 typedef char BtlMainStateAUiDrawJobOffsetCheck[
     offsetof(BtlMainStateA, uiJobs.drawJob) == 0x78 && sizeof(BtlMainStateA) == 0x4CF0 ? 1 : -1];
 typedef char BtlMainStateAAuxiliaryTaskOffsetCheck[
-    offsetof(BtlMainStateA, auxiliaryTask.job) == 0x40 ? 1 : -1];
+    offsetof(BtlMainStateA, talkTask.job) == 0x40 ? 1 : -1];
 typedef char BtlMainStateAEnvironmentModelOffsetCheck[
     offsetof(BtlMainStateA, environmentModel.owner) == 0x22BC &&
     offsetof(BtlMainStateA, environmentModel.loaded) == 0x22CC &&
@@ -888,7 +886,7 @@ typedef char BtlMainStateARosterSnapshotOffsetCheck[
 typedef char BtlMainStateASpecialEffectOffsetCheck[
     offsetof(BtlMainStateA, specialEffect) == 0x4CEC && offsetof(BtlMainStateA, unk0088) == 0x88 &&
     offsetof(BtlMainStateA, entries) == 0x1FFC && offsetof(BtlMainStateA, turnOrder.position) == 0x301E &&
-    offsetof(BtlMainStateA, unk1EC0) == 0x1EC0 && offsetof(BtlMainStateA, motionGroup.group) == 0x2356 &&
+    offsetof(BtlMainStateA, unk1EC0) == 0x1EC0 && offsetof(BtlMainStateA, talkResult.enemyId) == 0x2356 &&
     offsetof(BtlMainStateA, stateFlags64.bits) == 0x45A0 ? 1 : -1];
 typedef char BtlMainStateAEncounterOffsetCheck[
     offsetof(BtlMainStateA, encounter.statusFlags) == 0x10C &&

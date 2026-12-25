@@ -153,7 +153,7 @@ int fusionListAvailableSpecialRecipes(...);
 
 int padQueryLogicalKey(...);
 int uiSpriteAdvanceAnimation(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int uniteStartOrQueueRequest(...);
 int rebuildFusionCatalogLists(void);
 int uniteCameraInitialize(...);
@@ -217,7 +217,7 @@ extern int screenFaderIsSettled(unsigned int);
 /* Supplied declaration required: ifTouchRegionRemove. */
 /* Supplied declaration required: ifTouchRegionAddRequested. */
 extern int ifTouchGetButtonHelpValue(void);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 extern unsigned short recordGetScaledMaximum(int);
 /* Supplied declaration required: asdMemoryAllocTraced. */
 /* Supplied declaration required: asdTMTexTableEntryAt. */
@@ -493,7 +493,7 @@ s32 FUN_001f5294(u32)
        ((temp_v5 == 10 || temp_v5 == 0xb || (temp_v5 == 0xc || temp_v5 == 0xe)))) {
       gameGlobalsSetMenuOpenFlag(0);
       buttonHelpGetValue();
-      sysPlaySe();
+      buttonHelpSetPreset();
     }
     if (piVar19[0x10d] == 0xd) {
       gameGlobalsSetMenuOpenFlag(0);
@@ -641,7 +641,7 @@ s32 FUN_001f5294(u32)
       else {
         FUN_002a7b74();
         uniteStartOrQueueRequest(0x17);
-        sysPlaySe(0xa0);
+        buttonHelpSetPreset(0xa0);
         FUN_002c39dc(0,0,0xffffffff);
       }
       partyPanelRefreshFromSlotTable();
@@ -781,7 +781,7 @@ s32 FUN_001f5294(u32)
       if ((char)piVar3[0x10c] == '\0') {
         temp_v4 = ifTouchGetButtonHelpValue();
         if (temp_v4 == 0xa0) {
-          sysPlaySe(0x5e);
+          buttonHelpSetPreset(0x5e);
         }
         temp_v15 = reinterpret_cast<int>(asdTMTexTableEntryAt(0x1a,0x1f0));
         temp_v26 = (int)(short)piVar3[0x11d];
@@ -811,7 +811,7 @@ s32 FUN_001f5294(u32)
                     eventQueueAddUniqueIfValid(0x100020e);
                     FUN_002a7b74();
                     uniteStartOrQueueRequest(*(unsigned int *)(psVar24 + 2));
-                    sysPlaySe(0xa0);
+                    buttonHelpSetPreset(0xa0);
                     temp_v4 = resourceRunOperationIfUnblocked(piVar17);
                     temp_v5 = listCursorGetRowIfUnblocked(piVar17);
                     bitsHolderSetBit(*(unsigned short *)((int)piVar3 + (temp_v5 + temp_v4) * 2 + 0x90a8));
@@ -870,17 +870,17 @@ s32 FUN_001f5294(u32)
           piVar19 = (int *)g_unite[0x122];
         }
         if (g_unite[0x10d] != 0x16 && piVar19 != (int *)0x16) {
-          sysPlaySe(0x53);
+          buttonHelpSetPreset(0x53);
           buttonHelpSelectSlot(0,8,0x2d,1);
           buttonHelpSelectSlot(1,0);
           buttonHelpSelectSlot(2,0,0,1);
         }
         else {
-          sysPlaySe(0xa0);
+          buttonHelpSetPreset(0xa0);
         }
       }
       else {
-        sysPlaySe(0x53);
+        buttonHelpSetPreset(0x53);
         buttonHelpSelectSlot(0,8,0x2d,1);
         buttonHelpSelectSlot(1,0);
         buttonHelpSelectSlot(2,0,0,1);
@@ -935,7 +935,7 @@ s32 FUN_001f5294(u32)
         gameFlagSetValue(0x455, 1, 1);
         FUN_002a7b74();
         uniteStartOrQueueRequest(3);
-        sysPlaySe(0x53);
+        buttonHelpSetPreset(0x53);
         buttonHelpSelectSlot(0,8,0x2d,1);
         buttonHelpSelectSlot(1,0);
         buttonHelpSelectSlot(2,0,0,1);
@@ -1329,7 +1329,7 @@ LAB_001f6b9c:
     }
     temp_v18 = 0;
     if (piVar3[0xff] == 4) {
-      sysPlaySe(0x54);
+      buttonHelpSetPreset(0x54);
       temp_v5 = 0;
       do {
         temp_v6 = gridNavigationGetItemCount(piVar3 + 0x158);
@@ -2721,7 +2721,7 @@ LAB_001f8d58:
     temp_v4 = FUN_0035db94();
     if (((temp_v4 != 0) && (temp_v4 = FUN_002a7410(), temp_v4 == 0)) &&
        ((temp_v4 = ifTouchGetButtonHelpValue(), temp_v4 != 0x5f &&
-        (sysPlaySe(0x5f), *(char *)((int)piVar3 + 0x9071) != '\0')))) {
+        (buttonHelpSetPreset(0x5f), *(char *)((int)piVar3 + 0x9071) != '\0')))) {
       buttonHelpSelectSlot(2,9,0x44,1);
       buttonHelpSelectSlot(3,0,0,1);
     }
@@ -3317,7 +3317,7 @@ LAB_001f9868:
         gameFlagSetValue(0x457, 1, 1);
         FUN_002a7b74();
         uniteStartOrQueueRequest(4);
-        sysPlaySe(0x5b);
+        buttonHelpSetPreset(0x5b);
       }
     }
     if (*(char *)(temp_v4 + 0x38) == '\0') {

@@ -35,7 +35,7 @@ extern "C" {
 
 extern QuestUi *g_uiQuest;
 
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 s32 resourceRunOperationIfUnblocked(void *list);
 s32 questIsCompleted(u32 id);
 u32 rosterGetLeaderId(void);
@@ -52,27 +52,27 @@ void FUN_0023ff10(void)
     if (ui->lower.detailView != 0) {
         if (g_gameState.alternateNaviMap != 0) {
             if (ui->lower.page == 1) {
-                sysPlaySe(0x10E);
+                buttonHelpSetPreset(0x10E);
             }
             if (ui->lower.page == 2) {
                 if (ui->lower.column == 0) {
-                    sysPlaySe(0x10F);
+                    buttonHelpSetPreset(0x10F);
                 }
                 if (ui->lower.column == 1) {
-                    sysPlaySe(0x110);
+                    buttonHelpSetPreset(0x110);
                     return;
                 }
             }
         } else {
             if (ui->lower.page == 1) {
-                sysPlaySe(0x6E);
+                buttonHelpSetPreset(0x6E);
             }
             if (ui->lower.page == 2) {
                 if (ui->lower.column == 0) {
-                    sysPlaySe(0x6F);
+                    buttonHelpSetPreset(0x6F);
                 }
                 if (ui->lower.column == 1) {
-                    sysPlaySe(0x70);
+                    buttonHelpSetPreset(0x70);
                     return;
                 }
             }
@@ -80,34 +80,34 @@ void FUN_0023ff10(void)
         return;
     }
     if (ui->lower.page == 1) {
-        sysPlaySe(0x71);
+        buttonHelpSetPreset(0x71);
     }
     if (ui->lower.page == 2) {
         if (flags->altRow != 0) {
             if (ui->lower.column == 0) {
-                sysPlaySe(0xF7);
+                buttonHelpSetPreset(0xF7);
             }
             if (ui->lower.column == 1) {
-                sysPlaySe(0xF8);
+                buttonHelpSetPreset(0xF8);
             }
         } else {
             if (ui->lower.column == 0) {
-                sysPlaySe(0x72);
+                buttonHelpSetPreset(0x72);
             }
             if (ui->lower.column == 1) {
-                sysPlaySe(0x73);
+                buttonHelpSetPreset(0x73);
             }
         }
     }
     if (ui->lower.page == 3) {
         if (ui->lower.column == 0) {
-            sysPlaySe(0x74);
+            buttonHelpSetPreset(0x74);
         }
         if (ui->lower.column == 1) {
-            sysPlaySe(0x75);
+            buttonHelpSetPreset(0x75);
         }
         if (ui->lower.column == 2) {
-            sysPlaySe(0x76);
+            buttonHelpSetPreset(0x76);
         }
     }
     /* the selected entry: the page's first row plus the cursor row */

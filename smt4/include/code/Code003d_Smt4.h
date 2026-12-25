@@ -11,7 +11,7 @@ extern "C" {
 
 void ownerTableEntryGet(int *out, Owner *owner, u32 index);
 
-u32 FUN_003dbe68(NameOwner *owner);
+u32 btlEffectRegisterTransitionFiles(NameOwner *owner);
 
 void btlEffectModelJobStart(Obj *obj, u32 value);
 

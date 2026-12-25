@@ -28,7 +28,7 @@ extern "C" {
 extern RankingTransitionWork *g_campCecRanking;
 void uiSpriteSetKeyframe(void *sprite, u32 frame, u32 option);
 void uiSpriteSetImageKeyframe(void *sprite, u32 frame, u32 option);
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 s32 uiSpriteAdvanceAnimation(void *sprite, f32 speed);
 s32 padQueryLogicalKey(u32 input, u32 mode);
 s32 padButtonIsPressed(u32 button);
@@ -50,12 +50,12 @@ extern "C" s32 FUN_002c0240()
         uiSpriteSetKeyframe(work->sprite, 13, 0);
         uiSpriteSetImageKeyframe(work->sprite, 21, 0);
         if ((reinterpret_cast<RankingSavedState *>(gameDataBlocksGetSaveData())->flags & 0x3ff) == 0) {
-            sysPlaySe(160);
+            buttonHelpSetPreset(160);
             scrScriptProcessStartEntry(work->process, 33);
             work->state = 1;
             return 0;
         }
-        sysPlaySe(0x116);
+        buttonHelpSetPreset(0x116);
         nextState = 2;
         break;
     case 1:
@@ -73,7 +73,7 @@ extern "C" s32 FUN_002c0240()
             return 0;
         entryTableResetAndInit(0, 100 - gameDataBlocksGetWord27E90() % 100, ~0u, 0);
         scrScriptProcessStartEntry(work->process, 32);
-        sysPlaySe(160);
+        buttonHelpSetPreset(160);
         nextState = 5;
         break;
     case 5:

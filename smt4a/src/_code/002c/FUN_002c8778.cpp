@@ -3,7 +3,7 @@
 #include <stddef.h>
 
 extern "C" {
-void sysPlaySe(u32 sound);
+void buttonHelpSetPreset(u32 preset);
 void sysPlayVoice(u32 voice);
 
 // Reset the quest detail animations, select the quest, and enter the confirmation state.
@@ -28,7 +28,7 @@ void FUN_002c8778(u16 questId)
         menu->introTimer = 0;
     }
     uiQuestEnterMenuState(g_uiQuest, 0x11);
-    sysPlaySe(0x1a);
+    buttonHelpSetPreset(0x1a);
     sysPlayVoice(0x10000ca);
 }
 }

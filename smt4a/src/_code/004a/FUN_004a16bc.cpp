@@ -55,7 +55,7 @@ void scrScriptProcessStartEntry(u32 job, u32 entry);
 void sendEvent100020E(void);
 void screen4AEnter(QuestMenu *menu);
 void uniteCreatePreviewModel(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void unitRecordBuildFromSave(u32 id, char *buffer);
 void FUN_0032d0c8(s32 a, s32 b, u32 id, void *data);
 
@@ -106,7 +106,7 @@ void FUN_004a16bc(QuestMenu *menu)
         }
         sendEvent100020E();
         menu->pageChanged = 1;
-        sysPlaySe(menu->page == 1 ? 78 : 79);
+        buttonHelpSetPreset(menu->page == 1 ? 78 : 79);
         s16 id = rows[flaggedValueHolderGetTotal(reinterpret_cast<const FlaggedValueHolder *>(menu->holder))].getId();
         if (menu->page == 1) {
             FUN_0032d0c8(0, 1, (u16)id, slotRecordFindById((u16)id));

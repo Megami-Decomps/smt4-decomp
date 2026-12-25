@@ -55,7 +55,7 @@ void campCecSetSelection(u32 value);
 u32 messageMainStartMenuAnimationIfEnabled(void);
 u32 gameDataBlocksGetSelectedValue(void);
 void campCecScriptStart(u32 request);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 u32 stateAtF4IsActive(void);
 void FUN_0038800c(u32 value);
 s32 campCecEditIsStateSixteen(void);
@@ -345,7 +345,7 @@ void campMenuRunSelectedItem(void)
             camp->state = 0x35;
             camp->unk002C = 0;
             campCecScriptStart(0x26);
-            sysPlaySe(0x92);
+            buttonHelpSetPreset(0x92);
             messageDismissNumericBanner(1);
             messageMainStartMenuAnimationIfEnabled();
             uiSpriteSetImageKeyframe(&camp->sprites[29], 7, 0);

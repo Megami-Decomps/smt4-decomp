@@ -8,7 +8,7 @@
 struct ScriptProcess;
 extern "C" {
 s32 ifTouchRegionRemove(void);
-void sysPlaySe(u16 sound);
+void buttonHelpSetPreset(u16 preset);
 void buttonHelpTransitionPresetFlags(s32 mode);
 void buttonHelpSetText(s32 target, u32 color);
 void statusDownSwitchTab(u8 value);
@@ -47,7 +47,7 @@ void resultSetMode(ResultWorkA *result, s32 state)
     }
     if (sound >= 0) {
         buttonHelpSetText(0, 0xf4f4f4ff);
-        sysPlaySe(static_cast<u16>(sound));
+        buttonHelpSetPreset(static_cast<u16>(sound));
     }
     if (result->state == 23) {
         if (aocDataBlockHasEntries()) {
@@ -62,7 +62,7 @@ void resultSetMode(ResultWorkA *result, s32 state)
             u32 required = gameDataBlocksGetWord();
             if (required != 0 && required <= *reinterpret_cast<const u32 *>(gameGetSlotTable())) {
                 result->state = 22;
-                sysPlaySe(0x92);
+                buttonHelpSetPreset(0x92);
                 scrScriptProcessStartEntry(result->process, 5);
             } else {
                 buttonHelpSetTextVisible(0);

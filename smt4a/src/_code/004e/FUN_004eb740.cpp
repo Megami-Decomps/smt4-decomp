@@ -32,7 +32,7 @@ typedef char BattleCommandSlotSizeCheck[sizeof(BattleCommandSlot) == 0x1254 ? 1 
 extern "C" {
 u32 FUN_004ea0c0(BattleEventOwnerRef *owner, const BattleEventCandidate *candidate);
 s32 battleTryRecruitEnemy(BtlMainStateA *state);
-BtlCombatantEntryA *FUN_003e81bc(BtlMainStateA *state);
+BtlCombatantEntryA *btlFindFirstEnemy(BtlMainStateA *state);
 
 // Finish this action slot, queuing the recovery command when the event permits it.
 void FUN_004eb740(BtlMainStateA **reference, const BattleEventCandidate *candidate)
@@ -46,7 +46,7 @@ void FUN_004eb740(BtlMainStateA **reference, const BattleEventCandidate *candida
         return;
     }
     if (battleTryRecruitEnemy(*reference)) {
-        BtlCombatantEntryA *entry = FUN_003e81bc(*reference);
+        BtlCombatantEntryA *entry = btlFindFirstEnemy(*reference);
         BtlMainStateA *state = *reference;
         BattleCommandValue payload;
         payload.real = 0.0f;

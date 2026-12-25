@@ -11,7 +11,7 @@ void *asdMemoryAlloc(u32, u32, u32, u32, u32);
 void campCommonBgAcquire();
 void campButtonHelpAcquire();
 void commonBgStopChildAndBeginTransition();
-void sysPlaySe(s32 sound);
+void buttonHelpSetPreset(s32 preset);
 void *asdLoadFileSyncDefault(const char *path);
 void titleRestartSlotState3(s32 screen, s32 alpha);
 s32 onesRoomTeardown(u32 job);
@@ -30,7 +30,7 @@ void FUN_002758fc(s32 inactive)
     campCommonBgAcquire();
     campButtonHelpAcquire();
     commonBgStopChildAndBeginTransition();
-    sysPlaySe(0xa4);
+    buttonHelpSetPreset(0xa4);
     room->dataA = asdLoadFileSyncDefault("ones_room/onesRoom.bf");
     room->dataB = asdLoadFileSyncDefault("ones_room/onesRoom.mbm");
     ScriptProcess *process = scrScriptProcessCreate(room->dataA, room->dataB);

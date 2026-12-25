@@ -11,7 +11,7 @@ extern void statusPanelSetOpen(s32 arg);
 extern void FUN_0023b45c(s32 arg);
 extern void flaggedEntrySetValueA(void *entry, s32 value);
 extern void flaggedEntrySetValueB(void *entry, s32 value);
-extern void sysPlaySe(u32 se);
+extern void buttonHelpSetPreset(u32 preset);
 
 /* Handles the pick menu's input: moves the cursor, confirms or cancels. */
 void partnerMenuUpdateStatusPage(PartnerSelectMenu *menu)
@@ -46,15 +46,15 @@ void partnerMenuUpdateStatusPage(PartnerSelectMenu *menu)
         menu->state = 2;
         menu->nextState = 3;
         if (menu->mode == PARTNER_MENU_MODE_ITEM && menu->count > 0) {
-            sysPlaySe(0xF0);
+            buttonHelpSetPreset(0xF0);
             buttonHelpSelectSlot(5, 1, 1, 1);
         } else {
             s32 selectedItem = menu->slots[menu->selected];
             s32 markedItem = menu->slots[menu->current];
             if (selectedItem == markedItem) {
-                sysPlaySe(0x11B);
+                buttonHelpSetPreset(0x11B);
             } else {
-                sysPlaySe(0xF0);
+                buttonHelpSetPreset(0xF0);
             }
         }
         if (FUN_0035db94() < 0) {

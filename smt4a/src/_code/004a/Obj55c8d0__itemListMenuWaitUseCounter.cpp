@@ -25,7 +25,7 @@ typedef struct ItemListMenu {
 s32 useCounterIsFinished(void);
 void useCounterRelease(void);
 s32 flaggedValueHolderGetTotal(void *cursor);
-void sysPlaySe(s32 se);
+void buttonHelpSetPreset(s32 preset);
 void gameGlobalsSetMenuOpenFlag(s32 value);
 s32 useCounterGetCurrentValue(void);
 
@@ -38,14 +38,14 @@ void Obj55c8d0::itemListMenuWaitUseCounter()
     if (useCounterIsFinished()) {
         useCounterRelease();
         if (menu->mode == 1) {
-            sysPlaySe(0x48);
+            buttonHelpSetPreset(0x48);
         } else if (menu->mode == 0) {
             ItemListEntry *entries = menu->entries;
             NkmBaseRecordA *item = nkmBaseGetRecord(entries[flaggedValueHolderGetTotal(menu->cursor)].itemId);
 
-            sysPlaySe((item->extraFlags & 2) ? 0x121 : 0x30);
+            buttonHelpSetPreset((item->extraFlags & 2) ? 0x121 : 0x30);
         } else {
-            sysPlaySe(0x48);
+            buttonHelpSetPreset(0x48);
         }
         gameGlobalsSetMenuOpenFlag(0);
         menu->state = 2;

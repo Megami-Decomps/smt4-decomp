@@ -10,9 +10,9 @@ void *dataTableFileGetTable(void *file, u32 index);
 s32 FUN_003c7760(BtlEvent *event, BtlMainState *state);
 void buttonHelpSetPreset(s32 preset);
 void btlEffectLoadTransitionFiles(void *state);
-s32 btlEventAreResourcesReady(void *state);
-void FUN_003dbe68(void *state);
-s32 FUN_003dcc34(void *state);
+s32 btlEffectTransitionFilesReady(void *state);
+void btlEffectRegisterTransitionFiles(void *state); // declcheck: local (the shared one takes its unit's own view of the work)
+s32 btlEffectTransitionTexturesReady(void *state);
 }
 
 /* BTL_EVENT_WAIT_TABLE: waits for the event table, then reads its records. */
@@ -82,13 +82,13 @@ extern "C" u32 battleEventProcessUpdate(BtlEvent *event, BtlMainState *state)
             event->stage = 1;
             /* fall through */
         case 1:
-            if (!btlEventAreResourcesReady(g_btlAux))
+            if (!btlEffectTransitionFilesReady(g_btlAux))
                 return 0;
-            FUN_003dbe68(g_btlAux);
+            btlEffectRegisterTransitionFiles(g_btlAux);
             event->stage = 2;
             /* fall through */
         case 2:
-            if (!FUN_003dcc34(g_btlAux))
+            if (!btlEffectTransitionTexturesReady(g_btlAux))
                 return 0;
             event->stage = 3;
         }

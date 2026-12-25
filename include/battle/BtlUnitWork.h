@@ -94,7 +94,7 @@ typedef struct BtlUnitTargetStateA {
     /* 0x0 */ u16 startFrame;       /* the target's animation window (btlCommandExtendAnimationWindow) */
     /* 0x2 */ u16 endFrame;
     /* 0x4 */ s32 hp;               /* the HP the target is left with as the queued hits land (btlUnitChangeTargetHp) */
-    /* 0x8 */ s32 recoveryPercent;  /* the percentage a tier-2 survival restores */
+    /* 0x8 */ s32 recoveryPercent;  /* what a tier-2 survival restores; an action starts with the maximum HP here */
     /* 0xC */ u8 unk0C[4];
 } BtlUnitTargetStateA;
 

@@ -50,14 +50,14 @@ typedef char CommandMenuScreenOffsetCheck[
 extern "C" {
 void gridNavigationConfigure(ScrollSelection *list, s32 count, s32 columns, s32 first, s32 second, s32 third);
 u32 buttonHelpGetValue(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 u16 ifTouchGetButtonHelpValue(void);
 s32 btlScriptUnitHasFlags(const void *state);
 void FUN_00270104(void *menu);
 u32 FUN_002cc9e0(void *menu, s32 inBattle);
 void screenSetContextHint(void *owner, s32 kind, s32 alternate);
 u8 gameDataFlagTestBit(u32 bit);
-void btlPlayMenuConfirmSe(s32 alternate);
+void battleSelectButtonHelpPreset(s32 alternate);
 s32 listCursorGetRowOfChildIfUnblocked(void *object);
 void ifTouchRegionRemove(void);
 void __aeabi_memset4(void *destination, u32 size, u32 value);
@@ -162,12 +162,12 @@ void btlCommandMenuEnterMode(CommandMenuScreen *work, s32 mode, s32 rememberPrev
     if (work->mode == 0x22)
         gridNavigationConfigure(&work->allList, 4, 1, 4, 1, 1);
     if (work->mode == 0x13 || work->mode == 0x16)
-        sysPlaySe(buttonHelpGetValue());
+        buttonHelpSetPreset(buttonHelpGetValue());
     if (work->mode == 0x22 || work->mode == 0x23 || work->mode == 0x24)
-        sysPlaySe(buttonHelpGetValue());
+        buttonHelpSetPreset(buttonHelpGetValue());
     if (ifTouchGetButtonHelpValue() == 0x3F) {
         if (btlScriptUnitHasFlags(btlGetMainState()) == 0)
-            sysPlaySe(buttonHelpGetValue());
+            buttonHelpSetPreset(buttonHelpGetValue());
     }
     if (work->mode == 7) {
         if ((u32)(work->previousMode - 8) <= 5)
@@ -176,11 +176,11 @@ void btlCommandMenuEnterMode(CommandMenuScreen *work, s32 mode, s32 rememberPrev
             screenSetContextHint(work, FUN_002cc9e0(work, 1), work->selected);
     }
     if (mode == 2) {
-        sysPlaySe(gameDataFlagTestBit(0x10) != 0 ? 0xB0 : 0xB1);
+        buttonHelpSetPreset(gameDataFlagTestBit(0x10) != 0 ? 0xB0 : 0xB1);
     } else if (mode == 9 || mode == 8 || mode == 0xB || mode == 10 || mode == 0xD || mode == 0xC) {
-        btlPlayMenuConfirmSe(0);
+        battleSelectButtonHelpPreset(0);
     } else if (mode == 1) {
-        btlPlayMenuConfirmSe(listCursorGetRowOfChildIfUnblocked(&work->lists[work->selected]) == 0);
+        battleSelectButtonHelpPreset(listCursorGetRowOfChildIfUnblocked(&work->lists[work->selected]) == 0);
     }
     if (rememberPrevious != 0)
         work->previousMode = work->mode;

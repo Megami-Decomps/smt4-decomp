@@ -7,7 +7,7 @@ extern "C" {
 
 int uiSpriteSetKeyframe(...);
 
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int buttonHelpTeardownSlots(void);
 int padGetNormalizedAnalogStick(...);
 int naviRequestSelectedMap(void);
@@ -75,7 +75,7 @@ static float romwright_fabs_4(float value)
 }
 #endif
 extern int FUN_00167c0c(unsigned int **, int *);
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: buttonHelpTeardownSlots. */
 /* Supplied declaration required: uiSpriteSetKeyframe. */
 /* Supplied declaration required: padGetNormalizedAnalogStick. */
@@ -351,7 +351,7 @@ unsigned int FUN_00488ce8(int param_1)
               buttonHelpTeardownSlots();
               temp_v7 = 0x10a;
             }
-            sysPlaySe(temp_v7);
+            buttonHelpSetPreset(temp_v7);
           }
           else {
             temp_v1 = inputIsQuestMenuPressed();

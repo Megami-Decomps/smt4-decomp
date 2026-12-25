@@ -36,7 +36,7 @@ int VectorUnsignedToFloat(...);
 int __aeabi_idivmod(...);
 
 int uiSpriteSlideFromSide(...);
-int sysPlaySe(...);
+int buttonHelpSetPreset(...);
 int itemTableGetItemRecord(...);
 int buttonHelpSetText(...);
 int gameGetSlotRecord(...);
@@ -84,7 +84,7 @@ int scrollListSetSelectionTracked(int *, int);
 int screenSetContextHint(...);
 int FUN_002cc9e0(...);
 int uiScrollHandleActionsOrTouch(...);
-int btlPlayMenuConfirmSe(...);
+int battleSelectButtonHelpPreset(...);
 int gameDataFlagTestBit(...);
 int btlQueueActionMessage(int, int, int, int); // declcheck: local (kept as drafted until this unit is rewritten)
 
@@ -149,7 +149,7 @@ extern int ifTouchGetSelectedRegion(void);
 extern short vec2GetXInt(void);
 extern short vec2GetYInt(int *);
 /* Supplied declaration required: uiSpriteSlideFromSide. */
-/* Supplied declaration required: sysPlaySe. */
+/* Supplied declaration required: buttonHelpSetPreset. */
 /* Supplied declaration required: gameGetPlayerData. */
 /* Supplied declaration required: asdTMTexTableEntryAt. */
 /* Supplied declaration required: uiSpriteSelectAnim. */
@@ -204,7 +204,7 @@ extern int uiListGetVisibleCount(int *);
 /* Supplied declaration required: useCounterRelease. */
 /* Supplied declaration required: FUN_00370ecc. */
 /* Supplied declaration required: statusBustUpPortraitAcquire. */
-/* Supplied declaration required: btlPlayMenuConfirmSe. */
+/* Supplied declaration required: battleSelectButtonHelpPreset. */
 extern int panelStateIs0(void);
 /* Supplied declaration required: messageDismissNumericBanner. */
 /* Supplied declaration required: statusBustUpPortraitRelease. */
@@ -601,7 +601,7 @@ LAB_0021d964:
       temp_v4 = listCursorGetRowOfChildIfUnblocked(temp_v7);
       if (temp_v4 != 0) break;
       temp_v8 = 1;
-      btlPlayMenuConfirmSe(temp_v8);
+      battleSelectButtonHelpPreset(temp_v8);
       break;
     }
     temp_v7 = param_1 + *piVar16 * 100 + 0x38bc;
@@ -613,7 +613,7 @@ LAB_0021d964:
       if (temp_v4 != 0) {
         temp_v4 = listCursorGetRowOfChildIfUnblocked(temp_v7);
         if (temp_v4 == 0) {
-          btlPlayMenuConfirmSe(1);
+          battleSelectButtonHelpPreset(1);
         }
         break;
       }
@@ -621,7 +621,7 @@ LAB_0021d964:
 joined_r0x0021db60:
       if (temp_v4 == 0) break;
       temp_v8 = 0;
-      btlPlayMenuConfirmSe(temp_v8);
+      battleSelectButtonHelpPreset(temp_v8);
       break;
     }
     temp_v4 = 0;
@@ -646,7 +646,7 @@ joined_r0x0021db60:
         scrollOwnerSelectIndex(param_1 + *piVar16 * 100 + 0x38bc,0);
         temp_v8 = FUN_002cc9e0(param_1,1);
         screenSetContextHint(param_1,temp_v8,*piVar16);
-        btlPlayMenuConfirmSe(1);
+        battleSelectButtonHelpPreset(1);
         temp_v8 = 0x100020f;
         eventQueueAddUniqueIfValid(temp_v8);
         break;
@@ -897,7 +897,7 @@ LAB_0021e5b0:
                 } while (temp_v7 < 3);
               }
               btlCommandMenuEnterMode(param_1,0x16,1);
-              sysPlaySe(0x3a);
+              buttonHelpSetPreset(0x3a);
             }
             else {
               btlCommandMenuEnterMode(param_1,0x14,1);
@@ -1524,7 +1524,7 @@ LAB_0021f338:
     temp_v4 = uiSpriteAdvanceAnimation(param_1 + 0x11a0);
     if (temp_v4 != 0) {
       btlCommandMenuEnterMode(param_1,0x13,0);
-      sysPlaySe(0x3a);
+      buttonHelpSetPreset(0x3a);
     }
     break;
   case 0x13:

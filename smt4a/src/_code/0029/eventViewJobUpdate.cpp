@@ -34,7 +34,7 @@ void messageSlotSet(s32 value);
 u32 messageMainGetValue(void);
 s32 messageAnyWindowActive(void);
 void msgWindowReset(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 void titleRestartSlotState3(u32 index, u32 value);
 void campCommonBgAcquire(void);
 void campCommonBgRelease(void);
@@ -182,7 +182,7 @@ extern "C" s32 eventViewJobUpdate(void)
         campCommonBgAcquire();
         campButtonHelpAcquire();
         commonBgStopChildAndBeginTransition();
-        sysPlaySe(0x92);
+        buttonHelpSetPreset(0x92);
         if (work->rawPathsSet) {
             asdLoadFileSetUseRawPaths(0);
             work->rawPathsSet = 0;

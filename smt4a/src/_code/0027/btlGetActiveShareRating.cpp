@@ -12,7 +12,7 @@ u32 btlGetActiveShareRating(void)
     if (btlGetMainState() == NULL) {
         return 5;
     }
-    s16 group = btlGetMainState()->motionGroup.group;
+    s16 group = btlGetMainState()->talkResult.enemyId;
     if (reinterpret_cast<void *>(btlFindEntryBlockByMemberId(btlGetMainState(), group)) == NULL) {
         return 5;
     }

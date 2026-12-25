@@ -20,7 +20,7 @@ struct StatusDownTask {
 
 extern "C" {
 
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 s32 scrRunOpcodesStub(u32 script);
 void scrScriptProcessStartEntry(u32 script, u32 entry);
 void obj04Finish(void);
@@ -54,7 +54,7 @@ u32 FUN_00417234(StatusDownTask *task)
     case 1:
         scrScriptProcessStartEntry(task->script, 0xF);
         task->targetEntry = 0;
-        sysPlaySe(0x69);
+        buttonHelpSetPreset(0x69);
         task->step = 2;
     case 2:
         scrRunOpcodesStub(task->script);
@@ -67,7 +67,7 @@ u32 FUN_00417234(StatusDownTask *task)
             task->step = 7;
         }
         obj04Finish();
-        sysPlaySe(0x9C);
+        buttonHelpSetPreset(0x9C);
         break;
     case 3:
         if (messageMainIsIdle() == 0) {
@@ -104,9 +104,9 @@ u32 FUN_00417234(StatusDownTask *task)
     case 6:
         statusDownLeave(task, 5);
         if (task->useAltSe == 0) {
-            sysPlaySe(0x67);
+            buttonHelpSetPreset(0x67);
         } else {
-            sysPlaySe(0x11D);
+            buttonHelpSetPreset(0x11D);
         }
         break;
     case 7:

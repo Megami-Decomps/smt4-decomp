@@ -68,7 +68,7 @@ void cecProcessCall1(void);
 void cecProcessCall3(void);
 void FUN_0031d5e8(u32 value);
 void runWinClose(void);
-void sysPlaySe(u32 id);
+void buttonHelpSetPreset(u32 preset);
 u32 messageMainStartMenuAnimationIfEnabled(void);
 void campCecSetValue(u8 value);
 void gameDataBlocksReleaseHold(u32 bits);
@@ -160,7 +160,7 @@ s32 campCecRecvDownloadState(CampCecRecv *recv)
             gameDataBlocksReleaseHold(2);
             gameDataFlagsClearBits(2);
             scrScriptProcessStartEntry(recv->receive.script, 43);
-            sysPlaySe(146);
+            buttonHelpSetPreset(146);
             progress->state = 3;
         } else if (!dataStoreIsIdle()) {
             progress->state = 5;
@@ -188,7 +188,7 @@ s32 campCecRecvDownloadState(CampCecRecv *recv)
             runWinClose();
             scrScriptProcessStartEntry(recv->receive.script, 44);
             messageSetMode(1);
-            sysPlaySe(146);
+            buttonHelpSetPreset(146);
             progress->state = 6;
         }
         break;
@@ -509,7 +509,7 @@ s32 campCecRecvDownloadState(CampCecRecv *recv)
             recv->receive.talkLoading = 1;
             messageDismissNumericBanner(1);
             messageMainStartMenuAnimationIfEnabled();
-            sysPlaySe(62);
+            buttonHelpSetPreset(62);
             progress->state = 14;
         } else {
             recv->receive.nextState = maskToCode(recv->receive.pending);

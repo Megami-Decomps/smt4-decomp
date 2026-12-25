@@ -10,6 +10,7 @@
 #include "sys/RuntimeObjects.h"
 #include "script/scrScriptProcess.h"
 #include "quest_center/qcMain.h"
+#include "ui/ButtonHelpPreset.h"
 
 struct SlotGroups;
 
